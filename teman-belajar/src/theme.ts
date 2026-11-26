@@ -1,0 +1,35 @@
+import { continueRender, delayRender } from "remotion";
+import "@fontsource/noto-sans-jp/700.css";
+import "@fontsource/noto-sans-jp/900.css";
+
+export const BRAND = {
+  orange: "#E8590C",
+  pink: "#D6336C",
+  ink: "#2B1D16",
+  muted: "#7A6558",
+  bg: "#FFF7EF",
+  card: "#FFFFFF",
+  green: "#2F9E44",
+  red: "#E03131",
+};
+
+export const FONT = '"Noto Sans JP", sans-serif';
+
+// Every string that appears on screen. Noto Sans JP is split into many
+// unicode-range files, so we load exactly the glyphs we need before the
+// first frame is captured.
+const ALL_TEXT =
+  "誤嚥ごえん=?Bukan sekadar“tersedak”!masuk saluran napas嚥下えんげmenelan誤嚥性肺炎ごえんせいはいえん" +
+  "Duduk tegakCondong ke depanDagu ditarikKaki menapakJebakan:mendongak✗✓Simpan video iniBesok: angka yang sering keluarTBTeman Belajarkerongkongan" +
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789·:!?“”\"'()（）=";
+
+const handle = delayRender("Loading Noto Sans JP");
+Promise.all(
+  ["700", "900"].map((w) => document.fonts.load(`${w} 64px "Noto Sans JP"`, ALL_TEXT)),
+)
+  .then(() => document.fonts.ready)
+  .then(() => continueRender(handle))
+  .catch((err) => {
+    console.error(err);
+    continueRender(handle);
+  });
