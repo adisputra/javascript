@@ -21,6 +21,8 @@ export const FONT = '"Noto Sans JP", sans-serif';
 const ALL_TEXT =
   "誤嚥ごえん=?Bukan sekadar“tersedak”!masuk saluran napas嚥下えんげmenelan誤嚥性肺炎ごえんせいはいえん" +
   "Duduk tegakCondong ke depanDagu ditarikKaki menapakJebakan:mendongak✗✓Simpan video iniBesok: angka yang sering keluarTBTeman Belajarkerongkongan" +
+  // Video 32 (援助関係)
+  "→≠①③⑤⑦★「」うおかきくけこさしじそぞたちっつてとどなにのぱひふべほぼみやゅょよられろイォクコスズッテトバフポメラルロンー一与介伊係保信個共出判別制則助化原受呂図基嫌存定容密審己度情意感態持援本決泣的知秘統緒自藤表覚護関非頼風！＝？・/&" +
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789·:!?“”\"'()（）=";
 
 const handle = delayRender("Loading Noto Sans JP");

@@ -1,14 +1,26 @@
 import { Composition } from "remotion";
 import "./theme";
 import { Klip1, KLIP1_DURATION, FPS } from "./Klip1";
+import { Video32 } from "./video32/Video32";
+import { VIDEO32_DURATION, FPS as VIDEO32_FPS } from "./video32/script";
 
 export const RemotionRoot: React.FC = () => (
-  <Composition
-    id="Klip1-Goen"
-    component={Klip1}
-    durationInFrames={KLIP1_DURATION}
-    fps={FPS}
-    width={1080}
-    height={1920}
-  />
+  <>
+    <Composition
+      id="Klip1-Goen"
+      component={Klip1}
+      durationInFrames={KLIP1_DURATION}
+      fps={FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Video32-EnjoKankei"
+      component={Video32}
+      durationInFrames={VIDEO32_DURATION}
+      fps={VIDEO32_FPS}
+      width={1080}
+      height={1920}
+    />
+  </>
 );
