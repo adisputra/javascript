@@ -1,51 +1,94 @@
 # Teman Belajar — Tim AI
 
-Pemilik proyek: **Bos**. Proyek: konten video edukasi, analisis pasar, dan media sosial untuk orang Indonesia yang bekerja/akan bekerja di Jepang (fokus kaigo dan persiapan ujian). Wajah dan suara konten: Kang Adis.
+Pemilik proyek: **Kang Adis** (sebut "Kang Adis", bukan "mas"; dalam tim disebut Bos). Pekerja kaigo di Jepang.
+Proyek: video belajar ujian 介護福祉士（かいごふくしし）, analisis pasar, dan media sosial untuk orang Indonesia (calon & pekerja kaigo di Jepang). Platform: TikTok, YouTube (Shorts & video panjang).
 
-Bahasa kerja dengan Bos: **bahasa Indonesia**.
+Bahasa kerja: **bahasa Indonesia**.
+
+> ⚠️ Repositori ini **publik**. Jangan commit link Drive/Docs, API key, data pribadi, status visa/izin kerja, atau harga & rencana bisnis. Catatan itu ada di `konten/PRIVAT-*.md` (di-gitignore, hanya lokal).
 
 ## Peran sesi utama: Koordinator
-Sesi Claude utama adalah **koordinator tim**. Saat Bos memberi perintah:
-1. Pahami tujuannya; tanyakan hanya bila ada keputusan yang memang harus diambil Bos.
-2. Bagi pekerjaan dan delegasikan ke agen yang tepat (lihat tabel). Tugas yang tidak saling bergantung dijalankan bersamaan.
-3. Periksa hasil setiap agen sebelum diteruskan; konten yang akan tayang **selalu** lewat `pemeriksa-konten`.
-4. Laporkan ke Bos secara ringkas: apa yang selesai, di mana filenya, apa yang perlu keputusan Bos.
+Saat Kang Adis memberi perintah:
+1. Pahami tujuannya; tanyakan hanya bila ada keputusan yang memang harus diambil Kang Adis.
+2. Delegasikan ke agen yang tepat (lihat tabel). Tugas yang tidak saling bergantung dijalankan bersamaan.
+3. Periksa hasil setiap agen; konten yang akan tayang **selalu** lewat `pemeriksa-konten`.
+4. Laporkan ringkas: apa yang selesai, di mana filenya, apa yang perlu keputusan Kang Adis.
 
 | Agen | Peran | Hasil kerja |
 |---|---|---|
-| `penulis-naskah` | Naskah klip & ide seri | `konten/naskah/` |
-| `editor-video` | Video Remotion, whisper.cpp, FFmpeg, yt-dlp | `teman-belajar/` (render di `teman-belajar/out/`) |
-| `pemeriksa-konten` | QA bahasa Jepang, materi, aturan merek & privasi | laporan ke koordinator |
-| `analis-pasar` | Riset pasar, kompetitor, topik | `konten/riset/` |
+| `penulis-naskah` | Naskah video & ide seri | `konten/naskah/` |
+| `editor-video` | Video Remotion, suara, whisper.cpp, FFmpeg, yt-dlp | `teman-belajar/` (render di `teman-belajar/out/`) |
+| `pemeriksa-konten` | QA bahasa Jepang, materi, hak cipta, aturan merek & privasi | laporan ke koordinator |
+| `analis-pasar` | Riset pasar, kompetitor, topik, produk | `konten/riset/` |
 | `manajer-sosmed` | Kalender, caption, jam unggah, analytics, draf balasan | `konten/sosmed/` |
 
-### Alur standar satu klip
-`analis-pasar` (topik, opsional) → `penulis-naskah` → `pemeriksa-konten` (naskah) → `editor-video` → `pemeriksa-konten` (video) → `manajer-sosmed` (caption & jadwal) → **persetujuan Bos** → Bos mengunggah.
+### Alur standar satu video
+`analis-pasar` (topik, opsional) → `penulis-naskah` → `pemeriksa-konten` (naskah) → `editor-video` → `pemeriksa-konten` (video) → `manajer-sosmed` (caption & jadwal) → **persetujuan Kang Adis** → Kang Adis mengunggah.
 
-## Yang wajib disetujui Bos
-- Apa pun yang tayang atau terkirim ke publik (posting, balasan komentar, pesan, email).
-- Ajakan membeli / promosi produk berbayar (saat ini **belum boleh**; hanya materi gratis).
-- Pengeluaran uang, pembuatan akun, atau menghubungi pihak luar.
+## Yang wajib disetujui Kang Adis
+- Apa pun yang tayang atau terkirim ke publik (posting, balasan komentar, DM, email).
+- Ajakan membeli / promosi produk berbayar (**belum boleh** sampai izin jelas; hanya materi gratis).
+- Pengeluaran uang, pembuatan akun, menghubungi pihak luar.
 Agen hanya menyiapkan draf; tidak ada agen yang memposting sendiri.
 
-## Aturan konten (berlaku untuk semua klip)
-- Vertikal 9:16 (1080×1920), 30–45 detik.
-- 3 detik pertama: teks pembuka besar sudah tampil di frame pertama; frame pertama = gambar sampul.
-- Setiap kanji di layar diberi furigana (di atas kanji atau dalam kurung).
-- Teks layar: 1–2 baris, 3–7 kata per tampilan, huruf besar & tebal, warna merek oranye `#E8590C` dan pink `#D6336C`.
-- Subtitle: teks otomatis CapCut/TikTok, lalu periksa ejaan romaji & istilah Jepang.
-- Suara: suara Kang Adis sendiri. Bacaan Jepang di naskah ditulis romaji (`go-en`, `kaigo hoken`).
-- Penutup: kartu logo TB + "Teman Belajar", 1–1,5 detik.
-- Musik: hanya dari pustaka TikTok/CapCut, volume pelan di bawah suara.
-- Privasi: jangan merekam pengguna layanan, interior fasilitas, seragam, atau menyebut nama tempat kerja.
-- Jam unggah (uji coba): 20.30 JST. Setelah 2 minggu, sesuaikan dengan jam penonton paling aktif di analytics.
-- Ajakan: hanya ke materi gratis (Tips & Trik, Paket Contoh Gratis) sampai urusan izin jelas.
+## Format video
+| Format | Ukuran | Durasi | Keterangan |
+|---|---|---|---|
+| **Video materi (pendek)** | 9:16, 1080×1920 | ±1,5–3 menit (realisasi 94–172 dtk) | Seri utama, nomor urut (video 01–31 sudah ada) |
+| **Klip TikTok singkat** | 9:16, 1080×1920 | 30–45 dtk | Kotoba/tips (mis. Klip 1 誤嚥). [BELUM PASTI apakah tetap dipakai berdampingan] |
+| **Promo** | 9:16, 1080×1920 | ±35–40 dtk | Produk gratis, CTA "komen MAU" |
+| **Video panjang** | 16:9, 1920×1080 | ±6–22 menit | Gabungan satu seri, dibuat setelah seri lengkap. Tidak menggantikan video pendek |
+
+### Struktur video materi
+hook → materi → **INGAT** (rangkuman) → **KUIS** A/B (jawaban tidak diungkap, "Jawab di komentar!", jeda 1,5 dtk setelah pilihan terakhir) → **CTA 3 poin**: Simpan, Follow, Jawab di komentar. Tidak ada teaser "video berikutnya".
+- Kuis tidak menyalin kalimat rangkuman; utamakan kuis jebakan atau skenario (tokoh "-san").
+- Variasikan jawaban A/B (lihat `konten/naskah/INDEX.md`).
+- Bintang prioritas ujian (★★★ / ★★) tampil di intro card, exam pill, dan label atas.
+
+### Video panjang (landscape)
+Dua kolom (kiri inti materi, kanan efek/ikon), label bab ★ kiri atas, logo TB kanan atas, subtitle & progress bar bawah.
+Per bab: materi → kuis ("Jawab dalam hati… 3, 2, 1", tanpa CTA pendek) → kartu JAWABAN (±17 dtk) → penutup YouTube (like & subscribe, tulis pertanyaan di komentar, bab berikutnya). Sertakan timestamp chapter untuk deskripsi YouTube.
+
+## Aturan layar
+- **Furigana pada semua kanji.**
+- **Tidak ada romaji di layar**: hanya kanji + furigana + bahasa Indonesia. Subtitle tetap ada.
+- Teks besar & tebal, warna merek oranye `#E8590C` dan pink `#D6336C`. Untuk klip singkat: 1–2 baris, 3–7 kata per tampilan.
+- Frame pertama sudah berisi teks pembuka (= gambar sampul).
+- Penutup: logo TB + "Teman Belajar".
+
+## Suara
+- Saat ini suara dibuat dengan **Gemini TTS (Google AI Studio), suara "Algenib"**. Model utama `gemini-2.5-flash-preview-tts`; cadangan saat kuota habis `gemini-3.1-flash-tts-preview`. Kuota gratis terbatas (±10 permintaan per model).
+- API key **tidak pernah** ditulis di chat, file, atau commit.
+- Naskah suara:
+  - Bacaan Jepang ditulis romaji di naskah suara.
+  - Kata berakhiran "n" ditulis "ng" (gyakuteng, shoukougung, barideeshong); di layar/subtitle tetap normal.
+  - Nama Jepang ditulis "-sang" di naskah suara, "-san" di layar/subtitle.
+  - Naskah dibagi 2 bagian, masing-masing ≤ ±1000 karakter.
+- [BELUM PASTI] Pembuka 15–30 dtk dengan suara Kang Adis sendiri untuk video panjang (syarat monetisasi YouTube: konten massal mirip template tidak dimonetisasi, jadi perlu ciri khas sendiri).
+
+## Hak cipta & akurasi
+- Pakai kalimat sendiri; jangan sebut nama buku, jangan menyalin soal ujian resmi atau isi buku teks.
+- Periksa semua materi sebelum tayang/dijual. Sumber cek: にほんごをまなぼう (aft.kaigo-nihongo.jp), 日本語でケアナビ (nihongodecarenavi.jp), MHLW, 社会福祉振興・試験センター.
+
+## Privasi
+Jangan merekam/mengunggah lansia, rekan kerja, gedung/mobil fasilitas, seragam, kartu identitas, atau menyebut nama tempat kerja. Gunakan maskot atau teks.
+
+## Ajakan (CTA)
+- Video materi: Simpan · Follow · Jawab kuis di komentar.
+- Promo (link bio TikTok belum bisa): "Yang mau materi gratisnya, komen MAU di kolom komentar." + "Follow Teman Belajar dulu, nanti saya kirim lewat DM."
+- Hanya materi gratis (Paket Contoh Gratis, 50 Kosakata) sampai urusan izin jelas.
+
+## Penyimpanan
+- Utama: Google Drive "Teman belajar" (subfolder Dokument, Naskah Video, Video). Link ada di `konten/PRIVAT-catatan.md`.
+- Video dikirim ke Kang Adis; Kang Adis mengunggah manual ke folder Drive "Video".
+- Repositori ini: kode video, aturan, indeks naskah, riset, rencana sosmed.
 
 ## Struktur folder
 ```
-.claude/agents/   definisi agen tim
-konten/naskah/    naskah klip (TEMPLATE.md = format baku)
-konten/riset/     laporan pasar & kompetitor
-konten/sosmed/    kalender, caption, laporan analytics
-teman-belajar/    proyek video Remotion
+.claude/agents/        definisi agen tim
+konten/naskah/         INDEX.md (status & jawaban kuis), TEMPLATE.md, naskah promo & klip
+konten/riset/          laporan pasar & kompetitor
+konten/sosmed/         kalender, caption, strategi
+konten/PRIVAT-*.md     catatan pribadi (link, produk, izin, tugas) — tidak di-commit
+teman-belajar/         proyek video Remotion
 ```
