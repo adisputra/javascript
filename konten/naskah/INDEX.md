@@ -22,8 +22,9 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 29 | 介護の基本 | ② 身体拘束の禁止（しんたいこうそくのきんし） | ★★★ | 109 dtk | A 一時性（いちじせい） | gemini-3.1-flash-tts-preview |
 | 30 | 介護の基本 | ③ 感染対策（かんせんたいさく） | ★★ | 101 dtk | B 汗（あせ） | gemini-2.5-flash-preview-tts |
 | 31 | 介護の基本 | ④ 腰痛予防（ようつうよぼう） | ★★ | 94 dtk | A (kaki lebar, badan dekat) | gemini-3.1-flash-tts-preview |
+| 32 | 介護の基本 | ⑤ 援助関係（えんじょかんけい） | ★★ | ±110 dtk (perkiraan) | B 非審判的態度（ひしんぱんてきたいど） | — (status: naskah, `video32-enjo-kankei.md`) |
 
-Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A → **video 32 jawabannya B** bila pola selang-seling dipertahankan.
+Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B → **video 33 jawabannya A** bila pola selang-seling dipertahankan.
 
 Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★★★: 5–13 soal tiap ujian.
 
@@ -37,7 +38,7 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 
 ## Antrean
 **Video pendek berikutnya (sisa Unit 43):**
-- 32: 援助関係（えんじょかんけい）
+- 32: 援助関係（えんじょかんけい） — naskah selesai
 - 33: ヒヤリハット / ハインリッヒの法則（ほうそく）
 - 34: ストレス・コーピング
 - 35: 災害対策（さいがいたいさく）
