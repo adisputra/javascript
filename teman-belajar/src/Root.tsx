@@ -5,6 +5,8 @@ import { Video32 } from "./video32/Video32";
 import { VIDEO32_DURATION, FPS as VIDEO32_FPS } from "./video32/script";
 import { Video33 } from "./video33/Video33";
 import { FPS as VIDEO33_FPS, calculateVideo33Metadata } from "./video33/timeline";
+import { Video34 } from "./video34/Video34";
+import { FPS as VIDEO34_FPS, calculateVideo34Metadata } from "./video34/timeline";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -34,6 +36,17 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{ captions: [], pages: [] }}
       calculateMetadata={calculateVideo33Metadata}
+    />
+    <Composition
+      id="Video34-StressCoping"
+      component={Video34}
+      // Real duration comes from public/v34/vo.json (see calculateVideo34Metadata).
+      durationInFrames={VIDEO34_FPS * 150}
+      fps={VIDEO34_FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ captions: [], pages: [] }}
+      calculateMetadata={calculateVideo34Metadata}
     />
   </>
 );
