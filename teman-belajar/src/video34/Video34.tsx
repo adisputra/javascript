@@ -414,7 +414,7 @@ const Coping: React.FC = () => {
         </span>
       </Box>
       <Box top={340} style={{ ...rise(head, 20), fontSize: 44, fontWeight: 900, color: BRAND.orangeDeep }}>
-        Usaha mengatasi stres · <span style={{ opacity: Math.min(1, two * 2) }}>2 jenis</span>
+        Usaha mengatasi stres<span style={{ opacity: Math.min(1, two * 2) }}> · 2 jenis</span>
       </Box>
       <div style={{ position: "absolute", top: 420, left: SAFE.left, width: SAFE_WIDTH, display: "flex", gap: 24, alignItems: "stretch", fontFamily: FONT }}>
         <CopingColumn
@@ -762,7 +762,7 @@ const Quiz: React.FC = () => {
         </Card>
         <div style={{ ...rise(ask, 20), textAlign: "center", fontSize: 52, fontWeight: 900, color: BRAND.ink, lineHeight: 1.5 }}>
           Mana yang{" "}
-          <span style={{ color: C1 }}>
+          <span style={{ color: BRAND.ink, textDecoration: "underline", textDecorationColor: BRAND.orange, textDecorationThickness: 6, textUnderlineOffset: 10 }}>
             <Jp text="[問題焦点型|もんだいしょうてんがた]" kanaColor={BRAND.ink} />
           </span>
           ？
@@ -771,8 +771,8 @@ const Quiz: React.FC = () => {
         <Option
           t={bb}
           letter="B"
-          color={BRAND.orangeDeep}
-          jp={"[断|ことわ]る[時間|じかん]を[記録|きろく]して、\n[介助|かいじょ]の[方法|ほうほう]を[変|か]える"}
+          color={BRAND.orange}
+          jp={"[断|ことわ]られた[時間|じかん]を[記録|きろく]して、\n[介助|かいじょ]の[方法|ほうほう]を[変|か]える"}
           id="Catat waktu menolak, ganti cara membantu"
         />
         <div style={{ ...popIn(comment, 0.5), textAlign: "center" }}>

@@ -19,7 +19,7 @@ _Catatan editor: ★★ di intro card, exam pill, label atas; jeda 1,5 dtk setel
 10. 職場（しょくば）の支（ささ）え：相談（そうだん）・スーパービジョン・ストレスチェック — Dukungan tempat kerja: konsultasi · bimbingan & dukungan · pemeriksaan stres
 11. 覚（おぼ）えよう — 原因（げんいん）＝ストレッサー ／ 反応（はんのう）＝ストレス反応（はんのう） ／ 問題焦点型（もんだいしょうてんがた）＝原因（げんいん）を解決（かいけつ） ／ 情動焦点型（じょうどうしょうてんがた）＝気持（きも）ちを整（ととの）える ／ ストレスをためすぎる → バーンアウト — Penyebab · reaksi · selesaikan penyebab · kelola perasaan · menumpuk → burnout
 12. クイズ — 利用者（りようしゃ）に食事（しょくじ）を断（ことわ）られて悩（なや）む木村（きむら）さん — Stres karena lansia selalu menolak makan. Mana 問題焦点型（もんだいしょうてんがた）？
-13. A. 友達（ともだち）に話（はな）して、すっきりする — Bercerita ke teman, merasa lega / B. 断（ことわ）る時間（じかん）を記録（きろく）して、介助（かいじょ）の方法（ほうほう）を変（か）える — Catat waktu menolak, ganti cara membantu
+13. A. 友達（ともだち）に話（はな）して、すっきりする — Bercerita ke teman, merasa lega / B. 断（ことわ）られた時間（じかん）を記録（きろく）して、介助（かいじょ）の方法（ほうほう）を変（か）える — Catat waktu menolak, ganti cara membantu
 14. CTA: 保存（ほぞん） Simpan · フォロー Follow · コメント A か B？
 
 ### Naskah suara — Bagian 1 (≤ ±1000 karakter)

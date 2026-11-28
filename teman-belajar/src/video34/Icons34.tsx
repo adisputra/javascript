@@ -18,7 +18,7 @@ export const FunnyPhone: React.FC<{ size?: number; laugh?: number; glow?: number
       <path d="M72 138 q10 -14 20 0" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />
       <path d="M108 138 q10 -14 20 0" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />
       <path d="M74 158 Q100 200 126 158 Z" fill={INK} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
-      <path d="M86 176 Q100 186 114 176 Q100 196 86 176 Z" fill="#FF8787" />
+      <path d="M86 176 Q100 186 114 176 Q100 196 86 176 Z" fill={BRAND.orange} />
     </g>
     <rect x={50} y={250} width={100} height={8} rx={4} fill="#E9DED6" />
     <rect x={50} y={250} width={62} height={8} rx={4} fill={BRAND.orange} />
