@@ -10,7 +10,11 @@
   "private": true,
   "dependencies": {
     "@fontsource/noto-sans-jp": "^5.3.1",
+    "@remotion/captions": "4.0.545",
     "@remotion/cli": "4.0.545",
+    "@remotion/layout-utils": "4.0.545",
+    "@remotion/media": "4.0.545",
+    "@remotion/transitions": "4.0.545",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.545"

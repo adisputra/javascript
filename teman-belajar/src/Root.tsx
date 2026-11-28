@@ -3,6 +3,8 @@ import "./theme";
 import { Klip1, KLIP1_DURATION, FPS } from "./Klip1";
 import { Video32 } from "./video32/Video32";
 import { VIDEO32_DURATION, FPS as VIDEO32_FPS } from "./video32/script";
+import { Video33 } from "./video33/Video33";
+import { FPS as VIDEO33_FPS, calculateVideo33Metadata } from "./video33/timeline";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -21,6 +23,17 @@ export const RemotionRoot: React.FC = () => (
       fps={VIDEO32_FPS}
       width={1080}
       height={1920}
+    />
+    <Composition
+      id="Video33-HiyariHatto"
+      component={Video33}
+      // Real duration comes from public/v33/vo.json (see calculateVideo33Metadata).
+      durationInFrames={VIDEO33_FPS * 120}
+      fps={VIDEO33_FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ captions: [], pages: [] }}
+      calculateMetadata={calculateVideo33Metadata}
     />
   </>
 );

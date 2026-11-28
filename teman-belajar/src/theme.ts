@@ -23,6 +23,8 @@ const ALL_TEXT =
   "Duduk tegakCondong ke depanDagu ditarikKaki menapakJebakan:mendongak✗✓Simpan video iniBesok: angka yang sering keluarTBTeman Belajarkerongkongan" +
   // Video 32 (援助関係)
   "→≠①③⑤⑦★「」うおかきくけこさしじそぞたちっつてとどなにのぱひふべほぼみやゅょよられろイォクコスズッテトバフポメラルロンー一与介伊係保信個共出判別制則助化原受呂図基嫌存定容密審己度情意感態持援本決泣的知秘統緒自藤表覚護関非頼風！＝？・/&" +
+  // Video 33 (ヒヤリハット)
+  "·…→↓⇒≠⑥、あいうえおかがきくけこごさしじすせぜそぞただちっつてでとなにのはばびふほぼまもゅゆょよりるれわをんイォキクコサジスズチットネハヒフブマムメヤリレロンー事介任佐例保共再則前危及告囲基報大存微忘故書有本止気法然発的目突罰薬藤覚護責起車軽追違重間防険雰：＝？" +
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789·:!?“”\"'()（）=";
 
 const handle = delayRender("Loading Noto Sans JP");

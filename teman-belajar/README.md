@@ -28,3 +28,13 @@ npx remotion still  Klip1-Goen out/klip1-goen-sampul.png --frame=0   # gambar sa
 npx remotion render Video32-EnjoKankei out/video32-sample.mp4 --crf=18
 npx remotion still  Video32-EnjoKankei out/video32-sample-sampul.png --frame=0
 ```
+
+## Video 33 · ヒヤリハット / ハインリッヒの法則 — dengan suara asli
+- Kode: `src/video33/Video33.tsx` (adegan), `src/video33/timeline.ts` (waktu dari `public/v33/vo.json`), `src/video33/Icons33.tsx`.
+- Waktu adegan, beat di dalam adegan, subtitle kata-per-kata, dan durasi dibaca dari `vo.json` lewat `calculateMetadata` (suara mulai di detik 1,0). Ganti suara = ganti `vo.wav` + `vo.json`.
+- Komponen baru yang bisa dipakai ulang: `components/materi/WordSubtitle.tsx`, `wordCaptions.ts` (format `Caption` @remotion/captions, halaman maks. 2 baris diukur dengan @remotion/layout-utils), `motion.ts` (spring).
+- Aset `public/v33/*` dan logo tidak di-commit.
+```bash
+npx remotion render Video33-HiyariHatto out/Teman_Belajar_33_KaigoKihon6_HiyariHatto.mp4 --crf=18
+npx remotion still  Video33-HiyariHatto out/video33-sampul.png --frame=0
+```
