@@ -18,7 +18,7 @@ export const SeriesHeader: React.FC<{
         style={{
           width: `${Math.min(1, Math.max(0, progress)) * 100}%`,
           height: "100%",
-          background: `linear-gradient(90deg, ${BRAND.orange}, ${BRAND.pink})`,
+          background: `linear-gradient(90deg, ${BRAND.orange}, ${BRAND.orangeDeep})`,
           borderRadius: "0 6px 6px 0",
         }}
       />
@@ -47,7 +47,7 @@ export const SeriesHeader: React.FC<{
 export const StarPill: React.FC<{ stars: number; size?: number }> = ({ stars, size = 44 }) => (
   <div
     style={{
-      background: BRAND.pink,
+      background: BRAND.orangeDeep,
       color: "#FFFFFF",
       borderRadius: 999,
       padding: `${size * 0.22}px ${size * 0.55}px`,
@@ -55,7 +55,7 @@ export const StarPill: React.FC<{ stars: number; size?: number }> = ({ stars, si
       fontWeight: 900,
       letterSpacing: "0.08em",
       lineHeight: 1.1,
-      boxShadow: "0 6px 0 rgba(214,51,108,0.22)",
+      boxShadow: "0 6px 0 rgba(194,65,12,0.22)",
     }}
   >
     {"★".repeat(stars)}

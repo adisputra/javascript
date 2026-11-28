@@ -32,12 +32,12 @@ export const MateriBg: React.FC<{ variant?: "cream" | "dark" }> = ({ variant = "
   variant === "dark" ? (
     <AbsoluteFill style={{ background: "linear-gradient(165deg, #24215A 0%, #3B2A78 60%, #5A2E86 100%)" }}>
       <Blob x={880} y={260} r={260} color="rgba(255,255,255,0.05)" />
-      <Blob x={120} y={1500} r={320} color="rgba(214,51,108,0.16)" />
+      <Blob x={120} y={1500} r={320} color="rgba(194,65,12,0.16)" />
     </AbsoluteFill>
   ) : (
     <AbsoluteFill style={{ background: `linear-gradient(170deg, ${BRAND.bg} 50%, #FFE6D5 100%)` }}>
       <Blob x={960} y={330} r={230} color="rgba(232,89,12,0.07)" />
-      <Blob x={90} y={1280} r={300} color="rgba(214,51,108,0.06)" />
+      <Blob x={90} y={1280} r={300} color="rgba(194,65,12,0.06)" />
     </AbsoluteFill>
   );
 
@@ -123,7 +123,7 @@ export const Tag: React.FC<{
   color?: string;
   size?: number;
   style?: React.CSSProperties;
-}> = ({ children, bg = BRAND.pink, color = "#FFFFFF", size = 44, style }) => (
+}> = ({ children, bg = BRAND.orangeDeep, color = "#FFFFFF", size = 44, style }) => (
   <div
     style={{
       display: "inline-block",

@@ -4,7 +4,7 @@ import "@fontsource/noto-sans-jp/900.css";
 
 export const BRAND = {
   orange: "#E8590C",
-  pink: "#D6336C",
+  orangeDeep: "#C2410C", // oranye tua (pengganti pink, sesuai permintaan Kang Adis)
   ink: "#2B1D16",
   muted: "#7A6558",
   bg: "#FFF7EF",

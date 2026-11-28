@@ -39,10 +39,10 @@ const Hook: React.FC = () => {
         <br />
         <span style={{ color: BRAND.ink }}>＝</span>
         <Jp text="[共感|きょうかん]" kanaColor={BRAND.ink} />
-        <span style={{ display: "inline-block", color: BRAND.pink, transform: `scale(${q})` }}>？</span>
+        <span style={{ display: "inline-block", color: BRAND.orangeDeep, transform: `scale(${q})` }}>？</span>
       </Box>
       <Box top={760} style={{ fontSize: 66, fontWeight: 900, color: BRAND.ink, whiteSpace: "nowrap" }}>
-        Ikut menangis <span style={{ color: BRAND.pink }}>= empati?</span>
+        Ikut menangis <span style={{ color: BRAND.orangeDeep }}>= empati?</span>
       </Box>
       <Box top={880}>
         <CryingFaces frame={frame} width={680} />
@@ -70,9 +70,9 @@ const Title: React.FC = () => {
           <Jp text="[援助関係|えんじょかんけい]" kanaColor={BRAND.ink} />
         </Box>
         <Box top={650} style={{ fontSize: 76, fontWeight: 900, lineHeight: 1.22, color: BRAND.ink }}>
-          Hubungan <span style={{ color: BRAND.pink }}>perawat</span>
+          Hubungan <span style={{ color: BRAND.orangeDeep }}>perawat</span>
           <br />
-          dan <span style={{ color: BRAND.pink }}>pengguna</span>
+          dan <span style={{ color: BRAND.orangeDeep }}>pengguna</span>
         </Box>
         <Box top={900} style={pop(people)}>
           <TwoPeople width={600} />
@@ -86,7 +86,7 @@ const Title: React.FC = () => {
 const PeopleLabels: React.FC = () => (
   <div style={{ display: "flex", justifyContent: "center", gap: 170, marginTop: 6 }}>
     <Tag bg={BRAND.orange} size={40}>Perawat</Tag>
-    <Tag bg={BRAND.pink} size={40}>Pengguna</Tag>
+    <Tag bg={BRAND.orangeDeep} size={40}>Pengguna</Tag>
   </div>
 );
 
@@ -103,7 +103,7 @@ const Rapport: React.FC = () => {
         <Box top={226} style={{ fontSize: 150, fontWeight: 900, lineHeight: 1.2, color: BRAND.orange }}>
           ラポール
         </Box>
-        <Box top={420} style={{ fontSize: 128, fontWeight: 900, lineHeight: 1.2, color: BRAND.pink }}>
+        <Box top={420} style={{ fontSize: 128, fontWeight: 900, lineHeight: 1.2, color: BRAND.orangeDeep }}>
           <span style={{ color: BRAND.ink }}>＝</span>
           <Jp text="[信頼関係|しんらいかんけい]" kanaColor={BRAND.ink} />
         </Box>
@@ -119,7 +119,7 @@ const Rapport: React.FC = () => {
             <div style={{ fontSize: 48, fontWeight: 900, color: BRAND.ink, lineHeight: 1.25 }}>
               Tanpa ラポール,
               <br />
-              <span style={{ color: BRAND.pink }}>bantuan sulit diterima</span>
+              <span style={{ color: BRAND.orangeDeep }}>bantuan sulit diterima</span>
             </div>
           </Card>
         </Box>
@@ -182,11 +182,11 @@ const Biestek: React.FC = () => {
             7<Jp text="[原則|げんそく]" kanaColor={BRAND.ink} />
           </span>
         </Box>
-        <Box top={622} style={{ ...slide(introTitle, 0, 40), fontSize: 66, fontWeight: 900, color: BRAND.pink }}>
+        <Box top={622} style={{ ...slide(introTitle, 0, 40), fontSize: 66, fontWeight: 900, color: BRAND.orangeDeep }}>
           7 prinsip Biestek
         </Box>
         <Box top={1170} style={pop(often)}>
-          <Tag bg={BRAND.pink} size={52}>★ Sering keluar di ujian!</Tag>
+          <Tag bg={BRAND.orangeDeep} size={52}>★ Sering keluar di ujian!</Tag>
         </Box>
       </div>
       {/* compact title */}
@@ -251,8 +251,8 @@ const Chips: React.FC<{ m: number; idx: number }> = ({ m, idx }) => {
             border = BRAND.orange;
           } else if (i < idx) {
             bg = "#FFE3EC";
-            color = BRAND.pink;
-            border = BRAND.pink;
+            color = BRAND.orangeDeep;
+            border = BRAND.orangeDeep;
           } else {
             bg = "#FFFFFF";
             color = "#C9B8AC";
@@ -304,7 +304,7 @@ const PrincipleCard: React.FC<{ p: Principle; from: number; pointFrom: number }>
       <div style={{ fontSize: p.size, fontWeight: 900, lineHeight: 1.2, color: BRAND.orange, whiteSpace: "nowrap" }}>
         <Jp text={p.term} kanaColor={BRAND.ink} />
       </div>
-      <div style={{ fontSize: 56, fontWeight: 900, lineHeight: 1.2, color: BRAND.pink }}>{p.meaning}</div>
+      <div style={{ fontSize: 56, fontWeight: 900, lineHeight: 1.2, color: BRAND.orangeDeep }}>{p.meaning}</div>
       <div
         style={{
           ...slide(pt, 0, 24),
@@ -337,7 +337,7 @@ const PayoffCard: React.FC<{ from: number; p2: number; p3: number }> = ({ from, 
   const row: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20 };
   return (
     <Card
-      accent={BRAND.pink}
+      accent={BRAND.orangeDeep}
       style={{
         ...pop(t),
         height: "100%",
@@ -351,7 +351,7 @@ const PayoffCard: React.FC<{ from: number; p2: number; p3: number }> = ({ from, 
       }}
     >
       <div style={{ textAlign: "center" }}>
-        <Tag bg={BRAND.pink} size={42}>Jebakan ujian!</Tag>
+        <Tag bg={BRAND.orangeDeep} size={42}>Jebakan ujian!</Tag>
       </div>
       <div style={slide(r1, -60, 0)}>
         <div style={row}>
@@ -457,7 +457,7 @@ const Recap: React.FC = () => {
           <div style={{ fontSize: 136, fontWeight: 900, color: BRAND.orange, lineHeight: 1.2 }}>
             <Jp text="[覚|おぼ]えよう" kanaColor={BRAND.ink} />
           </div>
-          <Tag bg={BRAND.pink} size={52} style={{ marginBottom: 28 }}>
+          <Tag bg={BRAND.orangeDeep} size={52} style={{ marginBottom: 28 }}>
             INGAT!
           </Tag>
         </Box>
@@ -467,7 +467,7 @@ const Recap: React.FC = () => {
             style={{ padding: "40px 44px", display: "flex", flexDirection: "column", gap: 30, textAlign: "left" }}
           >
             <div style={{ fontSize: 92, fontWeight: 900, color: BRAND.ink, lineHeight: 1.2, textAlign: "center" }}>
-              ラポール <span style={{ color: BRAND.pink }}>→</span>{" "}
+              ラポール <span style={{ color: BRAND.orangeDeep }}>→</span>{" "}
               <span style={{ color: BRAND.orange }}>
                 7<Jp text="[原則|げんそく]" kanaColor={BRAND.ink} />
               </span>
@@ -521,7 +521,7 @@ const Quiz: React.FC = () => {
           }}
         >
           <div style={{ textAlign: "center" }}>
-            <Tag bg={BRAND.pink} size={54}>クイズ</Tag>
+            <Tag bg={BRAND.orangeDeep} size={54}>クイズ</Tag>
           </div>
           <Card style={{ padding: "20px 30px 24px", display: "flex", flexDirection: "column", gap: 12 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
@@ -530,7 +530,7 @@ const Quiz: React.FC = () => {
                 <div style={{ fontSize: 70, fontWeight: 900, color: BRAND.ink, lineHeight: 1.15 }}>
                   <Jp text="[伊藤|いとう]さん" kanaColor={BRAND.orange} />
                 </div>
-                <div style={{ fontSize: 48, fontWeight: 900, color: BRAND.pink, lineHeight: 1.15 }}>Menolak mandi</div>
+                <div style={{ fontSize: 48, fontWeight: 900, color: BRAND.orangeDeep, lineHeight: 1.15 }}>Menolak mandi</div>
               </div>
             </div>
             <div
@@ -549,9 +549,9 @@ const Quiz: React.FC = () => {
             >
               <Mark ok size={50} /> Sudah ditawari jam mandi sore
             </div>
-            <Bubble t={ito} color={BRAND.pink} bg="#FFF0F6" align="left">
+            <Bubble t={ito} color={BRAND.orangeDeep} bg="#FFF4E6" align="left">
               <span style={{ fontSize: 60, color: BRAND.ink }}>
-                「お<Jp text="[風呂|ふろ]は[嫌|いや]" kanaColor={BRAND.pink} />！」
+                「お<Jp text="[風呂|ふろ]は[嫌|いや]" kanaColor={BRAND.orangeDeep} />！」
               </span>
             </Bubble>
             <Bubble t={nurse} color={BRAND.orange} bg="#FFF4E6" align="right">
@@ -561,15 +561,15 @@ const Quiz: React.FC = () => {
             </Bubble>
           </Card>
           <div style={{ ...slide(q, 0, 20), textAlign: "center", fontSize: 52, fontWeight: 900, color: BRAND.ink }}>
-            Prinsip mana yang <span style={{ color: BRAND.pink }}>dilanggar?</span>
+            Prinsip mana yang <span style={{ color: BRAND.orangeDeep }}>dilanggar?</span>
           </div>
           <div style={{ display: "flex", gap: 24 }}>
             <Option t={a} letter="A" term="[個別化|こべつか]" color={BRAND.orange} />
-            <Option t={b} letter="B" term="[非審判的態度|ひしんぱんてきたいど]" color={BRAND.pink} />
+            <Option t={b} letter="B" term="[非審判的態度|ひしんぱんてきたいど]" color={BRAND.orangeDeep} />
           </div>
           <div style={{ ...pop(ask), textAlign: "center" }}>
             <Tag bg={BRAND.ink} size={46}>
-              Jawab di komentar! <span style={{ color: "#FFC078" }}>A</span> / <span style={{ color: "#FFA8C5" }}>B</span>
+              Jawab di komentar! <span style={{ color: "#FFC078" }}>A</span> / <span style={{ color: "#FFC078" }}>B</span>
             </Tag>
           </div>
         </div>
@@ -647,7 +647,7 @@ const CTA_ROWS: { cue: string; kind: "save" | "follow" | "comment"; jp: string; 
     jp: "コメント",
     id: (
       <>
-        <span style={{ color: BRAND.orange }}>A</span> か <span style={{ color: BRAND.pink }}>B</span>？
+        <span style={{ color: BRAND.orange }}>A</span> か <span style={{ color: BRAND.orangeDeep }}>B</span>？
       </>
     ),
   },

@@ -57,7 +57,7 @@ export const Medicine: React.FC<{ width?: number; alert?: number; ok?: number }>
     {/* capsule */}
     <g transform="rotate(-30 320 170)">
       <rect x={250} y={140} width={140} height={60} rx={30} fill="#FFFFFF" {...sw} />
-      <path d="M320 140 H360 A30 30 0 0 1 360 200 H320 Z" fill={BRAND.pink} {...sw} />
+      <path d="M320 140 H360 A30 30 0 0 1 360 200 H320 Z" fill={BRAND.orangeDeep} {...sw} />
     </g>
     {/* "!" bubble */}
     <g transform={`translate(330 56) scale(${alert})`} opacity={Math.min(1, alert * 2)}>
@@ -192,8 +192,8 @@ export const Wheelchair: React.FC<{ size?: number; slide?: number; ring?: number
       <path d="M70 30 L70 130 L180 130 L196 172" fill="none" {...sw} strokeWidth={10} />
       <path d="M70 30 L46 30" fill="none" {...sw} strokeWidth={10} />
       <path d="M70 92 L170 92 L170 130" fill="none" {...sw} strokeWidth={8} />
-      <rect x={70} y={108} width={110} height={22} rx={6} fill={BRAND.pink} stroke={INK} strokeWidth={6} />
-      <rect x={60} y={40} width={20} height={76} rx={6} fill={BRAND.pink} stroke={INK} strokeWidth={6} />
+      <rect x={70} y={108} width={110} height={22} rx={6} fill={BRAND.orangeDeep} stroke={INK} strokeWidth={6} />
+      <rect x={60} y={40} width={20} height={76} rx={6} fill={BRAND.orangeDeep} stroke={INK} strokeWidth={6} />
       {/* big wheel */}
       <circle cx={100} cy={160} r={62} fill="none" {...sw} strokeWidth={10} />
       <circle cx={100} cy={160} r={50} fill="none" stroke="#ADB5BD" strokeWidth={5} />

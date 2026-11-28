@@ -92,12 +92,12 @@ const Cover: React.FC = () => (
       ヒヤリハット
     </Box>
     <Box top={500} style={{ fontSize: 92, fontWeight: 900, color: BRAND.ink, lineHeight: 1.3 }}>
-      ハインリッヒの<Jp text="[法則|ほうそく]" kanaColor={BRAND.pink} />
+      ハインリッヒの<Jp text="[法則|ほうそく]" kanaColor={BRAND.orangeDeep} />
     </Box>
     <Box top={672} style={{ fontSize: 60, fontWeight: 900, color: BRAND.ink, lineHeight: 1.25 }}>
       Hampir celaka &amp; hukum
       <br />
-      <span style={{ color: BRAND.pink }}>1 : 29 : 300</span>
+      <span style={{ color: BRAND.orangeDeep }}>1 : 29 : 300</span>
     </Box>
     <Box top={862}>
       <Pyramid width={460} fill={[1, 1, 1]} />
@@ -119,9 +119,9 @@ const Hook: React.FC = () => {
         <Jp text="[事故|じこ]は" kanaColor={BRAND.ink} />
         <br />
         <Jp text="[突然|とつぜん][起|お]きる" kanaColor={BRAND.ink} />
-        <span style={{ display: "inline-block", color: BRAND.pink, scale: String(1 + 0.06 * Math.sin(frame / 5)) }}>？</span>
+        <span style={{ display: "inline-block", color: BRAND.orangeDeep, scale: String(1 + 0.06 * Math.sin(frame / 5)) }}>？</span>
       </Box>
-      <Box top={642} style={{ ...rise(q, 30), fontSize: 58, fontWeight: 900, color: BRAND.pink }}>
+      <Box top={642} style={{ ...rise(q, 30), fontSize: 58, fontWeight: 900, color: BRAND.orangeDeep }}>
         Kecelakaan datang tiba-tiba?
       </Box>
       <Box top={boneTop} style={popIn(enter, 0.5)}>
@@ -137,14 +137,14 @@ const Hook: React.FC = () => {
           style={{
             display: "inline-block",
             background: "rgba(255,255,255,0.92)",
-            border: `12px solid ${BRAND.pink}`,
+            border: `12px solid ${BRAND.orangeDeep}`,
             borderRadius: 30,
-            color: BRAND.pink,
+            color: BRAND.orangeDeep,
             fontSize: 130,
             fontWeight: 900,
             lineHeight: 1.1,
             padding: "6px 44px 14px",
-            boxShadow: "0 16px 40px rgba(214,51,108,0.25)",
+            boxShadow: "0 16px 40px rgba(194,65,12,0.25)",
           }}
         >
           TIDAK!
@@ -187,7 +187,7 @@ const Title: React.FC = () => {
           }
           id="Hukum Heinrich"
           size={84}
-          accent={BRAND.pink}
+          accent={BRAND.orangeDeep}
         />
       </Box>
       <Box top={1080} style={popIn(c2)}>
@@ -213,7 +213,7 @@ const Hiyari: React.FC = () => {
       <Box top={392} style={{ fontSize: 62, fontWeight: 900, lineHeight: 1.22 }}>
         <span style={{ color: BRAND.ink }}>Hampir celaka,</span>
         <br />
-        <span style={{ ...rise(ced, 20), display: "inline-block", color: BRAND.pink }}>tanpa cedera</span>
+        <span style={{ ...rise(ced, 20), display: "inline-block", color: BRAND.orangeDeep }}>tanpa cedera</span>
       </Box>
       <Box top={590} style={rise(ex, 60)}>
         <Card accent={BRAND.orange} style={{ padding: "26px 30px 30px", display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
@@ -223,7 +223,7 @@ const Hiyari: React.FC = () => {
             </span>
             <Jp text="[薬|くすり]を[間違|まちが]えそうになった" kanaColor={BRAND.orange} />
           </div>
-          <div style={{ fontSize: 42, fontWeight: 900, color: BRAND.pink }}>Contoh: hampir salah memberi obat</div>
+          <div style={{ fontSize: 42, fontWeight: 900, color: BRAND.orangeDeep }}>Contoh: hampir salah memberi obat</div>
           <Medicine width={430} alert={alert * (1 - ok)} ok={ok} />
           <div
             style={{
@@ -289,9 +289,9 @@ const HeinrichPyramid: React.FC = () => {
   return (
     <AbsoluteFill>
       <Box top={204} style={{ ...rise(head, 30), fontSize: 84, fontWeight: 900, color: BRAND.ink, lineHeight: 1.3 }}>
-        ハインリッヒの<Jp text="[法則|ほうそく]" kanaColor={BRAND.pink} />
+        ハインリッヒの<Jp text="[法則|ほうそく]" kanaColor={BRAND.orangeDeep} />
       </Box>
-      <Box top={340} style={{ ...rise(head, 30), fontSize: 46, fontWeight: 900, color: BRAND.pink }}>
+      <Box top={340} style={{ ...rise(head, 30), fontSize: 46, fontWeight: 900, color: BRAND.orangeDeep }}>
         Hukum Heinrich
       </Box>
       <div style={{ position: "absolute", left: SAFE.left - 20, top: PYR_TOP }}>
@@ -350,7 +350,7 @@ const Sign: React.FC = () => {
         <br />
         <span style={{ color: BRAND.orange }}>サイン</span>がある
       </Box>
-      <Box top={526} style={{ ...rise(head, 40), fontSize: 50, fontWeight: 900, color: BRAND.pink, lineHeight: 1.25 }}>
+      <Box top={526} style={{ ...rise(head, 40), fontSize: 50, fontWeight: 900, color: BRAND.orangeDeep, lineHeight: 1.25 }}>
         Ada tanda sebelum
         <br />
         kecelakaan besar
@@ -417,7 +417,7 @@ const Report: React.FC = () => {
           <Jp text="[報告|ほうこく]" kanaColor={BRAND.ink} />
         </span>
       </Box>
-      <Box top={378} style={{ ...rise(head, 40), fontSize: 50, fontWeight: 900, color: BRAND.pink }}>
+      <Box top={378} style={{ ...rise(head, 40), fontSize: 50, fontWeight: 900, color: BRAND.orangeDeep }}>
         Hampir celaka pun dilaporkan!
       </Box>
       <Box top={520}>
@@ -521,7 +521,7 @@ const Purpose: React.FC = () => {
               </Tag>
             </div>
             <div style={popIn(c2, 0.5)}>
-              <Tag bg="#FFF0F6" color={BRAND.pink} size={38}>
+              <Tag bg="#FFF4E6" color={BRAND.orangeDeep} size={38}>
                 Berbagi dengan tim
               </Tag>
             </div>
@@ -549,7 +549,7 @@ const Culture: React.FC = () => {
           ＝<Jp text="[危険|きけん]" kanaColor={BRAND.ink} />
         </span>
       </Box>
-      <Box top={532} style={{ ...rise(head, 40), fontSize: 46, fontWeight: 900, color: BRAND.pink, lineHeight: 1.25 }}>
+      <Box top={532} style={{ ...rise(head, 40), fontSize: 46, fontWeight: 900, color: BRAND.orangeDeep, lineHeight: 1.25 }}>
         Takut melapor
         <br />= bahaya tersembunyi
       </Box>
@@ -575,7 +575,7 @@ const RecapRow: React.FC<{ n: number; t: number; children: React.ReactNode; id?:
     <NumBadge n={n} size={80} />
     <div style={{ textAlign: "left" }}>
       <div style={{ fontSize: 52, fontWeight: 900, color: BRAND.ink, lineHeight: 1.35, whiteSpace: "nowrap" }}>{children}</div>
-      {id && <div style={{ fontSize: 34, fontWeight: 900, color: BRAND.pink, lineHeight: 1.2 }}>{id}</div>}
+      {id && <div style={{ fontSize: 34, fontWeight: 900, color: BRAND.orangeDeep, lineHeight: 1.2 }}>{id}</div>}
     </div>
   </div>
 );
@@ -596,7 +596,7 @@ const Recap: React.FC = () => {
           <span style={{ fontSize: 130, fontWeight: 900, color: BRAND.orange, lineHeight: 1.25 }}>
             <Jp text="[覚|おぼ]えよう" kanaColor={BRAND.ink} />
           </span>
-          <Tag bg={BRAND.pink} size={52} style={{ marginBottom: 26 }}>
+          <Tag bg={BRAND.orangeDeep} size={52} style={{ marginBottom: 26 }}>
             INGAT!
           </Tag>
         </Row>
@@ -661,7 +661,7 @@ const Quiz: React.FC = () => {
     <AbsoluteFill>
       <div style={{ position: "absolute", top: 200, left: SAFE.left, width: SAFE_WIDTH, display: "flex", flexDirection: "column", gap: 18, fontFamily: FONT }}>
         <div style={{ textAlign: "center", ...popIn(tag, 0.5) }}>
-          <Tag bg={BRAND.pink} size={56}>
+          <Tag bg={BRAND.orangeDeep} size={56}>
             クイズ
           </Tag>
         </div>
@@ -672,7 +672,7 @@ const Quiz: React.FC = () => {
               <div style={{ fontSize: 62, fontWeight: 900, color: BRAND.ink, lineHeight: 1.35 }}>
                 <Jp text="[佐藤|さとう]さん" kanaColor={BRAND.orange} />
               </div>
-              <div style={{ fontSize: 46, fontWeight: 900, color: BRAND.pink, lineHeight: 1.45 }}>
+              <div style={{ fontSize: 46, fontWeight: 900, color: BRAND.orangeDeep, lineHeight: 1.45 }}>
                 <Jp text={"[車|くるま]いすのブレーキを\nかけ[忘|わす]れた"} kanaColor={BRAND.ink} />
               </div>
             </div>
@@ -693,7 +693,7 @@ const Quiz: React.FC = () => {
           </div>
         </Card>
         <div style={{ ...rise(ask, 20), textAlign: "center", fontSize: 50, fontWeight: 900, color: BRAND.ink }}>
-          Apa yang sebaiknya <span style={{ color: BRAND.pink }}>dilakukan?</span>
+          Apa yang sebaiknya <span style={{ color: BRAND.orangeDeep }}>dilakukan?</span>
         </div>
         <Option
           t={a}
@@ -702,10 +702,10 @@ const Quiz: React.FC = () => {
           jp={"ヒヤリハット[報告書|ほうこくしょ]を[書|か]いて、\nチームで[共有|きょうゆう]する"}
           id="Tulis laporan & bagikan ke tim"
         />
-        <Option t={bb} letter="B" color={BRAND.pink} jp="けががないので[報告|ほうこく]しない" id="Tidak lapor karena tidak cedera" />
+        <Option t={bb} letter="B" color={BRAND.orangeDeep} jp="けががないので[報告|ほうこく]しない" id="Tidak lapor karena tidak cedera" />
         <div style={{ ...popIn(comment, 0.5), textAlign: "center" }}>
           <Tag bg={BRAND.ink} size={48}>
-            Jawab di komentar! <span style={{ color: "#FFC078" }}>A</span> / <span style={{ color: "#FFA8C5" }}>B</span>
+            Jawab di komentar! <span style={{ color: "#FFC078" }}>A</span> / <span style={{ color: "#FFC078" }}>B</span>
           </Tag>
         </div>
       </div>
@@ -724,7 +724,7 @@ const CTA_ROWS: { beat: string; kind: "save" | "follow" | "comment"; jp: string;
     jpExtra: (
       <span style={{ fontSize: 60, color: BRAND.ink }}>
         {" "}
-        <span style={{ color: BRAND.orange }}>A</span> か <span style={{ color: BRAND.pink }}>B</span>？
+        <span style={{ color: BRAND.orange }}>A</span> か <span style={{ color: BRAND.orangeDeep }}>B</span>？
       </span>
     ),
     id: "Jawab di komentar",
@@ -806,7 +806,7 @@ const Outro: React.FC = () => {
             height: 12,
             width: 520 * line,
             borderRadius: 6,
-            background: `linear-gradient(90deg, ${BRAND.orange}, ${BRAND.pink})`,
+            background: `linear-gradient(90deg, ${BRAND.orange}, ${BRAND.orangeDeep})`,
           }}
         />
       </div>

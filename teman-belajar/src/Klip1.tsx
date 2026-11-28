@@ -33,12 +33,12 @@ const Opening: React.FC = () => {
       <Headline top={560} size={190} color={BRAND.orange}>
         <Ruby kanji="誤嚥" kana="ごえん" kanaColor={BRAND.ink} />
         <span style={{ color: BRAND.ink }}> = </span>
-        <span style={{ display: "inline-block", color: BRAND.pink, transform: `scale(${q})` }}>?</span>
+        <span style={{ display: "inline-block", color: BRAND.orangeDeep, transform: `scale(${q})` }}>?</span>
       </Headline>
       <Headline top={1000} size={92}>
         Bukan sekadar
         <br />
-        <span style={{ color: BRAND.pink }}>“tersedak”!</span>
+        <span style={{ color: BRAND.orangeDeep }}>“tersedak”!</span>
       </Headline>
     </Scene>
   );
@@ -50,7 +50,7 @@ const Goen: React.FC = () => (
       <Ruby kanji="誤嚥" kana="ごえん" kanaColor={BRAND.ink} />
       <span style={{ color: BRAND.ink }}> =</span>
       <br />
-      <span style={{ color: BRAND.pink, fontSize: 84 }}>masuk saluran napas</span>
+      <span style={{ color: BRAND.orangeDeep, fontSize: 84 }}>masuk saluran napas</span>
     </Headline>
     <AbsoluteFill style={{ top: 640, alignItems: "center" }}>
       <Throat mode="goen" greenAt={12} redAt={60} />
@@ -139,7 +139,7 @@ const PostureLabel: React.FC<{ text: string; index: number }> = ({ text }) => {
 
 const Trap: React.FC = () => (
   <Scene duration={T.trap}>
-    <Headline top={260} size={112} color={BRAND.pink}>
+    <Headline top={260} size={112} color={BRAND.orangeDeep}>
       Jebakan:
       <br />
       <span style={{ color: BRAND.ink }}>mendongak </span>
@@ -158,7 +158,7 @@ const Save: React.FC = () => {
       <AbsoluteFill style={{ alignItems: "center", top: 520 }}>
         <div style={pop}>
           <svg viewBox="0 0 100 120" width={220} height={264}>
-            <path d="M10 8 h80 v104 l-40 -28 l-40 28 z" fill={BRAND.pink} stroke={BRAND.ink} strokeWidth={4} strokeLinejoin="round" />
+            <path d="M10 8 h80 v104 l-40 -28 l-40 28 z" fill={BRAND.orangeDeep} stroke={BRAND.ink} strokeWidth={4} strokeLinejoin="round" />
           </svg>
         </div>
       </AbsoluteFill>
@@ -178,7 +178,7 @@ const Logo: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        background: `linear-gradient(150deg, ${BRAND.orange}, ${BRAND.pink})`,
+        background: `linear-gradient(150deg, ${BRAND.orange}, ${BRAND.orangeDeep})`,
         alignItems: "center",
         justifyContent: "center",
         fontFamily: FONT,

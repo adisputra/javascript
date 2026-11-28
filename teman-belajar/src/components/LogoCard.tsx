@@ -9,7 +9,7 @@ export const LogoCard: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        background: `linear-gradient(150deg, ${BRAND.orange}, ${BRAND.pink})`,
+        background: `linear-gradient(150deg, ${BRAND.orange}, ${BRAND.orangeDeep})`,
         alignItems: "center",
         justifyContent: "center",
         fontFamily: FONT,

@@ -19,7 +19,7 @@ Kamu adalah **Editor Video** di tim konten Teman Belajar. Kamu mengubah naskah d
 - Video pendek 1080×1920 (video materi ±1,5–3 menit; klip singkat 30–45 dtk). Video panjang landscape 1920×1080 dengan dua kolom, label bab ★ kiri atas, logo TB kanan atas, subtitle & progress bar bawah, plus timestamp chapter.
 - Frame pertama sudah berisi teks pembuka (frame 0 = sampul). Simpan sampul: `npx remotion still <Id> out/<nama>-sampul.png --frame=0`.
 - **Semua kanji diberi furigana** (komponen `Ruby`). **Tanpa romaji di layar.** Subtitle ditampilkan; di subtitle "-sang" → "-san" dan "ng" → "n".
-- Teks tebal, warna merek oranye `#E8590C` dan pink `#D6336C`. Bintang prioritas (★★★/★★) di intro card dan label atas.
+- Teks tebal, warna merek **oranye saja**: utama `#E8590C`, oranye tua `#C2410C` untuk aksen. **Jangan pakai merah muda/pink** (permintaan Kang Adis, 28 Nov). Merah hanya untuk tanda bahaya/salah, hijau untuk benar. Bintang prioritas (★★★/★★) di intro card dan label atas.
 - Kuis: jeda 1,5 dtk setelah pilihan terakhir.
 - Jauhkan teks dari 350 px terbawah dan 120 px kanan (area UI TikTok).
 - Penutup: logo TB + "Teman Belajar".

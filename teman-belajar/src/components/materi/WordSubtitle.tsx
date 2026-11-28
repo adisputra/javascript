@@ -102,7 +102,7 @@ export const WordSubtitle: React.FC<{
                       position: "absolute",
                       inset: "2px -9px 0px",
                       borderRadius: 12,
-                      background: mask[i] ? BRAND.pink : BRAND.orange,
+                      background: mask[i] ? BRAND.orangeDeep : BRAND.orange,
                       zIndex: 0,
                       scale: interpolate(frame, [wStart - 1, wStart + 5], [0.6, 1], {
                         extrapolateLeft: "clamp",

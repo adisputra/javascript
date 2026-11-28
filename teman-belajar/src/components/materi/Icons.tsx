@@ -66,13 +66,13 @@ export const TwoPeople: React.FC<{ link?: number; beat?: number; width?: number 
   return (
     <svg viewBox="0 0 640 340" width={width} height={(width * 340) / 640}>
       <Person cx={130} color={BRAND.orange} hair={INK} />
-      <Person cx={510} color={BRAND.pink} hair="#DDD5CE" />
+      <Person cx={510} color={BRAND.orangeDeep} hair="#DDD5CE" />
       {link > 0 && (
         <g>
-          <line x1={210} y1={250} x2={210 + len} y2={250} stroke={BRAND.pink} strokeWidth={12} strokeLinecap="round" strokeDasharray="2 22" />
+          <line x1={210} y1={250} x2={210 + len} y2={250} stroke={BRAND.orangeDeep} strokeWidth={12} strokeLinecap="round" strokeDasharray="2 22" />
           {link >= 1 && (
             <g transform={`translate(320 236) scale(${beat})`}>
-              <path d="M0 34 C-60 -6 -40 -52 0 -24 C40 -52 60 -6 0 34 Z" fill={BRAND.pink} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M0 34 C-60 -6 -40 -52 0 -24 C40 -52 60 -6 0 34 Z" fill={BRAND.orangeDeep} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
             </g>
           )}
         </g>
@@ -112,7 +112,7 @@ export const Mirror: React.FC<{ width?: number; shine?: number }> = ({ width = 3
 export const Avatar: React.FC<{ size?: number; upset?: boolean }> = ({ size = 170, upset }) => (
   <svg viewBox="0 0 200 200" width={size} height={size} style={{ flexShrink: 0 }}>
     <circle cx={100} cy={100} r={96} fill="#FFE8DA" stroke={INK} strokeWidth={6} />
-    <path d="M30 200 Q30 140 100 140 Q170 140 170 200 Z" fill={BRAND.pink} stroke={INK} strokeWidth={6} />
+    <path d="M30 200 Q30 140 100 140 Q170 140 170 200 Z" fill={BRAND.orangeDeep} stroke={INK} strokeWidth={6} />
     <circle cx={100} cy={88} r={46} fill={SKIN} stroke={INK} strokeWidth={6} />
     <circle cx={100} cy={34} r={18} fill="#DDD5CE" stroke={INK} strokeWidth={5} />
     <path d="M54 82 Q60 36 100 40 Q140 36 146 82 Q110 62 54 82 Z" fill="#DDD5CE" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
@@ -161,13 +161,13 @@ export const PrincipleIcon: React.FC<{ n: number; size?: number }> = ({ n, size 
       return (
         <Ic size={size}>
           <path d="M28 40 h144 a16 16 0 0 1 16 16 v70 a16 16 0 0 1 -16 16 h-84 l-34 30 v-30 h-26 a16 16 0 0 1 -16 -16 v-70 a16 16 0 0 1 16 -16 z" fill="#FFFFFF" {...sw} />
-          <path d="M100 120 C60 94 72 58 100 76 C128 58 140 94 100 120 Z" fill={BRAND.pink} {...sw} strokeWidth={6} />
+          <path d="M100 120 C60 94 72 58 100 76 C128 58 140 94 100 120 Z" fill={BRAND.orangeDeep} {...sw} strokeWidth={6} />
         </Ic>
       );
     case 3: // controlled emotional involvement: heart + control slider
       return (
         <Ic size={size}>
-          <path d="M100 118 C40 80 56 22 100 50 C144 22 160 80 100 118 Z" fill={BRAND.pink} {...sw} />
+          <path d="M100 118 C40 80 56 22 100 50 C144 22 160 80 100 118 Z" fill={BRAND.orangeDeep} {...sw} />
           <rect x={28} y={150} width={144} height={16} rx={8} fill="#E9DED6" {...sw} strokeWidth={5} />
           <rect x={28} y={150} width={72} height={16} rx={8} fill={BRAND.orange} />
           <circle cx={100} cy={158} r={18} fill="#FFFFFF" {...sw} />
@@ -219,12 +219,12 @@ export const PrincipleIcon: React.FC<{ n: number; size?: number }> = ({ n, size 
 // ---- CTA icons, 200×200 ----
 export const CtaIcon: React.FC<{ kind: "save" | "follow" | "comment"; size?: number }> = ({ kind, size = 150 }) => (
   <Ic size={size}>
-    {kind === "save" && <path d="M52 26 h96 v152 l-48 -36 l-48 36 z" fill={BRAND.pink} {...sw} />}
+    {kind === "save" && <path d="M52 26 h96 v152 l-48 -36 l-48 36 z" fill={BRAND.orangeDeep} {...sw} />}
     {kind === "follow" && (
       <>
         <circle cx={82} cy={70} r={36} fill={SKIN} {...sw} />
         <path d="M22 178 Q22 116 82 116 Q142 116 142 178 Z" fill={BRAND.orange} {...sw} />
-        <circle cx={154} cy={84} r={34} fill={BRAND.pink} {...sw} />
+        <circle cx={154} cy={84} r={34} fill={BRAND.orangeDeep} {...sw} />
         <path d="M154 66 v36 M136 84 h36" stroke="#fff" strokeWidth={10} strokeLinecap="round" />
       </>
     )}

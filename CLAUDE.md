@@ -58,7 +58,7 @@ Per bab: materi → kuis ("Jawab dalam hati… 3, 2, 1", tanpa CTA pendek) → k
 ## Aturan layar
 - **Furigana pada semua kanji.**
 - **Tidak ada romaji di layar**: hanya kanji + furigana + bahasa Indonesia. Subtitle tetap ada.
-- Teks besar & tebal, warna merek oranye `#E8590C` dan pink `#D6336C`. Untuk klip singkat: 1–2 baris, 3–7 kata per tampilan.
+- Teks besar & tebal, warna merek **oranye saja**: utama `#E8590C`, oranye tua `#C2410C` untuk aksen. **Jangan pakai merah muda/pink** (permintaan Kang Adis, 28 Nov). Merah hanya untuk tanda bahaya/salah, hijau untuk benar. Untuk klip singkat: 1–2 baris, 3–7 kata per tampilan.
 - Frame pertama sudah berisi teks pembuka (= gambar sampul).
 - Penutup: logo TB + "Teman Belajar".
 
