@@ -87,7 +87,7 @@ export const WordSubtitle: React.FC<{
           const color = isActive ? "#FFFFFF" : mask[i] ? "#FFC078" : "#FFFFFF";
           return (
             <React.Fragment key={i}>
-              {i > 0 ? " " : null}
+              {i > 0 ? (page.words[i - 1].lineBreakAfter ? <br /> : " ") : null}
               <span
                 style={{
                   display: "inline-block",

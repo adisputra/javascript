@@ -338,7 +338,6 @@ const Sign: React.FC = () => {
   const head = useSpringAt(T_FRAMES - 4);
   const sign = useSpringAt(T_FRAMES + 6, 10);
   const k = useSpringAt(b("signKalau"));
-  const down1 = useSpringAt(b("signKalau") + 14, 12);
   const down2 = useSpringAt(b("signKalau") + 50, 12);
   const glow = (frame % 36) / 36;
   const arrow = (t: number) => (
@@ -361,17 +360,20 @@ const Sign: React.FC = () => {
       </Box>
       <Box top={1000} style={rise(k, 50)}>
         <Card accent={BRAND.green} style={{ padding: "22px 26px", display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-          <Row gap={14} style={{ fontSize: 54, fontWeight: 900, color: BRAND.ink, lineHeight: 1.4 }}>
-            <span>ヒヤリハット</span>
-            {arrow(down1)}
-            <span style={{ color: BRAND.muted, fontSize: 50 }}>⇒</span>
+          <Row gap={12} style={{ fontSize: 48, fontWeight: 900, color: BRAND.ink, lineHeight: 1.4, whiteSpace: "nowrap" }}>
+            <span>
+              <Jp text="ヒヤリハットに[対応|たいおう]" kanaColor={BRAND.orange} />
+            </span>
+            <span style={{ color: BRAND.muted, fontSize: 44 }}>⇒</span>
             <span>
               <Jp text="[重大事故|じゅうだいじこ]" kanaColor={BRAND.orange} />
             </span>
             {arrow(down2)}
           </Row>
           <div style={{ fontSize: 38, fontWeight: 900, color: BRAND.green, lineHeight: 1.25 }}>
-            Tangani yang kecil, yang besar ikut berkurang
+            Tangani hampir celaka,
+            <br />
+            kecelakaan besar berkurang
           </div>
         </Card>
       </Box>
@@ -568,7 +570,7 @@ const Culture: React.FC = () => {
 };
 
 // ---------- 9 · 覚えよう ----------
-const RecapRow: React.FC<{ n: number; t: number; children: React.ReactNode; id?: string }> = ({ n, t, children, id }) => (
+const RecapRow: React.FC<{ n: number; t: number; children: React.ReactNode; id?: React.ReactNode }> = ({ n, t, children, id }) => (
   <div style={{ ...rise(t, 0, -70), display: "flex", alignItems: "center", gap: 22 }}>
     <NumBadge n={n} size={80} />
     <div style={{ textAlign: "left" }}>
@@ -612,7 +614,13 @@ const Recap: React.FC = () => {
             のサイン
           </RecapRow>
           <div style={{ borderTop: "5px dashed #F3DFD0" }} />
-          <RecapRow n={3} t={r3} id="Lapor untuk mencegah, bukan menghukum">
+          <RecapRow n={3} t={r3} id={
+            <>
+              Laporan untuk mencegah,
+              <br />
+              bukan menghukum
+            </>
+          }>
             <Jp text="[報告|ほうこく]＝[再発防止|さいはつぼうし]≠[罰|ばつ]" kanaColor={BRAND.orange} />
           </RecapRow>
         </Card>
@@ -638,7 +646,8 @@ const Quiz: React.FC = () => {
   const b = useBeat();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const tag = useSpringAt(T_FRAMES - 6, 10);
+  // tag is up from the very first frame so the slide-in never shows an empty scene
+  const tag = useSpringAt(0, 10);
   const sato = useSpringAt(b("qzSato") - 4);
   const slip = useSpringAt(b("qzSlip"));
   const ask = useSpringAt(b("qzAsk"));
