@@ -7,6 +7,8 @@ import { Video33 } from "./video33/Video33";
 import { FPS as VIDEO33_FPS, calculateVideo33Metadata } from "./video33/timeline";
 import { Video34 } from "./video34/Video34";
 import { FPS as VIDEO34_FPS, calculateVideo34Metadata } from "./video34/timeline";
+import { Video35 } from "./video35/Video35";
+import { FPS as VIDEO35_FPS, calculateVideo35Metadata } from "./video35/timeline";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -47,6 +49,17 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{ captions: [], pages: [] }}
       calculateMetadata={calculateVideo34Metadata}
+    />
+    <Composition
+      id="Video35-SaigaiTaisaku"
+      component={Video35}
+      // Real duration comes from public/v35/vo.json (see calculateVideo35Metadata).
+      durationInFrames={VIDEO35_FPS * 140}
+      fps={VIDEO35_FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ captions: [], pages: [] }}
+      calculateMetadata={calculateVideo35Metadata}
     />
   </>
 );
