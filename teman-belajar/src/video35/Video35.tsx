@@ -659,7 +659,7 @@ const Shelter: React.FC = () => {
         </Tag>
       </Box>
       <Box top={1150} style={{ ...rise(not, 20), fontSize: 40, fontWeight: 900, color: OD }}>
-        Untuk yang sulit di pengungsian biasa
+        Untuk yang sulit tinggal di pengungsian biasa
       </Box>
     </AbsoluteFill>
   );
@@ -918,7 +918,7 @@ const Quiz: React.FC = () => {
               background: "#FFF3EA",
               borderRadius: 20,
               padding: "8px 20px",
-              fontSize: 27,
+              fontSize: 33,
               fontWeight: 900,
               color: BRAND.ink,
               textAlign: "center",
@@ -926,9 +926,9 @@ const Quiz: React.FC = () => {
               whiteSpace: "nowrap",
             }}
           >
-            Listrik padam, separuh staf tidak bisa datang.
+            Listrik padam, staf tinggal separuh.
             <br />
-            Rencana untuk memutuskan layanan yang didahulukan?
+            Rencana untuk memilih layanan utama?
           </div>
         </Card>
         <Option
@@ -963,7 +963,7 @@ const CTA_ROWS: { beat: string; kind: "save" | "follow" | "comment"; jp: string;
     jpExtra: (
       <span style={{ fontSize: 60, color: BRAND.ink }}>
         {" "}
-        <span style={{ color: O }}>A</span> か <span style={{ color: OD }}>B</span>？
+        <span style={{ color: O }}>A</span> か <span style={{ color: O }}>B</span>？
       </span>
     ),
     id: "Jawab di komentar",

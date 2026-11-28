@@ -33,6 +33,7 @@ export const MUSIC_SEC = 137.0;
 export const KEEP_TOGETHER_35 = [
   ...KEEP_TOGETHER,
   "saigai taisaku",
+  "wajib punya",
   "hijou saigai taisaku keikaku",
   "hinan kunren",
   "gyoumu keizoku keikaku",
