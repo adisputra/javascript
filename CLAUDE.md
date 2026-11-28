@@ -92,3 +92,8 @@ konten/sosmed/         kalender, caption, strategi
 konten/PRIVAT-*.md     catatan pribadi (link, produk, izin, tugas) — tidak di-commit
 teman-belajar/         proyek video Remotion
 ```
+
+## Skills tambahan
+- `find-skills` (dari `vercel-labs/skills`) terpasang di `.claude/skills/`, terkunci di `skills-lock.json`.
+- Di ruang kerja cloud ini, perintah `npx skills` harus diawali `NODE_USE_ENV_PROXY=1` supaya bisa lewat proxy, contoh: `NODE_USE_ENV_PROXY=1 npx -y skills@latest find remotion`.
+- Pasang skill baru hanya setelah disetujui Kang Adis, dan baca dulu `SKILL.md`-nya.
