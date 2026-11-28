@@ -75,3 +75,4 @@ Simpan untuk diulang sebelum ujian. Jawab kuisnya di komentar: A atau B?
 - Kalimat sendiri, tidak menyalin soal/buku ✓
 - Privasi: tanpa visual lansia, fasilitas, seragam ✓
 - QA pemeriksa-konten: definisi 統制された情緒的関与 & jebakan "emosi pengguna" dikonfirmasi — https://care-pia.com/column/20210119.html , https://i.care-mane.com/news/entry/biestek-3 ; contoh soal — https://kaigofukushi.kakomonn.com/questions/17265 ; ラポール — https://www.kango-roo.com/learning/9548/ ; 自己覚知 — https://www.jssw.jp/archives/event/conference/2013/61/abstract/pdf/61_096.pdf . [PERLU CEK] tetap terbuka: frekuensi soal per mata ujian, pelafalan TTS "hishinpanteki"/"kanyo".
+- Suara (28 Nov): gemini-3.1-flash-tts-preview (kuota model utama habis). Di naskah suara Bagian 2, "hishinpanteki" ditulis **"hishimpanteki"** karena versi pertama terdengar "hisshinshinteki" (dicek dengan STT). Subtitle tetap ditulis "hishinpanteki".
