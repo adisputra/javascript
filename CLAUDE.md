@@ -34,7 +34,7 @@ Agen hanya menyiapkan draf; tidak ada agen yang memposting sendiri.
 ## Format video
 | Format | Ukuran | Durasi | Keterangan |
 |---|---|---|---|
-| **Video materi (pendek)** | 9:16, 1080×1920 | ±1,5–3 menit (realisasi 94–172 dtk) | Seri utama, nomor urut (video 01–31 sudah ada) |
+| **Video materi (pendek)** | 9:16, 1080×1920 | ±1,5–3 menit (realisasi 94–172 dtk) | Seri utama, nomor urut. 01–32 dibuat dengan VideoKit Python; **mulai 33 dengan Remotion** (gaya video 33, dipilih Kang Adis 28 Nov) |
 | **Klip TikTok singkat** | 9:16, 1080×1920 | 30–45 dtk | Kotoba/tips (mis. Klip 1 誤嚥). [BELUM PASTI apakah tetap dipakai berdampingan] |
 | **Promo** | 9:16, 1080×1920 | ±35–40 dtk | Produk gratis, CTA "komen MAU" |
 | **Video panjang** | 16:9, 1920×1080 | ±6–22 menit | Gabungan satu seri, dibuat setelah seri lengkap. Tidak menggantikan video pendek |
@@ -48,6 +48,12 @@ hook → materi → **INGAT** (rangkuman) → **KUIS** A/B (jawaban tidak diungk
 ### Video panjang (landscape)
 Dua kolom (kiri inti materi, kanan efek/ikon), label bab ★ kiri atas, logo TB kanan atas, subtitle & progress bar bawah.
 Per bab: materi → kuis ("Jawab dalam hati… 3, 2, 1", tanpa CTA pendek) → kartu JAWABAN (±17 dtk) → penutup YouTube (like & subscribe, tulis pertanyaan di komentar, bab berikutnya). Sertakan timestamp chapter untuk deskripsi YouTube.
+
+### Alur produksi video materi (mulai video 33)
+1. Naskah → QA → suara: `tts.py` (Gemini, Algenib) → `align.py` → `splice.py` dari VideoKit (`/home/claude/`, lihat `videokit/README.md`), hasilnya `vo.wav` + `vo.json`.
+2. Salin `vo.wav`, `vo.json`, `music.wav` ke `teman-belajar/public/vNN/` (di-gitignore).
+3. Remotion: pola `teman-belajar/src/video33/` (adegan dipicu kata di `vo.json`, subtitle per kata, `TransitionSeries`, logo TB asli dari `public/`). Ikuti skill `remotion-best-practices`.
+4. Render ±6–7 menit untuk ±2 menit video. Kirim ke Kang Adis; unggah ke Drive manual (batas unggah dari sesi ±3 MB).
 
 ## Aturan layar
 - **Furigana pada semua kanji.**
