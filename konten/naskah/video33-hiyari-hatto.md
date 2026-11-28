@@ -3,10 +3,11 @@
 **Prioritas:** ★★ (lihat alasan di Catatan)
 **Jawaban kuis:** A (pola: 32B → 33A)
 **Perkiraan durasi:** ±115–130 dtk
-**Status:** naskah
+**Status:** naskah (direvisi setelah QA pemeriksa-konten)
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
-1. 骨折（こっせつ）は突然（とつぜん）？ — Patah tulang datang tiba-tiba?
+_Catatan editor: ★★ di intro card, exam pill, label atas; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar"._
+1. 事故（じこ）は突然（とつぜん）起（お）きる？ — Kecelakaan datang tiba-tiba?
 2. ヒヤリハット — Hampir celaka, tanpa cedera
 3. 例（れい）：薬（くすり）を間違（まちが）えそうになった — Contoh: hampir salah memberi obat
 4. ハインリッヒの法則（ほうそく） — Hukum Heinrich
@@ -15,15 +16,15 @@
 7. ヒヤリハット報告（ほうこく） — Laporan hampir celaka
 8. 事故報告書（じこほうこくしょ） — Laporan kecelakaan
 9. 目的（もくてき）＝再発防止（さいはつぼうし） ≠ 責任追及（せきにんついきゅう） — Tujuan: mencegah terulang, bukan menyalahkan
-10. 報告（ほうこく）しにくい職場（しょくば）＝危険（きけん） — Takut melapor = bahaya tersembunyi
+10. 報告（ほうこく）できない雰囲気（ふんいき）＝危険（きけん） — Takut melapor = bahaya tersembunyi
 11. リスクマネジメント — Manajemen risiko
-12. 覚（おぼ）えよう — 1 : 29 : 300 ／ ヒヤリハット＝危険（きけん）のサイン ／ 報告（ほうこく）＝予防（よぼう）
-13. クイズ — 佐藤（さとう）さん 車（くるま）いすのブレーキを忘（わす）れた — Lupa mengunci rem, tidak ada cedera
-14. A. ヒヤリハット報告（ほうこく）を書（か）いて共有（きょうゆう）する / B. けががないので報告（ほうこく）しない
+12. 覚（おぼ）えよう — 1 : 29 : 300 ／ ヒヤリハット＝危険（きけん）のサイン — Hampir celaka = tanda bahaya ／ 報告（ほうこく）＝再発防止（さいはつぼうし）≠ 罰（ばつ） — Lapor untuk mencegah, bukan menghukum
+13. クイズ — 佐藤（さとう）さん 車（くるま）いすのブレーキをかけ忘（わす）れた — Lupa mengunci rem, tidak ada cedera
+14. A. ヒヤリハット報告書（ほうこくしょ）を書（か）いて、チームで共有（きょうゆう）する — Tulis laporan & bagikan ke tim / B. けががないので報告（ほうこく）しない — Tidak lapor karena tidak cedera
 15. CTA: 保存（ほぞん） Simpan · フォロー Follow · コメント A か B？
 
 ### Naskah suara — Bagian 1 (≤ ±1000 karakter)
-Seorang lansia jatuh dan patah tulang. Apakah kecelakaan ini datang tiba-tiba? Menurut hukum yang sering keluar di ujian, tidak.
+Seorang lansia jatuh dan patah tulang. Apakah kecelakaan ini datang tiba-tiba? Menurut hukum penting dalam manajemen risiko, tidak.
 
 Hari ini, hiyari hatto dan Hainrihhi no housoku.
 
@@ -56,7 +57,7 @@ Tulis jawaban kuismu di komentar, A atau B?
 
 ### Caption (draf)
 Kecelakaan besar datang tiba-tiba? Belum tentu!
-Hari ini: ヒヤリハット, ハインリッヒの法則（ほうそく） 1 : 29 : 300, dan tujuan laporan kecelakaan. Sering keluar di ujian 介護福祉士（かいごふくしし）.
+Hari ini: ヒヤリハット, ハインリッヒの法則（ほうそく） 1 : 29 : 300, dan tujuan laporan kecelakaan. Materi penting untuk ujian 介護福祉士（かいごふくしし）.
 Simpan untuk diulang sebelum ujian. Jawab kuisnya di komentar: A atau B?
 
 #介護福祉士 #kaigo #kaigofukushishi #ujiankaigo #belajarbahasajepang #kerjadijepang #tokuteiginou #ヒヤリハット #ハインリッヒの法則 #TemanBelajar
@@ -73,3 +74,4 @@ Simpan untuk diulang sebelum ujian. Jawab kuisnya di komentar: A atau B?
 - Sumber cek: 厚生労働省 職場のあんぜんサイト, istilah「ハインリッヒの法則（1:29:300の法則）」 https://anzeninfo.mhlw.go.jp/ [PERLU CEK tautan halaman spesifik]; 社会福祉振興・試験センター (soal dan cakupan ujian 介護福祉士) https://www.sssc.or.jp/ ; contoh penerapan di layanan kesejahteraan: https://www.pref.hiroshima.lg.jp/site/tihoukoumuinnsaigaihosyoukikinn/15-16.html ; penjelasan umum: https://www.kaonavi.jp/dictionary/?p=20353 .
 - Kalimat sendiri, tidak menyalin soal/buku ✓
 - Privasi: tanpa visual lansia, fasilitas, seragam; kursi roda cukup ikon/maskot ✓
+- QA pemeriksa-konten (28 Nov): materi terkonfirmasi. Sumber: ハインリッヒの法則 https://anzeninfo.mhlw.go.jp/yougo/yougo24_1.html ; pedoman 「福祉サービスにおける危機管理（リスクマネジメント）に関する取り組み指針」 (MHLW, April 2002) https://www.mhlw.go.jp/houdou/2002/04/h0422-2.html ; riset risiko fasilitas kaigo https://www.mhlw.go.jp/content/12300000/001338140.pdf . Klaim "sering keluar di ujian" diganti karena frekuensi tidak bisa dipastikan. Pelafalan "Hainrihhi"/"Heinrich" dicek dengan STT setelah suara dibuat.
