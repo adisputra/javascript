@@ -25,7 +25,7 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 32 | 介護の基本 | ⑤ 援助関係（えんじょかんけい） | ★★ | 156 dtk | B 非審判的態度（ひしんぱんてきたいど） | — (status: video selesai (suara gemini-3.1-flash-tts-preview), menunggu QA video & persetujuan, `video32-enjo-kankei.md`) |
 | 33 | 介護の基本 | ⑥ ヒヤリハット・ハインリッヒの法則（ほうそく） | ★★ | 128 dtk | A (lapor ヒヤリハット walau tanpa cedera) | gemini-3.1-flash-tts-preview · Remotion (status: video lolos QA, menunggu persetujuan & unggah, `video33-hiyari-hatto.md`) |
 | 34 | 介護の基本 | ⑦ ストレス・コーピング | ★★ | 149 dtk | B (mencatat pola & mengubah cara = 問題焦点型（もんだいしょうてんがた）) | gemini-3.1-flash-tts-preview · Remotion (status: video lolos QA, menunggu persetujuan & unggah, `video34-stress-coping.md`) |
-| 35 | 介護の基本 | ⑧ 災害対策（さいがいたいさく） | ★★ | ±130–145 dtk (perkiraan) | A 業務継続計画（ぎょうむけいぞくけいかく）／BCP | — (status: naskah, menunggu QA, `video35-saigai-taisaku.md`) |
+| 35 | 介護の基本 | ⑧ 災害対策（さいがいたいさく） | ★★ | 140 dtk | A 業務継続計画（ぎょうむけいぞくけいかく）／BCP | gemini-3.1-flash-tts-preview · Remotion (status: video lolos QA, menunggu persetujuan & unggah, `video35-saigai-taisaku.md`) |
 
 Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A → **video 36 jawabannya B** bila pola selang-seling dipertahankan.
 
@@ -44,7 +44,7 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 - 32: 援助関係（えんじょかんけい） — video selesai, menunggu QA video
 - 33: ヒヤリハット / ハインリッヒの法則（ほうそく） — video Remotion lolos QA, menunggu persetujuan
 - 34: ストレス・コーピング — video Remotion lolos QA, menunggu persetujuan
-- 35: 災害対策（さいがいたいさく） — naskah, menunggu QA pemeriksa-konten
+- 35: 災害対策（さいがいたいさく） — video Remotion lolos QA, menunggu persetujuan
 - Seri video pendek berikutnya: [BELUM PASTI] (tentukan bersama Kang Adis / analis-pasar).
 
 **Video panjang (landscape):**
