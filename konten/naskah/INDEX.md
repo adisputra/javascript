@@ -54,7 +54,7 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
   - 38: 障害別のコミュニケーション② — 難聴（なんちょう）(伝音性 vs 感音性, 補聴器), 視覚障害（しかくしょうがい）(クロックポジション)
   - 39: 認知症（にんちしょう）・うつの人とのコミュニケーション + 対面法（たいめんほう）／直角法（ちょっかくほう） (tanpa mengulang video 21 認知症ケア)
   - 40: チームのコミュニケーション — 報告・連絡・相談（ほうれんそう）, 記録（きろく）(5W1H, 客観的事実), カンファレンス
-- Seri video pendek lain: [BELUM PASTI] (tentukan bersama Kang Adis / analis-pasar).
+- Seri video pendek lain: lihat `RENCANA-video-pendek.md` (sisa ±92 video, ★★★ ±43; urutan usulan: 37 → 人体の構造と機能 → 障害者総合支援法 → 障害者福祉 → 食事・入浴・排泄…). Usulan 38–40 di atas perlu disesuaikan (lihat file itu).
 
 **Video panjang (landscape):** rencana lengkap ±20 video (Unit 6–63, ±5 jam) ada di `RENCANA-video-panjang.md`. Paling siap: No 9 認知症 (video 15–24 lengkap), lalu No 13 介護の基本 (video 28–35).
 
