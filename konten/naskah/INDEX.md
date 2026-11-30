@@ -26,7 +26,7 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 33 | 介護の基本 | ⑥ ヒヤリハット・ハインリッヒの法則（ほうそく） | ★★ | 128 dtk | A (lapor ヒヤリハット walau tanpa cedera) | gemini-3.1-flash-tts-preview · Remotion (status: video lolos QA, menunggu persetujuan & unggah, `video33-hiyari-hatto.md`) |
 | 34 | 介護の基本 | ⑦ ストレス・コーピング | ★★ | 149 dtk | B (mencatat pola & mengubah cara = 問題焦点型（もんだいしょうてんがた）) | gemini-3.1-flash-tts-preview · Remotion (status: video lolos QA, menunggu persetujuan & unggah, `video34-stress-coping.md`) |
 | 35 | 介護の基本 | ⑧ 災害対策（さいがいたいさく） | ★★ | 140 dtk | A 業務継続計画（ぎょうむけいぞくけいかく）／BCP | gemini-3.1-flash-tts-preview · Remotion (status: video lolos QA, menunggu persetujuan & unggah, `video35-saigai-taisaku.md`) |
-| 36 | コミュニケーション技術（ぎじゅつ） | ① 質問の技法と傾聴（しつもんのぎほうとけいちょう） | ★★★ | — (perkiraan ±125–140 dtk) | B 閉じられた質問（とじられたしつもん）「痛いのは足ですか」 | — (status: naskah, menunggu QA pemeriksa-konten, `video36-shitsumon-keichou.md`) |
+| 36 | コミュニケーション技術（ぎじゅつ） | ① 質問の技法と傾聴（しつもんのぎほうとけいちょう） | ★★★ | 163 dtk | B 閉じられた質問（とじられたしつもん）「痛いのは足ですか」 | gemini-3.1-flash-tts-preview · Remotion (status: video lolos QA, menunggu persetujuan & unggah, `video36-shitsumon-keichou.md`) |
 
 Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B → **video 37 jawabannya A** bila pola selang-seling dipertahankan.
 
@@ -48,7 +48,7 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 - 35: 災害対策（さいがいたいさく） — video Remotion lolos QA, menunggu persetujuan
 
 **Seri コミュニケーション技術（ぎじゅつ）, mulai video 36 (seri baru):**
-- 36: 質問の技法と傾聴（しつもんのぎほうとけいちょう） — naskah, menunggu QA
+- 36: 質問の技法と傾聴（しつもんのぎほうとけいちょう） — video Remotion lolos QA, menunggu persetujuan
 - Usulan lanjutan [BELUM PASTI, perlu persetujuan Kang Adis]:
   - 37: 障害別（しょうがいべつ）のコミュニケーション① — 失語症（しつごしょう）(運動性 vs 感覚性), 構音障害（こうおんしょうがい）
   - 38: 障害別のコミュニケーション② — 難聴（なんちょう）(伝音性 vs 感音性, 補聴器), 視覚障害（しかくしょうがい）(クロックポジション)
