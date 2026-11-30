@@ -510,10 +510,10 @@ const Compare: React.FC = () => {
             </Row>
             <Row gap={10}>
               <Chip t={1} size={36}>
-                A
+                <Jp text="お[茶|ちゃ]" kanaColor={O} />
               </Chip>
               <Chip t={1} size={36}>
-                B
+                コーヒー
               </Chip>
             </Row>
           </div>
@@ -618,8 +618,8 @@ const Better: React.FC = () => {
       <Box top={580}>
         <Card accent={BRAND.green} style={{ ...popIn(ex, 0.7), padding: "22px 26px 26px", display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
           <Row gap={18}>
-            <Mark ok size={86} />
-            <span style={{ fontSize: 76, fontWeight: 900, color: BRAND.ink, lineHeight: 1.5, whiteSpace: "nowrap" }}>
+            <Mark ok size={72} />
+            <span style={{ fontSize: 62, fontWeight: 900, color: BRAND.ink, lineHeight: 1.5, whiteSpace: "nowrap" }}>
               <Jp text="「お[口|くち]に[合|あ]いませんか」" kanaColor={O} />
             </span>
           </Row>
@@ -961,7 +961,7 @@ const Option: React.FC<{ t: number; tId: number; letter: string; jp: string; id:
       <div style={{ fontSize: 42, fontWeight: 900, color: BRAND.ink, lineHeight: 1.55, whiteSpace: "nowrap" }}>
         <Jp text={jp} kanaColor={O} />
       </div>
-      <div style={{ ...rise(tId, 8), fontSize: 34, fontWeight: 900, color: OD, lineHeight: 1.2 }}>{id}</div>
+      <div style={{ ...rise(tId, 8), fontSize: 38, fontWeight: 900, color: OD, lineHeight: 1.2 }}>{id}</div>
     </div>
   </Card>
 );
