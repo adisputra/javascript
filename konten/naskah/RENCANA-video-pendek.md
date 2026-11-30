@@ -47,5 +47,8 @@ Batas kuota Gemini TTS gratis (±10 permintaan per model per hari, 2 permintaan 
 
 Urutan didahulukan untuk unit dengan soal terbanyak dan yang paling dekat dengan pekerjaan sehari-hari. Usulan isi masih perlu diperiksa dengan rangkuman unit sebelum ditulis.
 
-## Penyesuaian usulan 38–40
-Usulan lama di `INDEX.md` (38 難聴・視覚障害, 39 認知症・うつの人とのコミュニケーション, 40 チームのコミュニケーション) termasuk unit ★★ (Unit 53, 60) dan ★★★ (Unit 63 記録). Usul: 40 dipindah ke Unit 63 記録, 38–39 ditunda ke putaran ★★.
+## Keputusan Kang Adis (30 Nov 2026)
+- **★★★ dulu**, urutan di atas. Nomor video: 37 (Unit 59), 38–45 (Unit 20), 46–50 (Unit 15), 51–54 (Unit 14), 55–56 (45), 57–59 (47), 60–61 (48), 62–63 (50), 64–65 (52), 66–69 (54), 70–73 (41), 74–75 (22), 76–77 (61), 78–79 (63). Daftar ini juga ada di tab "Rencana Berikutnya" spreadsheet Status Video.
+- Rujukan utama isi: **materi di buku** (tetap pakai kalimat sendiri, nama buku tidak disebut).
+- Usulan lama 38–40 (難聴・視覚障害, komunikasi demensia, チーム) dibatalkan; 難聴・視覚 masuk putaran ★★ (Unit 53).
+- Video panjang dibuat per unit **setelah semua video pendek unit itu lengkap**, ★★★ dulu, memakai **suara klon Kang Adis dari ElevenLabs**. Yang sudah lengkap: Unit 24 認知症 (No 9) dan Unit 10 介護保険 (No 3).

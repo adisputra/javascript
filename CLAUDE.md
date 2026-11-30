@@ -70,7 +70,10 @@ Per bab: materi → kuis ("Jawab dalam hati… 3, 2, 1", tanpa CTA pendek) → k
   - Kata berakhiran "n" ditulis "ng" (gyakuteng, shoukougung, barideeshong); di layar/subtitle tetap normal.
   - Nama Jepang ditulis "-sang" di naskah suara, "-san" di layar/subtitle.
   - Naskah dibagi 2 bagian, masing-masing ≤ ±1000 karakter.
-- [BELUM PASTI] Pembuka 15–30 dtk dengan suara Kang Adis sendiri untuk video panjang (syarat monetisasi YouTube: konten massal mirip template tidak dimonetisasi, jadi perlu ciri khas sendiri).
+- Bila kuota gratis habis, boleh pindah ke model TTS lain **setelah disetujui Kang Adis**.
+- **Video panjang memakai suara klon Kang Adis dari ElevenLabs** (keputusan 30 Nov). Video panjang dibuat per unit setelah semua video pendek unit itu lengkap, ★★★ dulu.
+- Rujukan utama isi: materi di buku Kang Adis (tetap kalimat sendiri, nama buku tidak disebut).
+- (Catatan lama) Pembuka 15–30 dtk dengan suara Kang Adis sendiri untuk video panjang (syarat monetisasi YouTube: konten massal mirip template tidak dimonetisasi, jadi perlu ciri khas sendiri).
 
 ## Hak cipta & akurasi
 - Pakai kalimat sendiri; jangan sebut nama buku, jangan menyalin soal ujian resmi atau isi buku teks.

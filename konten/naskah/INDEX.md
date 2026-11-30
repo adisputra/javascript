@@ -1,6 +1,6 @@
 # Indeks video Teman Belajar
 
-Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naskah Video" (link di `konten/PRIVAT-catatan.md`). Video 01–07: lokasi naskah [BELUM PASTI].
+Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naskah Video" (link di `konten/PRIVAT-catatan.md`). Naskah 01–07 juga sudah ada di folder itu.
 
 ## Seri & status
 | No | Seri | Topik | Prioritas | Durasi | Jawaban kuis | Suara |
@@ -22,11 +22,11 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 29 | 介護の基本 | ② 身体拘束の禁止（しんたいこうそくのきんし） | ★★★ | 109 dtk | A 一時性（いちじせい） | gemini-3.1-flash-tts-preview |
 | 30 | 介護の基本 | ③ 感染対策（かんせんたいさく） | ★★ | 101 dtk | B 汗（あせ） | gemini-2.5-flash-preview-tts |
 | 31 | 介護の基本 | ④ 腰痛予防（ようつうよぼう） | ★★ | 94 dtk | A (kaki lebar, badan dekat) | gemini-3.1-flash-tts-preview |
-| 32 | 介護の基本 | ⑤ 援助関係（えんじょかんけい） | ★★ | 156 dtk | B 非審判的態度（ひしんぱんてきたいど） | — (status: video selesai (suara gemini-3.1-flash-tts-preview), menunggu QA video & persetujuan, `video32-enjo-kankei.md`) |
-| 33 | 介護の基本 | ⑥ ヒヤリハット・ハインリッヒの法則（ほうそく） | ★★ | 128 dtk | A (lapor ヒヤリハット walau tanpa cedera) | gemini-3.1-flash-tts-preview · Remotion (status: video lolos QA, menunggu persetujuan & unggah, `video33-hiyari-hatto.md`) |
-| 34 | 介護の基本 | ⑦ ストレス・コーピング | ★★ | 149 dtk | B (mencatat pola & mengubah cara = 問題焦点型（もんだいしょうてんがた）) | gemini-3.1-flash-tts-preview · Remotion (status: video lolos QA, menunggu persetujuan & unggah, `video34-stress-coping.md`) |
-| 35 | 介護の基本 | ⑧ 災害対策（さいがいたいさく） | ★★ | 140 dtk | A 業務継続計画（ぎょうむけいぞくけいかく）／BCP | gemini-3.1-flash-tts-preview · Remotion (status: video lolos QA, menunggu persetujuan & unggah, `video35-saigai-taisaku.md`) |
-| 36 | コミュニケーション技術（ぎじゅつ） | ① 質問の技法と傾聴（しつもんのぎほうとけいちょう） | ★★★ | 163 dtk | B 閉じられた質問（とじられたしつもん）「痛いのは足ですか」 | gemini-3.1-flash-tts-preview · Remotion (status: video lolos QA, menunggu persetujuan & unggah, `video36-shitsumon-keichou.md`) |
+| 32 | 介護の基本 | ⑤ 援助関係（えんじょかんけい） | ★★ | 156 dtk | B 非審判的態度（ひしんぱんてきたいど） | — (status: selesai & diunggah, `video32-enjo-kankei.md`) |
+| 33 | 介護の基本 | ⑥ ヒヤリハット・ハインリッヒの法則（ほうそく） | ★★ | 128 dtk | A (lapor ヒヤリハット walau tanpa cedera) | gemini-3.1-flash-tts-preview · Remotion (status: disetujui & diunggah, `video33-hiyari-hatto.md`) |
+| 34 | 介護の基本 | ⑦ ストレス・コーピング | ★★ | 149 dtk | B (mencatat pola & mengubah cara = 問題焦点型（もんだいしょうてんがた）) | gemini-3.1-flash-tts-preview · Remotion (status: disetujui & diunggah, `video34-stress-coping.md`) |
+| 35 | 介護の基本 | ⑧ 災害対策（さいがいたいさく） | ★★ | 140 dtk | A 業務継続計画（ぎょうむけいぞくけいかく）／BCP | gemini-3.1-flash-tts-preview · Remotion (status: disetujui & diunggah, `video35-saigai-taisaku.md`) |
+| 36 | コミュニケーション技術（ぎじゅつ） | ① 質問の技法と傾聴（しつもんのぎほうとけいちょう） | ★★★ | 163 dtk | B 閉じられた質問（とじられたしつもん）「痛いのは足ですか」 | gemini-3.1-flash-tts-preview · Remotion (status: disetujui & diunggah, `video36-shitsumon-keichou.md`) |
 
 Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B → **video 37 jawabannya A** bila pola selang-seling dipertahankan.
 
@@ -41,22 +41,15 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 | Klip 1 · 誤嚥（ごえん） | 38 dtk | draf Remotion tanpa suara — `2026-11-23-klip1-goen.md` |
 
 ## Antrean
-**Seri 介護の基本 (Unit 43), video 28–35: naskah lengkap.** Sisa pekerjaan:
-- 32: 援助関係（えんじょかんけい） — video selesai, menunggu QA video
-- 33: ヒヤリハット / ハインリッヒの法則（ほうそく） — video Remotion lolos QA, menunggu persetujuan
-- 34: ストレス・コーピング — video Remotion lolos QA, menunggu persetujuan
-- 35: 災害対策（さいがいたいさく） — video Remotion lolos QA, menunggu persetujuan
+**Video 28–36 selesai, disetujui, dan diunggah ke Drive (30 Nov).**
 
-**Seri コミュニケーション技術（ぎじゅつ）, mulai video 36 (seri baru):**
-- 36: 質問の技法と傾聴（しつもんのぎほうとけいちょう） — video Remotion lolos QA, menunggu persetujuan
-- Usulan lanjutan [BELUM PASTI, perlu persetujuan Kang Adis]:
-  - 37: 障害別（しょうがいべつ）のコミュニケーション① — 失語症（しつごしょう）(運動性 vs 感覚性), 構音障害（こうおんしょうがい）
-  - 38: 障害別のコミュニケーション② — 難聴（なんちょう）(伝音性 vs 感音性, 補聴器), 視覚障害（しかくしょうがい）(クロックポジション)
-  - 39: 認知症（にんちしょう）・うつの人とのコミュニケーション + 対面法（たいめんほう）／直角法（ちょっかくほう） (tanpa mengulang video 21 認知症ケア)
-  - 40: チームのコミュニケーション — 報告・連絡・相談（ほうれんそう）, 記録（きろく）(5W1H, 客観的事実), カンファレンス
-- Seri video pendek lain: lihat `RENCANA-video-pendek.md` (sisa ±92 video, ★★★ ±43; urutan usulan: 37 → 人体の構造と機能 → 障害者総合支援法 → 障害者福祉 → 食事・入浴・排泄…). Usulan 38–40 di atas perlu disesuaikan (lihat file itu).
+**Berikutnya: putaran ★★★ video 37–79** (disetujui Kang Adis 30 Nov), urutan lengkap di `RENCANA-video-pendek.md` dan tab "Rencana Berikutnya" spreadsheet Status Video:
+- 37: 失語症（しつごしょう）・構音障害（こうおんしょうがい） (Unit 59) — jawaban kuis A
+- 38–45: 人体の構造と機能（じんたいのこうぞうときのう） (Unit 20)
+- 46–50: 障害者総合支援法 (Unit 15) · 51–54: 障害者福祉 (Unit 14) · lalu 食事・入浴・排泄・移動・睡眠・終末期・緊急時・加齢・介護過程・記録
+- Usulan lama 38–40 dibatalkan (難聴・視覚障害 pindah ke putaran ★★).
 
-**Video panjang (landscape):** rencana lengkap ±20 video (Unit 6–63, ±5 jam) ada di `RENCANA-video-panjang.md`. Paling siap: No 9 認知症 (video 15–24 lengkap), lalu No 13 介護の基本 (video 28–35).
+**Video panjang (landscape):** rencana lengkap ±20 video (Unit 6–63, ±5 jam) ada di `RENCANA-video-panjang.md`. Dibuat per unit setelah semua video pendeknya lengkap, ★★★ dulu, suara klon ElevenLabs Kang Adis. Sudah lengkap: No 9 認知症 (Unit 24) dan No 3 介護保険 (Unit 10).
 
 **Ide dari catatan konsultasi:**
 - Seri praktik: 排泄介助（はいせつかいじょ）, 移乗（いじょう）, shift malam, 記録（きろく）
