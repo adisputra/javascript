@@ -56,10 +56,7 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
   - 40: チームのコミュニケーション — 報告・連絡・相談（ほうれんそう）, 記録（きろく）(5W1H, 客観的事実), カンファレンス
 - Seri video pendek lain: [BELUM PASTI] (tentukan bersama Kang Adis / analis-pasar).
 
-**Video panjang (landscape):**
-- **介護の基本, video 28–35 — kandidat berikutnya** (seri sudah lengkap), ±8 bab, perkiraan ±16–18 menit [BELUM PASTI].
-- 認知症, video 15–24, ±22 menit. Perlu ±18 klip suara baru.
-- 神経疾患, video 25–27, ±6 menit.
+**Video panjang (landscape):** rencana lengkap ±20 video (Unit 6–63, ±5 jam) ada di `RENCANA-video-panjang.md`. Paling siap: No 9 認知症 (video 15–24 lengkap), lalu No 13 介護の基本 (video 28–35).
 
 **Ide dari catatan konsultasi:**
 - Seri praktik: 排泄介助（はいせつかいじょ）, 移乗（いじょう）, shift malam, 記録（きろく）
