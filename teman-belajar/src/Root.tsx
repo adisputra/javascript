@@ -9,6 +9,8 @@ import { Video34 } from "./video34/Video34";
 import { FPS as VIDEO34_FPS, calculateVideo34Metadata } from "./video34/timeline";
 import { Video35 } from "./video35/Video35";
 import { FPS as VIDEO35_FPS, calculateVideo35Metadata } from "./video35/timeline";
+import { Video36 } from "./video36/Video36";
+import { FPS as VIDEO36_FPS, calculateVideo36Metadata } from "./video36/timeline";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -60,6 +62,17 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{ captions: [], pages: [] }}
       calculateMetadata={calculateVideo35Metadata}
+    />
+    <Composition
+      id="Video36-ShitsumonKeichou"
+      component={Video36}
+      // Real duration comes from public/v36/vo.json (see calculateVideo36Metadata).
+      durationInFrames={VIDEO36_FPS * 160}
+      fps={VIDEO36_FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ captions: [], pages: [] }}
+      calculateMetadata={calculateVideo36Metadata}
     />
   </>
 );
