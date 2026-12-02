@@ -27,8 +27,9 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 34 | 介護の基本 | ⑦ ストレス・コーピング | ★★ | 149 dtk | B (mencatat pola & mengubah cara = 問題焦点型（もんだいしょうてんがた）) | gemini-3.1-flash-tts-preview · Remotion (status: disetujui & diunggah, `video34-stress-coping.md`) |
 | 35 | 介護の基本 | ⑧ 災害対策（さいがいたいさく） | ★★ | 140 dtk | A 業務継続計画（ぎょうむけいぞくけいかく）／BCP | gemini-3.1-flash-tts-preview · Remotion (status: disetujui & diunggah, `video35-saigai-taisaku.md`) |
 | 36 | コミュニケーション技術（ぎじゅつ） | ① 質問の技法と傾聴（しつもんのぎほうとけいちょう） | ★★★ | 163 dtk | B 閉じられた質問（とじられたしつもん）「痛いのは足ですか」 | gemini-3.1-flash-tts-preview · Remotion (status: disetujui & diunggah, `video36-shitsumon-keichou.md`) |
+| 37 | コミュニケーション技術 | ② ジョハリの窓（まど）・アサーティブ・対人距離（たいじんきょり） | ★★★ | ±150–160 dtk (perkiraan) | A アサーティブ (menolak jujur + alternatif) | — (status: naskah, `video37-johari-assertive.md`) |
 
-Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B → **video 37 jawabannya A** bila pola selang-seling dipertahankan.
+Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A → **video 38 jawabannya B** bila pola selang-seling dipertahankan.
 
 Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★★★: 5–13 soal tiap ujian.
 
