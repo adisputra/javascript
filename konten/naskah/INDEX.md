@@ -44,7 +44,7 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 **Video 28–36 selesai, disetujui, dan diunggah ke Drive (30 Nov).**
 
 **Berikutnya: putaran ★★★ video 37–79** (disetujui Kang Adis 30 Nov), urutan lengkap di `RENCANA-video-pendek.md` dan tab "Rencana Berikutnya" spreadsheet Status Video:
-- 37: 失語症（しつごしょう）・構音障害（こうおんしょうがい） (Unit 59) — jawaban kuis A
+- 37: ジョハリの窓（まど）・アサーティブ・対人距離（たいじんきょり） (Unit 59) — jawaban kuis A. Topik 失語症 dipindah ke Unit 23 (★★) karena di buku materinya ada di sana.
 - 38–45: 人体の構造と機能（じんたいのこうぞうときのう） (Unit 20)
 - 46–50: 障害者総合支援法 (Unit 15) · 51–54: 障害者福祉 (Unit 14) · lalu 食事・入浴・排泄・移動・睡眠・終末期・緊急時・加齢・介護過程・記録
 - Usulan lama 38–40 dibatalkan (難聴・視覚障害 pindah ke putaran ★★).
