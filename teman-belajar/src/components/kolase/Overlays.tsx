@@ -1,4 +1,5 @@
 import React from "react";
+import { useGrainMode, type GrainMode } from "./motion";
 import { AbsoluteFill, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio } from "@remotion/media";
 import type { TransitionPresentation, TransitionPresentationComponentProps } from "@remotion/transitions";
@@ -6,9 +7,11 @@ import type { TransitionPresentation, TransitionPresentationComponentProps } fro
 // Overlays, sound effects and the scene transition of the kolase style.
 
 /** Newsprint halftone in patches + boiling paper grain over everything (below the subtitle). */
-export const PrintOverlay: React.FC<{ dots?: number; grain?: number }> = ({ dots = 0.1, grain = 0.22 }) => {
+export const PrintOverlay: React.FC<{ dots?: number; grain?: number; grainMode?: GrainMode }> = ({ dots = 0.1, grain = 0.22, grainMode }) => {
   const frame = useCurrentFrame();
-  const g = Math.floor(frame / 3) % 3;
+  const ctxMode = useGrainMode();
+  const mode = grainMode ?? ctxMode;
+  const g = mode === "boil" ? Math.floor(frame / 3) % 3 : 0;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, mixBlendMode: "multiply" }}>

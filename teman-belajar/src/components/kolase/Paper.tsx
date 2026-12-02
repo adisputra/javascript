@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, random } from "remotion";
 import { KOLASE, tornId } from "./KolaseDefs";
-import { useClock } from "./motion";
+import { useClock, useGrainMode } from "./motion";
 
 // Paper layers for the kolase style. Every piece of paper has a torn edge (SVG displacement
 // filter from <KolaseDefs/>), a thin shadow and a texture — never flat white.
@@ -16,7 +16,8 @@ export const Grain: React.FC<{ opacity?: number; blotch?: number; boil?: boolean
   seed = 0,
 }) => {
   const frame = useClock();
-  const g = boil ? Math.floor(frame / 3) % 3 : seed % 3;
+  const mode = useGrainMode();
+  const g = boil && mode === "boil" ? Math.floor(frame / 3) % 3 : seed % 3;
   return (
     <svg width="100%" height="100%" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
       <rect width="100%" height="100%" filter={`url(#kl-blotch-${seed % 3})`} opacity={blotch} />

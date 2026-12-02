@@ -7,6 +7,15 @@ import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "re
 
 export const KolaseClock = createContext(0);
 
+/**
+ * Texture mode: "boil" = grain re-seeded every 3 frames (lively, but heavy to encode);
+ * "static" = grain, blotches and halftone stay identical on every frame (smaller files).
+ * Pieces, wiggle, camera and SFX are not affected.
+ */
+export type GrainMode = "boil" | "static";
+export const KolaseGrainMode = createContext<GrainMode>("boil");
+export const useGrainMode = () => useContext(KolaseGrainMode);
+
 /** Composition frame (local frame + offset of the surrounding sequence). */
 export const useClock = () => useCurrentFrame() + useContext(KolaseClock);
 
