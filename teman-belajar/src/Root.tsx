@@ -11,6 +11,8 @@ import { Video35 } from "./video35/Video35";
 import { FPS as VIDEO35_FPS, calculateVideo35Metadata } from "./video35/timeline";
 import { Video36 } from "./video36/Video36";
 import { FPS as VIDEO36_FPS, calculateVideo36Metadata } from "./video36/timeline";
+import { Video37 } from "./video37/Video37";
+import { FPS as VIDEO37_FPS, calculateVideo37Metadata } from "./video37/timeline";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -73,6 +75,17 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{ captions: [], pages: [] }}
       calculateMetadata={calculateVideo36Metadata}
+    />
+    <Composition
+      id="Video37-JohariAssertive"
+      component={Video37}
+      // Real duration comes from public/v37/vo.json (see calculateVideo37Metadata).
+      durationInFrames={VIDEO37_FPS * 150}
+      fps={VIDEO37_FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ captions: [], pages: [] }}
+      calculateMetadata={calculateVideo37Metadata}
     />
   </>
 );
