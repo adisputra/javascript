@@ -37,7 +37,8 @@ export const END_HOLD = 2.4; // s after the last word (logo + CTA stay)
 export const VO_SRC = "dok01/vo_full.wav";
 export const VO_JSON = "dok01/vo_full.json";
 export const MUSIC_SRC = "dok01/music_full.wav";
-export const SFX_DIR = "dok01/sfx";
+// Real licensed recordings (Openverse, Freesound); credits: konten/naskah/dokumenter01-kredit-suara.md
+export const SFX_DIR = "dok01/sfx_real";
 
 export const FULL_RULES: NumberRule[] = [
   // numbers

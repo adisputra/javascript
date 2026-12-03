@@ -77,7 +77,7 @@ const SFX_VOLUME: Record<SfxName, number> = {
   marker: 0.32,
 };
 
-/** Plays every cue at its absolute frame. Files: public/<dir>/<name>.wav (synthesised with ffmpeg). */
+/** Plays every cue at its absolute frame. Files: public/<dir>/<name>.wav (dok01/sfx = synthesised, dok01/sfx_real = licensed recordings). */
 export const SfxTrack: React.FC<{
   cues: SfxCue[];
   dir: string;
