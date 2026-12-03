@@ -1,0 +1,114 @@
+{
+ "segments": [
+  {
+   "text": "Ini contoh subtitle per kata.",
+   "words": [
+    {
+     "text": "Ini",
+     "start_time": 0.0,
+     "end_time": 0.2
+    },
+    {
+     "text": "contoh",
+     "start_time": 0.2,
+     "end_time": 0.6
+    },
+    {
+     "text": "subtitle",
+     "start_time": 0.6,
+     "end_time": 1.1
+    },
+    {
+     "text": "per",
+     "start_time": 1.1,
+     "end_time": 1.3
+    },
+    {
+     "text": "kata.",
+     "start_time": 1.3,
+     "end_time": 1.8
+    }
+   ]
+  },
+  {
+   "text": "Angka tiga ratus enam puluh lima muncul di layar.",
+   "words": [
+    {
+     "text": "Angka",
+     "start_time": 2.1,
+     "end_time": 2.5
+    },
+    {
+     "text": "tiga",
+     "start_time": 2.5,
+     "end_time": 2.75
+    },
+    {
+     "text": "ratus",
+     "start_time": 2.75,
+     "end_time": 3.05
+    },
+    {
+     "text": "enam",
+     "start_time": 3.05,
+     "end_time": 3.3
+    },
+    {
+     "text": "puluh",
+     "start_time": 3.3,
+     "end_time": 3.55
+    },
+    {
+     "text": "lima",
+     "start_time": 3.55,
+     "end_time": 3.85
+    },
+    {
+     "text": "muncul",
+     "start_time": 3.85,
+     "end_time": 4.2
+    },
+    {
+     "text": "di",
+     "start_time": 4.2,
+     "end_time": 4.3
+    },
+    {
+     "text": "layar.",
+     "start_time": 4.3,
+     "end_time": 4.8
+    }
+   ]
+  },
+  {
+   "text": "Ganti teks ini dengan naskahmu.",
+   "words": [
+    {
+     "text": "Ganti",
+     "start_time": 5.1,
+     "end_time": 5.45
+    },
+    {
+     "text": "teks",
+     "start_time": 5.45,
+     "end_time": 5.75
+    },
+    {
+     "text": "ini",
+     "start_time": 5.75,
+     "end_time": 5.95
+    },
+    {
+     "text": "dengan",
+     "start_time": 5.95,
+     "end_time": 6.3
+    },
+    {
+     "text": "naskahmu.",
+     "start_time": 6.3,
+     "end_time": 6.9
+    }
+   ]
+  }
+ ]
+}

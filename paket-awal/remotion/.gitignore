@@ -1,0 +1,8 @@
+node_modules
+out
+# Aset per video (suara, musik, gambar) tidak di-commit...
+public/*/
+# ...kecuali contoh kecil untuk demo.
+!public/demo/
+public/demo/*
+!public/demo/vo.json
