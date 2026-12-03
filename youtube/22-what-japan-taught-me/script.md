@@ -1,6 +1,6 @@
 # Video #22 — What Japan Taught Me About Dementia Care
 
-Draf 1 · 3 Des 2026 · narasi saat ini 811 kata + cerita Anda (±100–150 kata) ≈ 7 menit di 140 wpm.
+Draf 2 · 3 Des 2026 · berisi cerita nyata Anda (3 tahun kaigo, kejadian darurat saat makan, jadwal harian).
 Timestamp per bagian masih perkiraan; akan dihitung ulang dari audio final.
 
 **Cara baca dokumen ini**
@@ -37,7 +37,9 @@ Timestamp per bagian masih perkiraan; akan dihitung ulang dari audio final.
 > The United States is heading the same way, just a few decades behind.
 > So Japan has had to figure things out early: in care homes, in families, and even in grocery stores.
 > I'm not a doctor, and this isn't medical advice. This is what I've learned from the inside, doing the work.
-> {{1–2 kalimat: sudah berapa lama Anda bekerja di Jepang, jenis fasilitas (tanpa nama), dan satu hal yang paling mengejutkan Anda saat pertama kali bekerja}}
+> I've worked in Japanese care for three years: two years in a long-term care hospital, and now one year in a tokuyō [toh-koo-yoh], a special nursing home for people who need care around the clock.
+> And here's something that might surprise you: I didn't come from nursing. I trained for a few months, and then I was caring for real people.
+> So if you're a family caregiver who never trained for this, I understand. Everything in this video can be learned.
 
 **LAYAR** `29.6% AGED 65+` · `36 MILLION PEOPLE` · `NOT MEDICAL ADVICE`
 **VISUAL** CANVA: peta Jepang + grafik batang Jepang vs AS · FLOW #2 (lorong panti yang hangat, tanpa wajah jelas)
@@ -53,7 +55,6 @@ Timestamp per bagian masih perkiraan; akan dihitung ulang dari audio final.
 > In Japan, we talk about juyō [joo-yoh]. It means acceptance: accepting the person's reality as it is right now.
 > So instead of "He's gone," I might say: "Tell me about him. How did you two meet?"
 > She gets to feel close to him. And she stays calm.
-> {{Cerita nyata singkat: satu momen ketika Anda memilih tidak mengoreksi, dan apa yang terjadi. 3–4 kalimat. Samarkan identitas.}}
 > This doesn't mean lying about everything. It means asking: does the truth help her right now, or does it only hurt?
 
 **LAYAR** `DON'T CORRECT` · `受容 JUYŌ = ACCEPTANCE` · `"TELL ME ABOUT HIM."`
@@ -70,7 +71,7 @@ Timestamp per bagian masih perkiraan; akan dihitung ulang dari audio final.
 > If he can hold the spoon, even slowly, I wait.
 > Every skill a person stops using is a skill they lose faster. When we do everything for someone we love, we're being kind. But we might be speeding up the decline.
 > So the question is never "What can I do for her?" It's "What can she still do, and how do I protect that?"
-> {{Opsional: contoh nyata dari pekerjaan Anda, 2 kalimat}}
+> Where I work, residents still fold their own laundry and straighten their own clothes. It takes longer. We let it take longer.
 
 **LAYAR** `HELP LESS` · `自立支援 JIRITSU SHIEN` · `WHAT CAN SHE STILL DO?`
 **VISUAL** CANVA: ilustrasi tangan mengancingkan baju (1 kancing oleh lansia, sisanya oleh pengasuh) · ANDA (opsional): close-up tangan Anda + manekin/rekan mengancingkan baju
@@ -81,14 +82,21 @@ Timestamp per bagian masih perkiraan; akan dihitung ulang dari audio final.
 
 **NARASI**
 > Lesson three is the one that changed how I see my job: routine is medicine.
-> In the facility where I work, the day has a rhythm. Wake-up, meals, bath day, tea time: same order, same time, every day.
-> {{Isi dengan jadwal nyata Anda, misalnya: "Breakfast at 7:30. Tea at 3."}}
+> Where I work, the day has a rhythm. Breakfast at eight. Tea at ten. Lunch at noon. Same order, same time, every day.
 > For a brain that can't hold new information, a routine is something it doesn't have to remember. The body remembers it.
 > When the routine breaks, like a new caregiver, a holiday, or a hospital visit, that's often when the agitation starts.
-> At home, you don't need a perfect schedule. Start with three anchors: the same wake-up time, the same lunch time, the same bedtime routine. Then protect those three.
+> But routine does something else, too. It teaches you what "normal" looks like. And that's how you notice when something is wrong.
+> One resident always came to meals hungry and happy. One day, they sat down at the table and went completely still. Eyes open, but nobody there. Drooling. I called their name. Nothing.
+> I checked their vital signs. Blood pressure seventy over fifty-eight: very low. Their heart rate was low too.
+> I'll be honest, I panicked. But I called the nurse right away, and they were taken to the hospital by ambulance.
+> I only caught it because I knew their normal.
+> So at home, start with three anchors: the same wake-up time, the same lunch time, the same bedtime routine. Protect those three. And learn your person's normal: how they eat, how they talk, how they walk.
+> If that changes suddenly, in minutes and not over weeks, don't assume it's "just the dementia." Call for help. In the U.S., that means 911.
 
-**LAYAR** `ROUTINE = MEDICINE` · `3 ANCHORS` · `WAKE · LUNCH · BED`
-**VISUAL** CANVA: jam animasi + jadwal harian sebagai kartu · FLOW #4 (meja makan rapi, teh hijau, pagi)
+**LAYAR** `ROUTINE = MEDICINE` · `8:00 · 10:00 · 12:00` · `KNOW THEIR NORMAL` · `SUDDEN CHANGE → CALL 911`
+**VISUAL** CANVA: jam animasi + jadwal harian sebagai kartu · FLOW #4 (meja makan rapi, teh hijau, pagi) · CANVA untuk cerita darurat: ilustrasi sederhana (meja makan kosong, ikon tensimeter 70/58, ikon ambulans). **Jangan pakai Flow untuk adegan ini.** Membuat lansia AI dalam kondisi darurat medis tidak sopan dan termasuk konten "distressing".
+
+> ⚠️ Cerita ini berasal dari tempat kerja Anda. Identitas sudah disamarkan (tanpa nama, gender, atau nama fasilitas), tapi cek dulu aturan kerahasiaan di kontrak atau tempat kerja Anda sebelum dipublikasikan.
 
 ---
 
