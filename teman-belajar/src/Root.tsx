@@ -1,4 +1,4 @@
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
 import "./theme";
 import { Klip1, KLIP1_DURATION, FPS } from "./Klip1";
 import { Video32 } from "./video32/Video32";
@@ -15,6 +15,7 @@ import { Video37 } from "./video37/Video37";
 import { FPS as VIDEO37_FPS, calculateVideo37Metadata } from "./video37/timeline";
 import { Video38 } from "./video38/Video38";
 import { FPS as VIDEO38_FPS, calculateVideo38Metadata } from "./video38/timeline";
+import { Sampul } from "./sampul/Sampul";
 import { Dok01Sample } from "./dokumenter01/Dok01Sample";
 import { FPS as DOK01_FPS, calculateDok01Metadata } from "./dokumenter01/timeline";
 import { Dok01Full } from "./dokumenter01/Dok01Full";
@@ -126,5 +127,7 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{ captions: [], pages: [] }}
       calculateMetadata={calculateDok01FullMetadata}
     />
+    {/* TikTok cover for VideoKit videos 15–32: --props='{"no":16}' */}
+    <Still id="Sampul" component={Sampul} width={1080} height={1920} defaultProps={{ no: 15 }} />
   </>
 );
