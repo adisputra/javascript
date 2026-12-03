@@ -9,11 +9,11 @@
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 人体（じんたい）の構造（こうぞう）と機能（きのう）①; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). Tokoh pakai maskot/ikon, bukan foto lansia atau fasilitas. Adegan 3: siluet kerangka sederhana (ikon/ilustrasi buatan sendiri, bukan gambar dari buku) dengan 4 titik oranye yang menyala satu per satu sesuai narasi. Adegan 4: 5 ikon berurutan. Adegan 5: dua sel berhadapan dengan panah ⇄ (membangun ↔ menghancurkan). Adegan 6: tulang belakang bertumpuk tiga warna gradasi oranye (7 / 12 / 5). Adegan 7: tiga kolom; 骨格筋 diberi tanda "kemauan ○", 平滑筋 dan 心筋 "kemauan ×". Adegan 8: siluet berdiri dengan 4 otot disorot._
 1. 転（ころ）んだら… どこが折（お）れやすい？ — Lansia jatuh… tulang mana yang paling mudah patah?
 2. 人体（じんたい）の構造（こうぞう）と機能（きのう）① 骨（ほね）・筋肉（きんにく） — Tubuh manusia ①: tulang & otot
-3. 骨折（こっせつ）しやすい4か所（しょ） — ① 大腿骨頸部（だいたいこつけいぶ） pangkal tulang paha ／ ② 脊椎（せきつい） tulang belakang ／ ③ 上腕骨頸部（じょうわんこつけいぶ） pangkal tulang lengan atas ／ ④ 橈骨遠位端（とうこつえんいたん） ujung tulang pengumpil (dekat pergelangan tangan)
+3. 骨折（こっせつ）しやすい4か所（しょ） — ① 大腿骨頸部（だいたいこつけいぶ） pangkal tulang paha ／ ② 脊椎（せきつい） tulang belakang (patah karena tertekan) ／ ③ 上腕骨頸部（じょうわんこつけいぶ） pangkal tulang lengan atas ／ ④ 橈骨遠位端（とうこつえんいたん） ujung tulang pengumpil (dekat pergelangan tangan)
 4. 骨（ほね）は約（やく）200個（こ） ・ 5つの役割（やくわり） — 支持（しじ） menopang ／ 保護（ほご） melindungi otak & organ ／ 運動（うんどう） bergerak bersama otot (関節（かんせつ）＝支点（してん）) ／ 造血（ぞうけつ） membuat sel darah di 赤色骨髄（せきしょくこつずい） ／ 貯蔵（ちょぞう） menyimpan カルシウム・リン
 5. 骨芽細胞（こつがさいぼう） membuat tulang baru ⇄ 破骨細胞（はこつさいぼう） menghancurkan & menyerap tulang lama
 6. 脊椎（せきつい） — 頸椎（けいつい） 7 leher ／ 胸椎（きょうつい） 12 dada ／ 腰椎（ようつい） 5 pinggang
-7. 筋肉（きんにく）の種類（しゅるい） — 骨格筋（こっかくきん）＝随意筋（ずいいきん） lengan, kaki ／ 平滑筋（へいかつきん）＝不随意筋（ふずいいきん） organ dalam (usus dll.) ／ 心筋（しんきん）＝不随意筋（ふずいいきん） hanya di jantung
+7. 筋肉（きんにく）の種類（しゅるい） — 骨格筋（こっかくきん）＝随意筋（ずいいきん） lengan, kaki, punggung, dll. ／ 平滑筋（へいかつきん）＝不随意筋（ふずいいきん） organ dalam (usus dll.) ／ 心筋（しんきん）＝不随意筋（ふずいいきん） hanya di jantung
 8. 抗重力筋（こうじゅうりょくきん） — otot penahan tubuh tegak melawan gravitasi: 脊柱起立筋（せきちゅうきりつきん） punggung ／ 大殿筋（だいでんきん） bokong ／ 大腿四頭筋（だいたいしとうきん） paha ／ 下腿三頭筋（かたいさんとうきん） betis
 9. 覚（おぼ）えよう — 骨折（こっせつ）4か所（しょ）：大腿骨頸部（だいたいこつけいぶ）・脊椎（せきつい）・上腕骨頸部（じょうわんこつけいぶ）・橈骨遠位端（とうこつえんいたん） ／ 骨芽細胞（こつがさいぼう）＝つくる、破骨細胞（はこつさいぼう）＝こわす ／ 随意筋（ずいいきん）は骨格筋（こっかくきん）だけ — Patah tulang 4 lokasi · sel pembangun vs penghancur · hanya otot rangka yang bergerak sesuai kemauan
 10. クイズ — 山田（やまだ）さんが立（た）つ練習（れんしゅう）をしている。抗重力筋（こうじゅうりょくきん）はどれ？ — 山田（やまだ）さん berlatih berdiri tegak. Mana yang termasuk otot anti-gravitasi?
@@ -21,7 +21,7 @@ _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 人�
 12. CTA: 保存（ほぞん） Simpan · フォロー Follow · コメント A か B？
 
 ### Naskah suara — Bagian 1 (≤ ±1000 karakter)
-Lansia jatuh, lalu tulangnya patah. Di mana paling sering? Ada empat lokasi, dan ini sering keluar di ujian.
+Lansia jatuh, lalu tulangnya patah. Di mana paling sering? Ada empat lokasi, dan ini penting untuk ujian.
 
 Ini bagian satu jintai no kouzou to kinou, tentang tulang dan otot.
 
@@ -29,7 +29,7 @@ Empat lokasi patah tulang tersering pada lansia:
 Daitaikotsu keibu, pangkal tulang paha.
 Sekitsui, tulang belakang.
 Jouwankotsu keibu, pangkal tulang lengan atas.
-Toukotsu eng-itang, ujung tulang pengumpil di pergelangan tangan.
+Toukotsu en-itang, ujung tulang pengumpil di pergelangan tangan.
 
 Tubuh kita punya sekitar dua ratus tulang. Perannya ada lima.
 Shiji, menopang tubuh.
@@ -43,22 +43,22 @@ Tulang terus diperbarui. Kotsuga saibou membuat tulang baru. Hakotsu saibou meng
 Tulang belakang tersusun dari keitsui di leher, tujuh ruas. Kyoutsui di dada, dua belas. Youtsui di pinggang, lima.
 
 ### Naskah suara — Bagian 2 (≤ ±1000 karakter)
-Sekarang otot. Ada tiga jenis.
-Kokkakuking, otot rangka di lengan dan kaki. Bisa digerakkan sesuai kemauan: zuiiking.
-Heikatsuking, otot polos di organ dalam seperti usus. Bekerja sendiri: fuzuiiking.
-Shingking, otot jantung, berdenyut seumur hidup. Juga fuzuiiking.
+Jenis otot ada tiga.
+Kokkaku-king, otot rangka, misalnya di lengan dan kaki. Bergerak sesuai kemauan: zuii-king.
+Heikatsu-king, otot polos di organ dalam seperti usus. Bekerja sendiri: fuzuii-king.
+Shing-king, otot jantung, berdenyut seumur hidup. Juga fuzuii-king.
 
-Lalu koujuuryokuking, otot penahan tubuh agar tegak melawan gravitasi: sekichuu kiritsuking di punggung, daidengking di bokong, daitai shitouking di paha, dan katai santouking di betis.
+Koujuuryoku-king, otot penahan tubuh tetap tegak melawan gravitasi: sekichuu kiritsu-king di punggung, daideng-king di bokong, daitai shitou-king di paha, dan katai santou-king di betis.
 
 Ingat.
 Lokasi patah: pangkal paha, tulang belakang, pangkal lengan atas, pergelangan tangan.
 Kotsuga saibou membangun, hakotsu saibou menghancurkan.
-Hanya kokkakuking yang bergerak sesuai kemauan.
+Hanya kokkaku-king yang bergerak sesuai kemauan.
 
 Sekarang, kuis.
-Yamada-sang berlatih berdiri tegak. Otot mana yang termasuk koujuuryokuking?
-A. Jouwan nitouking, otot lengan atas penekuk siku.
-B. Katai santouking, otot betis.
+Yamada-sang berlatih berdiri tegak. Otot mana yang termasuk koujuuryoku-king?
+A. Jouwan nitou-king, otot lengan atas penekuk siku.
+B. Katai santou-king, otot betis.
 
 Simpan video ini, supaya bisa diulang sebelum ujian.
 Follow Teman Belajar, supaya tidak ketinggalan video berikutnya.
