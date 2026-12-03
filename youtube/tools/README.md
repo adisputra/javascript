@@ -1,0 +1,11 @@
+# Video build tools
+
+Pipeline used for video #22 (run from a working folder outside the repo; audio and video never go into this public repo):
+
+1. `words.py narration.mp3 words.json`: word timestamps with faster-whisper.
+2. `timeline.py`: map on-screen cards to the spoken keyword that triggers them, writes `cards.json`.
+3. `node render.js`: render each card to a 1920x1080 PNG with Playwright.
+4. `subs.py`: build `subs.ass` (burn-in) and `subs.srt` (YouTube upload), with term fixes.
+5. ffmpeg concat of the PNGs + narration + burned subtitles into the draft MP4.
+
+`timeline.py` and `subs.py` contain paths and card text specific to video #22; copy and edit them for the next video.

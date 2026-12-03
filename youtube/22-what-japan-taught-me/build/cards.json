@@ -1,0 +1,536 @@
+[
+ {
+  "type": "stat",
+  "v": "1 in 3",
+  "l": "people in Japan are over 65",
+  "start": 0,
+  "sec": 0,
+  "end": 6.75,
+  "id": 0
+ },
+ {
+  "type": "flow",
+  "n": 1,
+  "desc": "Quiet Japanese street at morning, elderly woman walking",
+  "start": 6.75,
+  "sec": 0,
+  "end": 9.57,
+  "id": 1
+ },
+ {
+  "type": "big",
+  "t": "I'm a caregiver in Japan",
+  "s": "From Indonesia \u00b7 dementia care, every day",
+  "style": "light",
+  "start": 9.57,
+  "sec": 0,
+  "end": 16.79,
+  "id": 2
+ },
+ {
+  "type": "big",
+  "t": "5 lessons from Japan",
+  "s": "that American families rarely hear",
+  "style": "dark",
+  "start": 16.79,
+  "sec": 0,
+  "end": 26.56,
+  "id": 3
+ },
+ {
+  "type": "stat",
+  "v": "29.6%",
+  "l": "of Japan is 65 or older",
+  "start": 26.56,
+  "sec": 1,
+  "end": 33.55,
+  "id": 4
+ },
+ {
+  "type": "stat",
+  "v": "36 million",
+  "l": "people aged 65+",
+  "start": 33.55,
+  "sec": 1,
+  "end": 35.51,
+  "id": 5
+ },
+ {
+  "type": "big",
+  "t": "The U.S. is heading the same way",
+  "s": "just a few decades behind",
+  "style": "light",
+  "start": 35.51,
+  "sec": 1,
+  "end": 40.97,
+  "id": 6
+ },
+ {
+  "type": "flow",
+  "n": 2,
+  "desc": "Bright hallway of a Japanese care home",
+  "start": 40.97,
+  "sec": 1,
+  "end": 49.21,
+  "id": 7
+ },
+ {
+  "type": "big",
+  "t": "Not medical advice",
+  "s": "Experience from inside the work",
+  "style": "light",
+  "start": 49.21,
+  "sec": 1,
+  "end": 55.61,
+  "id": 8
+ },
+ {
+  "type": "big",
+  "t": "3 years in Japanese care",
+  "s": "2 years in a long-term care hospital \u00b7 1 year in a tokuy\u014d",
+  "style": "light",
+  "start": 55.61,
+  "sec": 1,
+  "end": 63.29,
+  "id": 9
+ },
+ {
+  "type": "big",
+  "t": "I didn't come from nursing.",
+  "s": "A few months of training. Then real people.",
+  "style": "light",
+  "start": 63.29,
+  "sec": 1,
+  "end": 75.53,
+  "id": 10
+ },
+ {
+  "type": "big",
+  "t": "Never trained for this?",
+  "s": "I understand.",
+  "style": "light",
+  "start": 75.53,
+  "sec": 1,
+  "end": 79.09,
+  "id": 11
+ },
+ {
+  "type": "big",
+  "t": "Everything here can be learned.",
+  "s": "",
+  "style": "dark",
+  "start": 79.09,
+  "sec": 1,
+  "end": 83.04,
+  "id": 12
+ },
+ {
+  "type": "lesson",
+  "n": 1,
+  "t": "Don't correct",
+  "start": 83.04,
+  "sec": 2,
+  "end": 86.65,
+  "id": 13
+ },
+ {
+  "type": "flow",
+  "n": 3,
+  "desc": "Caregiver's hands holding an elderly person's hands",
+  "start": 86.65,
+  "sec": 2,
+  "end": 92.63,
+  "id": 14
+ },
+ {
+  "type": "big",
+  "t": "Correcting brings back the grief.",
+  "s": "fresh, like the first time",
+  "style": "light",
+  "start": 92.63,
+  "sec": 2,
+  "end": 101.15,
+  "id": 15
+ },
+ {
+  "type": "jp",
+  "k": "\u53d7\u5bb9",
+  "r": "juy\u014d",
+  "m": "acceptance",
+  "start": 101.15,
+  "sec": 2,
+  "end": 107.67,
+  "id": 16
+ },
+ {
+  "type": "dialog",
+  "start": 107.67,
+  "sec": 2,
+  "end": 117.59,
+  "id": 17
+ },
+ {
+  "type": "big",
+  "t": "Does the truth help her right now?",
+  "s": "or does it only hurt?",
+  "style": "dark",
+  "start": 117.59,
+  "sec": 2,
+  "end": 125.38,
+  "id": 18
+ },
+ {
+  "type": "lesson",
+  "n": 2,
+  "t": "Help less",
+  "start": 125.38,
+  "sec": 3,
+  "end": 132.17,
+  "id": 19
+ },
+ {
+  "type": "jp",
+  "k": "\u81ea\u7acb\u652f\u63f4",
+  "r": "jiritsu shien",
+  "m": "supporting independence",
+  "start": 132.17,
+  "sec": 3,
+  "end": 135.29,
+  "id": 20
+ },
+ {
+  "type": "big",
+  "t": "She buttons one.",
+  "s": "I button the rest.",
+  "style": "light",
+  "start": 135.29,
+  "sec": 3,
+  "end": 142.91,
+  "id": 21
+ },
+ {
+  "type": "big",
+  "t": "Every skill not used is lost faster.",
+  "s": "",
+  "style": "light",
+  "start": 142.91,
+  "sec": 3,
+  "end": 153.67,
+  "id": 22
+ },
+ {
+  "type": "big",
+  "t": "What can she still do?",
+  "s": "\u2026and how do I protect that?",
+  "style": "dark",
+  "start": 153.67,
+  "sec": 3,
+  "end": 162.05,
+  "id": 23
+ },
+ {
+  "type": "big",
+  "t": "Let it take longer.",
+  "s": "Folding laundry \u00b7 straightening clothes",
+  "style": "light",
+  "start": 162.05,
+  "sec": 3,
+  "end": 169.47,
+  "id": 24
+ },
+ {
+  "type": "lesson",
+  "n": 3,
+  "t": "Routine is medicine",
+  "start": 169.47,
+  "sec": 4,
+  "end": 177.31,
+  "id": 25
+ },
+ {
+  "type": "schedule",
+  "start": 177.31,
+  "sec": 4,
+  "end": 185.11,
+  "id": 26
+ },
+ {
+  "type": "flow",
+  "n": 4,
+  "desc": "Simple Japanese breakfast table, green tea",
+  "start": 185.11,
+  "sec": 4,
+  "end": 190.83,
+  "id": 27
+ },
+ {
+  "type": "big",
+  "t": "The body remembers the routine.",
+  "s": "",
+  "style": "light",
+  "start": 190.83,
+  "sec": 4,
+  "end": 192.89,
+  "id": 28
+ },
+ {
+  "type": "big",
+  "t": "When routine breaks,",
+  "s": "agitation often starts.",
+  "style": "light",
+  "start": 192.89,
+  "sec": 4,
+  "end": 202.91,
+  "id": 29
+ },
+ {
+  "type": "big",
+  "t": "Routine teaches you their normal.",
+  "s": "",
+  "style": "dark",
+  "start": 202.91,
+  "sec": 4,
+  "end": 207.73,
+  "id": 30
+ },
+ {
+  "type": "big",
+  "t": "One resident went completely still",
+  "s": "at the table. Eyes open. No response.",
+  "style": "light",
+  "start": 207.73,
+  "sec": 4,
+  "end": 222.27,
+  "id": 31
+ },
+ {
+  "type": "stat",
+  "v": "70/58",
+  "l": "blood pressure \u2014 very low",
+  "start": 222.27,
+  "sec": 4,
+  "end": 228.75,
+  "id": 32
+ },
+ {
+  "type": "big",
+  "t": "I called the nurse.",
+  "s": "They went to the hospital by ambulance.",
+  "style": "light",
+  "start": 228.75,
+  "sec": 4,
+  "end": 234.69,
+  "id": 33
+ },
+ {
+  "type": "big",
+  "t": "I caught it because",
+  "s": "I knew their normal.",
+  "style": "dark",
+  "start": 234.69,
+  "sec": 4,
+  "end": 238.79,
+  "id": 34
+ },
+ {
+  "type": "list",
+  "title": "3 anchors at home",
+  "items": [
+   "Same wake-up time",
+   "Same lunch time",
+   "Same bedtime routine"
+  ],
+  "start": 238.79,
+  "sec": 4,
+  "end": 250.27,
+  "id": 35
+ },
+ {
+  "type": "big",
+  "t": "Sudden change \u2192 call 911",
+  "s": "in minutes, not weeks: it's not \"just the dementia\"",
+  "style": "alert",
+  "start": 250.27,
+  "sec": 4,
+  "end": 260.38,
+  "id": 36
+ },
+ {
+  "type": "lesson",
+  "n": 4,
+  "t": "A community job",
+  "start": 260.38,
+  "sec": 5,
+  "end": 269.51,
+  "id": 37
+ },
+ {
+  "type": "stat",
+  "v": "13 million+",
+  "l": "people trained as dementia supporters",
+  "start": 269.51,
+  "sec": 5,
+  "end": 277.43,
+  "id": 38
+ },
+ {
+  "type": "big",
+  "t": "90-minute training",
+  "s": "\u2192 an orange bracelet",
+  "style": "light",
+  "start": 277.43,
+  "sec": 5,
+  "end": 285.51,
+  "id": 39
+ },
+ {
+  "type": "flow",
+  "n": 5,
+  "desc": "Japanese train station, a stranger kindly helps an elderly man",
+  "start": 285.51,
+  "sec": 5,
+  "end": 290.43,
+  "id": 40
+ },
+ {
+  "type": "flow",
+  "n": 6,
+  "desc": "Small Tokyo restaurant, elderly waiter, smiling customer",
+  "start": 290.43,
+  "sec": 5,
+  "end": 296.59,
+  "id": 41
+ },
+ {
+  "type": "big",
+  "t": "The Restaurant of Mistaken Orders",
+  "s": "a pop-up in Tokyo",
+  "style": "dark",
+  "start": 296.59,
+  "sec": 5,
+  "end": 304.77,
+  "id": 42
+ },
+ {
+  "type": "big",
+  "t": "Tell the neighbors.",
+  "s": "The pharmacist. The corner store.",
+  "style": "light",
+  "start": 304.77,
+  "sec": 5,
+  "end": 314.03,
+  "id": 43
+ },
+ {
+  "type": "lesson",
+  "n": 5,
+  "t": "Caregivers need shifts",
+  "start": 314.03,
+  "sec": 6,
+  "end": 322.41,
+  "id": 44
+ },
+ {
+  "type": "flow",
+  "n": 7,
+  "desc": "Tired caregiver alone in the kitchen at 2 AM",
+  "start": 322.41,
+  "sec": 6,
+  "end": 327.15,
+  "id": 45
+ },
+ {
+  "type": "big",
+  "t": "3 shifts in a row.",
+  "s": "Every day. For years.",
+  "style": "light",
+  "start": 327.15,
+  "sec": 6,
+  "end": 329.83,
+  "id": 46
+ },
+ {
+  "type": "big",
+  "t": "Japan: day services",
+  "s": "the family rests or works",
+  "style": "light",
+  "start": 329.83,
+  "sec": 6,
+  "end": 337.89,
+  "id": 47
+ },
+ {
+  "type": "big",
+  "t": "U.S.: adult day programs \u00b7 respite care",
+  "s": "Start with your local Area Agency on Aging",
+  "style": "light",
+  "start": 337.89,
+  "sec": 6,
+  "end": 346.97,
+  "id": 48
+ },
+ {
+  "type": "big",
+  "t": "A break isn't abandoning them.",
+  "s": "It's how you're still standing next year.",
+  "style": "dark",
+  "start": 346.97,
+  "sec": 6,
+  "end": 352.76,
+  "id": 49
+ },
+ {
+  "type": "list",
+  "title": "5 lessons from Japan",
+  "items": [
+   "Don't correct",
+   "Help less",
+   "Protect the routine",
+   "Build a circle",
+   "Take your shifts"
+  ],
+  "start": 352.76,
+  "sec": 7,
+  "end": 360.53,
+  "id": 50
+ },
+ {
+  "type": "big",
+  "t": "No money needed.",
+  "s": "Just practice.",
+  "style": "light",
+  "start": 360.53,
+  "sec": 7,
+  "end": 362.69,
+  "id": 51
+ },
+ {
+  "type": "big",
+  "t": "Which one is hardest for you?",
+  "s": "Tell me in the comments",
+  "style": "dark",
+  "start": 362.69,
+  "sec": 7,
+  "end": 372.45,
+  "id": 52
+ },
+ {
+  "type": "flow",
+  "n": 8,
+  "desc": "Sunset over a Japanese town",
+  "start": 372.45,
+  "sec": 7,
+  "end": 374.35,
+  "id": 53
+ },
+ {
+  "type": "big",
+  "t": "You're not doing this alone.",
+  "s": "",
+  "style": "dark",
+  "start": 374.35,
+  "sec": 7,
+  "end": 378.07,
+  "id": 54
+ }
+]
