@@ -15,5 +15,5 @@ Pipeline used for video #22 (run from a working folder outside the repo; audio a
 `anim/` renders motion-graphic scenes with Playwright, frame by frame, so every animation is synced to the narration word times.
 
 - `shot.js`: screenshot a source web page and find the line to highlight.
-- `page-22-intro.html`: scenes for the first 67 s of video #22. `render(t)` draws the frame at time `t`; clip frames are read from `fr/<clip>/NNNN.jpg`.
+- `page-22-intro.html` (0–67 s) and `page-22-main.html` (67 s–end): scenes for video #22; set `PAGE=` when running rend.js. `render(t)` draws the frame at time `t`; clip frames are read from `fr/<clip>/NNNN.jpg`.
 - `rend.js`: `node rend.js run <startFrame> <endFrame>` writes `frames/NNNNN.jpg` at 30 fps; run several in parallel, then encode with ffmpeg and the narration.

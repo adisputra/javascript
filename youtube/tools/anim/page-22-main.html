@@ -1,0 +1,294 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;background:#141a19;font-family:Inter,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+.tex{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#25302e 0%,#141a19 70%,#0c100f 100%)}
+.tex:after{content:"";position:absolute;inset:0;opacity:.07;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 4px)}
+.red{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#9a3326 0%,#6e2219 70%,#4a160f 100%)}
+.clip{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;transform-origin:50% 50%}
+.shade{position:absolute;inset:0}
+.it{position:absolute}
+.k{font-weight:900;letter-spacing:-1px;text-transform:uppercase;line-height:1.02}
+.acc{color:#E07A2E}.yel{color:#FFD84D}.dim{opacity:.7}
+.tag{display:inline-block;font-weight:800;font-size:30px;letter-spacing:3px;background:#E07A2E;color:#fff;padding:10px 20px;text-transform:uppercase}
+.src{position:absolute;left:60px;bottom:40px;font-size:22px;color:rgba(255,255,255,.75);font-weight:500;letter-spacing:.5px}
+.src b{color:#fff}
+.doc{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;background:#fff}
+.doc img{width:1280px;height:800px;display:block}
+.hl{position:absolute;background:#FFD84D;mix-blend-mode:multiply;width:0}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%)}
+.chip{background:#141a19;color:#fff;font-weight:800;font-size:46px;padding:18px 30px;border-left:10px solid #FFD84D}
+.paper{position:absolute;left:330px;top:250px;width:1260px;height:520px;background:#efe9dd;box-shadow:0 30px 80px rgba(0,0,0,.6);padding:70px 80px;color:#2a2a2a;font-family:'Courier New',monospace}
+.paper .cap{font-size:34px;color:#b3492a;letter-spacing:4px;font-weight:700}
+.paper .ttl{font-size:84px;font-weight:700;margin-top:30px;line-height:1.15;text-transform:uppercase}
+.paper .sub{font-size:38px;margin-top:30px;color:#555}
+.pin{position:absolute;right:120px;top:-40px;width:40px;height:110px;border:6px solid #9aa;border-radius:20px}
+.quote{font-size:64px;font-weight:700;font-style:italic;line-height:1.2}
+.bub{font-size:58px;font-weight:800;padding:30px 44px;border-radius:24px;display:inline-flex;gap:30px;align-items:center}
+.no{background:#5a2620;color:#fff}.yes{background:#1f4a3a;color:#fff}
+.strike{position:absolute;left:-10px;top:50%;height:8px;background:#E07A2E;width:0}
+.jp{font-family:IPAGothic;font-size:280px;line-height:1}
+.row{display:flex;gap:50px;align-items:baseline;font-size:70px;font-weight:700;margin:16px 0}
+.row b{color:#E07A2E;width:260px;font-variant-numeric:tabular-nums}
+.li{display:flex;gap:34px;align-items:center;font-size:62px;font-weight:800;margin:20px 0}
+.li .n{width:84px;height:84px;border-radius:50%;background:#E07A2E;display:flex;align-items:center;justify-content:center;font-size:46px}
+.box{border:4px solid rgba(255,255,255,.85);border-radius:18px;padding:26px 34px;font-size:44px;font-weight:800;text-align:center;background:rgba(255,255,255,.05)}
+.mon{font-family:'Courier New',monospace;font-weight:700;color:#ff5a4a}
+</style></head><body><div id="stage"></div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+const P=(t,s,d=.45)=>ease((t-s)/d);
+const fr=(n,i)=>`fr/${n}/${String(Math.max(1,Math.min(236,i))).padStart(4,'0')}.jpg`;
+const C='left:0;right:0;text-align:center;';
+// item: [time, html, style, anim, extra]
+// anim: up (default) | fade | type | pop | none ; extra.strike = time to strike
+const S=[];
+function sc(a,b,bg,items,draw,shade,src){S.push({a,b,bg,items,draw,shade,src});}
+const paper=(a,b,cap,title,tTitle,sub,tSub)=>sc(a,b,'tex',[],(t,root)=>{
+  const T=title.slice(0,Math.floor(clamp((t-tTitle)/Math.max(.6,title.length*0.05))*title.length));
+  const U=sub?sub.slice(0,Math.floor(clamp((t-tSub)/1.0)*sub.length)):'';
+  const z=1+0.04*clamp((t-a)/(b-a));
+  root.innerHTML+=`<div class=paper style="transform:rotate(-2deg) scale(${z})"><div class=pin></div><div class=cap>${cap.slice(0,Math.floor(clamp((t-a-.05)/.5)*cap.length))}</div><div class=ttl>${T}${(t%0.8<0.4)?'|':''}</div><div class=sub>${U}</div></div>`;});
+
+// ---------- scenes 67.0 – 378.0 ----------
+sc(67.0,69.2,'tex',[[67.3,'Something that might<br><span class=acc>surprise you</span>','left:160px;top:400px;font-size:96px','up','k']]);
+sc(69.2,74.8,'tex',[
+ [69.5,'<div class=box style="width:440px">Nursing degree</div>','left:160px;top:420px'],
+ [71.2,'<div class=box style="width:480px;border-color:#E07A2E">A few months<br>of training</div>','left:720px;top:390px'],
+ [73.6,'<div class=box style="width:440px;background:#E07A2E;border-color:#E07A2E">Real people</div>','left:1320px;top:420px'],
+ [71.0,'→','left:635px;top:420px;font-size:80px;font-weight:900'],[73.4,'→','left:1235px;top:420px;font-size:80px;font-weight:900'],
+],(t,r)=>{const k=P(t,70.3,.4);r.innerHTML+=`<div class=it style="left:150px;top:470px;width:${460*k}px;height:8px;background:#E07A2E"></div>`;});
+sc(74.8,82.7,{clip:'f7',rate:.95,z:[1.05,1.15]},[
+ [75.6,'Family caregiver?','left:160px;top:330px;font-size:96px','up','k'],
+ [77.3,'Never trained for this?','left:160px;top:450px;font-size:56px;font-weight:700'],
+ [79.2,'Everything here<br><span class=acc>can be learned.</span>','left:160px;top:600px;font-size:96px','up','k']],null,'linear-gradient(90deg,rgba(10,14,13,.88) 0%,rgba(10,14,13,.5) 55%,rgba(0,0,0,.1) 100%)');
+paper(82.7,85.2,'LESSON 1','We don\'t correct.',84.1);
+sc(85.2,92.7,{clip:'f3',rate:.9,z:[1.0,1.12]},[
+ [85.6,'“My husband is coming<br>to pick me up.”','left:160px;top:330px','up','quote'],
+ [89.5,'<span class=tag>Her husband passed away years ago</span>','left:160px;top:560px'],
+ [91.5,'So I don\'t remind her.','left:160px;top:670px;font-size:60px;font-weight:800']],null,'linear-gradient(90deg,rgba(10,14,13,.85) 0%,rgba(10,14,13,.45) 60%,rgba(0,0,0,0) 100%)');
+sc(92.7,99.0,'tex',[
+ [92.8,'Correcting doesn\'t bring<br>back the memory.','left:160px;top:300px;font-size:84px','up','k'],
+ [95.5,'It brings back <span class=acc>the grief.</span>','left:160px;top:520px;font-size:110px','up','k'],
+ [97.1,'Fresh, like the first time.','left:160px;top:680px;font-size:52px;font-weight:600;opacity:.8']]);
+sc(99.0,107.2,'tex',[
+ [99.1,'<span class=jp>受容</span>','left:170px;top:270px','pop'],
+ [101.2,'juyō','left:900px;top:330px;font-size:110px;font-style:italic;font-weight:700;color:#E07A2E'],
+ [102.6,'= acceptance','left:900px;top:470px;font-size:80px;font-weight:800'],
+ [103.9,'Accepting the person\'s reality<br>as it is, right now.','left:900px;top:600px;font-size:46px;font-weight:600;line-height:1.3']]);
+sc(107.2,116.8,'tex',[
+ [107.4,'INSTEAD OF','left:260px;top:220px;font-size:32px;font-weight:800;letter-spacing:4px;color:#E07A2E'],
+ [108.4,'<div class="bub no" style="position:relative"><span>✕</span>“He’s gone.”<div class=strike></div></div>','left:260px;top:280px','up','',{strike:109.3}],
+ [109.6,'I MIGHT SAY','left:260px;top:500px;font-size:32px;font-weight:800;letter-spacing:4px;color:#E07A2E'],
+ [110.6,'<div class="bub yes">✓ “Tell me about him.<br>How did you two meet?”</div>','left:260px;top:560px'],
+ [113.6,'She feels close to him. She stays calm.','left:260px;top:880px;font-size:46px;font-weight:600;opacity:.85']]);
+sc(116.8,124.9,{clip:'f3',rate:.8,z:[1.15,1.25],filter:'blur(10px) brightness(.45)'},[
+ [116.9,'Not lying.','left:0;right:0;text-align:center;top:250px;font-size:72px','up','k'],
+ [119.2,'<span class=acc>Asking.</span>',C+'top:340px;font-size:72px','up','k'],
+ [120.7,'Does the truth help her right now?',C+'top:540px;font-size:70px;font-weight:800'],
+ [122.8,'…or does it only hurt?',C+'top:650px;font-size:70px;font-weight:800;color:#E07A2E']]);
+paper(124.9,128.7,'LESSON 2','Help less.',127.8,'Sounds wrong at first.',126.4);
+sc(128.7,134.8,'tex',[
+ [128.9,'<span class=jp style="font-size:220px">自立支援</span>','left:160px;top:300px','pop'],
+ [131.0,'jiritsu shien','left:170px;top:600px;font-size:96px;font-style:italic;font-weight:700;color:#E07A2E'],
+ [133.0,'= supporting independence','left:170px;top:730px;font-size:70px;font-weight:800']]);
+sc(134.8,142.9,'tex',[],(t,r)=>{
+  // shirt with 5 buttons
+  let h=`<div class=it style="left:260px;top:180px;width:520px;height:720px;border-radius:40px 40px 20px 20px;background:#3a4a48"></div><div class=it style="left:515px;top:180px;width:10px;height:720px;background:#2a3634"></div>`;
+  for(let i=0;i<5;i++){const by=270+i*130;let col='rgba(255,255,255,.18)',lab='';
+    if(i===0&&t>135.4){col='#E07A2E';}
+    if(i>0&&t>139.0+(i-1)*0.15){col='#fff';}
+    h+=`<div class=it style="left:490px;top:${by}px;width:60px;height:60px;border-radius:50%;background:${col};transform:scale(${i===0?0.7+0.3*P(t,135.4,.3):(i>0?0.7+0.3*P(t,139.0+(i-1)*.15,.3):1)})"></div>`;}
+  r.innerHTML+=h;
+  const o1=P(t,135.4),o2=P(t,138.9),o3=P(t,140.2),o4=P(t,142.4,.3);
+  r.innerHTML+=`<div class=it style="left:900px;top:300px;opacity:${o1};font-size:62px;font-weight:800"><span class=acc>She</span> buttons one.</div>
+  <div class=it style="left:900px;top:400px;opacity:${o2};font-size:62px;font-weight:800">I button the rest.</div>
+  <div class=it style="left:900px;top:600px;opacity:${o3};font-size:62px;font-weight:800">He holds the spoon, slowly.</div>
+  <div class=it style="left:900px;top:700px;opacity:${o4};font-size:62px;font-weight:800;color:#E07A2E">I wait.</div>`;});
+sc(142.9,147.4,'tex',[[143.1,'Every skill not used<br>is <span class=acc>lost faster.</span>','left:160px;top:170px;font-size:84px','up','k']],(t,r)=>{
+  const k=clamp((t-143.6)/2.8);const W=1500,x0=200,y0=560;
+  const pts=(f)=>{let s='';for(let i=0;i<=60*k;i++){const x=i/60;s+=`${x0+x*W},${y0+f(x)} `;}return s};
+  r.innerHTML+=`<svg class=it style="left:0;top:0" width=1920 height=1080><line x1=200 y1=900 x2=1720 y2=900 stroke="rgba(255,255,255,.3)" stroke-width=3 />
+   <polyline points="${pts(x=>x*120)}" fill=none stroke="#fff" stroke-width=10 stroke-linecap=round />
+   <polyline points="${pts(x=>x*x*330)}" fill=none stroke="#E07A2E" stroke-width=10 stroke-linecap=round /></svg>
+   <div class=it style="left:1560px;top:${y0+120-70}px;opacity:${P(t,146.0)};font-size:34px;font-weight:800">USED</div>
+   <div class=it style="left:1530px;top:${y0+330+20}px;opacity:${P(t,146.0)};font-size:34px;font-weight:800;color:#E07A2E">NOT USED</div>`;});
+sc(147.4,153.4,{clip:'f7',rate:.85,z:[1.1,1.2],filter:'blur(8px) brightness(.4)'},[
+ [148.0,'Doing everything for them<br>feels <span class=acc>kind.</span>','left:160px;top:330px;font-size:90px','up','k'],
+ [151.0,'But it can speed up the decline.','left:160px;top:600px;font-size:62px;font-weight:800;color:#ff8a70']]);
+sc(153.4,160.0,'tex',[
+ [154.4,'<span style="position:relative;display:inline-block">“What can I do for her?”<span class=strike></span></span>','left:160px;top:280px;font-size:70px;font-weight:700;opacity:.75','up','',{strike:155.9,sel:'.strike'}],
+ [156.5,'“What can she <span class=acc>still</span> do?”','left:160px;top:440px;font-size:100px','up','k'],
+ [158.6,'…and how do I protect that?','left:160px;top:620px;font-size:62px;font-weight:700']]);
+sc(160.0,169.6,{clip:'f2',rate:.8,z:[1.05,1.18]},[
+ [160.3,'<span class=tag>Where I work</span>','left:160px;top:560px'],
+ [161.4,'Residents still fold<br>their own laundry.','left:160px;top:650px;font-size:80px','up','k'],
+ [165.7,'It takes longer. <span class=acc>We let it.</span>','left:160px;top:860px;font-size:58px;font-weight:800']],null,'linear-gradient(0deg,rgba(10,14,13,.9) 0%,rgba(10,14,13,.35) 55%,rgba(0,0,0,0) 100%)');
+paper(169.6,174.6,'LESSON 3','Routine is medicine.',173.2,'The one that changed how I see my job.',170.6);
+sc(174.6,184.8,'tex',[
+ [174.8,'A DAY\'S RHYTHM','left:900px;top:250px;font-size:34px;font-weight:800;letter-spacing:5px;color:#E07A2E'],
+ [177.4,'<div class=row><b>8:00</b>Breakfast</div>','left:900px;top:330px'],
+ [178.8,'<div class=row><b>10:00</b>Tea</div>','left:900px;top:440px'],
+ [180.0,'<div class=row><b>12:00</b>Lunch</div>','left:900px;top:550px'],
+ [181.5,'Same order. Same time. <span class=acc>Every day.</span>','left:900px;top:720px;font-size:50px;font-weight:800']],(t,r)=>{
+  const hrs=8+4*clamp((t-177.4)/3.2);const ha=(hrs%12)*30,ma=(hrs%1)*360;
+  r.innerHTML+=`<svg class=it style="left:240px;top:300px" width=480 height=480><circle cx=240 cy=240 r=220 fill=none stroke="#fff" stroke-width=10 />
+   ${[...Array(12)].map((_,i)=>`<line x1=240 y1=40 x2=240 y2=70 stroke="#fff" stroke-width=8 transform="rotate(${i*30} 240 240)"/>`).join('')}
+   <line x1=240 y1=240 x2=240 y2=120 stroke="#E07A2E" stroke-width=14 stroke-linecap=round transform="rotate(${ha} 240 240)"/>
+   <line x1=240 y1=240 x2=240 y2=70 stroke="#fff" stroke-width=8 stroke-linecap=round transform="rotate(${ma} 240 240)"/><circle cx=240 cy=240 r=14 fill="#E07A2E"/></svg>`;});
+sc(184.8,192.2,{clip:'f4',rate:1,z:[1.02,1.14]},[
+ [187.3,'A routine doesn\'t have<br>to be remembered.','left:160px;top:640px;font-size:76px','up','k'],
+ [190.8,'<span class=acc>The body remembers it.</span>','left:160px;top:830px;font-size:60px;font-weight:800']],null,'linear-gradient(0deg,rgba(10,14,13,.9) 0%,rgba(10,14,13,.3) 60%,rgba(0,0,0,0) 100%)');
+sc(192.2,199.8,'tex',[
+ [192.3,'When the routine breaks','left:160px;top:200px;font-size:70px','up','k'],
+ [194.1,'<div class=box style="width:420px">New caregiver</div>','left:160px;top:400px'],
+ [195.3,'<div class=box style="width:420px">Holiday</div>','left:160px;top:560px'],
+ [196.2,'<div class=box style="width:420px">Hospital visit</div>','left:160px;top:720px'],
+ [198.0,'→','left:700px;top:540px;font-size:120px;font-weight:900'],
+ [198.5,'<div class=box style="width:560px;background:#8C2F25;border-color:#8C2F25;font-size:60px">Agitation starts</div>','left:900px;top:530px','pop']]);
+sc(199.8,207.6,'tex',[
+ [201.9,'Routine teaches you<br>what <span class=acc>normal</span> looks like.','left:160px;top:220px;font-size:84px','up','k'],
+ [205.6,'…so you notice when something is wrong.','left:160px;top:820px;font-size:54px;font-weight:800']],(t,r)=>{
+  const k=clamp((t-202.6)/4.0);let s='';for(let i=0;i<=200*k;i++){const x=i/200;let y=600+Math.sin(x*40)*18;if(x>0.78)y=600+(x<0.82?-150*Math.sin((x-.78)*78):0)+ (x>0.82?80:0);s+=`${160+x*1600},${y} `;}
+  r.innerHTML+=`<svg class=it style="left:0;top:0" width=1920 height=1080><polyline points="${s}" fill=none stroke="${k>0.8?'#ff5a4a':'#E07A2E'}" stroke-width=8 stroke-linejoin=round /></svg>`;});
+sc(207.6,218.6,{clip:'f4',rate:.55,z:[1.15,1.3],filter:'grayscale(1) blur(3px) brightness(.45)'},[
+ [207.7,'One resident always came to meals<br>hungry and happy.','left:160px;top:300px;font-size:60px;font-weight:700;line-height:1.25'],
+ [211.5,'One day: <span class=acc>completely still.</span>','left:160px;top:500px;font-size:88px','up','k'],
+ [215.2,'Eyes open. Nobody there.','left:160px;top:650px;font-size:60px;font-weight:800'],
+ [218.0,'','left:0']]);
+sc(218.6,227.6,'tex',[
+ [218.7,'No response to their name.','left:160px;top:150px;font-size:54px;font-weight:700;opacity:.85'],
+ [220.4,'VITAL SIGNS','left:160px;top:300px;font-size:36px;font-weight:800;letter-spacing:6px;color:#E07A2E']],(t,r)=>{
+  const a=Math.round(120-50*ease((t-222.8)/.8)),b=Math.round(80-22*ease((t-223.9)/.8));
+  const on=t>222.3;
+  r.innerHTML+=`<div class=it style="left:150px;top:380px;width:1100px;height:420px;border:6px solid #444;border-radius:24px;background:#0a0d0d;opacity:${P(t,220.5)}">
+   <div style="position:absolute;left:50px;top:30px;font-size:34px;color:#aaa;font-weight:700">BLOOD PRESSURE</div>
+   <div class=mon style="position:absolute;left:50px;top:90px;font-size:240px;line-height:1">${on?a:'---'}/${t>223.7?b:'--'}</div></div>
+   <div class=it style="left:1320px;top:440px;opacity:${P(t,225.1)}"><span class=tag style="background:#8C2F25">Very low</span></div>
+   <div class=it style="left:1320px;top:560px;opacity:${P(t,225.9)};font-size:60px;font-weight:800">♥ Heart rate: <span style="color:#ff5a4a">low</span></div>`;});
+sc(227.6,234.3,'tex',[
+ [228.8,'I panicked.','left:160px;top:250px;font-size:110px','up','k'],
+ [229.9,'But I called the nurse <span class=acc>right away.</span>','left:160px;top:440px;font-size:70px;font-weight:800'],
+ [232.0,'→ Ambulance → Hospital','left:160px;top:620px;font-size:70px;font-weight:800;color:#ff8a70']]);
+sc(234.3,237.1,'tex',[[234.4,'I caught it because<br>I knew their <span class=acc>normal.</span>',C+'top:380px;font-size:100px','up','k']]);
+sc(237.1,249.8,'tex',[
+ [237.4,'3 ANCHORS AT HOME','left:160px;top:180px;font-size:40px;font-weight:800;letter-spacing:5px;color:#E07A2E'],
+ [239.8,'<div class=li><span class=n>1</span>Same wake-up time</div>','left:160px;top:260px'],
+ [241.1,'<div class=li><span class=n>2</span>Same lunch time</div>','left:160px;top:380px'],
+ [242.3,'<div class=li><span class=n>3</span>Same bedtime routine</div>','left:160px;top:500px'],
+ [245.3,'Learn their normal:','left:160px;top:700px;font-size:52px;font-weight:700'],
+ [247.0,'how they <span class=acc>eat</span>','left:160px;top:790px;font-size:60px;font-weight:800'],
+ [248.0,'· <span class=acc>talk</span>','left:600px;top:790px;font-size:60px;font-weight:800'],
+ [248.8,'· <span class=acc>walk</span>','left:830px;top:790px;font-size:60px;font-weight:800']]);
+sc(249.8,260.0,'red',[
+ [250.0,'SUDDEN CHANGE','left:160px;top:200px;font-size:44px;font-weight:800;letter-spacing:6px'],
+ [251.3,'In minutes,<br>not weeks?','left:160px;top:280px;font-size:110px','up','k'],
+ [253.3,'Don\'t assume it\'s “just the dementia.”','left:160px;top:560px;font-size:56px;font-weight:800'],
+ [255.8,'Call for help.','left:160px;top:680px;font-size:70px;font-weight:800'],
+ [258.0,'<span style="background:#fff;color:#8C2F25;padding:10px 40px;border-radius:14px">911</span>','left:1300px;top:360px;font-size:200px;font-weight:900','pop']]);
+paper(260.0,266.6,'LESSON 4','A community job.',265.1,'Not just a family problem.',262.5);
+sc(266.6,269.6,{doc:'src/mhlw_sup.png',from:[640,400,1.2],to:[300,272,2.8],at:266.7,hl:{x:148,y:256,w:400,h:34,at:267.9}},[],null,null,'Source: <b>Ministry of Health, Labour and Welfare (Japan)</b> · 認知症施策');
+sc(269.6,276.2,'tex',[
+ [271.2,'trained dementia supporters in Japan',C+'top:560px;font-size:50px;font-weight:700'],
+ [273.7,'<span class=tag>Bank tellers</span>','left:520px;top:700px'],
+ [274.5,'<span class=tag>Shop workers</span>','left:830px;top:700px'],
+ [275.5,'<span class=tag>Students</span>','left:1160px;top:700px']],(t,r)=>{
+  const v=Math.round(16164637*ease((t-269.7)/1.8));r.innerHTML+=`<div class="it k yel" style="${C}top:340px;font-size:200px;font-variant-numeric:tabular-nums">${v.toLocaleString('en-US')}</div>`;},null,
+  'Source: <b>全国キャラバン・メイト連絡協議会</b> (National Caravan Mate Council) · as of June 30, 2025 · program started 2005');
+sc(276.2,281.0,'tex',[
+ [276.5,'~90 minutes','left:860px;top:360px;font-size:110px','up','k'],
+ [277.6,'of training','left:860px;top:490px;font-size:60px;font-weight:700'],
+ [279.7,'→ an <span class=acc>orange bracelet</span>','left:860px;top:620px;font-size:70px;font-weight:800']],(t,r)=>{
+  const k=P(t,276.5,1.6),k2=P(t,279.7,.8);
+  r.innerHTML+=`<svg class=it style="left:260px;top:280px;transform:rotate(-90deg)" width=480 height=480><circle cx=240 cy=240 r=200 stroke="rgba(255,255,255,.15)" stroke-width=30 fill=none /><circle cx=240 cy=240 r=200 stroke="#fff" stroke-width=30 fill=none stroke-dasharray=1257 stroke-dashoffset=${1257*(1-k)} /><circle cx=240 cy=240 r=150 stroke="#E07A2E" stroke-width=40 fill=none stroke-dasharray=943 stroke-dashoffset=${943*(1-k2)} /></svg>`;});
+sc(281.0,289.1,{clip:'f5',rate:.95,z:[1.0,1.12]},[
+ [281.2,'The idea is simple.','left:160px;top:620px;font-size:56px;font-weight:700'],
+ [284.6,'Lost at a train station?','left:160px;top:710px;font-size:80px','up','k'],
+ [286.4,'The person next to him <span class=acc>knows what to do.</span>','left:160px;top:830px;font-size:56px;font-weight:800']],null,'linear-gradient(0deg,rgba(10,14,13,.9) 0%,rgba(10,14,13,.3) 55%,rgba(0,0,0,0) 100%)');
+sc(289.1,295.0,{clip:'f6',rate:1,z:[1.0,1.1]},[
+ [290.1,'<span class=tag>Tokyo · 2017 pop-up</span>','left:160px;top:700px'],
+ [291.9,'Every waiter lived with dementia.','left:160px;top:800px;font-size:76px','up','k']],null,'linear-gradient(0deg,rgba(10,14,13,.9) 0%,rgba(10,14,13,.3) 55%,rgba(0,0,0,0) 100%)');
+sc(295.0,301.9,{clip:'f6',rate:.6,z:[1.15,1.25],filter:'blur(10px) brightness(.4)',start:5.9},[
+ [295.4,'The Restaurant of<br><span class=acc>Mistaken Orders</span>',C+'top:280px;font-size:110px','type','k'],
+ [296.6,'<span style="font-family:IPAGothic">注文をまちがえる料理店</span>',C+'top:540px;font-size:46px;opacity:.85'],
+ [298.0,'Wrong dish?',C+'top:680px;font-size:70px;font-weight:800'],
+ [300.6,'Nobody minded.',C+'top:780px;font-size:70px;font-weight:800;color:#E07A2E']]);
+sc(301.9,314.2,'tex',[
+ [302.0,'Tell the people around them','left:160px;top:110px;font-size:64px','up','k'],
+ [308.6,'A few informed people','left:1180px;top:470px;font-size:52px;font-weight:700'],
+ [311.8,'= <span class=acc>a safety net.</span>','left:1180px;top:550px;font-size:84px','up','k']],(t,r)=>{
+  const cx=640,cy=600;let h=`<svg class=it style="left:0;top:0" width=1920 height=1080><circle cx=${cx} cy=${cy} r=300 fill=none stroke="#E07A2E" stroke-width=8 stroke-dasharray=1885 stroke-dashoffset=${1885*(1-P(t,309.0,2.5))} /></svg>`;
+  h+=`<div class="it box" style="left:${cx-170}px;top:${cy-55}px;width:340px;opacity:${P(t,302.5)};background:#E07A2E;border-color:#E07A2E">Your parent</div>`;
+  [['Neighbors',304.8,-90],['Pharmacist',305.7,30],['Corner store',307.5,150]].forEach(([n,s,a])=>{const x=cx+300*Math.cos(a*Math.PI/180),y=cy+300*Math.sin(a*Math.PI/180);
+    h+=`<div class="it box" style="left:${x-160}px;top:${y-45}px;width:320px;font-size:38px;padding:18px;opacity:${P(t,s)};background:#141a19">${n}</div>`;});
+  r.innerHTML+=h;});
+paper(314.2,319.2,'LESSON 5','Nobody works 24 hours a day.',315.3);
+sc(319.2,322.5,'tex',[
+ [319.4,'<div class=box style="width:420px;background:#E07A2E;border-color:#E07A2E">Shift</div>','left:160px;top:440px'],
+ [320.9,'<div class=box style="width:420px">Home</div>','left:750px;top:440px'],
+ [321.6,'<div class=box style="width:420px">Sleep</div>','left:1340px;top:440px'],
+ [320.7,'→','left:615px;top:440px;font-size:80px;font-weight:900'],[321.4,'→','left:1205px;top:440px;font-size:80px;font-weight:900']]);
+sc(322.5,328.0,{clip:'f7',rate:1,z:[1.0,1.1]},[
+ [322.6,'Many family caregivers:','left:160px;top:660px;font-size:54px;font-weight:700'],
+ [324.5,'3 shifts in a row. <span class=acc>Every day.</span>','left:160px;top:750px;font-size:84px','up','k'],
+ [326.9,'For years.','left:160px;top:880px;font-size:60px;font-weight:800']],null,'linear-gradient(0deg,rgba(10,14,13,.92) 0%,rgba(10,14,13,.35) 55%,rgba(0,0,0,0) 100%)');
+sc(328.0,336.2,'tex',[
+ [328.1,'JAPAN','left:160px;top:150px;font-size:40px;font-weight:800;letter-spacing:6px;color:#E07A2E'],
+ [329.6,'Day services <span style="font-family:IPAGothic;font-size:60px;opacity:.8">デイサービス</span>','left:160px;top:210px;font-size:90px','up','k'],
+ [331.1,'<div class=box style="width:640px">Parent → a day at the care center</div>','left:160px;top:480px'],
+ [334.1,'<div class=box style="width:640px;background:#E07A2E;border-color:#E07A2E">Family → rests or works</div>','left:1000px;top:480px']]);
+sc(336.2,346.5,'tex',[
+ [336.3,'IN THE U.S.','left:160px;top:150px;font-size:40px;font-weight:800;letter-spacing:6px;color:#E07A2E'],
+ [337.9,'Adult day programs','left:160px;top:220px;font-size:90px','up','k'],
+ [339.7,'Respite care','left:160px;top:330px;font-size:90px','up','k'],
+ [342.3,'Start here: your local <span class=acc>Area Agency on Aging</span>','left:160px;top:520px;font-size:56px;font-weight:800'],
+ [343.8,'<div class=chip>Eldercare Locator · <span class=yel>1-800-677-1116</span> · eldercare.acl.gov</div>','left:160px;top:640px']],null,null,
+ 'Source: <b>U.S. Administration for Community Living</b>, Eldercare Locator');
+sc(346.5,352.2,{clip:'f8',rate:.7,z:[1.05,1.12],filter:'brightness(.45)'},[
+ [346.6,'A break isn\'t<br>abandoning them.',C+'top:300px;font-size:100px','up','k'],
+ [349.2,'It\'s how you\'re still standing <span class=acc>next year.</span>',C+'top:600px;font-size:60px;font-weight:800']]);
+sc(352.2,361.9,'tex',[
+ [352.3,'5 LESSONS FROM JAPAN','left:160px;top:120px;font-size:40px;font-weight:800;letter-spacing:5px;color:#E07A2E'],
+ [354.0,'<div class=li><span class=n>1</span>Don\'t correct</div>','left:160px;top:200px'],
+ [355.1,'<div class=li><span class=n>2</span>Help less</div>','left:160px;top:320px'],
+ [355.8,'<div class=li><span class=n>3</span>Protect the routine</div>','left:160px;top:440px'],
+ [356.8,'<div class=li><span class=n>4</span>Build a circle</div>','left:160px;top:560px'],
+ [358.4,'<div class=li><span class=n>5</span>Take your shifts</div>','left:160px;top:680px'],
+ [359.8,'No money needed.','left:1150px;top:420px;font-size:64px;font-weight:800'],
+ [361.2,'<span class=acc>Just practice.</span>','left:1150px;top:510px;font-size:64px;font-weight:800']]);
+sc(361.9,368.8,'tex',[
+ [362.2,'Which one is hardest<br>for you <span class=acc>right now?</span>',C+'top:320px;font-size:104px','up','k'],
+ [364.2,'Tell me in the comments ↓',C+'top:640px;font-size:60px;font-weight:800'],
+ [365.4,'I read every one.',C+'top:740px;font-size:46px;font-weight:600;opacity:.8']]);
+sc(368.8,372.5,{clip:'f1',rate:1,z:[1.12,1.2]},[
+ [369.9,'1 <span style="font-size:90px">in</span> 3','left:160px;top:380px;font-size:150px','up','k'],
+ [371.3,'people in Japan is over 65','left:160px;top:560px;font-size:44px;font-weight:700']],null,'linear-gradient(90deg,rgba(10,14,13,.85) 0%,rgba(10,14,13,.4) 45%,rgba(0,0,0,0) 70%)');
+sc(372.5,378.1,{clip:'f8',rate:.75,z:[1.0,1.08]},[
+ [372.6,'You\'re not doing this <span class=acc>alone.</span>',C+'top:470px;font-size:90px','up','k']],null,'rgba(10,14,13,.35)');
+
+window.SCENES=S;
+window.render=function(t){
+  const s=S.find(x=>t>=x.a&&t<x.b)||S[S.length-1];
+  const root=document.getElementById('stage');let h='';
+  const bg=s.bg;
+  if(bg==='tex'||bg==='red') h+=`<div class=${bg}></div>`;
+  else if(bg.clip){const st=bg.start||0;const idx=Math.floor((st+(t-s.a)*bg.rate)*30)+1;const z=bg.z[0]+(bg.z[1]-bg.z[0])*clamp((t-s.a)/(s.b-s.a));
+    h+=`<img class=clip src="${fr(bg.clip,idx)}" style="transform:scale(${z});${bg.filter?'filter:'+bg.filter:''}">`;}
+  else if(bg.doc){const k=ease((t-bg.at)/1.8);const f=bg.from,g=bg.to;const fx=f[0]+(g[0]-f[0])*k,fy=f[1]+(g[1]-f[1])*k,z=f[2]+(g[2]-f[2])*k;
+    const hw=bg.hl?bg.hl.w*P(t,bg.hl.at,1.0):0;
+    h+=`<div class=tex></div><div class=doc style="transform:translate(${960-fx*z}px,${540-fy*z}px) rotate(-1.5deg) scale(${z})"><img src="${bg.doc}">${bg.hl?`<div class=hl style="left:${bg.hl.x}px;top:${bg.hl.y}px;width:${hw}px;height:${bg.hl.h}px"></div>`:''}</div><div class=vig></div>`;}
+  if(s.shade) h+=`<div class=shade style="background:${s.shade}"></div>`;
+  root.innerHTML=h;
+  if(s.draw) s.draw(t,root);
+  for(const it of s.items){const [ts,html,style,anim,cls,ex]=it;const k=P(t,ts,anim==='pop'?.35:.45);
+    let inner=html;if(anim==='type'){const plain=html;const n=Math.floor(clamp((t-ts)/1.2)*100);inner=`<span style="clip-path:inset(0 ${100-n}% 0 0);display:inline-block">${plain}</span>`;}
+    let tr=anim==='pop'?`scale(${0.7+0.3*k})`:anim==='fade'||anim==='type'?'none':`translateY(${(1-k)*30}px)`;
+    const op=anim==='type'?(t>=ts?1:0):k;
+    const el=document.createElement('div');el.className='it '+(cls||'');el.setAttribute('style',style+`;opacity:${op};transform:${tr}`);el.innerHTML=inner;root.appendChild(el);
+    if(ex&&ex.strike){const st=el.querySelector('.strike');if(st)st.style.width=(104*P(t,ex.strike,.4))+'%';}}
+  if(s.src){const d=document.createElement('div');d.className='src';d.innerHTML=s.src;root.appendChild(d);}
+  root.style.opacity=clamp((t-s.a)/0.2)*(1-clamp((t-376.6)/1.4));
+};
+// attach optional shade/src args (6th/7th params of sc)
+</script></body></html>
