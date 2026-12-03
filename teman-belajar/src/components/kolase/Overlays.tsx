@@ -16,7 +16,8 @@ export const PrintOverlay: React.FC<{ dots?: number; grain?: number; grainMode?:
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, mixBlendMode: "multiply" }}>
         <rect width={1080} height={1920} fill="url(#kl-dots)" mask="url(#kl-patch-mask)" opacity={dots} />
-        <rect width={1080} height={1920} filter={`url(#kl-grain-${g})`} opacity={grain} />
+        {mode === "screen" && <rect width={1080} height={1920} filter="url(#kl-blotch-0)" opacity={0.28} />}
+        <rect width={1080} height={1920} filter={`url(#kl-grain-${g})`} opacity={mode === "screen" ? grain * 1.5 : grain} />
       </svg>
       {/* soft vignette, like a photographed desk */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(43,29,22,0.16) 100%)" }} />

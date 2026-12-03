@@ -15,6 +15,8 @@ import { Video37 } from "./video37/Video37";
 import { FPS as VIDEO37_FPS, calculateVideo37Metadata } from "./video37/timeline";
 import { Dok01Sample } from "./dokumenter01/Dok01Sample";
 import { FPS as DOK01_FPS, calculateDok01Metadata } from "./dokumenter01/timeline";
+import { Dok01Full } from "./dokumenter01/Dok01Full";
+import { FPS as DOK01_FULL_FPS, calculateDok01FullMetadata } from "./dokumenter01/timelineFull";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -99,6 +101,17 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{ captions: [], pages: [] }}
       calculateMetadata={calculateDok01Metadata}
+    />
+    <Composition
+      id="Dok01-Full"
+      component={Dok01Full}
+      // Real duration comes from public/dok01/vo_full.json (see calculateDok01FullMetadata).
+      durationInFrames={DOK01_FULL_FPS * 205}
+      fps={DOK01_FULL_FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ captions: [], pages: [] }}
+      calculateMetadata={calculateDok01FullMetadata}
     />
   </>
 );

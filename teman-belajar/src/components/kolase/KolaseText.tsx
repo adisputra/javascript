@@ -180,3 +180,21 @@ export const HandArrow: React.FC<{
 
 /** Bouncy 0..1 for small things that pop (re-exported for scene code). */
 export const usePop = (at: number) => useLand(at, 10);
+
+/**
+ * Number that counts up from `from` to `to` between absolute frames `at` and `at + frames`.
+ * `format` turns the value into text (e.g. JP decimal "29.6", or "3,700").
+ */
+export const CountUp: React.FC<{
+  at: number;
+  frames: number;
+  from?: number;
+  to: number;
+  decimals?: number;
+  format?: (v: number) => string;
+}> = ({ at, frames, from = 0, to, decimals = 0, format }) => {
+  const frame = useClock();
+  const v = from + (to - from) * progress(frame, at, at + frames);
+  const r = Number(v.toFixed(decimals));
+  return <>{format ? format(r) : r.toFixed(decimals)}</>;
+};

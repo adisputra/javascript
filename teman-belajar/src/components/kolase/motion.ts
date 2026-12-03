@@ -9,10 +9,13 @@ export const KolaseClock = createContext(0);
 
 /**
  * Texture mode: "boil" = grain re-seeded every 3 frames (lively, but heavy to encode);
- * "static" = grain, blotches and halftone stay identical on every frame (smaller files).
+ * "static" = grain, blotches and halftone stay identical on every frame (smaller files);
+ * "screen" = static AND locked to the screen: pieces/sheets carry no grain of their own, one
+ *            grain + blotch + halftone layer (PrintOverlay) sits still over everything, so camera
+ *            zoom and wiggle never move noise (smallest files).
  * Pieces, wiggle, camera and SFX are not affected.
  */
-export type GrainMode = "boil" | "static";
+export type GrainMode = "boil" | "static" | "screen";
 export const KolaseGrainMode = createContext<GrainMode>("boil");
 export const useGrainMode = () => useContext(KolaseGrainMode);
 

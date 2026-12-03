@@ -18,6 +18,7 @@ export const Grain: React.FC<{ opacity?: number; blotch?: number; boil?: boolean
   const frame = useClock();
   const mode = useGrainMode();
   const g = boil && mode === "boil" ? Math.floor(frame / 3) % 3 : seed % 3;
+  if (mode === "screen") return null; // texture lives in the screen-locked PrintOverlay
   return (
     <svg width="100%" height="100%" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
       <rect width="100%" height="100%" filter={`url(#kl-blotch-${seed % 3})`} opacity={blotch} />
