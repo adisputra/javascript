@@ -28,7 +28,7 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 35 | 介護の基本 | ⑧ 災害対策（さいがいたいさく） | ★★ | 140 dtk | A 業務継続計画（ぎょうむけいぞくけいかく）／BCP | gemini-3.1-flash-tts-preview · Remotion (status: disetujui & diunggah, `video35-saigai-taisaku.md`) |
 | 36 | コミュニケーション技術（ぎじゅつ） | ① 質問の技法と傾聴（しつもんのぎほうとけいちょう） | ★★★ | 163 dtk | B 閉じられた質問（とじられたしつもん）「痛いのは足ですか」 | gemini-3.1-flash-tts-preview · Remotion (status: disetujui & diunggah, `video36-shitsumon-keichou.md`) |
 | 37 | コミュニケーション技術 | ② ジョハリの窓（まど）・アサーティブ・対人距離（たいじんきょり） | ★★★ | 151 dtk | A アサーティブ (menolak jujur + alternatif) | gemini-3.1-flash-tts-preview · Remotion (status: disetujui Kang Adis 2 Des, `video37-johari-assertive.md`; paket unggah `konten/sosmed/paket-unggah-video37.md`) |
-| 38 | 人体の構造と機能（じんたいのこうぞうときのう） | ① 骨（ほね）・筋肉（きんにく） | ★★★ | ±150 dtk (perkiraan) | B 下腿三頭筋（かたいさんとうきん）＝抗重力筋（こうじゅうりょくきん） | — (status: naskah, `video38-hone-kinniku.md`) |
+| 38 | 人体の構造と機能（じんたいのこうぞうときのう） | ① 骨（ほね）・筋肉（きんにく） | ★★★ | 163 dtk | B 下腿三頭筋（かたいさんとうきん）＝抗重力筋（こうじゅうりょくきん） | gemini-3.1-flash-tts-preview · Remotion (status: video jadi, menunggu QA video, `video38-hone-kinniku.md`) |
 
 Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B → **video 39 jawabannya A** bila pola selang-seling dipertahankan.
 

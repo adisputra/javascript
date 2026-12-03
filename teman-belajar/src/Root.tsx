@@ -13,6 +13,8 @@ import { Video36 } from "./video36/Video36";
 import { FPS as VIDEO36_FPS, calculateVideo36Metadata } from "./video36/timeline";
 import { Video37 } from "./video37/Video37";
 import { FPS as VIDEO37_FPS, calculateVideo37Metadata } from "./video37/timeline";
+import { Video38 } from "./video38/Video38";
+import { FPS as VIDEO38_FPS, calculateVideo38Metadata } from "./video38/timeline";
 import { Dok01Sample } from "./dokumenter01/Dok01Sample";
 import { FPS as DOK01_FPS, calculateDok01Metadata } from "./dokumenter01/timeline";
 import { Dok01Full } from "./dokumenter01/Dok01Full";
@@ -90,6 +92,17 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{ captions: [], pages: [] }}
       calculateMetadata={calculateVideo37Metadata}
+    />
+    <Composition
+      id="Video38-HoneKinniku"
+      component={Video38}
+      // Real duration comes from public/v38/vo.json (see calculateVideo38Metadata).
+      durationInFrames={VIDEO38_FPS * 165}
+      fps={VIDEO38_FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ captions: [], pages: [] }}
+      calculateMetadata={calculateVideo38Metadata}
     />
     <Composition
       id="Dok01-Sample"
