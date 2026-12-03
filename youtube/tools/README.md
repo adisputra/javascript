@@ -9,3 +9,11 @@ Pipeline used for video #22 (run from a working folder outside the repo; audio a
 5. ffmpeg concat of the PNGs + narration + burned subtitles into the draft MP4.
 
 `timeline.py` and `subs.py` contain paths and card text specific to video #22; copy and edit them for the next video.
+
+## Animated version (v5 style)
+
+`anim/` renders motion-graphic scenes with Playwright, frame by frame, so every animation is synced to the narration word times.
+
+- `shot.js`: screenshot a source web page and find the line to highlight.
+- `page-22-intro.html`: scenes for the first 67 s of video #22. `render(t)` draws the frame at time `t`; clip frames are read from `fr/<clip>/NNNN.jpg`.
+- `rend.js`: `node rend.js run <startFrame> <endFrame>` writes `frames/NNNNN.jpg` at 30 fps; run several in parallel, then encode with ffmpeg and the narration.

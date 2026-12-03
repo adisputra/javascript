@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;background:#141a19;font-family:Inter,sans-serif;color:#fff}
+.layer{position:absolute;inset:0;display:none;overflow:hidden}
+.tex{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#25302e 0%,#141a19 70%,#0c100f 100%)}
+.tex:after{content:"";position:absolute;inset:0;opacity:.07;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 4px)}
+.clip{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;transform-origin:50% 50%}
+.shade{position:absolute;inset:0}
+.k{font-weight:900;letter-spacing:-1px;text-transform:uppercase;line-height:1}
+.acc{color:#E07A2E}.yel{color:#FFD84D}
+.tag{position:absolute;font-weight:800;font-size:30px;letter-spacing:3px;background:#E07A2E;color:#fff;padding:10px 20px;text-transform:uppercase}
+.src{position:absolute;left:60px;bottom:40px;font-size:22px;color:rgba(255,255,255,.75);font-weight:500;letter-spacing:.5px}
+.src b{color:#fff}
+.doc{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;background:#fff}
+.doc img{width:1280px;height:800px;display:block}
+.hl{position:absolute;background:#FFD84D;mix-blend-mode:multiply;height:20px;width:0}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%);pointer-events:none}
+.chip{position:absolute;background:#141a19;color:#fff;font-weight:800;font-size:46px;padding:18px 30px;border-left:10px solid #FFD84D}
+.paper{position:absolute;left:330px;top:250px;width:1260px;height:520px;background:#efe9dd;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:rotate(-2deg);padding:70px 80px;color:#2a2a2a;font-family:'Courier New',monospace}
+.paper .cap{font-size:28px;color:#b3492a;letter-spacing:3px;font-weight:700}
+.paper .ttl{font-size:76px;font-weight:700;margin-top:30px;line-height:1.15;text-transform:uppercase}
+.paper .sub{font-size:38px;margin-top:30px;color:#555}
+.pin{position:absolute;right:120px;top:-40px;width:40px;height:110px;border:6px solid #9aa;border-radius:20px}
+.bar{position:absolute;bottom:260px;width:260px;background:#fff}
+.blab{position:absolute;width:360px;text-align:center;font-weight:800;font-size:30px;letter-spacing:1px;text-transform:uppercase}
+.bval{position:absolute;width:360px;text-align:center;font-weight:900;font-size:64px}
+</style></head><body>
+
+<!-- S1: sakura + 1 in 3 -->
+<div class="layer" id="s1"><img class="clip" id="c1"><div class="shade" style="background:linear-gradient(90deg,rgba(10,14,13,.85) 0%,rgba(10,14,13,.4) 45%,rgba(0,0,0,0) 70%)"></div>
+ <div style="position:absolute;left:110px;top:300px">
+  <div style="display:flex;gap:40px" id="ppl"></div>
+  <div class="k" id="oneinthree" style="font-size:150px;margin-top:40px">1 <span style="font-size:90px">in</span> 3</div>
+  <div id="over65" style="font-size:44px;font-weight:700;margin-top:20px">people in Japan is over 65</div>
+ </div></div>
+
+<!-- S2/S6: document -->
+<div class="layer" id="sdoc"><div class="tex"></div>
+ <div class="doc" id="doc"><img src="src/stat_top.png"><div class="hl" id="hlA" style="left:190px;top:556px"></div><div class="hl" id="hlB" style="left:190px;top:582px"></div></div>
+ <div class="vig"></div>
+ <div class="chip" id="chipA" style="left:110px;bottom:150px">Japan: the highest share of 65+ <span class="yel">in the world</span></div>
+ <div class="chip" id="chipB" style="left:110px;bottom:150px"><span class="yel">29.6%</span> of the population · a record high</div>
+ <div class="src">Source: <b>Statistics Bureau of Japan</b> · Statistical Topics No.149 · Sept 20, 2026</div></div>
+
+<!-- S3: hands + lower third -->
+<div class="layer" id="s3"><img class="clip" id="c3"><div class="shade" style="background:linear-gradient(0deg,rgba(10,14,13,.85) 0%,rgba(0,0,0,0) 45%)"></div>
+ <div style="position:absolute;left:110px;bottom:130px;overflow:hidden">
+  <div id="lt1" class="k" style="font-size:84px">Caregiver <span class="acc">in Japan</span></div>
+  <div id="lt2" style="font-size:40px;font-weight:600;margin-top:18px">From Indonesia · working with dementia, every day</div></div>
+ <div id="ltbar" style="position:absolute;left:80px;bottom:130px;width:10px;height:0;background:#E07A2E"></div></div>
+
+<!-- S4: paper chapter -->
+<div class="layer" id="s4"><div class="tex"></div>
+ <div class="paper" id="paper"><div class="pin"></div><div class="cap">THE VIDEO</div><div class="ttl" id="ptitle"></div><div class="sub" id="psub"></div></div></div>
+
+<!-- S5: number 3 -->
+<div class="layer" id="s5"><div class="tex"></div>
+ <svg id="ring" width="520" height="520" style="position:absolute;left:300px;top:280px;transform:rotate(-90deg)"><circle cx="260" cy="260" r="230" stroke="#E07A2E" stroke-width="18" fill="none" stroke-dasharray="1445" stroke-dashoffset="1445" id="ringc"/></svg>
+ <div class="k" id="n3" style="position:absolute;left:300px;top:280px;width:520px;height:520px;display:flex;align-items:center;justify-content:center;font-size:330px">3</div>
+ <div style="position:absolute;left:900px;top:400px">
+  <div style="font-size:34px;letter-spacing:4px;font-weight:800;color:#E07A2E" id="n3a">NUMBER THREE</div>
+  <div class="k" id="n3b" style="font-size:92px;margin-top:20px;line-height:1.05">changed how<br>I see my job</div></div></div>
+
+<!-- S7: counter -->
+<div class="layer" id="s7"><div class="tex"></div>
+ <div style="position:absolute;left:0;right:0;top:330px;text-align:center">
+  <div class="k yel" id="cnt" style="font-size:210px;font-variant-numeric:tabular-nums">0</div>
+  <div style="font-size:48px;font-weight:700;margin-top:30px" id="cntl">people aged 65+ in Japan</div></div>
+ <div class="src">Source: <b>Statistics Bureau of Japan</b> · Sept 15, 2026 estimate (36.24 million)</div></div>
+
+<!-- S8: bars -->
+<div class="layer" id="s8"><div class="tex"></div>
+ <div class="k" style="position:absolute;left:110px;top:90px;font-size:56px">Share of people <span class="acc">65 and older</span></div>
+ <div style="position:absolute;left:260px;right:260px;bottom:258px;height:3px;background:rgba(255,255,255,.4)"></div>
+ <div class="bar" id="b1" style="left:430px;background:#E07A2E"></div><div class="bval" id="v1" style="left:380px">29.6%</div><div class="blab" style="left:380px;bottom:190px">Japan · 2026</div>
+ <div class="bar" id="b2" style="left:830px"></div><div class="bval" id="v2" style="left:780px">18.9%</div><div class="blab" style="left:780px;bottom:190px">U.S. · 2025</div>
+ <div class="bar" id="b3" style="left:1230px;background:transparent;border:5px dashed #fff"></div><div class="bval" id="v3" style="left:1180px">23.4%</div><div class="blab" style="left:1180px;bottom:190px">U.S. · 2060<br><span style="font-size:22px;opacity:.7">projected</span></div>
+ <div class="src">Sources: <b>Statistics Bureau of Japan</b> (2026) · <b>U.S. Census Bureau</b>, Vintage 2025 estimates &amp; An Aging World: 2025</div></div>
+
+<!-- S9: montage -->
+<div class="layer" id="s9"><img class="clip" id="c9"><div class="shade" style="background:linear-gradient(0deg,rgba(10,14,13,.7) 0%,rgba(0,0,0,0) 40%)"></div>
+ <div class="tag" id="mtag" style="left:110px;bottom:140px"></div>
+ <div class="k" id="mtxt" style="position:absolute;left:110px;bottom:220px;font-size:80px"></div></div>
+
+<!-- S10: disclaimer -->
+<div class="layer" id="s10"><img class="clip" id="c10" style="filter:blur(14px) brightness(.35)"><div class="shade" style="background:rgba(10,14,13,.35)"></div>
+ <div style="position:absolute;left:0;right:0;top:400px;text-align:center">
+  <div class="k" id="d1" style="font-size:86px"></div>
+  <div id="d2" style="font-size:46px;font-weight:600;margin-top:34px;color:#E07A2E">Experience from inside the work</div></div></div>
+
+<!-- S11: timeline -->
+<div class="layer" id="s11"><div class="tex"></div>
+ <div class="k" id="tt" style="position:absolute;left:160px;top:240px;font-size:96px">3 years <span class="acc">in Japanese care</span></div>
+ <div style="position:absolute;left:160px;top:560px;width:1600px;height:14px;background:rgba(255,255,255,.15)"></div>
+ <div id="tl1" style="position:absolute;left:160px;top:560px;height:14px;width:0;background:#fff"></div>
+ <div id="tl2" style="position:absolute;left:1227px;top:560px;height:14px;width:0;background:#E07A2E"></div>
+ <div id="tx1" style="position:absolute;left:160px;top:610px"><div class="k" style="font-size:64px">2 years</div><div style="font-size:36px;font-weight:600;margin-top:12px">Long-term care hospital</div></div>
+ <div id="tx2" style="position:absolute;left:1227px;top:610px"><div class="k acc" style="font-size:64px">1 year</div><div style="font-size:36px;font-weight:600;margin-top:12px">Tokuyō <span style="font-family:IPAGothic">特養</span></div>
+  <div id="tx3" style="font-size:30px;margin-top:14px;opacity:.85">Special nursing home · 24-hour care</div></div></div>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+const p=(t,s,d=.45)=>ease((t-s)/d);           // progress 0..1 starting at s
+const $=id=>document.getElementById(id);
+const show=(id,o,dy=30)=>{const e=$(id);e.style.opacity=o;e.style.transform=`translateY(${(1-o)*dy}px)`};
+function frame(n,idx,rate=1){const i=Math.min(236,Math.floor(idx*rate)+1);return `fr/${n}/${String(i).padStart(4,'0')}.jpg`}
+function clip(el,n,t,s,rate,z0,z1,dur){el.src=frame(n,(t-s)*30,rate);const z=z0+(z1-z0)*clamp((t-s)/dur);el.style.transform=`scale(${z})`}
+// people icons
+const ppl=$('ppl');for(let i=0;i<3;i++){ppl.innerHTML+=`<svg width="110" height="170" id="pp${i}" viewBox="0 0 110 170"><circle cx="55" cy="35" r="30" fill="currentColor"/><rect x="15" y="75" width="80" height="95" rx="36" fill="currentColor"/></svg>`}
+const SC=[['s1',0,5.0],['sdoc',5.0,9.3],['s3',9.3,16.2],['s4',16.2,22.5],['s5',22.5,26.3],['sdoc',26.3,33.0],['s7',33.0,35.4],['s8',35.4,39.8],['s9',39.8,48.5],['s10',48.5,55.5],['s11',55.5,67.2]];
+function docView(t,a,b,ts,dur,rot){ // a,b = [fx,fy,z]
+  const k=ease((t-ts)/dur);const fx=a[0]+(b[0]-a[0])*k,fy=a[1]+(b[1]-a[1])*k,z=a[2]+(b[2]-a[2])*k;
+  $('doc').style.transform=`translate(${960-fx*z}px,${540-fy*z}px) rotate(${rot}deg) scale(${z})`;}
+window.render=function(t){
+  let cur=null;for(const s of SC){if(t>=s[1]&&t<s[2])cur=s}
+  if(!cur)cur=SC[SC.length-1];
+  document.querySelectorAll('.layer').forEach(l=>l.style.display='none');
+  const L=$(cur[0]);L.style.display='block';
+  // global fade from black at scene start
+  L.style.opacity=clamp((t-cur[1])/0.25);
+  const s0=cur[1];
+  if(cur[0]==='s1'){clip($('c1'),'f1',t,0,1,1.0,1.12,5);
+    [1.6,2.1,2.4].forEach((s,i)=>{const e=$('pp'+i);e.style.opacity=p(t,s,.3);e.style.color=(i===2&&t>2.5)?'#E07A2E':'#fff';e.style.transform=`translateY(${(1-p(t,s,.3))*30}px)`});
+    show('oneinthree',p(t,1.6));show('over65',p(t,3.3));}
+  if(cur[0]==='sdoc'&&s0<20){docView(t,[640,420,1.25],[370,592,2.6],5.0,1.8,-1.5);
+    $('hlA').style.width='0px';$('hlB').style.width=(358*p(t,6.0,.9))+'px';
+    $('chipA').style.display='block';$('chipB').style.display='none';show('chipA',p(t,6.6),20);}
+  if(cur[0]==='sdoc'&&s0>20){docView(t,[640,400,1.2],[330,566,3.0],26.4,1.8,-1.5);
+    $('hlB').style.width='0px';$('hlA').style.width=(262*p(t,28.2,1.1))+'px';$('hlA').style.top='556px';$('hlA').style.left='190px';
+    $('chipB').style.display='block';$('chipA').style.display='none';show('chipB',p(t,30.0),20);}
+  if(cur[0]==='s3'){clip($('c3'),'f3',t,9.3,0.95,1.05,1.18,7);
+    $('ltbar').style.height=(170*p(t,9.5,.4))+'px';show('lt1',p(t,9.7),60);show('lt2',p(t,11.0),40);}
+  if(cur[0]==='s4'){const T1='5 things Japan does',T2='that American families rarely hear about';
+    $('ptitle').textContent=T1.slice(0,Math.floor(clamp((t-16.8)/1.2)*T1.length))+((t%0.8<0.4&&t<20.4)?'|':'');
+    $('psub').textContent=T2.slice(0,Math.floor(clamp((t-20.4)/1.3)*T2.length));
+    const z=1+0.04*clamp((t-16.2)/6.3);$('paper').style.transform=`rotate(-2deg) scale(${z})`;}
+  if(cur[0]==='s5'){$('ringc').style.strokeDashoffset=1445*(1-p(t,22.6,1.2));
+    const k=p(t,22.7,.35);$('n3').style.transform=`scale(${0.6+0.4*k})`;$('n3').style.opacity=k;
+    show('n3a',p(t,22.9));show('n3b',p(t,23.2));}
+  if(cur[0]==='s7'){const v=Math.round(36240000*ease((t-33.2)/1.3));$('cnt').textContent=v.toLocaleString('en-US');show('cntl',p(t,34.2));}
+  if(cur[0]==='s8'){const H=480/30;[[1,29.6,35.6],[2,18.9,36.0],[3,23.4,38.5]].forEach(([i,v,s])=>{const k=p(t,s,.8);$('b'+i).style.height=(H*v*k)+'px';
+      const vv=$('v'+i);vv.style.bottom=(270+H*v*k)+'px';vv.style.opacity=k;vv.textContent=(v*k).toFixed(1)+'%'});}
+  if(cur[0]==='s9'){const segs=[[39.8,43.0,'f8','','Japan had to learn early'],[43.0,44.1,'f2','Care homes',''],[44.1,45.2,'f4','Families',''],[45.2,48.5,'f5','Everyday life','']];
+    for(const g of segs){if(t>=g[0]&&t<g[1]){clip($('c9'),g[2],t,g[0],1,1.04,1.12,g[1]-g[0]);
+      $('mtag').textContent=g[3];$('mtag').style.display=g[3]?'block':'none';show('mtag',p(t,g[0]+.05,.25),20);
+      $('mtxt').textContent=g[4];show('mtxt',p(t,g[0]+.2));}}}
+  if(cur[0]==='s10'){clip($('c10'),'f7',t,48.5,0.9,1.1,1.1,7);const T='Not a doctor. Not medical advice.';
+    $('d1').textContent=T.slice(0,Math.floor(clamp((t-48.6)/1.6)*T.length));show('d2',p(t,51.7));}
+  if(cur[0]==='s11'){show('tt',p(t,55.6));$('tl1').style.width=(1060*p(t,58.2,1.6))+'px';$('tl2').style.width=(533*p(t,61.0,1.0))+'px';
+    show('tx1',p(t,58.4));show('tx2',p(t,61.0));show('tx3',p(t,62.8));}
+  return [...document.images].filter(i=>i.offsetParent).every(i=>i.complete);
+};
+</script></body></html>
