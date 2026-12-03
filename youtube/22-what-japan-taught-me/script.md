@@ -171,12 +171,12 @@ Catatan Flow:
 I'm a caregiver from Indonesia working in Japan, the oldest country in the world. These are 5 lessons from Japanese dementia care that families anywhere can use.
 
 0:00 Why Japan
-1:20 Lesson 1: Don't correct
-2:50 Lesson 2: Help less (jiritsu shien)
-4:10 Lesson 3: Routine is medicine
-5:30 Lesson 4: A community job
-6:50 Lesson 5: Caregivers need shifts
-7:50 Summary
+1:23 Lesson 1: Don't correct
+2:05 Lesson 2: Help less (jiritsu shien)
+2:49 Lesson 3: Routine is medicine
+4:20 Lesson 4: A community job
+5:14 Lesson 5: Caregivers need shifts
+5:52 Summary
 
 This video shares caregiving experience, not medical advice. Talk to your loved one's doctor about their care.
 {{jika memakai clone suara:}} Narration uses an AI clone of my own voice.
