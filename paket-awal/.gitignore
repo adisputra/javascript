@@ -1,0 +1,7 @@
+node_modules/
+remotion/out/
+remotion/public/v*/
+videokit/tts/.key
+konten/PRIVAT-*.md
+*.wav
+!remotion/public/demo/*.wav
