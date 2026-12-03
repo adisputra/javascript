@@ -1,0 +1,4 @@
+# Audio/voice files stay out of this public repo (voice clone samples)
+*.mp3
+*.wav
+*.m4a
