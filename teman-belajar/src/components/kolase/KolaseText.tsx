@@ -17,7 +17,15 @@ export const KHeadline: React.FC<{
   lineHeight?: number;
   style?: React.CSSProperties;
   children: React.ReactNode;
-}> = ({ size = 96, color = KOLASE.ink, caps = true, align = "left", lineHeight = 1.0, style, children }) => (
+}> = ({
+  size = 96,
+  color = KOLASE.ink,
+  caps = true,
+  align = "left",
+  lineHeight = 1.0,
+  style,
+  children,
+}) => (
   <div
     style={{
       fontFamily: FONT,
@@ -47,12 +55,27 @@ export const Mark: React.FC<{
   seed?: number;
   frames?: number;
   children: React.ReactNode;
-}> = ({ at = 0, color = KOLASE.orangeTint, top = "18%", bottom = "4%", seed = 3, frames, children }) => {
+}> = ({
+  at = 0,
+  color = KOLASE.orangeTint,
+  top = "18%",
+  bottom = "4%",
+  seed = 3,
+  frames,
+  children,
+}) => {
   const frame = useClock();
   const { fps } = useVideoConfig();
-  const p = at <= 0 ? 1 : progress(frame, at, at + (frames ?? Math.round(0.28 * fps)));
+  const p =
+    at <= 0 ? 1 : progress(frame, at, at + (frames ?? Math.round(0.28 * fps)));
   return (
-    <span style={{ position: "relative", display: "inline-block", whiteSpace: "nowrap" }}>
+    <span
+      style={{
+        position: "relative",
+        display: "inline-block",
+        whiteSpace: "nowrap",
+      }}
+    >
       <span
         style={{
           position: "absolute",
@@ -81,7 +104,16 @@ export const TornCircle: React.FC<{
   fiber?: boolean;
   style?: React.CSSProperties;
   children: React.ReactNode;
-}> = ({ size = 260, color = KOLASE.orange, dotColor = KOLASE.orangeDeep, textColor = "#FFFFFF", seed = 2, fiber = true, style, children }) => (
+}> = ({
+  size = 260,
+  color = KOLASE.orange,
+  dotColor = KOLASE.orangeDeep,
+  textColor = "#FFFFFF",
+  seed = 2,
+  fiber = true,
+  style,
+  children,
+}) => (
   <div style={{ position: "relative", width: size, height: size, ...style }}>
     {fiber && (
       <div
@@ -141,10 +173,22 @@ export const HandArrow: React.FC<{
   width?: number;
   frames?: number;
   style?: React.CSSProperties;
-}> = ({ at = 0, x1, y1, x2, y2, bend = 40, color = KOLASE.ink, width = 8, frames, style }) => {
+}> = ({
+  at = 0,
+  x1,
+  y1,
+  x2,
+  y2,
+  bend = 40,
+  color = KOLASE.ink,
+  width = 8,
+  frames,
+  style,
+}) => {
   const frame = useClock();
   const { fps } = useVideoConfig();
-  const p = at <= 0 ? 1 : progress(frame, at, at + (frames ?? Math.round(0.4 * fps)));
+  const p =
+    at <= 0 ? 1 : progress(frame, at, at + (frames ?? Math.round(0.4 * fps)));
   const mx = (x1 + x2) / 2;
   const my = (y1 + y2) / 2;
   const len = Math.hypot(x2 - x1, y2 - y1) || 1;
@@ -162,7 +206,17 @@ export const HandArrow: React.FC<{
   const head = `M${x2 - ux * h + uy * h * 0.75} ${y2 - uy * h - ux * h * 0.75} L${x2} ${y2} L${x2 - ux * h - uy * h * 0.75} ${y2 - uy * h + ux * h * 0.75}`;
   if (p <= 0) return null;
   return (
-    <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible", ...style }} width={1} height={1}>
+    <svg
+      style={{
+        position: "absolute",
+        left: 0,
+        top: 0,
+        overflow: "visible",
+        ...style,
+      }}
+      width={1}
+      height={1}
+    >
       <path
         d={`M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`}
         fill="none"
@@ -173,7 +227,16 @@ export const HandArrow: React.FC<{
         strokeDasharray="1 1"
         strokeDashoffset={1 - p}
       />
-      {p > 0.85 && <path d={head} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />}
+      {p > 0.85 && (
+        <path
+          d={head}
+          fill="none"
+          stroke={color}
+          strokeWidth={width}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      )}
     </svg>
   );
 };

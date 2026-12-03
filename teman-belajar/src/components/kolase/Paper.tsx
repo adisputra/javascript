@@ -9,20 +9,34 @@ import { useClock, useGrainMode } from "./motion";
 export type PaperTexture = "grain" | "grid" | "news" | "dots" | "none";
 
 /** Grain + fibre blotches over a paper area. `boil` re-seeds the grain every few frames. */
-export const Grain: React.FC<{ opacity?: number; blotch?: number; boil?: boolean; seed?: number }> = ({
-  opacity = 0.35,
-  blotch = 0.5,
-  boil = false,
-  seed = 0,
-}) => {
+export const Grain: React.FC<{
+  opacity?: number;
+  blotch?: number;
+  boil?: boolean;
+  seed?: number;
+}> = ({ opacity = 0.35, blotch = 0.5, boil = false, seed = 0 }) => {
   const frame = useClock();
   const mode = useGrainMode();
   const g = boil && mode === "boil" ? Math.floor(frame / 3) % 3 : seed % 3;
   if (mode === "screen") return null; // texture lives in the screen-locked PrintOverlay
   return (
-    <svg width="100%" height="100%" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-      <rect width="100%" height="100%" filter={`url(#kl-blotch-${seed % 3})`} opacity={blotch} />
-      <rect width="100%" height="100%" filter={`url(#kl-grain-${g})`} opacity={opacity} />
+    <svg
+      width="100%"
+      height="100%"
+      style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+    >
+      <rect
+        width="100%"
+        height="100%"
+        filter={`url(#kl-blotch-${seed % 3})`}
+        opacity={blotch}
+      />
+      <rect
+        width="100%"
+        height="100%"
+        filter={`url(#kl-grain-${g})`}
+        opacity={opacity}
+      />
     </svg>
   );
 };
@@ -35,12 +49,12 @@ const GRID: React.CSSProperties = {
 };
 
 /** Fake newspaper columns: rows of grey "text" bars + a halftone "photo" block. No real words. */
-export const NewsPrint: React.FC<{ width: number; height: number; seed?: number; cols?: number }> = ({
-  width,
-  height,
-  seed = 1,
-  cols = 3,
-}) => {
+export const NewsPrint: React.FC<{
+  width: number;
+  height: number;
+  seed?: number;
+  cols?: number;
+}> = ({ width, height, seed = 1, cols = 3 }) => {
   const pad = 22;
   const gap = 18;
   const colW = (width - pad * 2 - gap * (cols - 1)) / cols;
@@ -52,29 +66,83 @@ export const NewsPrint: React.FC<{ width: number; height: number; seed?: number;
       const y = pad + 70 + r * 17;
       if (c === cols - 1 && r > 1 && r < 9) continue; // photo block
       const last = random(`np-${seed}-${c}-${r}`) < 0.14;
-      const w = colW * (last ? 0.35 + random(`npw-${seed}-${c}-${r}`) * 0.4 : 1);
-      bars.push(<rect key={`${c}-${r}`} x={x} y={y} width={w} height={7} rx={2} fill={KOLASE.inkSoft} opacity={0.45} />);
+      const w =
+        colW * (last ? 0.35 + random(`npw-${seed}-${c}-${r}`) * 0.4 : 1);
+      bars.push(
+        <rect
+          key={`${c}-${r}`}
+          x={x}
+          y={y}
+          width={w}
+          height={7}
+          rx={2}
+          fill={KOLASE.inkSoft}
+          opacity={0.45}
+        />,
+      );
     }
   }
   const px = pad + (cols - 1) * (colW + gap);
   return (
-    <svg width={width} height={height} style={{ position: "absolute", inset: 0 }}>
+    <svg
+      width={width}
+      height={height}
+      style={{ position: "absolute", inset: 0 }}
+    >
       {/* masthead-like bar */}
-      <rect x={pad} y={pad} width={width - pad * 2} height={30} fill={KOLASE.ink} opacity={0.7} />
-      <rect x={pad} y={pad + 40} width={width - pad * 2} height={4} fill={KOLASE.ink} opacity={0.5} />
+      <rect
+        x={pad}
+        y={pad}
+        width={width - pad * 2}
+        height={30}
+        fill={KOLASE.ink}
+        opacity={0.7}
+      />
+      <rect
+        x={pad}
+        y={pad + 40}
+        width={width - pad * 2}
+        height={4}
+        fill={KOLASE.ink}
+        opacity={0.5}
+      />
       {bars}
-      <rect x={px} y={pad + 70 + 2 * 17} width={colW} height={7 * 17 - 8} fill="url(#kl-dots)" opacity={0.55} />
+      <rect
+        x={px}
+        y={pad + 70 + 2 * 17}
+        width={colW}
+        height={7 * 17 - 8}
+        fill="url(#kl-dots)"
+        opacity={0.55}
+      />
     </svg>
   );
 };
 
 /** Halftone dots filling the parent (newsprint photo look). */
-export const Dots: React.FC<{ opacity?: number; big?: boolean; color?: string }> = ({ opacity = 0.25, big = false, color }) => (
-  <svg width="100%" height="100%" style={{ position: "absolute", inset: 0, pointerEvents: "none", opacity }}>
+export const Dots: React.FC<{
+  opacity?: number;
+  big?: boolean;
+  color?: string;
+}> = ({ opacity = 0.25, big = false, color }) => (
+  <svg
+    width="100%"
+    height="100%"
+    style={{ position: "absolute", inset: 0, pointerEvents: "none", opacity }}
+  >
     {color ? (
-      <rect width="100%" height="100%" fill={color} mask={`url(#kl-dm-${big ? "b" : "s"})`} />
+      <rect
+        width="100%"
+        height="100%"
+        fill={color}
+        mask={`url(#kl-dm-${big ? "b" : "s"})`}
+      />
     ) : (
-      <rect width="100%" height="100%" fill={`url(#${big ? "kl-dots-big" : "kl-dots"})`} />
+      <rect
+        width="100%"
+        height="100%"
+        fill={`url(#${big ? "kl-dots-big" : "kl-dots"})`}
+      />
     )}
   </svg>
 );
@@ -95,12 +163,31 @@ export const TornPaper: React.FC<{
   style?: React.CSSProperties;
   contentStyle?: React.CSSProperties;
   children?: React.ReactNode;
-}> = ({ color = KOLASE.paper, seed = 0, texture = "grain", fiber = false, shadow = true, grain = 0.35, blotch = 0.35, dots, style, contentStyle, children }) => {
+}> = ({
+  color = KOLASE.paper,
+  seed = 0,
+  texture = "grain",
+  fiber = false,
+  shadow = true,
+  grain = 0.35,
+  blotch = 0.35,
+  dots,
+  style,
+  contentStyle,
+  children,
+}) => {
   const sh = shadow ? " drop-shadow(4px 9px 7px rgba(43,29,22,0.32))" : "";
   return (
     <div style={{ position: "relative", ...style }}>
       {fiber && (
-        <div style={{ position: "absolute", inset: -7, background: KOLASE.fiber, filter: `url(#${tornId(seed + 1, true)})${sh}` }} />
+        <div
+          style={{
+            position: "absolute",
+            inset: -7,
+            background: KOLASE.fiber,
+            filter: `url(#${tornId(seed + 1, true)})${sh}`,
+          }}
+        />
       )}
       <div
         style={{
@@ -112,10 +199,14 @@ export const TornPaper: React.FC<{
           ...(texture === "grid" ? GRID : null),
         }}
       >
-        {texture === "news" && <NewsPrint width={2000} height={2000} seed={seed} cols={6} />}
+        {texture === "news" && (
+          <NewsPrint width={2000} height={2000} seed={seed} cols={6} />
+        )}
         {texture === "dots" && <Dots opacity={0.16} />}
         {dots && <Dots color={dots} opacity={0.55} />}
-        {texture !== "none" && <Grain opacity={grain} blotch={blotch} seed={seed} />}
+        {texture !== "none" && (
+          <Grain opacity={grain} blotch={blotch} seed={seed} />
+        )}
       </div>
       <div style={{ position: "relative", ...contentStyle }}>{children}</div>
     </div>
@@ -123,14 +214,22 @@ export const TornPaper: React.FC<{
 };
 
 /** Semi-transparent masking tape strip with torn ends. */
-export const Tape: React.FC<{ width?: number; height?: number; rotate?: number; style?: React.CSSProperties; children?: React.ReactNode }> = ({
-  width = 190,
-  height = 54,
-  rotate = -4,
-  style,
-  children,
-}) => (
-  <div style={{ position: "absolute", width, height, rotate: `${rotate}deg`, ...style }}>
+export const Tape: React.FC<{
+  width?: number;
+  height?: number;
+  rotate?: number;
+  style?: React.CSSProperties;
+  children?: React.ReactNode;
+}> = ({ width = 190, height = 54, rotate = -4, style, children }) => (
+  <div
+    style={{
+      position: "absolute",
+      width,
+      height,
+      rotate: `${rotate}deg`,
+      ...style,
+    }}
+  >
     <div
       style={{
         position: "absolute",
@@ -139,12 +238,26 @@ export const Tape: React.FC<{ width?: number; height?: number; rotate?: number; 
         filter: `url(#kl-tornf-2) drop-shadow(1px 3px 2px rgba(43,29,22,0.22))`,
       }}
     />
-    <div style={{ position: "relative", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>{children}</div>
+    <div
+      style={{
+        position: "relative",
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      {children}
+    </div>
   </div>
 );
 
 /** Full-frame paper sheet (scene background) — larger than the frame so torn edges show only while it slides in. */
-export const SheetBg: React.FC<{ color?: string; texture?: PaperTexture; seed?: number }> = ({ color = KOLASE.paper, texture = "grain", seed = 0 }) => (
+export const SheetBg: React.FC<{
+  color?: string;
+  texture?: PaperTexture;
+  seed?: number;
+}> = ({ color = KOLASE.paper, texture = "grain", seed = 0 }) => (
   <TornPaper
     color={color}
     texture={texture}
@@ -152,7 +265,13 @@ export const SheetBg: React.FC<{ color?: string; texture?: PaperTexture; seed?: 
     shadow
     grain={0.3}
     blotch={0.2}
-    style={{ position: "absolute", left: -40, top: -40, width: 1160, height: 2000 }}
+    style={{
+      position: "absolute",
+      left: -40,
+      top: -40,
+      width: 1160,
+      height: 2000,
+    }}
   />
 );
 

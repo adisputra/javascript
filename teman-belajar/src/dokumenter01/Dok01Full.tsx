@@ -1,12 +1,23 @@
 import React, { useMemo } from "react";
 import { Audio } from "@remotion/media";
 import { TransitionSeries } from "@remotion/transitions";
-import { AbsoluteFill, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  Sequence,
+  interpolate,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 import { FONT } from "../theme";
 import { WordSubtitle } from "../components/materi/WordSubtitle";
 import { KOLASE, KolaseDefs } from "../components/kolase/KolaseDefs";
 import { Desk, Tape } from "../components/kolase/Paper";
-import { PrintOverlay, SfxTrack, paperSlide } from "../components/kolase/Overlays";
+import {
+  PrintOverlay,
+  SfxTrack,
+  paperSlide,
+} from "../components/kolase/Overlays";
 import { KolaseClock, KolaseGrainMode } from "../components/kolase/motion";
 import { FULL_SCENE_COMPONENTS, FullCtx } from "./scenesFull";
 import {
@@ -28,6 +39,15 @@ import {
 
 const MUSIC_SEC = 215;
 
+/** Kanji in the subtitle get small furigana (rule: furigana on every kanji). */
+const SUB_FURIGANA: Record<string, string> = {
+  介護保険: "[介護保険|かいごほけん]",
+  介護福祉士: "[介護福祉士|かいごふくしし]",
+  技能実習: "[技能実習|ぎのうじっしゅう]",
+  特定技能: "[特定技能|とくていぎのう]",
+  特定技能1号: "[特定技能|とくていぎのう]1[号|ごう]",
+};
+
 const Music: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
@@ -36,21 +56,44 @@ const Music: React.FC = () => {
     <Audio
       name="Musik latar"
       src={staticFile(MUSIC_SRC)}
-      volume={interpolate(frame, [0, 0.5 * fps, end - 3 * fps, end], [0, 0.09, 0.09, 0], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-      })}
+      volume={interpolate(
+        frame,
+        [0, 0.5 * fps, end - 3 * fps, end],
+        [0, 0.09, 0.09, 0],
+        {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        },
+      )}
     />
   );
 };
 
 const SeriesTape: React.FC<{ hideAt: number }> = ({ hideAt }) => {
   const frame = useCurrentFrame();
-  const o = interpolate(frame, [hideAt, hideAt + 8], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const o = interpolate(frame, [hideAt, hideAt + 8], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
   if (o <= 0) return null;
   return (
-    <Tape width={300} height={66} rotate={-3} style={{ left: 56, top: 70, opacity: o }}>
-      <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 32, color: KOLASE.ink, letterSpacing: "0.12em" }}>DOKUMENTER</span>
+    <Tape
+      width={300}
+      height={66}
+      rotate={-3}
+      style={{ left: 56, top: 70, opacity: o }}
+    >
+      <span
+        style={{
+          fontFamily: FONT,
+          fontWeight: 900,
+          fontSize: 32,
+          color: KOLASE.ink,
+          letterSpacing: "0.12em",
+        }}
+      >
+        DOKUMENTER
+      </span>
     </Tape>
   );
 };
@@ -72,10 +115,20 @@ export const Dok01Full: React.FC<Dok01FullProps> = ({ captions, pages }) => {
               const C = FULL_SCENE_COMPONENTS[seq.id];
               const items = [];
               if (i > 0) {
-                items.push(<TransitionSeries.Transition key={`t-${seq.id}`} presentation={paperSlide(i % 2 ? "up" : "right")} timing={TRANSITION} />);
+                items.push(
+                  <TransitionSeries.Transition
+                    key={`t-${seq.id}`}
+                    presentation={paperSlide(i % 2 ? "up" : "right")}
+                    timing={TRANSITION}
+                  />,
+                );
               }
               items.push(
-                <TransitionSeries.Sequence key={seq.id} name={seq.id} durationInFrames={seq.durationInFrames}>
+                <TransitionSeries.Sequence
+                  key={seq.id}
+                  name={seq.id}
+                  durationInFrames={seq.durationInFrames}
+                >
                   <KolaseClock.Provider value={seq.from}>
                     <C />
                   </KolaseClock.Provider>
@@ -87,11 +140,27 @@ export const Dok01Full: React.FC<Dok01FullProps> = ({ captions, pages }) => {
         </FullCtx.Provider>
         <PrintOverlay />
         <SeriesTape hideAt={tl.sceneAt.cta - T_FRAMES} />
-        <WordSubtitle pages={pages} terms={["介護保険", "介護福祉士", "技能実習", "特定技能", "EPA", "kaigo"]} />
-        <Sequence from={Math.round(VO_OFFSET * fps)} name="Narasi" layout="none">
+        <WordSubtitle
+          pages={pages}
+          terms={[
+            "介護保険",
+            "介護福祉士",
+            "技能実習",
+            "特定技能",
+            "特定技能1号",
+            "EPA",
+            "kaigo",
+          ]}
+          furigana={SUB_FURIGANA}
+        />
+        <Sequence
+          from={Math.round(VO_OFFSET * fps)}
+          name="Narasi"
+          layout="none"
+        >
           <Audio src={staticFile(VO_SRC)} />
         </Sequence>
-        <SfxTrack cues={cues} dir={SFX_DIR} />
+        <SfxTrack cues={cues} dir={SFX_DIR} gain={0.7} />
         <Music />
       </AbsoluteFill>
     </KolaseGrainMode.Provider>

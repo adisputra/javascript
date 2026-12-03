@@ -6,17 +6,34 @@ import type { WordCaption } from "../materi/wordCaptions";
 
 export type NumberRule = { from: string; to: string };
 
-const bare = (s: string) => s.trim().replace(/^[“"(]+|[.,:;?!”")]+$/g, "").toLowerCase();
+const bare = (s: string) =>
+  s
+    .trim()
+    .replace(/^[“"(]+|[.,:;?!”")]+$/g, "")
+    .toLowerCase();
 const trailing = (s: string) => (s.trim().match(/[.,:;?!”")]+$/) ?? [""])[0];
 
-export const digitsInCaptions = (caps: WordCaption[], rules: NumberRule[]): WordCaption[] => {
+export const digitsInCaptions = (
+  caps: WordCaption[],
+  rules: NumberRule[],
+): WordCaption[] => {
   const out: WordCaption[] = [];
   // Longest rules first, so "dua ribu dua puluh enam" wins over "dua ribu".
   const rs = rules
-    .map((r) => ({ from: r.from.toLowerCase().split(" "), to: r.to.split(" ") }))
+    .map((r) => ({
+      from: r.from.toLowerCase().split(" "),
+      to: r.to.split(" "),
+    }))
     .sort((a, b) => b.from.length - a.from.length);
   for (let i = 0; i < caps.length; ) {
-    const r = rs.find((rule) => rule.from.every((w, k) => caps[i + k] && caps[i + k].segment === caps[i].segment && bare(caps[i + k].text) === w));
+    const r = rs.find((rule) =>
+      rule.from.every(
+        (w, k) =>
+          caps[i + k] &&
+          caps[i + k].segment === caps[i].segment &&
+          bare(caps[i + k].text) === w,
+      ),
+    );
     if (!r) {
       out.push(caps[i]);
       i++;
@@ -24,7 +41,9 @@ export const digitsInCaptions = (caps: WordCaption[], rules: NumberRule[]): Word
     }
     const run = caps.slice(i, i + r.from.length);
     if (r.to.length === run.length) {
-      run.forEach((c, k) => out.push({ ...c, text: ` ${r.to[k]}${trailing(c.text)}` }));
+      run.forEach((c, k) =>
+        out.push({ ...c, text: ` ${r.to[k]}${trailing(c.text)}` }),
+      );
     } else {
       const last = run[run.length - 1];
       out.push({
@@ -43,7 +62,12 @@ export const digitsInCaptions = (caps: WordCaption[], rules: NumberRule[]): Word
  * Paging tidy-up: when a page's first line holds only its first word ("Lalu,"), re-break the
  * page into two balanced lines that both fit (`fitsLine` measures one line).
  */
-export const fixLoneFirstWord = <T extends WordCaption & { pageBreakAfter?: boolean; lineBreakAfter?: boolean }>(
+export const fixLoneFirstWord = <
+  T extends WordCaption & {
+    pageBreakAfter?: boolean;
+    lineBreakAfter?: boolean;
+  },
+>(
   caps: T[],
   fitsLine: (words: T[]) => boolean,
 ): T[] => {
@@ -60,7 +84,8 @@ export const fixLoneFirstWord = <T extends WordCaption & { pageBreakAfter?: bool
         const l1 = page.slice(0, b);
         const l2 = page.slice(b);
         if (!fitsLine(l1) || !fitsLine(l2)) continue;
-        const cost = Math.abs(w(l1) - w(l2)) - (/[,:;]$/.test(page[b - 1].text) ? 6 : 0);
+        const cost =
+          Math.abs(w(l1) - w(l2)) - (/[,:;]$/.test(page[b - 1].text) ? 6 : 0);
         if (cost < bestCost) {
           bestCost = cost;
           best = b;

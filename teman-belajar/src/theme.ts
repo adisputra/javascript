@@ -36,6 +36,7 @@ const ALL_TEXT =
   // Dokumenter 01 (Kenapa Jepang butuh kita? — sample kolase)
   "%+:?–いうえかがこさじだとにねのひほょりるれんスドピー上人以化口年支日本歳誰高齢？" +
   // Dokumenter 01 full
+  "号績" +
   "±·—→「」ぎくけげござしすぜぞたちっつてでどなふまみもゃやゅよろわをアイシタトネン・万介保候全受合同員回国在士定実家度必技数新族更月末格標特留目祉福私第約習老者職能補要試護資限陣険験（）：＝" +
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789·:!?“”\"'()（）=";
 

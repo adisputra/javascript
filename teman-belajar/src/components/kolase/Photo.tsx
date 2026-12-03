@@ -8,7 +8,13 @@ import { Dots } from "./Paper";
 // halftone). No background removal — the whole rectangle is the cut-out.
 
 /** Jagged polygon (px) around a w×h box, for CSS clip-path. Deterministic per seed. */
-export const tornPolygon = (w: number, h: number, seed: number, amp = 7, step = 16) => {
+export const tornPolygon = (
+  w: number,
+  h: number,
+  seed: number,
+  amp = 7,
+  step = 16,
+) => {
   const pts: string[] = [];
   const j = (i: number) => random(`tp-${seed}-${i}`) * amp;
   let k = 0;
@@ -31,7 +37,17 @@ export const PhotoCutout: React.FC<{
   seed?: number;
   tone?: boolean;
   border?: number; // cream backing visible around the photo
-}> = ({ src, srcWidth, srcHeight, width, height, crop, seed = 1, tone = true, border = 12 }) => {
+}> = ({
+  src,
+  srcWidth,
+  srcHeight,
+  width,
+  height,
+  crop,
+  seed = 1,
+  tone = true,
+  border = 12,
+}) => {
   const c =
     crop ??
     (() => {
@@ -51,7 +67,14 @@ export const PhotoCutout: React.FC<{
           filter: `url(#${tornId(seed, true)}) drop-shadow(5px 10px 8px rgba(43,29,22,0.34))`,
         }}
       />
-      <div style={{ position: "absolute", inset: 0, overflow: "hidden", clipPath: tornPolygon(width, height, seed) }}>
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          overflow: "hidden",
+          clipPath: tornPolygon(width, height, seed),
+        }}
+      >
         <Img
           src={staticFile(src)}
           style={{
@@ -60,13 +83,28 @@ export const PhotoCutout: React.FC<{
             top: -c.y * scale,
             width: srcWidth * scale,
             height: srcHeight * scale,
-            filter: tone ? "sepia(0.28) saturate(0.78) contrast(1.06) brightness(1.03)" : undefined,
+            filter: tone
+              ? "sepia(0.28) saturate(0.78) contrast(1.06) brightness(1.03)"
+              : undefined,
           }}
         />
         {tone && (
           <>
-            <div style={{ position: "absolute", inset: 0, background: "rgba(232,89,12,0.07)", mixBlendMode: "multiply" }} />
-            <div style={{ position: "absolute", inset: 0, mixBlendMode: "multiply" }}>
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                background: "rgba(232,89,12,0.07)",
+                mixBlendMode: "multiply",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                mixBlendMode: "multiply",
+              }}
+            >
               <Dots opacity={0.13} />
             </div>
           </>

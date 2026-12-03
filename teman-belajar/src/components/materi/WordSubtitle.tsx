@@ -28,12 +28,49 @@ const termMask = (words: WordCaption[], terms: string[]) => {
   return mask;
 };
 
+/**
+ * Word text, with furigana when the bare word is in `furigana` (punctuation kept).
+ * Markup "[漢字|かんじ]" as in <Jp/>; drawn as a small inline column (not <ruby>, whose
+ * annotation Chrome drops under the active-word pill).
+ */
+const renderWord = (text: string, furigana?: Record<string, string>) => {
+  if (!furigana) return text;
+  const m = text.match(/^(.*?)([.,:;?!”")]*)$/);
+  const core = m ? m[1] : text;
+  const markup = furigana[core];
+  if (!markup) return text;
+  const parts: React.ReactNode[] = [];
+  const re = /\[([^|\]]+)\|([^\]]+)\]/g;
+  let last = 0;
+  let k = 0;
+  let r: RegExpExecArray | null;
+  while ((r = re.exec(markup))) {
+    if (r.index > last) parts.push(<span key={k++}>{markup.slice(last, r.index)}</span>);
+    parts.push(
+      <span key={k++} style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", verticalAlign: "bottom" }}>
+        <span style={{ fontSize: "0.4em", lineHeight: 1.1, letterSpacing: "0.04em", whiteSpace: "nowrap" }}>{r[2]}</span>
+        <span style={{ lineHeight: 1.2 }}>{r[1]}</span>
+      </span>,
+    );
+    last = r.index + r[0].length;
+  }
+  if (last < markup.length) parts.push(<span key={k++}>{markup.slice(last)}</span>);
+  return (
+    <>
+      {parts}
+      {m ? m[2] : ""}
+    </>
+  );
+};
+
 export const WordSubtitle: React.FC<{
   pages: CaptionPage[];
   terms?: string[];
   top?: number;
   height?: number;
-}> = ({ pages, terms = [], top = 1380, height = 160 }) => {
+  /** Optional furigana: displayed word (without punctuation) → Jp markup, e.g. { 介護保険: "[介護保険|かいごほけん]" }. */
+  furigana?: Record<string, string>;
+}> = ({ pages, terms = [], top = 1380, height = 160, furigana }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const ms = (frame / fps) * 1000;
@@ -112,7 +149,7 @@ export const WordSubtitle: React.FC<{
                     }}
                   />
                 )}
-                <span style={{ position: "relative" }}>{w.text.trim()}</span>
+                <span style={{ position: "relative", zIndex: 1 }}>{renderWord(w.text.trim(), furigana)}</span>
               </span>
             </React.Fragment>
           );

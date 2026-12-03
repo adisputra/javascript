@@ -1,5 +1,11 @@
 import { createContext, useContext } from "react";
-import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import {
+  Easing,
+  interpolate,
+  spring,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 
 // Motion for the kolase style. All `at` values are ABSOLUTE composition frames:
 // inside a TransitionSeries.Sequence, wrap the scene in <KolaseClock.Provider value={sequenceFrom}>
@@ -49,7 +55,11 @@ export type Enter = "drop" | "left" | "right" | "up" | "down" | "pop" | "none";
 export const useLand = (at: number, damping = 11) => {
   const frame = useClock();
   const { fps } = useVideoConfig();
-  return spring({ frame: frame - at, fps, config: { damping, stiffness: 150, mass: 0.8 } });
+  return spring({
+    frame: frame - at,
+    fps,
+    config: { damping, stiffness: 150, mass: 0.8 },
+  });
 };
 
 /** Transform for a piece entering at `at` (absolute frame). `t` = spring progress 0..1. */
@@ -57,7 +67,13 @@ export const enterTransform = (enter: Enter, t: number, rest: number) => {
   const u = 1 - t;
   switch (enter) {
     case "drop":
-      return { x: 0, y: -260 * u, rot: rest - 14 * u, scale: 1 + 0.25 * u, opacity: Math.min(1, t * 3) };
+      return {
+        x: 0,
+        y: -260 * u,
+        rot: rest - 14 * u,
+        scale: 1 + 0.25 * u,
+        opacity: Math.min(1, t * 3),
+      };
     case "left":
       return { x: -1300 * u, y: 0, rot: rest - 10 * u, scale: 1, opacity: 1 };
     case "right":
@@ -67,7 +83,13 @@ export const enterTransform = (enter: Enter, t: number, rest: number) => {
     case "down":
       return { x: 0, y: -1500 * u, rot: rest - 8 * u, scale: 1, opacity: 1 };
     case "pop":
-      return { x: 0, y: 0, rot: rest - 8 * u, scale: Math.max(0, t), opacity: Math.min(1, t * 4) };
+      return {
+        x: 0,
+        y: 0,
+        rot: rest - 8 * u,
+        scale: Math.max(0, t),
+        opacity: Math.min(1, t * 4),
+      };
     default:
       return { x: 0, y: 0, rot: rest, scale: 1, opacity: 1 };
   }
@@ -83,9 +105,23 @@ export const exitTransform = (p: number) => ({
 });
 
 /** Slow "camera" push-in over a scene (absolute frames). */
-export const cameraScale = (frame: number, from: number, to: number, zoom = 0.05) =>
-  1 + zoom * interpolate(frame, [from, to], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
+export const cameraScale = (
+  frame: number,
+  from: number,
+  to: number,
+  zoom = 0.05,
+) =>
+  1 +
+  zoom *
+    interpolate(frame, [from, to], [0, 1], {
+      ...clamp,
+      easing: Easing.inOut(Easing.sin),
+    });
 
 /** Linear 0..1 progress between two absolute frames, eased. */
-export const progress = (frame: number, a: number, b: number, easing = Easing.out(Easing.cubic)) =>
-  interpolate(frame, [a, b], [0, 1], { ...clamp, easing });
+export const progress = (
+  frame: number,
+  a: number,
+  b: number,
+  easing = Easing.out(Easing.cubic),
+) => interpolate(frame, [a, b], [0, 1], { ...clamp, easing });

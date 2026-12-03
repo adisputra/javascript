@@ -18,8 +18,15 @@ import {
   type VoJson,
   type WordCaption,
 } from "../components/materi/wordCaptions";
-import { SUBTITLE_FONT_SIZE, SUBTITLE_FONT_WEIGHT, SUBTITLE_TEXT_WIDTH } from "../components/materi/WordSubtitle";
-import { digitsInCaptions, type NumberRule } from "../components/kolase/numberWords";
+import {
+  SUBTITLE_FONT_SIZE,
+  SUBTITLE_FONT_WEIGHT,
+  SUBTITLE_TEXT_WIDTH,
+} from "../components/materi/WordSubtitle";
+import {
+  digitsInCaptions,
+  type NumberRule,
+} from "../components/kolase/numberWords";
 import type { SfxCue } from "../components/kolase/Overlays";
 
 export const FPS = 30;
@@ -42,10 +49,20 @@ export const NUMBER_RULES: NumberRule[] = [
   { from: "seratus", to: "100" },
 ];
 
-export const KEEP_TOGETHER_DOK01 = [...KEEP_TOGETHER, "1 dari 3", "65 tahun", "24 tahun", "100 tahun", "Negara-negara Eropa"];
+export const KEEP_TOGETHER_DOK01 = [
+  ...KEEP_TOGETHER,
+  "1 dari 3",
+  "65 tahun",
+  "24 tahun",
+  "100 tahun",
+  "Negara-negara Eropa",
+];
 
 /** Paper slide with a little bounce. */
-export const TRANSITION = springTiming({ config: { damping: 15, stiffness: 120 }, durationInFrames: 18 });
+export const TRANSITION = springTiming({
+  config: { damping: 15, stiffness: 120 },
+  durationInFrames: 18,
+});
 export const T_FRAMES = TRANSITION.getDurationInFrames({ fps: FPS });
 
 export type Dok01Props = { captions: WordCaption[]; pages: CaptionPage[] };
@@ -98,16 +115,24 @@ export const buildTimeline = (captions: WordCaption[]): Timeline => {
   });
   const beat: Record<string, number> = {};
   Object.entries(b).forEach(([k, v]) => (beat[k] = f(v)));
-  return { sceneAt, beat, total: Math.ceil((s.logo + LOGO_HOLD) * FPS), voEnd: f(end) };
+  return {
+    sceneAt,
+    beat,
+    total: Math.ceil((s.logo + LOGO_HOLD) * FPS),
+    voEnd: f(end),
+  };
 };
 
 /** TransitionSeries layout: scene i is fully visible at sceneAt[i]; its sequence starts T_FRAMES earlier. */
 export const sequenceLayout = (tl: Timeline) => {
-  const starts = SCENE_IDS.map((id, i) => (i === 0 ? 0 : tl.sceneAt[id] - T_FRAMES));
+  const starts = SCENE_IDS.map((id, i) =>
+    i === 0 ? 0 : tl.sceneAt[id] - T_FRAMES,
+  );
   return SCENE_IDS.map((id, i) => {
     const from = starts[i];
     const next = starts[i + 1];
-    const durationInFrames = next === undefined ? tl.total - from : next - from + T_FRAMES;
+    const durationInFrames =
+      next === undefined ? tl.total - from : next - from + T_FRAMES;
     return { id, from, durationInFrames };
   });
 };
@@ -152,7 +177,10 @@ export const sfxCues = (tl: Timeline): SfxCue[] => {
 
 const loadFonts = async () => {
   try {
-    await document.fonts.load(`${SUBTITLE_FONT_WEIGHT} ${SUBTITLE_FONT_SIZE}px "Noto Sans JP"`, "Aa0%");
+    await document.fonts.load(
+      `${SUBTITLE_FONT_WEIGHT} ${SUBTITLE_FONT_SIZE}px "Noto Sans JP"`,
+      "Aa0%",
+    );
     await document.fonts.ready;
   } catch (e) {
     console.error(e);
@@ -160,16 +188,26 @@ const loadFonts = async () => {
 };
 
 /** Reads vo.json, builds word captions (numbers as digits) + 2-line pages, sets the duration. */
-export const calculateDok01Metadata: CalculateMetadataFunction<Dok01Props> = async ({ abortSignal }) => {
+export const calculateDok01Metadata: CalculateMetadataFunction<
+  Dok01Props
+> = async ({ abortSignal }) => {
   const res = await fetch(staticFile(VO_JSON), { signal: abortSignal });
   const vo = (await res.json()) as VoJson;
   await loadFonts();
   const captions = paginate(
     digitsInCaptions(toWordCaptions(vo, VO_OFFSET), NUMBER_RULES),
-    { fontFamily: FONT, fontSize: SUBTITLE_FONT_SIZE, fontWeight: SUBTITLE_FONT_WEIGHT, maxWidth: SUBTITLE_TEXT_WIDTH },
+    {
+      fontFamily: FONT,
+      fontSize: SUBTITLE_FONT_SIZE,
+      fontWeight: SUBTITLE_FONT_WEIGHT,
+      maxWidth: SUBTITLE_TEXT_WIDTH,
+    },
     30,
     KEEP_TOGETHER_DOK01,
   );
   const tl = buildTimeline(captions);
-  return { durationInFrames: tl.total, props: { captions, pages: toPages(captions) } };
+  return {
+    durationInFrames: tl.total,
+    props: { captions, pages: toPages(captions) },
+  };
 };

@@ -9,9 +9,26 @@ import { springTiming } from "@remotion/transitions";
 import type { CalculateMetadataFunction } from "remotion";
 import { staticFile } from "remotion";
 import { FONT } from "../theme";
-import { KEEP_TOGETHER, makeFinder, paginate, toPages, toWordCaptions, type CaptionPage, type VoJson, type WordCaption } from "../components/materi/wordCaptions";
-import { SUBTITLE_FONT_SIZE, SUBTITLE_FONT_WEIGHT, SUBTITLE_TEXT_WIDTH } from "../components/materi/WordSubtitle";
-import { digitsInCaptions, fixLoneFirstWord, type NumberRule } from "../components/kolase/numberWords";
+import {
+  KEEP_TOGETHER,
+  makeFinder,
+  paginate,
+  toPages,
+  toWordCaptions,
+  type CaptionPage,
+  type VoJson,
+  type WordCaption,
+} from "../components/materi/wordCaptions";
+import {
+  SUBTITLE_FONT_SIZE,
+  SUBTITLE_FONT_WEIGHT,
+  SUBTITLE_TEXT_WIDTH,
+} from "../components/materi/WordSubtitle";
+import {
+  digitsInCaptions,
+  fixLoneFirstWord,
+  type NumberRule,
+} from "../components/kolase/numberWords";
 import type { SfxCue, SfxName } from "../components/kolase/Overlays";
 
 export const FPS = 30;
@@ -55,7 +72,7 @@ export const FULL_RULES: NumberRule[] = [
   { from: "kaigo hokeng", to: "介護保険" },
   { from: "kaigo fukushishi", to: "介護福祉士" },
   { from: "ginou jisshuu", to: "技能実習" },
-  { from: "tokutei ginou satu", to: "特定技能 1" },
+  { from: "tokutei ginou satu", to: "特定技能1号" },
   { from: "tokutei ginou", to: "特定技能" },
   { from: "e p a", to: "EPA" },
 ];
@@ -81,12 +98,29 @@ export const KEEP_TOGETHER_FULL = [
   "Teman Belajar",
 ];
 
-export const TRANSITION = springTiming({ config: { damping: 15, stiffness: 120 }, durationInFrames: 18 });
+export const TRANSITION = springTiming({
+  config: { damping: 15, stiffness: 120 },
+  durationInFrames: 18,
+});
 export const T_FRAMES = TRANSITION.getDurationInFrames({ fps: FPS });
 
 export type Dok01FullProps = { captions: WordCaption[]; pages: CaptionPage[] };
 
-export const FULL_SCENES = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12", "cta"] as const;
+export const FULL_SCENES = [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8",
+  "s9",
+  "s10",
+  "s11",
+  "s12",
+  "cta",
+] as const;
 export type FullSceneId = (typeof FULL_SCENES)[number];
 
 export type FullTimeline = {
@@ -152,6 +186,7 @@ export const buildFullTimeline = (captions: WordCaption[]): FullTimeline => {
     s5p60: at("60%", s.s5),
     s5sama: at("sama-sama", s.s5),
     // 6
+    s6kel: at("keluarga", s.s6),
     s6april: at("April", s.s6),
     s6hoken: at("介護保険", s.s6),
     s6semua: at("Semua", s.s6),
@@ -218,11 +253,14 @@ export const buildFullTimeline = (captions: WordCaption[]): FullTimeline => {
 };
 
 export const fullSequenceLayout = (tl: FullTimeline) => {
-  const starts = FULL_SCENES.map((id, i) => (i === 0 ? 0 : tl.sceneAt[id] - T_FRAMES));
+  const starts = FULL_SCENES.map((id, i) =>
+    i === 0 ? 0 : tl.sceneAt[id] - T_FRAMES,
+  );
   return FULL_SCENES.map((id, i) => {
     const from = starts[i];
     const next = starts[i + 1];
-    const durationInFrames = next === undefined ? tl.total - from : next - from + T_FRAMES;
+    const durationInFrames =
+      next === undefined ? tl.total - from : next - from + T_FRAMES;
     return { id, from, durationInFrames };
   });
 };
@@ -234,63 +272,152 @@ export const fullSfxCues = (tl: FullTimeline): SfxCue[] => {
   const c = (at: number, name: SfxName): SfxCue => ({ at, name });
   const cues: SfxCue[] = [];
   FULL_SCENES.forEach((id) => {
-    if (id !== "s1") cues.push(c(S[id] - T_FRAMES, "swish"), c(S[id] + 4, "slap"));
+    if (id !== "s1")
+      cues.push(c(S[id] - T_FRAMES, "swish"), c(S[id] + 4, "slap"));
   });
   cues.push(
     // 1
-    c(b.satu, "marker"), c(b.orang - 2, "thud"), c(b.k65, "marker"), c(b.k65 + 6, "slap"),
+    c(b.satu, "marker"),
+    c(b.orang - 2, "thud"),
+    c(b.k65, "marker"),
+    c(b.k65 + 6, "slap"),
     // 2
-    c(S.s2 + 10, "swish"), c(b.siapa, "thud"), c(b.jawab, "tear"), c(b.jawab + 8, "slap"), c(b.sebagian, "slap"), c(b.sebagian + 8, "thud"), c(b.kita, "marker"),
+    c(S.s2 + 10, "swish"),
+    c(b.siapa, "thud"),
+    c(b.jawab, "tear"),
+    c(b.jawab + 8, "slap"),
+    c(b.sebagian, "slap"),
+    c(b.sebagian + 8, "thud"),
+    c(b.kita, "marker"),
     // 3
-    c(b.cepat, "marker"), c(b.y1970, "thud"), c(b.p7, "slap"), c(b.hanya, "swish"), c(b.y24, "thud"), c(b.y24 + 10, "slap"), c(b.p14, "slap"), c(b.eropa, "swish"), c(b.seratus, "swish"),
+    c(b.cepat, "marker"),
+    c(b.y1970, "thud"),
+    c(b.p7, "slap"),
+    c(b.hanya, "swish"),
+    c(b.y24, "thud"),
+    c(b.y24 + 10, "slap"),
+    c(b.p14, "slap"),
+    c(b.eropa, "swish"),
+    c(b.seratus, "swish"),
     // 4
-    c(b.s4sept, "thud"), c(b.s4angka, "slap"), c(b.s4p, "marker"), c(b.s4hampir, "slap"), c(b.s4tiga, "thud"), c(b.s4tiga + 5, "thud"), c(b.s4tiga + 10, "thud"),
+    c(b.s4sept, "thud"),
+    c(b.s4angka, "slap"),
+    c(b.s4p, "marker"),
+    c(b.s4hampir, "slap"),
+    c(b.s4tiga, "thud"),
+    c(b.s4tiga + 5, "thud"),
+    c(b.s4tiga + 10, "thud"),
     // 5
-    c(b.s5kel, "thud"), c(b.s5kecil, "swish"), c(b.s5anak, "swish"), c(b.s5tua, "thud"), c(b.s5rumah, "slap"), c(b.s5p60, "thud"), c(b.s5sama, "marker"),
+    c(b.s5kel, "thud"),
+    c(b.s5kecil, "swish"),
+    c(b.s5anak, "swish"),
+    c(b.s5tua, "thud"),
+    c(b.s5rumah, "slap"),
+    c(b.s5p60, "thud"),
+    c(b.s5sama, "marker"),
     // 6
-    c(b.s6april, "tear"), c(b.s6april + 6, "thud"), c(b.s6hoken, "slap"), c(b.s6semua, "slap"), c(b.s6y40, "marker"), c(b.s6bayar, "slap"), c(b.s6bayar + 8, "slap"), c(b.s6bayar + 16, "slap"), c(b.s6bersama, "thud"),
+    c(b.s6kel, "thud"),
+    c(b.s6april - 6, "tear"),
+    c(b.s6april + 2, "thud"),
+    c(b.s6hoken, "slap"),
+    c(b.s6semua, "slap"),
+    c(b.s6y40, "marker"),
+    c(b.s6bayar, "slap"),
+    c(b.s6bayar + 8, "slap"),
+    c(b.s6bayar + 16, "slap"),
+    c(b.s6bersama, "thud"),
     // 7
-    c(b.s7pem, "swish"), c(b.s7j24, "swish"), c(b.s7y2040, "swish"), c(b.s7k570, "thud"), c(b.s7k570 + 8, "marker"),
+    c(b.s7pem, "swish"),
+    c(b.s7j24, "swish"),
+    c(b.s7y2040, "swish"),
+    c(b.s7k570, "thud"),
+    c(b.s7k570 + 8, "marker"),
     // 8
-    c(b.s8agustus, "thud"), c(b.s8epa, "slap"), c(b.s8berangkat, "swish"), c(b.s8calon, "slap"), c(b.s8calon + 8, "slap"), c(b.s8target, "slap"), c(b.s8fuku, "marker"),
+    c(b.s8agustus, "thud"),
+    c(b.s8epa, "slap"),
+    c(b.s8berangkat, "swish"),
+    c(b.s8calon, "slap"),
+    c(b.s8calon + 8, "slap"),
+    c(b.s8target, "slap"),
+    c(b.s8fuku, "marker"),
     // 9
-    c(b.s9n, "slap"), c(S.s9 + 14, "swish"), c(b.s9status, "swish"), c(b.s9ginou, "swish"), c(b.s9tokutei, "swish"), c(b.s9tengah, "thud"),
+    c(b.s9n, "slap"),
+    c(S.s9 + 14, "swish"),
+    c(b.s9status, "swish"),
+    c(b.s9ginou, "swish"),
+    c(b.s9tokutei, "swish"),
+    c(b.s9tengah, "thud"),
     // 10
-    c(b.s10ujian, "slap"), c(b.s10epa, "swish"), c(b.s10tingkat, "swish"), c(b.s10bahasa, "thud"), c(b.s10istilah, "thud"), c(b.s10kanji, "thud"), c(b.s10shift, "slap"),
+    c(b.s10epa, "swish"),
+    c(b.s10tingkat, "swish"),
+    c(b.s10bahasa, "thud"),
+    c(b.s10istilah, "thud"),
+    c(b.s10kanji, "thud"),
+    c(b.s10shift, "slap"),
     // 11
-    c(b.s11dengan, "tear"), c(b.s11dengan + 8, "thud"), c(b.s11fuku, "slap"), c(b.s11status, "slap"), c(b.s11batas, "thud"), c(b.s11batas + 10, "marker"), c(b.s11kel, "thud"), c(b.s11kamu, "slap"),
+    c(b.s11dengan, "tear"),
+    c(b.s11dengan + 8, "thud"),
+    c(b.s11fuku, "slap"),
+    c(b.s11status, "slap"),
+    c(b.s11batas, "thud"),
+    c(b.s11batas + 10, "marker"),
+    c(b.s11kel, "thud"),
+    c(b.s11kamu, "slap"),
     // 12 + CTA
-    c(b.s12tapi, "thud"), c(S.cta + 10, "thud"), c(b.ctaFollow, "thud"), c(b.ctaTulis, "thud"), c(b.ctaKenapa, "slap"),
+    c(b.s12tapi, "thud"),
+    c(S.cta + 10, "thud"),
+    c(b.ctaFollow, "thud"),
+    c(b.ctaTulis, "thud"),
+    c(b.ctaKenapa, "slap"),
   );
   return cues;
 };
 
-const SUB_FONT = { fontFamily: FONT, fontSize: SUBTITLE_FONT_SIZE, fontWeight: String(SUBTITLE_FONT_WEIGHT) };
+const SUB_FONT = {
+  fontFamily: FONT,
+  fontSize: SUBTITLE_FONT_SIZE,
+  fontWeight: String(SUBTITLE_FONT_WEIGHT),
+};
 
 const loadFonts = async () => {
   try {
-    await document.fonts.load(`${SUBTITLE_FONT_WEIGHT} ${SUBTITLE_FONT_SIZE}px "Noto Sans JP"`, "Aa0%介護保険福祉士技能実習特定");
+    await document.fonts.load(
+      `${SUBTITLE_FONT_WEIGHT} ${SUBTITLE_FONT_SIZE}px "Noto Sans JP"`,
+      "Aa0%介護保険福祉士技能実習特定",
+    );
     await document.fonts.ready;
   } catch (e) {
     console.error(e);
   }
 };
 
-export const calculateDok01FullMetadata: CalculateMetadataFunction<Dok01FullProps> = async ({ abortSignal }) => {
+export const calculateDok01FullMetadata: CalculateMetadataFunction<
+  Dok01FullProps
+> = async ({ abortSignal }) => {
   const res = await fetch(staticFile(VO_JSON), { signal: abortSignal });
   const vo = (await res.json()) as VoJson;
   await loadFonts();
   const paged = paginate(
     digitsInCaptions(toWordCaptions(vo, VO_OFFSET), FULL_RULES),
-    { fontFamily: FONT, fontSize: SUBTITLE_FONT_SIZE, fontWeight: SUBTITLE_FONT_WEIGHT, maxWidth: SUBTITLE_TEXT_WIDTH },
+    {
+      fontFamily: FONT,
+      fontSize: SUBTITLE_FONT_SIZE,
+      fontWeight: SUBTITLE_FONT_WEIGHT,
+      maxWidth: SUBTITLE_TEXT_WIDTH,
+    },
     30,
     KEEP_TOGETHER_FULL,
   );
   const fitsLine = (words: WordCaption[]) => {
     const box = fillTextBox({ maxBoxWidth: SUBTITLE_TEXT_WIDTH, maxLines: 1 });
-    return !words.some((w) => box.add({ text: w.text, ...SUB_FONT }).exceedsBox);
+    return !words.some(
+      (w) => box.add({ text: w.text, ...SUB_FONT }).exceedsBox,
+    );
   };
   const captions = fixLoneFirstWord(paged, fitsLine);
   const tl = buildFullTimeline(captions);
-  return { durationInFrames: tl.total, props: { captions, pages: toPages(captions) } };
+  return {
+    durationInFrames: tl.total,
+    props: { captions, pages: toPages(captions) },
+  };
 };
