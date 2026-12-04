@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** B (pola: 38B → 39A → 40B)
 **Perkiraan durasi:** ±150–165 dtk (narasi ±1900 karakter, ±290 kata; video 38 dengan panjang serupa = 163 dtk)
-**Status:** naskah
+**Status:** lolos QA (4 Des), siap produksi
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 人体（じんたい）の構造（こうぞう）と機能（きのう）③; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). Tokoh pakai maskot/ikon, bukan foto. Semua visual = diagram buatan sendiri (bukan gambar dari buku), tanpa foto organ. **Diagram jantung 4 ruang** (dipakai ulang di adegan 3–7 dan 10): bentuk jantung sederhana dibagi 4 kotak; ikuti konvensi buku pelajaran, yaitu sisi KANAN tubuh tampil di KIRI layar, dan setiap ruang diberi label 右／左 yang jelas supaya tidak membingungkan. **Warna darah:** jangan pakai merah/biru seperti diagram umum (merah hanya untuk tanda bahaya/salah). Pakai oranye #E8590C = darah kaya oksigen (動脈血), abu-abu kebiruan/abu tua = darah miskin oksigen (静脈血). Adegan 4 dan 5: panah aliran bergerak mengikuti narasi (dua lingkaran: besar ke ikon tubuh, kecil ke ikon paru-paru). Adegan 6: label 肺動脈 ditempeli warna abu (静脈血) dan 肺静脈 warna oranye (動脈血), dengan tanda "!" oranye tua #C2410C. Adegan 7: dua katup menyala di antara serambi & bilik. Adegan 8: pembuluh kecil melingkari permukaan jantung. Adegan 9: jantung mengecil (収縮) ↔ mengembang (拡張) dengan angka tekanan "tinggi/rendah" (tanpa angka mmHg). Adegan 10: titik cahaya oranye berjalan di jalur listrik 4 titik, menyala satu per satu sesuai narasi._
@@ -17,13 +17,13 @@ _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 人�
 8. 冠動脈（かんどうみゃく） — arteri koroner: memberi oksigen & nutrisi ke jantung sendiri
 9. 血圧（けつあつ） — 収縮（しゅうしゅく） menguncup → 最高血圧（さいこうけつあつ） tertinggi ／ 拡張（かくちょう） mengendur → 最低血圧（さいていけつあつ） terendah
 10. 刺激伝導系（しげきでんどうけい） sinyal listrik jantung — 洞房結節（どうぼうけっせつ） (右心房（うしんぼう）) → 房室結節（ぼうしつけっせつ） → ヒス束（そく） → プルキンエ線維（せんい） (心室（しんしつ）)
-11. 覚（おぼ）えよう — 肺循環（はいじゅんかん）は名前（なまえ）と血（ち）が逆（ぎゃく） ／ 右（みぎ）＝三尖弁（さんせんべん）、左（ひだり）＝僧帽弁（そうぼうべん） ／ スタートは洞房結節（どうぼうけっせつ） — Peredaran paru: nama & isi darah terbalik · katup kanan & kiri · sinyal listrik mulai dari nodus SA
-12. クイズ — 田中（たなか）さん「動脈血（どうみゃくけつ）が流（なが）れるのは、名前（なまえ）が『動脈（どうみゃく）』の血管（けっかん）だけ」。まちがいだとわかる血管（けっかん）は？ — 田中（たなか）さん: "Darah arteri hanya mengalir di pembuluh bernama arteri." Pembuluh mana yang membuktikan dia keliru?
+11. 覚（おぼ）えよう — 肺（はい）の血管（けっかん）は名前（なまえ）と血（ち）が逆（ぎゃく） ／ 右（みぎ）＝三尖弁（さんせんべん）、左（ひだり）＝僧帽弁（そうぼうべん） ／ スタートは洞房結節（どうぼうけっせつ） — Pembuluh paru: nama & isi darah terbalik · katup kanan & kiri · sinyal listrik mulai dari nodus SA
+12. クイズ — 田中（たなか）さん「動脈血（どうみゃくけつ）が流（なが）れるのは、名前（なまえ）が『動脈（どうみゃく）』の血管（けっかん）だけ」。田中（たなか）さんのまちがいを示（しめ）す血管（けっかん）は？ — 田中（たなか）さん: "Darah arteri hanya mengalir di pembuluh bernama arteri." Pembuluh mana yang membuktikan dia keliru?
 13. A. 大動脈（だいどうみゃく） — aorta ／ B. 肺静脈（はいじょうみゃく） — vena paru-paru
 14. CTA: 保存（ほぞん） Simpan · フォロー Follow · コメント A か B？
 
 ### Naskah suara — Bagian 1 (≤ ±1000 karakter)
-Namanya arteri, tapi isinya darah vena? Ini jebakan yang sering keluar di ujian.
+Namanya arteri, tapi isinya darah vena? Ini jebakan yang mudah tertukar di ujian.
 
 Ini bagian tiga jintai no kouzou to kinou, tentang shinzou, jantung, dan ketsueki junkang, peredaran darah.
 
@@ -33,7 +33,7 @@ Jalur pertama, taijunkang. Dari bilik kiri, darah kaya oksigen keluar lewat daid
 
 Jalur kedua, haijunkang, peredaran paru. Dari bilik kanan, darah miskin oksigen menuju paru-paru lewat haidoumyaku. Di paru-paru darah mengambil oksigen, lalu kembali ke serambi kiri lewat haijoumyaku.
 
-Ini jebakannya. Haidoumyaku berisi joumyakuketsu, darah vena. Haijoumyaku berisi doumyakuketsu, darah arteri. Arteri berarti menjauhi jantung, vena berarti menuju jantung. Bukan soal banyaknya oksigen.
+Ini jebakannya. Haidoumyaku berisi joumyaku-ketsu, darah vena. Haijoumyaku berisi doumyaku-ketsu, darah arteri. Arteri berarti menjauhi jantung, vena berarti menuju jantung. Bukan soal banyaknya oksigen.
 
 ### Naskah suara — Bagian 2 (≤ ±1000 karakter)
 Katup jantung mencegah darah mengalir balik. Antara serambi dan bilik kanan: sanseng-beng. Di kiri: soubou-beng.
@@ -42,7 +42,7 @@ Jantung juga butuh oksigen. Pembuluh yang memberinya makan: kang-doumyaku, arter
 
 Saat jantung menguncup, tekanan tertinggi: saikou ketsuatsu. Saat mengendur, terendah: saitei ketsuatsu.
 
-Detak jantung diatur sinyal listrik, shigeki deng-doukei: dari doubou kessetsu di serambi kanan, ke boushitsu kessetsu, hisu soku, lalu puruking-e seng-i di bilik.
+Detak jantung diatur sinyal listrik, shigeki deng-doukei: dari doubou kessetsu di serambi kanan, ke boushitsu kessetsu, hisu soku, lalu purukin-e sen-i di bilik.
 
 Ingat.
 Peredaran paru: nama pembuluh dan isi darahnya terbalik.
@@ -76,9 +76,9 @@ Simpan untuk diulang sebelum ujian. Jawab kuisnya di komentar: A atau B?
 - **刺激伝導系:** rujukan menulis 洞房結節 (右心房) → ヒス束 → プルキンエ線維. Naskah **menambahkan 房室結節** di antara 洞房結節 dan ヒス束 karena urutan anatomi standar adalah 洞房結節 → 房室結節 → ヒス束 → 右脚・左脚 → プルキンエ線維 (右脚・左脚 tidak disebut demi durasi). [PERLU CEK] apakah buku teks kaigo yang dipakai juga mencantumkan 房室結節; bila Kang Adis ingin persis rujukan, hapus "ke boushitsu kessetsu," dari narasi dan 房室結節 dari layar adegan 10 (urutan tetap benar karena tidak menyatakan "langsung"). Sumber: [日本心臓財団 心臓の刺激伝導系](https://www.jhf.or.jp/) [PERLU CEK halaman tepat], [MSDマニュアル 家庭版: 心臓の電気系統](https://www.msdmanuals.com/ja-jp/) [PERLU CEK halaman tepat].
 - **Hook:** pertanyaan "arteri tapi darah vena" dijawab langsung di adegan 6. Hook dan kuis memakai tema jebakan yang sama, tetapi arahnya berbeda (hook = 肺動脈 berisi darah vena; kuis = mencari pembuluh bernama vena yang berisi darah arteri).
 - **Kuis (jebakan, skenario):** Tanaka-san mengira darah arteri hanya ada di pembuluh bernama "arteri". 大動脈 memang berisi darah arteri, jadi tidak membantah pendapatnya (pengecoh). 肺静脈 bernama "vena" tetapi berisi 動脈血 → membuktikan dia keliru. Jawaban **B**. Bagian Ingat hanya menyebut "nama & isi darah terbalik", tidak menyebut 肺静脈 = 動脈血, jadi penonton harus menerapkan, bukan mengulang kalimat.
-- **Bacaan romaji untuk TTS:** jintai no kouzou to kinou, shinzou, ketsueki junkang (血液循環), shing-bou (心房), shing-shitsu (心室), taijunkang (体循環), haijunkang (肺循環), daidoumyaku (大動脈), daijoumyaku (大静脈), haidoumyaku (肺動脈), haijoumyaku (肺静脈), joumyakuketsu (静脈血), doumyakuketsu (動脈血), sanseng-beng (三尖弁 さんせんべん), soubou-beng (僧帽弁 そうぼうべん), kang-doumyaku (冠動脈), saikou ketsuatsu, saitei ketsuatsu, shigeki deng-doukei (刺激伝導系), doubou kessetsu (洞房結節), boushitsu kessetsu (房室結節), hisu soku (ヒス束), puruking-e seng-i (プルキンエ線維; tanda hubung supaya tidak dibaca "ru-ki-nge"/"se-ngi"). Pada video 38, "eng-itang" dipakai dengan pola yang sama. [PERLU CEK] pelafalan Gemini TTS untuk "puruking-e seng-i", "shing-bou"/"shing-shitsu", "sanseng-beng", "doumyakuketsu"/"joumyakuketsu" (rawan tertukar saat didengar); cek dengan STT setelah suara dibuat. Bila "puruking-e" bermasalah, coba "purukinye".
-- **Subtitle:** romaji boleh (seperti video 32–39), ejaan TTS dikembalikan: shing-bou → shinbou, shing-shitsu → shinshitsu, junkang → junkan, sanseng-beng → sansenben, soubou-beng → souboben, kang-doumyaku → kandoumyaku, deng-doukei → dendoukei, puruking-e seng-i → purukinje sen'i, -sang → -san.
-- **Jumlah karakter (hitung manual, mohon verifikasi dengan python len()):** Bagian 1 ≈ 930–950, Bagian 2 ≈ 940–970. Bila Bagian 2 lewat 1000, hapus "di serambi kanan" dan "di bilik" (lokasi tetap tampil di layar adegan 10).
+- **Bacaan romaji untuk TTS:** jintai no kouzou to kinou, shinzou, ketsueki junkang (血液循環), shing-bou (心房), shing-shitsu (心室), taijunkang (体循環), haijunkang (肺循環), daidoumyaku (大動脈), daijoumyaku (大静脈), haidoumyaku (肺動脈), haijoumyaku (肺静脈), joumyakuketsu (静脈血), doumyakuketsu (動脈血), sanseng-beng (三尖弁 さんせんべん), soubou-beng (僧帽弁 そうぼうべん), kang-doumyaku (冠動脈), saikou ketsuatsu, saitei ketsuatsu, shigeki deng-doukei (刺激伝導系), doubou kessetsu (洞房結節), boushitsu kessetsu (房室結節), hisu soku (ヒス束), purukin-e sen-i (プルキンエ線維; "n" + tanda hubung karena ン diikuti vokal, supaya tidak ada "ng-" sebelum vokal). [PERLU CEK] pelafalan Gemini TTS untuk "purukin-e sen-i", "shing-bou"/"shing-shitsu", "sanseng-beng", "doumyakuketsu"/"joumyakuketsu" (rawan tertukar saat didengar); cek dengan STT setelah suara dibuat. Bila tetap bermasalah, ganti narasi dengan "serabut Purkinje" (layar tetap プルキンエ線維).
+- **Subtitle:** romaji boleh (seperti video 32–39), ejaan TTS dikembalikan: shing-bou → shinbou, shing-shitsu → shinshitsu, junkang → junkan, sanseng-beng → sansenben, soubou-beng → soubouben, kang-doumyaku → kandoumyaku, deng-doukei → dendoukei, purukin-e sen-i → purukin'e sen'i, doumyaku-ketsu/joumyaku-ketsu → doumyakuketsu/joumyakuketsu, -sang → -san.
+- **Jumlah karakter (len()):** Bagian 1 = 908, Bagian 2 ≈ 957. Bila Bagian 2 lewat 1000, hapus "di serambi kanan" dan "di bilik" (lokasi tetap tampil di layar adegan 10).
 - **Durasi:** ±1900 karakter ≈ video 38 (163 dtk). Perkiraan 150–165 dtk.
 - Sumber cek: rujukan Unit 20 bagian 血液循環と心臓 (rangkuman buku Kang Adis, kalimat ditulis ulang); 社会福祉振興・試験センター https://www.sssc.or.jp/ ; anatomi umum peredaran darah & sistem konduksi: MSDマニュアル家庭版 (msdmanuals.com/ja-jp), 日本心臓財団 (jhf.or.jp) [PERLU CEK — belum dibuka langsung di sesi ini].
 - Kalimat sendiri, tidak menyalin soal/buku ✓
