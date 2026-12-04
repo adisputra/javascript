@@ -12,11 +12,10 @@ File diolah (dipotong, fade-out, dinormalisasi; `thud` juga diberi limiter) di `
   Halaman: https://freesound.org/people/rbirdwise/sounds/158431
 - marker.wav (dari marker_src.mp3, potongan ±0,05–0,52 dtk): "Sharpie marker drawing circle 01.wav" by elliott.klein is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
   Halaman: https://freesound.org/people/elliott.klein/sounds/321137
-
-## Belum diganti
-- tear (sobekan kertas): pencarian Openverse "paper tear" gagal 4 kali (HTTP 429, batas permintaan). Masih memakai file sintetis lama `public/dok01/sfx/tear.wav`.
+- tear.wav (dari tear_src.mp3, utuh 0,37 dtk): "Packaging Paper Tear Short.wav" by afleetingspeck is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+  Halaman: https://freesound.org/people/afleetingspeck/sounds/140461
 
 ## Baris kredit untuk deskripsi YouTube / caption (wajib karena ada CC BY)
-SFX: "Paper Rustle and Plop on Wooden Table" oleh djlprojects & "tape 'hurrup'" oleh rbirdwise (Freesound, CC BY 3.0, diedit). SFX lain CC0 (qubodup, elliott.klein).
+SFX: "Paper Rustle and Plop on Wooden Table" oleh djlprojects & "tape 'hurrup'" oleh rbirdwise (Freesound, CC BY 3.0, diedit). SFX lain CC0 (qubodup, elliott.klein, afleetingspeck).
 
 Versi sangat singkat (TikTok): SFX: djlprojects & rbirdwise / Freesound (CC BY 3.0)

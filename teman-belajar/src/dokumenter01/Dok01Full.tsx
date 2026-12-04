@@ -23,7 +23,6 @@ import { FULL_SCENE_COMPONENTS, FullCtx } from "./scenesFull";
 import {
   MUSIC_SRC,
   SFX_DIR,
-  SFX_FILE_OVERRIDE,
   SFX_REAL_VOLUME,
   T_FRAMES,
   TRANSITION,
@@ -167,7 +166,6 @@ export const Dok01Full: React.FC<Dok01FullProps> = ({ captions, pages }) => {
           dir={SFX_DIR}
           gain={0.7}
           volumes={SFX_REAL_VOLUME}
-          files={SFX_FILE_OVERRIDE}
         />
         <Music />
       </AbsoluteFill>

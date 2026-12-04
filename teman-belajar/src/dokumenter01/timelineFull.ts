@@ -44,17 +44,11 @@ export const SFX_DIR = "dok01/sfx_real";
  * each lands ±5–6 LU above the music bed and well under the narration (measured with ebur128).
  */
 export const SFX_REAL_VOLUME: Partial<Record<SfxName, number>> = {
+  tear: 0.45,
   swish: 0.37,
   slap: 0.55,
   thud: 0.81,
   marker: 0.24,
-};
-/**
- * No licensed "paper tear" recording yet (Openverse search was rate-limited, HTTP 429):
- * "tear" still uses the old synthesised file. Remove this entry once sfx_real/tear.wav exists.
- */
-export const SFX_FILE_OVERRIDE: Partial<Record<SfxName, string>> = {
-  tear: "dok01/sfx/tear.wav",
 };
 
 export const FULL_RULES: NumberRule[] = [
