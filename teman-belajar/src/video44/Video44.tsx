@@ -288,7 +288,9 @@ const Nerves: React.FC = () => {
           <div style={{ ...line, ...rise(s31, 10) }}>
             <Jp text="[脊髄神経|せきずいしんけい] 31[対|つい]" kanaColor={BRAND.ink} />
           </div>
-          <div style={{ ...id, ...rise(s31, 6), fontSize: 24, color: OD }}>対 = pasang</div>
+          <div style={{ ...id, ...rise(s31, 6), fontSize: 24, color: OD }}>
+            <Jp text="[対|つい] = pasang" kanaColor={BRAND.ink} />
+          </div>
         </NerveCard>
       </div>
     </AbsoluteFill>
@@ -477,7 +479,7 @@ const Stem: React.FC = () => {
           <span style={{ color: O }}>
             <Jp text="[延髄|えんずい]" kanaColor={BRAND.ink} />
           </span>
-          ：<Jp text="[生命|せいめい]の[中枢|ちゅうすう]" kanaColor={BRAND.ink} />
+          ：<Jp text="[呼吸|こきゅう]・[心拍|しんぱく]の[中枢|ちゅうすう]" kanaColor={BRAND.ink} />
         </div>
       </Box>
       <div style={{ position: "absolute", top: 1030, left: SAFE.left, width: SAFE_WIDTH, display: "flex", justifyContent: "center", gap: 18, fontFamily: FONT }}>
