@@ -74,7 +74,7 @@ const JP_TERMS = [
   "daikyou-kin",
   "Daikyou-kin",
   "chouyou-kin",
-  "daidenkin",
+  "daiden-kin",
   "daitai shitou-kin",
   "daitai nitou-kin",
   "katai santou-kin",

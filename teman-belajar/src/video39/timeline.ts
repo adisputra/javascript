@@ -69,7 +69,7 @@ export const KEEP_TOGETHER_39 = [
 /**
  * TTS spelling → screen spelling (vo.json keeps the TTS spelling; splice.py only fixes -sang).
  * Per naskah v39: shukong→shukon, shinteng→shinten, gaiteng/naiteng→gaiten/naiten,
- * gaiseng/naiseng→gaisen/naisen, -king→-kin, daideng-king→daidenkin, akiresu-keng→akiresu-ken,
+ * gaiseng/naiseng→gaisen/naisen, -king→-kin, daideng-king→daiden-kin, akiresu-keng→akiresu-ken,
  * Kata-kansetsu→"Kata" + "kansetsu" (split into two words so subtitle terms/keep-together work).
  */
 const SCREEN_SPELLING: [RegExp, string][] = [
@@ -77,7 +77,7 @@ const SCREEN_SPELLING: [RegExp, string][] = [
   [/^([Ss]hinte)ng/, "$1n"],
   [/^([GgNn]aite)ng/, "$1n"],
   [/^([GgNn]aise)ng/, "$1n"],
-  [/^(daide)ng-king/, "$1nkin"],
+  [/^(daide)ng-king/, "$1n-kin"],
   [/^(akiresu-ke)ng/, "$1n"],
   [/-king(?=[^A-Za-z]|$)/, "-kin"],
 ];
@@ -192,7 +192,7 @@ export const buildTimeline = (captions: WordCaption[]): Timeline => {
     mu2b: at("daikyou-kin", s.muscleUpper),
     ml1: s.muscleLower,
     ml1a: at("chouyou-kin", s.muscleLower),
-    ml1b: at("daidenkin", s.muscleLower),
+    ml1b: at("daiden-kin", s.muscleLower),
     ml2: at("Lutut", s.muscleLower),
     ml2a: at("daitai", s.muscleLower),
     ml2b: at("daitai", at("meluruskan", at("Lutut", s.muscleLower))),
