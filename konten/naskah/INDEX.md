@@ -29,8 +29,9 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 36 | コミュニケーション技術（ぎじゅつ） | ① 質問の技法と傾聴（しつもんのぎほうとけいちょう） | ★★★ | 163 dtk | B 閉じられた質問（とじられたしつもん）「痛いのは足ですか」 | gemini-3.1-flash-tts-preview · Remotion (status: disetujui & diunggah, `video36-shitsumon-keichou.md`) |
 | 37 | コミュニケーション技術 | ② ジョハリの窓（まど）・アサーティブ・対人距離（たいじんきょり） | ★★★ | 151 dtk | A アサーティブ (menolak jujur + alternatif) | gemini-3.1-flash-tts-preview · Remotion (status: disetujui Kang Adis 2 Des, `video37-johari-assertive.md`; paket unggah `konten/sosmed/paket-unggah-video37.md`) |
 | 38 | 人体の構造と機能（じんたいのこうぞうときのう） | ① 骨（ほね）・筋肉（きんにく） | ★★★ | 163 dtk | B 下腿三頭筋（かたいさんとうきん）＝抗重力筋（こうじゅうりょくきん） | gemini-3.1-flash-tts-preview · Remotion (status: disetujui Kang Adis 4 Des, `video38-hone-kinniku.md`, naskah di Drive) |
+| 39 | 人体の構造と機能 | ② 関節（かんせつ）の動（うご）き | ★★★ | ±150 dtk (perkiraan) | A 三角筋（さんかくきん）＝外転（がいてん） | — (status: naskah, menunggu QA naskah, `video39-kansetsu-ugoki.md`) |
 
-Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B → **video 39 jawabannya A** bila pola selang-seling dipertahankan.
+Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B 39A → **video 40 jawabannya B** bila pola selang-seling dipertahankan.
 
 Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★★★: 5–13 soal tiap ujian.
 
@@ -48,7 +49,7 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 
 **Berikutnya: putaran ★★★ video 37–79** (disetujui Kang Adis 30 Nov), urutan lengkap di `RENCANA-video-pendek.md` dan tab "Rencana Berikutnya" spreadsheet Status Video:
 - 37: ジョハリの窓（まど）・アサーティブ・対人距離（たいじんきょり） (Unit 59) — jawaban kuis A. Topik 失語症 dipindah ke Unit 23 (★★) karena di buku materinya ada di sana.
-- 38–45: 人体の構造と機能（じんたいのこうぞうときのう） (Unit 20) — 38 骨・筋肉 naskah selesai (jawaban B); 39 = 関節の動き (jawaban A)
+- 38–45: 人体の構造と機能（じんたいのこうぞうときのう） (Unit 20) — 38 骨・筋肉 naskah selesai (jawaban B); 39 関節の動き naskah selesai (jawaban A); 40 = jawaban B
 - 46–50: 障害者総合支援法 (Unit 15) · 51–54: 障害者福祉 (Unit 14) · lalu 食事・入浴・排泄・移動・睡眠・終末期・緊急時・加齢・介護過程・記録
 - Usulan lama 38–40 dibatalkan (難聴・視覚障害 pindah ke putaran ★★).
 
