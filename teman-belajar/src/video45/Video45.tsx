@@ -387,10 +387,10 @@ const Retina: React.FC = () => {
 const EAR_W = 860;
 const EAR_K = EAR_W / 660;
 const EAR_LEFT = SAFE.left + (SAFE_WIDTH - EAR_W) / 2;
-const EAR_TOP = 420;
+const EAR_TOP = 520;
 /** Bracket over a zone range (in ear viewBox units) with a label above. */
 const Bracket: React.FC<{ x0: number; x1: number; t: number; children: React.ReactNode }> = ({ x0, x1, t, children }) => (
-  <div style={{ position: "absolute", top: EAR_TOP - 128, left: EAR_LEFT + x0 * EAR_K, width: (x1 - x0) * EAR_K, ...popIn(Math.max(0.2, t), 0.8), opacity: t > 0.5 ? 1 : 0.3, fontFamily: FONT }}>
+  <div style={{ position: "absolute", top: EAR_TOP - 122, left: EAR_LEFT + x0 * EAR_K, width: (x1 - x0) * EAR_K, ...popIn(Math.max(0.2, t), 0.8), opacity: t > 0.5 ? 1 : 0.3, fontFamily: FONT }}>
     <div style={{ textAlign: "center", fontSize: 42, fontWeight: 900, color: OD, lineHeight: 1.55, whiteSpace: "nowrap" }}>{children}</div>
     <div style={{ height: 22, borderTop: `7px solid ${OD}`, borderLeft: `7px solid ${OD}`, borderRight: `7px solid ${OD}`, borderRadius: "14px 14px 0 0", margin: "0 6px" }} />
   </div>
@@ -786,7 +786,7 @@ const Recap: React.FC = () => {
             </div>
           </RecapRow>
           <div style={{ borderTop: "5px dashed #F3DFD0" }} />
-          <RecapRow n={2} t={r2} bg={OD} id="telinga luar & tengah = penghantar, dalam = penerima">
+          <RecapRow n={2} t={r2} bg={OD} id="luar & tengah: penghantar · dalam: penerima">
             <div style={recapLine(46)}>
               <Jp text="[外耳|がいじ]・[中耳|ちゅうじ]＝" kanaColor={O} />
               <span style={{ color: O }}>
@@ -871,7 +871,7 @@ const Quiz: React.FC = () => {
           </div>
           <div style={{ ...rise(scene, 12), alignSelf: "stretch", marginTop: 6, background: "#FFF3EA", borderRadius: 20, padding: "8px 18px 10px", textAlign: "left" }}>
             <div style={idLine}>
-              <Jp text="[山田|やまだ]さん" kanaColor={BRAND.ink} />: &quot;Tugas telinga dalam hanya untuk mendengar.&quot;
+              <Jp text="[山田|やまだ]さん" kanaColor={BRAND.ink} />: &quot;Telinga dalam hanya untuk mendengar.&quot;
             </div>
             <div style={{ ...idLine, ...rise(ask, 6) }}>Bagian mana yang membuktikan dia keliru?</div>
           </div>
