@@ -82,7 +82,11 @@ export const SfxTrack: React.FC<{
   cues: SfxCue[];
   dir: string;
   gain?: number;
-}> = ({ cues, dir, gain = 1 }) => {
+  /** Per-effect loudness for this file set (falls back to SFX_VOLUME). */
+  volumes?: Partial<Record<SfxName, number>>;
+  /** Per-effect file path under public/ that overrides `${dir}/${name}.wav`. */
+  files?: Partial<Record<SfxName, string>>;
+}> = ({ cues, dir, gain = 1, volumes, files }) => {
   const { fps } = useVideoConfig();
   return (
     <>
@@ -95,8 +99,10 @@ export const SfxTrack: React.FC<{
           layout="none"
         >
           <Audio
-            src={staticFile(`${dir}/${c.name}.wav`)}
-            volume={(c.volume ?? SFX_VOLUME[c.name]) * gain}
+            src={staticFile(files?.[c.name] ?? `${dir}/${c.name}.wav`)}
+            volume={
+              (c.volume ?? volumes?.[c.name] ?? SFX_VOLUME[c.name]) * gain
+            }
           />
         </Sequence>
       ))}
