@@ -15,6 +15,8 @@ import { Video37 } from "./video37/Video37";
 import { FPS as VIDEO37_FPS, calculateVideo37Metadata } from "./video37/timeline";
 import { Video38 } from "./video38/Video38";
 import { FPS as VIDEO38_FPS, calculateVideo38Metadata } from "./video38/timeline";
+import { Video39 } from "./video39/Video39";
+import { FPS as VIDEO39_FPS, calculateVideo39Metadata } from "./video39/timeline";
 import { Sampul } from "./sampul/Sampul";
 import { Dok01Sample } from "./dokumenter01/Dok01Sample";
 import { FPS as DOK01_FPS, calculateDok01Metadata } from "./dokumenter01/timeline";
@@ -104,6 +106,17 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{ captions: [], pages: [] }}
       calculateMetadata={calculateVideo38Metadata}
+    />
+    <Composition
+      id="Video39-KansetsuUgoki"
+      component={Video39}
+      // Real duration comes from public/v39/vo.json (see calculateVideo39Metadata).
+      durationInFrames={VIDEO39_FPS * 157}
+      fps={VIDEO39_FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ captions: [], pages: [] }}
+      calculateMetadata={calculateVideo39Metadata}
     />
     <Composition
       id="Dok01-Sample"
