@@ -25,6 +25,10 @@ import { Video42 } from "./video42/Video42";
 import { FPS as VIDEO42_FPS, calculateVideo42Metadata } from "./video42/timeline";
 import { Video43 } from "./video43/Video43";
 import { FPS as VIDEO43_FPS, calculateVideo43Metadata } from "./video43/timeline";
+import { Video44 } from "./video44/Video44";
+import { FPS as VIDEO44_FPS, calculateVideo44Metadata } from "./video44/timeline";
+import { Video45 } from "./video45/Video45";
+import { FPS as VIDEO45_FPS, calculateVideo45Metadata } from "./video45/timeline";
 import { Sampul } from "./sampul/Sampul";
 import { Dok01Sample } from "./dokumenter01/Dok01Sample";
 import { FPS as DOK01_FPS, calculateDok01Metadata } from "./dokumenter01/timeline";
@@ -169,6 +173,28 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{ captions: [], pages: [] }}
       calculateMetadata={calculateVideo43Metadata}
+    />
+    <Composition
+      id="Video44-NouShinkei"
+      component={Video44}
+      // Real duration comes from public/v44/vo.json (see calculateVideo44Metadata).
+      durationInFrames={VIDEO44_FPS * 159}
+      fps={VIDEO44_FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ captions: [], pages: [] }}
+      calculateMetadata={calculateVideo44Metadata}
+    />
+    <Composition
+      id="Video45-KankakukiHifu"
+      component={Video45}
+      // Real duration comes from public/v45/vo.json (see calculateVideo45Metadata).
+      durationInFrames={VIDEO45_FPS * 157}
+      fps={VIDEO45_FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ captions: [], pages: [] }}
+      calculateMetadata={calculateVideo45Metadata}
     />
     <Composition
       id="Dok01-Sample"
