@@ -39,6 +39,9 @@ import {
 // camera zoom and SFX move as usual.
 
 const MUSIC_SEC = 215;
+// v3 (request Kang Adis): music +3 dB (0.09 × 1.4), SFX −3 dB (gain 0.7 × 0.7).
+const MUSIC_VOL = 0.126;
+const SFX_GAIN = 0.49;
 
 /** Kanji in the subtitle get small furigana (rule: furigana on every kanji). */
 const SUB_FURIGANA: Record<string, string> = {
@@ -60,7 +63,7 @@ const Music: React.FC = () => {
       volume={interpolate(
         frame,
         [0, 0.5 * fps, end - 3 * fps, end],
-        [0, 0.09, 0.09, 0],
+        [0, MUSIC_VOL, MUSIC_VOL, 0],
         {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
@@ -164,7 +167,7 @@ export const Dok01Full: React.FC<Dok01FullProps> = ({ captions, pages }) => {
         <SfxTrack
           cues={cues}
           dir={SFX_DIR}
-          gain={0.7}
+          gain={SFX_GAIN}
           volumes={SFX_REAL_VOLUME}
         />
         <Music />
