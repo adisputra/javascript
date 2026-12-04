@@ -3,10 +3,11 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** B (pola: 39A → 40B → 41A → 42B)
 **Perkiraan durasi:** ±150–165 dtk (narasi ±1890 karakter, ±265 kata; video 41 dengan panjang serupa = 162 dtk)
-**Status:** naskah (menunggu QA `pemeriksa-konten`)
+**Status:** lolos QA setelah revisi (4 Des), siap produksi
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 人体（じんたい）の構造（こうぞう）と機能（きのう）⑤; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). Tokoh pakai maskot/ikon, bukan foto lansia, fasilitas, atau alat makan fasilitas. Semua diagram buatan sendiri (bukan gambar dari buku), tanpa foto organ. Warna: oranye #E8590C utama, oranye tua #C2410C aksen; merah HANYA untuk tanda bahaya (adegan 7, 誤嚥). Jangan pakai pink/merah muda._
+_**Semua label diagram wajib berfurigana** (右（みぎ）／左（ひだり）、口（くち）、舌（した）、咽頭（いんとう）、喉頭蓋（こうとうがい）、食道（しょくどう）、気管（きかん）、胃（い）、肝臓（かんぞう）、胆（たん）のう、膵臓（すいぞう）、小腸（しょうちょう）、大腸（だいちょう）、噴門（ふんもん）、幽門（ゆうもん）). Sub-bagian 結腸 digambar tanpa label (hindari "S状")._
 _**Adegan 3–8 (5期):** satu diagram penampang samping kepala-leher sederhana (mulut, lidah, 咽頭, 喉頭蓋, 食道, 気管), dipakai ulang. Di bawahnya bar 5 kotak bernomor ①–⑤; kotak yang sedang dibahas menyala oranye, sisanya abu muda. Titik/bulatan oranye = 食塊, bergerak sesuai narasi. Adegan 4: ikon mata + hidung melihat/mencium piring (ikon, bukan foto), tetes air liur kecil. Adegan 5: ikon gigi mengunyah, potongan kecil menyatu jadi bulatan 食塊. Adegan 6: lidah mendorong 食塊 ke belakang (panah oranye). Adegan 7: 喉頭蓋 turun menutup pintu 気管 (animasi "tutup"), 食塊 lewat ke 食道; teks kecil 舌骨・喉頭が上がる; panel kecil 失敗すると → 誤嚥 dengan ikon peringatan (merah boleh, tanda bahaya). Adegan 8: 食道 bergelombang (蠕動) mendorong 食塊 turun ke 胃._
 _**Adegan 9–13 (organ pencernaan):** diagram perut depan (menghadap penonton) yang dipakai ulang. Ikuti konvensi buku pelajaran: sisi KANAN tubuh tampil di KIRI layar; beri label 右／左 jelas di kedua sisi atas diagram. Posisi: 肝臓 besar di sisi 右 (kiri layar) atas; 胆のう kecil di bawah 肝臓; 胃 di sisi 左 (kanan layar) atas, 噴門 di atas-kiri tubuh (kanan layar), 幽門 menghadap ke kanan tubuh (ke tengah/kiri layar); 膵臓 memanjang melintang di belakang 胃; 小腸 berliku di tengah; 大腸 mengelilingi seperti bingkai (上行結腸 naik di sisi 右 = kiri layar, 下行結腸 turun di sisi 左 = kanan layar). Organ yang sedang dibahas menyala oranye, sisanya abu muda. Adegan 12: panah 胆汁 dari 肝臓 → 胆のう → 十二指腸._
 1. 飲（の）み込（こ）むとき、食（た）べ物（もの）はなぜ肺（はい）に入（はい）らない？ — Saat menelan, kenapa makanan tidak masuk ke paru-paru?
@@ -19,11 +20,11 @@ _**Adegan 9–13 (organ pencernaan):** diagram perut depan (menghadap penonton) 
 8. ⑤ 食道期（しょくどうき） — 蠕動運動（ぜんどううんどう） gerak peristaltik → 胃（い） lambung
 9. 胃（い） lambung — 噴門（ふんもん） pintu masuk → 幽門（ゆうもん） pintu keluar ／ 胃液（いえき） getah lambung
 10. 小腸（しょうちょう） usus halus 6〜7m — 十二指腸（じゅうにしちょう）→空腸（くうちょう）→回腸（かいちょう） ／ 栄養（えいよう）を吸収（きゅうしゅう） menyerap nutrisi
-11. 大腸（だいちょう） usus besar 約（やく）1.5m — 盲腸（もうちょう）→結腸（けっちょう）→直腸（ちょくちょう） ／ 水分（すいぶん）・電解質（でんかいしつ）を吸収（きゅうしゅう） menyerap air & elektrolit → 便（べん） feses
+11. 大腸（だいちょう） usus besar 約（やく）1.5m — 盲腸（もうちょう）→結腸（けっちょう）→直腸（ちょくちょう） ／ 残（のこ）りの水分（すいぶん）・電解質（でんかいしつ）を吸収（きゅうしゅう） menyerap sisa air & elektrolit → 便（べん） feses
 12. 肝臓（かんぞう） hati → 胆汁（たんじゅう） empedu をつくる ／ 胆（たん）のう kantong empedu にためる → 十二指腸（じゅうにしちょう）へ ／ 脂肪（しぼう）の消化（しょうか）を助（たす）ける membantu pencernaan lemak
 13. 膵臓（すいぞう） pankreas → 膵液（すいえき） getah pankreas ／ 三大栄養素（さんだいえいようそ）を消化（しょうか） mencerna 3 nutrisi utama
-14. 覚（おぼ）えよう — ①先行期（せんこうき）→②準備期（じゅんびき）→③口腔期（こうくうき）→④咽頭期（いんとうき）→⑤食道期（しょくどうき） ／ 栄養（えいよう）は小腸（しょうちょう）、水分（すいぶん）は大腸（だいちょう） ／ 胆汁（たんじゅう）：肝臓（かんぞう）でつくり、胆（たん）のうにためる — 5 tahap · nutrisi di usus halus, air di usus besar · empedu dibuat hati, disimpan kantong empedu
-15. クイズ — 木村（きむら）さん、カレーのにおいで唾液（だえき）が出（で）てきた。まだ口（くち）に入（い）れていない。何期（なにき）？ — 木村（きむら）さん mencium bau kari, air liurnya keluar. Makanan belum masuk mulut. Tahap apa?
+14. 覚（おぼ）えよう — ①先行期（せんこうき）→②準備期（じゅんびき）→③口腔期（こうくうき）→④咽頭期（いんとうき）→⑤食道期（しょくどうき） ／ 栄養（えいよう）はおもに小腸（しょうちょう） ／ 大腸（だいちょう）は残（のこ）りの水分（すいぶん）を吸収（きゅうしゅう） ／ 胆汁（たんじゅう）：肝臓（かんぞう）でつくり、胆（たん）のうにためる — 5 tahap · nutrisi terutama di usus halus · usus besar menyerap sisa air · empedu dibuat hati, disimpan kantong empedu
+15. クイズ — 木村（きむら）さんは、カレーのにおいで唾液（だえき）が出（で）てきた。まだ口（くち）に入（い）れていない。どの時期（じき）？ — 木村（きむら）さん mencium bau kari, air liurnya keluar. Makanan belum masuk mulut. Tahap apa?
 16. A. 準備期（じゅんびき） ／ B. 先行期（せんこうき）
 17. CTA: 保存（ほぞん） Simpan · フォロー Follow · コメント A か B？
 
@@ -35,7 +36,7 @@ Ini bagian lima jintai no kouzou to kinou, tentang shouka to kyuushuu, pencernaa
 Proses makan dan menelan dibagi lima tahap: sesshoku eng-ge no go-ki moderu.
 Satu, seng-kouki. Kita mengenali bentuk, warna, dan bau makanan, lalu air liur mulai keluar.
 Dua, jung-biki. Makanan dikunyah di mulut dan dibentuk menjadi gumpalan, shokkai.
-Tiga, koukuuki. Lidah mendorong shokkai dari mulut ke intou, tenggorokan.
+Tiga, koukuuki. Lidah mendorong shokkai dari mulut ke intou, faring.
 Empat, intouki. Saat shokkai menyentuh intou, terjadi eng-ge hang-sha, refleks menelan. Koutougai turun dan menutup saluran napas, jadi makanan tidak masuk ke paru-paru.
 Kalau gagal, makanan salah masuk ke saluran napas: go-eng.
 Lima, shokudouki. Shokkai turun lewat kerongkongan sampai ke lambung, didorong gerak zeng-dou.
@@ -43,9 +44,9 @@ Lima, shokudouki. Shokkai turun lewat kerongkongan sampai ke lambung, didorong g
 Lambung dimulai dari fung-mong dan berakhir di yuumong.
 
 ### Naskah suara — Bagian 2 (≤ ±1000 karakter)
-Shouchou, usus halus, panjangnya enam sampai tujuh meter: juunishichou, kuuchou, kaichou. Nutrisi terutama diserap di sini.
+Shouchou, usus halus, panjangnya enam sampai tujuh meter: juunishichou, kuuchou, kaichou. Nutrisi dan sebagian besar air diserap di sini.
 
-Daichou, usus besar, sekitar satu setengah meter, menyerap air dan elektrolit lalu membentuk feses.
+Daichou, usus besar, sekitar satu setengah meter, menyerap sisa air dan elektrolit lalu membentuk feses.
 
 Kang-zou, hati, membuat tang-juu, empedu. Empedu disimpan di tan-nou, kantong empedu, lalu dialirkan ke juunishichou dan membantu pencernaan lemak.
 
@@ -53,7 +54,7 @@ Suizou, pankreas, mengeluarkan getah pankreas yang mencerna tiga nutrisi utama.
 
 Ingat.
 Lima tahap: seng-kouki, jung-biki, koukuuki, intouki, shokudouki.
-Nutrisi diserap terutama di shouchou, air di daichou.
+Nutrisi diserap terutama di shouchou; daichou menyerap sisa air.
 Empedu dibuat di kang-zou, disimpan di tan-nou.
 
 Sekarang, kuis.
