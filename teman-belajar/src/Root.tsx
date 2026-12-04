@@ -21,6 +21,8 @@ import { Video40 } from "./video40/Video40";
 import { FPS as VIDEO40_FPS, calculateVideo40Metadata } from "./video40/timeline";
 import { Video41 } from "./video41/Video41";
 import { FPS as VIDEO41_FPS, calculateVideo41Metadata } from "./video41/timeline";
+import { Video42 } from "./video42/Video42";
+import { FPS as VIDEO42_FPS, calculateVideo42Metadata } from "./video42/timeline";
 import { Sampul } from "./sampul/Sampul";
 import { Dok01Sample } from "./dokumenter01/Dok01Sample";
 import { FPS as DOK01_FPS, calculateDok01Metadata } from "./dokumenter01/timeline";
@@ -143,6 +145,17 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{ captions: [], pages: [] }}
       calculateMetadata={calculateVideo41Metadata}
+    />
+    <Composition
+      id="Video42-ShoukaKyuushuu"
+      component={Video42}
+      // Real duration comes from public/v42/vo.json (see calculateVideo42Metadata).
+      durationInFrames={VIDEO42_FPS * 161}
+      fps={VIDEO42_FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ captions: [], pages: [] }}
+      calculateMetadata={calculateVideo42Metadata}
     />
     <Composition
       id="Dok01-Sample"
