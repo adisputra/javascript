@@ -31,7 +31,7 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 38 | 人体の構造と機能（じんたいのこうぞうときのう） | ① 骨（ほね）・筋肉（きんにく） | ★★★ | 163 dtk | B 下腿三頭筋（かたいさんとうきん）＝抗重力筋（こうじゅうりょくきん） | gemini-3.1-flash-tts-preview · Remotion (status: disetujui Kang Adis 4 Des, `video38-hone-kinniku.md`, naskah di Drive) |
 | 39 | 人体の構造と機能 | ② 関節（かんせつ）の動（うご）き | ★★★ | ±150 dtk (perkiraan) | A 三角筋（さんかくきん）＝外転（がいてん） | — (status: lolos QA naskah 4 Des, produksi, `video39-kansetsu-ugoki.md`) |
 | 40 | 人体の構造と機能 | ③ 心臓（しんぞう）と血液循環（けつえきじゅんかん） | ★★★ | ±155 dtk (perkiraan) | B 肺静脈（はいじょうみゃく）＝動脈血（どうみゃくけつ） | — (status: lolos QA naskah 4 Des, antre produksi, `video40-shinzou-junkan.md`) |
-| 41 | 人体の構造と機能 | ④ 呼吸器（こきゅうき） | ★★★ | ±150 dtk (perkiraan) | A 横隔膜（おうかくまく）が収縮（しゅうしゅく） | — (status: naskah, menunggu QA, `video41-kokyuuki.md`) |
+| 41 | 人体の構造と機能 | ④ 呼吸器（こきゅうき） | ★★★ | ±150 dtk (perkiraan) | A 横隔膜（おうかくまく）が収縮（しゅうしゅく） | — (status: lolos QA naskah 4 Des, antre produksi, `video41-kokyuuki.md`) |
 
 Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B 39A → **video 40 jawabannya B** bila pola selang-seling dipertahankan.
 
