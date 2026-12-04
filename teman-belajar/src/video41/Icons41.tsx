@@ -1,5 +1,5 @@
 import React from "react";
-import { BRAND } from "../theme";
+import { BRAND, FONT } from "../theme";
 
 // Diagrams for video 41 (呼吸器), all drawn here (no textbook images, no photos).
 // Orange palette only (no pink). Upper airway = light orange, lower airway = deep orange.
@@ -135,6 +135,9 @@ export const Alveolus: React.FC<{ size?: number; o2?: number; co2?: number }> = 
       {/* capillary wrapping below */}
       <path d="M60 300 C80 210 120 240 140 250 C170 266 230 266 260 250 C280 240 320 210 340 300" fill="none" stroke={INK} strokeWidth={36} strokeLinecap="round" />
       <path d="M60 300 C80 210 120 240 140 250 C170 266 230 266 260 250 C280 240 320 210 340 300" fill="none" stroke="#FFC9A3" strokeWidth={26} strokeLinecap="round" />
+      <text x={200} y={318} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={28} fill={OD}>
+        darah
+      </text>
       {/* O2: bubble → blood */}
       <g opacity={a > 0.02 ? 1 : 0}>
         <circle cx={160} cy={140 + 110 * a} r={17} fill={O} stroke={INK} strokeWidth={4} />
@@ -172,7 +175,7 @@ export const MiniIcon: React.FC<{ kind: "air" | "blood" | "cell"; size?: number 
 
 /** Lungs with lobes: body right (screen-left) 3 lobes, body left 2 lobes. `lit` per lobe 0..1. */
 export type Lobe = "rU" | "rM" | "rL" | "lU" | "lL";
-export const LOBE_LABEL_POS: Record<Lobe, Pt> = { rU: [110, 150], rM: [100, 265], rL: [118, 360], lU: [292, 190], lL: [300, 350] };
+export const LOBE_LABEL_POS: Record<Lobe, Pt> = { rU: [110, 140], rM: [105, 250], rL: [118, 368], lU: [292, 190], lL: [300, 350] };
 export const LobeLungs: React.FC<{ width?: number; lit?: Partial<Record<Lobe, number>> }> = ({ width = 600, lit = {} }) => {
   const f = (l: Lobe) => ((lit[l] ?? 0) > 0.5 ? (l[0] === "r" ? UPPER : "#FFC9A3") : "#FFF7F0");
   const R = "M184 70 Q120 40 70 100 Q30 180 34 330 Q36 420 110 426 Q170 430 184 380 Z";
@@ -189,10 +192,10 @@ export const LobeLungs: React.FC<{ width?: number; lit?: Partial<Record<Lobe, nu
       </defs>
       <path d="M200 0 V60 M200 60 L176 86 M200 60 L224 86" stroke={INK} strokeWidth={12} strokeLinecap="round" fill="none" />
       <g clipPath="url(#lungR)">
-        <path d="M0 0 H200 V200 L0 220 Z" fill={f("rU")} />
-        <path d="M0 220 L200 200 V250 L0 320 Z" fill={f("rM")} />
-        <path d="M0 320 L200 250 V440 H0 Z" fill={f("rL")} />
-        <path d="M0 220 L200 200 M0 320 L200 250" stroke={INK} strokeWidth={5} />
+        <path d="M0 0 H200 V185 L0 200 Z" fill={f("rU")} />
+        <path d="M0 200 L200 185 V270 L0 340 Z" fill={f("rM")} />
+        <path d="M0 340 L200 270 V440 H0 Z" fill={f("rL")} />
+        <path d="M0 200 L200 185 M0 340 L200 270" stroke={INK} strokeWidth={5} />
       </g>
       <g clipPath="url(#lungL)">
         <path d="M200 0 H400 V300 L200 230 Z" fill={f("lU")} />
@@ -301,7 +304,10 @@ export const Cilia: React.FC<{ size?: number; phase?: number; move?: number }> =
       const xx = ((x + move * 240) % 380) + 10;
       return <circle key={i} cx={xx} cy={136 - (xx - 20) * 0.06} r={8} fill={GREY} stroke={INK} strokeWidth={3} />;
     })}
-    <Arrow d="M120 60 H300" head={[300, 60, 0]} color={O} w={9} />
+    <Arrow d="M120 66 H300" head={[300, 66, 0]} color={O} w={9} />
+    <text x={210} y={40} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={26} fill={OD}>
+      → tenggorokan
+    </text>
   </svg>
 );
 

@@ -3,7 +3,7 @@ import { Audio } from "@remotion/media";
 import { TransitionSeries } from "@remotion/transitions";
 import type { TransitionPresentation, TransitionPresentationComponentProps } from "@remotion/transitions";
 import { slide } from "@remotion/transitions/slide";
-import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { BRAND, FONT } from "../theme";
 import { Jp } from "../components/Furigana";
 import { SeriesHeader, StarPill } from "../components/materi/Header";
@@ -224,14 +224,17 @@ const Title: React.FC = () => {
 };
 
 // ---------- 3 · 気道は2つ ----------
-const PartRow: React.FC<{ jp: string; id?: React.ReactNode; at: number; color: string }> = ({ jp, id, at, color }) => {
+const PartRow: React.FC<{ jp: string; id?: React.ReactNode; sub?: React.ReactNode; at: number; color: string }> = ({ jp, id, sub, at, color }) => {
   const t = useSpringAt(at - 4, 12);
   return (
-    <div style={{ ...rise(t, 0, 50), display: "flex", alignItems: "baseline", gap: 12, whiteSpace: "nowrap" }}>
-      <span style={{ fontSize: 44, fontWeight: 900, color, lineHeight: 1.5 }}>
-        <Jp text={jp} kanaColor={BRAND.ink} />
-      </span>
-      {id && <span style={{ fontSize: 28, fontWeight: 900, color: BRAND.ink }}>{id}</span>}
+    <div style={rise(t, 0, 50)}>
+      <div style={{ display: "flex", alignItems: "baseline", gap: 12, whiteSpace: "nowrap" }}>
+        <span style={{ fontSize: 44, fontWeight: 900, color, lineHeight: 1.5 }}>
+          <Jp text={jp} kanaColor={BRAND.ink} />
+        </span>
+        {id && <span style={{ fontSize: 28, fontWeight: 900, color: BRAND.ink }}>{id}</span>}
+      </div>
+      {sub && <div style={{ fontSize: 28, fontWeight: 900, color: BRAND.ink, whiteSpace: "nowrap", marginLeft: 20 }}>{sub}</div>}
     </div>
   );
 };
@@ -272,8 +275,21 @@ const Airways: React.FC = () => {
           <div style={{ fontSize: 28, fontWeight: 900, color: OD, marginBottom: 6 }}>saluran napas atas</div>
           <PartRow jp="[鼻腔|びくう]" id="rongga hidung" at={b("aw1")} color={BRAND.ink} />
           <PartRow jp="[口腔|こうくう]" id="rongga mulut" at={b("aw2")} color={BRAND.ink} />
-          <PartRow jp="[咽頭|いんとう]" at={b("aw3")} color={BRAND.ink} />
-          <PartRow jp="[喉頭|こうとう]" id={<>(<Jp text="[声帯|せいたい]" kanaColor={O} /> pita suara)</>} at={b("aw4")} color={BRAND.ink} />
+          <PartRow jp="[咽頭|いんとう]" id="faring" at={b("aw3")} color={BRAND.ink} />
+          <PartRow
+            jp="[喉頭|こうとう]"
+            id="laring"
+            sub={
+              <>
+                <span style={{ fontSize: 38, color: OD, lineHeight: 1.5 }}>
+                  <Jp text="[声帯|せいたい]" kanaColor={BRAND.ink} />
+                </span>{" "}
+                pita suara
+              </>
+            }
+            at={b("aw4")}
+            color={BRAND.ink}
+          />
         </Card>
         <Card accent={ka > 0.5 ? OD : undefined} style={{ ...rise(ka, 30), padding: "10px 22px 16px" }}>
           <div style={{ fontSize: 54, fontWeight: 900, color: "#FFFFFF", lineHeight: 1.5 }}>
@@ -341,7 +357,7 @@ const Route: React.FC = () => {
                   scale: String(cur ? 1.06 : 1),
                 }}
               >
-                <Jp text={s.jp} kanaColor={on && i >= 3 ? "#FFFFFF" : O} />
+                <Jp text={s.jp} kanaColor={on ? (i >= 3 ? "#FFFFFF" : BRAND.ink) : O} />
               </div>
             </React.Fragment>
           );
@@ -551,13 +567,29 @@ const Bronchus: React.FC = () => {
 };
 
 // ---------- 9 · 呼吸運動 ----------
+const cavityTag: React.CSSProperties = {
+  position: "absolute",
+  left: 150,
+  transform: "translateX(-50%)",
+  background: "rgba(255,255,255,0.92)",
+  border: `3px solid ${OD}`,
+  borderRadius: 12,
+  padding: "0 8px 2px",
+  fontSize: 26,
+  fontWeight: 900,
+  color: OD,
+  lineHeight: 1.45,
+  whiteSpace: "nowrap",
+};
+const breathEase = Easing.inOut(Easing.cubic);
 const BreathCol: React.FC<{ kind: "in" | "out"; at: number; until: number }> = ({ kind, at, until }) => {
   const frame = useCurrentFrame();
   const t = useSpringAt(at - 4, 14);
   const lit = useLit(at, until);
   const isIn = kind === "in";
-  const m = lit > 0.5 ? 0.5 - 0.5 * Math.cos(((frame - at) / 50) * Math.PI) : 1;
-  const inh = isIn ? Math.min(1, m) : 1 - Math.min(1, m);
+  // One direction, then hold: 吸息 0 → 1 (inhaled), 呼息 1 → 0 (exhaled). No back-and-forth.
+  const p = breathEase(Math.min(1, Math.max(0, (frame - at - 4) / 40)));
+  const inh = isIn ? p : 1 - p;
   return (
     <Card
       accent={lit > 0.5 ? O : undefined}
@@ -567,7 +599,19 @@ const BreathCol: React.FC<{ kind: "in" | "out"; at: number; until: number }> = (
         <Jp text={isIn ? "[吸息|きゅうそく]" : "[呼息|こそく]"} kanaColor={BRAND.ink} />
       </div>
       <div style={{ fontSize: 30, fontWeight: 900, color: BRAND.ink }}>{isIn ? "menarik napas" : "menghembuskan napas"}</div>
-      <BreathChest size={300} inh={inh} dia={isIn ? O : "#ADB5BD"} />
+      <div style={{ position: "relative", width: 300, height: 300 }}>
+        <BreathChest size={300} inh={inh} dia={isIn ? O : "#ADB5BD"} />
+        {isIn && (
+          <>
+            <div style={{ ...cavityTag, top: 128 }}>
+              <Jp text="[胸腔|きょうくう]" kanaColor={BRAND.ink} />
+            </div>
+            <div style={{ ...cavityTag, top: 250, left: 60 }}>
+              <Jp text="[腹腔|ふくくう]" kanaColor={BRAND.ink} />
+            </div>
+          </>
+        )}
+      </div>
       <div style={{ fontSize: 30, fontWeight: 900, color: BRAND.ink, lineHeight: 1.6, whiteSpace: "nowrap", textAlign: "center" }}>
         {isIn ? (
           <>
@@ -588,10 +632,19 @@ const BreathCol: React.FC<{ kind: "in" | "out"; at: number; until: number }> = (
             </span>
             <br />
             <Jp text="→ [胸|むね]が[縮|ちぢ]む" kanaColor={O} />
-            <br />
-            <span style={{ fontSize: 24, color: BRAND.muted }}>
-              <Jp text="[強|つよ]く[吐|は]くとき：[内肋間筋|ないろっかんきん]も[収縮|しゅうしゅく]" kanaColor={BRAND.muted} />
-            </span>
+            <div style={{ marginTop: 8, borderTop: "3px dashed #F3DFD0", paddingTop: 4, fontSize: 30, lineHeight: 1.55, color: BRAND.ink }}>
+              <Jp text="[強|つよ]く[吐|は]くとき：" kanaColor={O} />
+              <br />
+              <Jp text="[内肋間筋|ないろっかんきん]も" kanaColor={O} />
+              <span style={{ color: OD }}>
+                <Jp text="[収縮|しゅうしゅく]" kanaColor={BRAND.ink} />
+              </span>
+              <div style={{ fontSize: 26, color: OD, lineHeight: 1.5 }}>
+                saat menghembus kuat,
+                <br />
+                <Jp text="[内肋間筋|ないろっかんきん]" kanaColor={BRAND.ink} /> ikut berkontraksi
+              </div>
+            </div>
           </>
         )}
       </div>
@@ -614,7 +667,7 @@ const Breathing: React.FC = () => {
         <BreathCol kind="in" at={0} until={b("bkKo")} />
         <BreathCol kind="out" at={b("bkKo")} until={b("bkSekat")} />
       </div>
-      <Box top={1140} style={{ ...rise(sekat, 20) }}>
+      <Box top={1180} style={{ ...rise(sekat, 20) }}>
         <Card accent={O} style={{ display: "inline-flex", alignItems: "center", gap: 14, padding: "4px 24px 10px", whiteSpace: "nowrap" }}>
           <span style={{ fontSize: 40, fontWeight: 900, color: O, lineHeight: 1.5 }}>
             <Jp text="[横隔膜|おうかくまく]" kanaColor={BRAND.ink} />
