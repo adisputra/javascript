@@ -107,7 +107,7 @@ export const buildTimeline = (captions: WordCaption[]): Timeline => {
   s.filter = at("Penyaringan", s.kidney);
   s.reabs = at("Lalu", s.filter);
   s.tract = at("Urin", s.reabs);
-  const bladder = at("Urin", s.tract);
+  const bladder = at("Urin", at("tersangkut", s.tract));
   s.urethra = at("Lalu", bladder);
   const infection = at("Karena", s.urethra);
   s.recap = at("Ingat", infection);

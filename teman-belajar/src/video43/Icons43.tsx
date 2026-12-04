@@ -152,7 +152,7 @@ export const UrinaryFigure: React.FC<{
 // ======================================================================
 // Glomerulus in Bowman's capsule (viewBox 400 × 400)
 // ======================================================================
-export const FILTER_LABEL_POS = { glom: [200, 178] as Pt, bowman: [340, 250] as Pt, out: [262, 372] as Pt };
+export const FILTER_LABEL_POS = { glom: [200, 178] as Pt, bowman: [362, 236] as Pt, out: [262, 372] as Pt };
 
 export const FilterUnit: React.FC<{ size?: number; frame: number; drip?: number }> = ({ size = 520, frame, drip = 0 }) => {
   const d = clamp01(drip);
