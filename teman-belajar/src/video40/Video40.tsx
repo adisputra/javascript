@@ -108,6 +108,14 @@ const useLit = (at: number, until: number) => {
 };
 
 /** Smooth back-and-forth 0..1 (elbow bending), period in frames. */
+/** One ruby per word with a slightly smaller, unspaced reading, so long readings (6 kana over 2 kanji) do not spread the kanji apart. */
+const TightRuby: React.FC<{ kanji: string; kana: string; kanaColor?: string }> = ({ kanji, kana, kanaColor = BRAND.ink }) => (
+  <ruby style={{ rubyPosition: "over" }}>
+    {kanji}
+    <rt style={{ fontSize: "0.32em", fontWeight: 700, color: kanaColor, letterSpacing: 0, lineHeight: 1.2, paddingBottom: "0.08em" }}>{kana}</rt>
+  </ruby>
+);
+
 // ---------- 0 · Cover (frame 0 = sampul, teks adegan 1) ----------
 const PoorChip: React.FC<{ children: React.ReactNode; size: number; rich?: boolean; style?: React.CSSProperties }> = ({ children, size, rich, style }) => (
   <span
@@ -197,13 +205,13 @@ const Hook: React.FC = () => {
       </Box>
       <Box top={1010} style={popIn(jebakan, 0.5)}>
         <Row gap={20}>
-          <Tag bg={OD} size={54} style={{ lineHeight: 1.5, padding: "2px 34px 8px" }}>
+          <Tag bg={OD} size={54} style={{ lineHeight: 1.5, padding: "2px 34px 8px", whiteSpace: "nowrap", flexShrink: 0 }}>
             ひっかけ！
           </Tag>
-          <span style={{ fontSize: 44, fontWeight: 900, color: BRAND.ink }}>jebakan, mudah tertukar</span>
+          <span style={{ fontSize: 42, fontWeight: 900, color: BRAND.ink, whiteSpace: "nowrap" }}>jebakan, mudah tertukar</span>
         </Row>
       </Box>
-      <Box top={1130} style={popIn(ujian, 0.6)}>
+      <Box top={1200} style={popIn(ujian, 0.6)}>
         <Row gap={14}>
           <Tag bg={BRAND.ink} size={44}>
             Penting untuk <span style={{ color: "#FFC078" }}>ujian!</span>
@@ -452,7 +460,7 @@ const Pulmonary: React.FC = () => (
     kind="lung"
     title="[肺循環|はいじゅんかん]"
     sub="peredaran paru"
-    keys={{ start: "puRV", out: "puPa", target: "puLung", back: "puPv", end: "puLA", extra: "puLung" }}
+    keys={{ start: "puRV", out: "puPa", target: "puLung", back: "puBack", end: "puPvEnd", extra: "puLung" }}
     outJp="[肺動脈|はいどうみゃく]"
     backJp="[肺静脈|はいじょうみゃく]"
     from="RV"
@@ -461,7 +469,7 @@ const Pulmonary: React.FC = () => (
       { jp: "[右心室|うしんしつ]", beat: "puRV" },
       { jp: "[肺動脈|はいどうみゃく]", beat: "puPa", blood: "poor" },
       { jp: "[肺|はい]", beat: "puLung" },
-      { jp: "[肺静脈|はいじょうみゃく]", beat: "puPv", blood: "rich" },
+      { jp: "[肺静脈|はいじょうみゃく]", beat: "puBack", blood: "rich" },
       { jp: "[左心房|さしんぼう]", beat: "puLA" },
     ]}
   />
@@ -520,7 +528,7 @@ const Trap: React.FC = () => {
           <div style={{ ...rise(vena, 10), marginTop: 14 }}>
             <div style={defLine}>
               <span style={{ color: O }}>
-                <Jp text="[静脈|じょうみゃく]" kanaColor={BRAND.ink} />
+                <TightRuby kanji="静脈" kana="じょうみゃく" />
               </span>
               <Jp text="＝[心臓|しんぞう]へ[戻|もど]る" kanaColor={O} />
             </div>
@@ -560,7 +568,7 @@ const Valves: React.FC = () => {
   const mit = useSpringAt(b("vlMit") - 4, 14);
   const triLit = useLit(b("vlTri"), b("vlMit"));
   const mitLit = useLit(b("vlMit"), 1e9);
-  const note = useSpringAt(b("vlMit") + 30, 12);
+  const note = useSpringAt(b("vlMit") + 6, 12);
   const flap = 0.75 + 0.25 * Math.sin((frame / 30) * Math.PI * 2);
   return (
     <AbsoluteFill>
@@ -647,7 +655,7 @@ const PressureCol: React.FC<{ kind: "high" | "low"; at: number; until: number }>
         <Heart4 size={250} labels={false} vessels={false} squeeze={sq} />
       </div>
       <div style={{ fontSize: 72, fontWeight: 900, color: c, lineHeight: 1.45, whiteSpace: "nowrap" }}>
-        <Jp text={hi ? "[収縮|しゅうしゅく]" : "[拡張|かくちょう]"} kanaColor={BRAND.ink} />
+        {hi ? <TightRuby kanji="収縮" kana="しゅうしゅく" /> : <Jp text="[拡張|かくちょう]" kanaColor={BRAND.ink} />}
       </div>
       <div style={{ fontSize: 36, fontWeight: 900, color: BRAND.ink }}>{hi ? "menguncup" : "mengendur"}</div>
       <div style={{ fontSize: 44, fontWeight: 900, color: OD, lineHeight: 1 }}>↓</div>

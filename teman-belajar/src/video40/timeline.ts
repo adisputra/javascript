@@ -173,7 +173,11 @@ export const buildTimeline = (captions: WordCaption[]): Timeline => {
     puPa: at("haidoumyaku", s.pulmonary),
     puLung: at("mengambil", s.pulmonary),
     puPv: at("haijoumyaku", s.pulmonary),
-    puLA: at("serambi", at("haijoumyaku", s.pulmonary)),
+    // "…lalu kembali ke serambi kiri lewat haijoumyaku": the vein is drawn from "kembali" to the end of
+    // "haijoumyaku"; 左心房 lights at "serambi" (said before the vessel name).
+    puBack: at("kembali", at("mengambil", s.pulmonary)),
+    puLA: at("serambi", at("kembali", at("mengambil", s.pulmonary))),
+    puPvEnd: endOf("haijoumyaku", s.pulmonary),
     trPa: at("Haidoumyaku", s.trap),
     trPv: at("Haijoumyaku", s.trap),
     trDef: at("Arteri", s.trap),
