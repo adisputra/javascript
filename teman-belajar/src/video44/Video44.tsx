@@ -692,7 +692,7 @@ const recapLine = (size: number): React.CSSProperties => ({ fontSize: size, font
 const Recap: React.FC = () => {
   const b = useBeat();
   const head = useSpringAt(0, 12);
-  const r1 = useSpringAt(b("rc1") - 3);
+  const r1 = useSpringAt(Math.min(b("rc1") - 3, 6));
   const r2 = useSpringAt(b("rc2") - 3);
   const r3 = useSpringAt(b("rc3") - 3);
   return (

@@ -40,9 +40,9 @@ export const BRAIN_LABEL_POS: Record<BrainPart, Pt> = {
   temp: [196, 206],
   occ: [330, 150],
   cbl: [318, 270],
-  mid: [178, 244],
-  pons: [178, 282],
-  med: [184, 322],
+  mid: [178, 258],
+  pons: [178, 294],
+  med: [184, 334],
 };
 
 export const BrainFigure: React.FC<{
@@ -68,9 +68,9 @@ export const BrainFigure: React.FC<{
         </clipPath>
       </defs>
       {/* brain stem: midbrain, pons, medulla (drawn first, under the cerebrum) */}
-      <path d="M214 214 H258 V258 H214 Z" fill={stemFill("mid")} stroke={on("mid") ? OD : INK} strokeWidth={5} strokeLinejoin="round" />
-      <path d="M206 258 Q206 250 236 250 Q268 250 268 266 Q270 300 238 300 Q206 300 206 282 Z" fill={stemFill("pons")} stroke={on("pons") ? OD : INK} strokeWidth={5} strokeLinejoin="round" />
-      <path d="M216 298 H258 L252 342 Q236 350 222 342 Z" fill={stemFill("med")} stroke={on("med") ? OD : INK} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M216 248 H256 V272 H216 Z" fill={stemFill("mid")} stroke={INK} strokeWidth={on("mid") ? 6 : 5} strokeLinejoin="round" />
+      <path d="M206 278 Q206 270 236 270 Q268 270 268 286 Q270 316 238 316 Q206 316 206 300 Z" fill={stemFill("pons")} stroke={INK} strokeWidth={on("pons") ? 6 : 5} strokeLinejoin="round" />
+      <path d="M216 314 H258 L252 352 Q236 360 222 352 Z" fill={stemFill("med")} stroke={INK} strokeWidth={on("med") ? 6 : 5} strokeLinejoin="round" />
       {/* cerebellum */}
       <g>
         <ellipse cx={316} cy={262} rx={58} ry={34} fill={on("cbl") ? O : BASE} stroke={on("cbl") ? OD : INK} strokeWidth={6} />
@@ -108,8 +108,8 @@ export const BrainFigure: React.FC<{
       )}
       {q > 0.02 && (
         <g opacity={clamp01(q)}>
-          <circle cx={238} cy={292} r={30} fill="#FFFFFF" stroke={OD} strokeWidth={6} />
-          <text x={238} y={308} textAnchor="middle" fontSize={44} fontWeight={900} fill={OD} fontFamily="Noto Sans JP, sans-serif">
+          <circle cx={238} cy={302} r={30} fill="#FFFFFF" stroke={OD} strokeWidth={6} />
+          <text x={238} y={318} textAnchor="middle" fontSize={44} fontWeight={900} fill={OD} fontFamily="Noto Sans JP, sans-serif">
             ?
           </text>
         </g>
