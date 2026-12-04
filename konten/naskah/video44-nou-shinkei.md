@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** B (pola: 43A → 44B)
 **Perkiraan durasi:** ±150–160 dtk (narasi ±1870 karakter, ±255 kata; video 38 dengan panjang serupa = 163 dtk)
-**Status:** draf, menunggu QA `pemeriksa-konten`
+**Status:** lolos QA setelah revisi (4 Des), siap produksi
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 人体（じんたい）の構造（こうぞう）と機能（きのう）⑦; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). Tokoh pakai maskot/ikon, bukan foto lansia atau fasilitas. Semua diagram buatan sendiri (bukan gambar dari buku), tanpa foto/MRI otak. **Warna:** oranye saja, oranye utama #E8590C untuk 交感神経 dan sorotan, oranye tua #C2410C atau abu tua untuk 副交感神経; merah hanya bila ada tanda bahaya (di video ini tidak perlu). Jangan pakai biru/hijau untuk membedakan 交感・副交感.
@@ -17,17 +17,17 @@ Adegan 8: siluet tubuh dengan organ dalam sebagai ikon; label "意識（いし�
 Adegan 9: timbangan/jungkat-jungkit: kiri 交感 (ikon wajah tegang, oranye), kanan 副交感 (ikon wajah tenang, oranye tua/abu).
 Adegan 10: tabel 2 kolom 交感 | 副交感; baris menyala satu per satu sesuai narasi (心拍 → 血圧 → 呼吸 → 気道 → 瞳孔 → 消化 → 排尿). Panah ↑↓ boleh. Saat narasi "Fuku-koukang-shinkei sebaliknya", kolom kanan menyala sekaligus.
 Adegan 12–13: maskot gugup dengan ikon jantung berdebar; jangan menampilkan jawaban._
-1. 呼吸（こきゅう）と心臓（しんぞう）を動（うご）かすのは脳（のう）のどこ？ — Otak bagian mana yang mengatur napas & detak jantung?
+1. 呼吸（こきゅう）や心臓（しんぞう）の動（うご）きを調整（ちょうせい）するのは脳（のう）のどこ？ — Otak bagian mana yang mengatur napas & detak jantung?
 2. 人体（じんたい）の構造（こうぞう）と機能（きのう）⑦ 脳（のう）と神経（しんけい） — Tubuh manusia ⑦: otak & saraf
 3. 神経（しんけい）は2つ — 中枢神経（ちゅうすうしんけい） saraf pusat ＝ 脳（のう） otak ＋ 脊髄（せきずい） sumsum tulang belakang ／ 末梢神経（まっしょうしんけい） saraf tepi ＝ 脳神経（のうしんけい） 12対（つい） pasang ・ 脊髄神経（せきずいしんけい） 31対（つい） pasang
-4. 大脳（だいのう） otak besar：4つの葉（よう） 4 lobus — 前頭葉（ぜんとうよう）：自分（じぶん）の意思（いし）で動（うご）かす・話（はな）す・意欲（いよく） gerak sadar, bicara, kemauan ／ 頭頂葉（とうちょうよう）：触覚（しょっかく）・痛（いた）み・温度（おんど） raba, nyeri, suhu ／ 側頭葉（そくとうよう）：記憶（きおく）・感情（かんじょう）・言葉（ことば）の理解（りかい） ingatan, emosi, memahami bahasa ／ 後頭葉（こうとうよう）：視覚（しかく） penglihatan
+4. 大脳（だいのう） otak besar：4つの脳葉（のうよう） 4 lobus — 前頭葉（ぜんとうよう）：体（からだ）を自分（じぶん）の意思（いし）で動（うご）かす・話（はな）す・意欲（いよく） gerak sadar, bicara, kemauan ／ 頭頂葉（とうちょうよう）：触覚（しょっかく）・痛（いた）み・温度（おんど） raba, nyeri, suhu ／ 側頭葉（そくとうよう）：聴覚（ちょうかく）・記憶（きおく）・感情（かんじょう）・言葉（ことば）の理解（りかい） pendengaran, ingatan, emosi, memahami bahasa ／ 後頭葉（こうとうよう）：視覚（しかく） penglihatan
 5. 体（からだ）の右側（みぎがわ）は左（ひだり）の脳（のう）、左側（ひだりがわ）は右（みぎ）の脳（のう） — Gerak & rasa tubuh kanan diatur otak kiri, dan sebaliknya
 6. 小脳（しょうのう） otak kecil — バランス・運動（うんどう）の調整（ちょうせい） keseimbangan & kelancaran gerak
-7. 脳幹（のうかん） batang otak ＝ 中脳（ちゅうのう）・橋（きょう）・延髄（えんずい） ／ 延髄（えんずい）：呼吸（こきゅう）・心拍（しんぱく）・飲（の）み込（こ）みの反射（はんしゃ） pusat napas, detak jantung, refleks menelan
+7. 脳幹（のうかん） batang otak ＝ 中脳（ちゅうのう）・橋（きょう）・延髄（えんずい） ／ 延髄（えんずい）：呼吸（こきゅう）・心拍（しんぱく）の中枢（ちゅうすう）、飲（の）み込（こ）みの反射（はんしゃ） pusat napas, detak jantung, refleks menelan
 8. 自律神経（じりつしんけい） saraf otonom — 意識（いしき）しなくても内臓（ないぞう）を調整（ちょうせい） mengatur organ dalam tanpa disadari ／ 中枢（ちゅうすう） pusat ＝ 視床下部（ししょうかぶ） ／ (kecil) 体性神経（たいせいしんけい）：意識（いしき）して動（うご）かす・感（かん）じる gerak sadar & rasa
 9. 交感神経（こうかんしんけい）＝緊張（きんちょう） tegang ／ 副交感神経（ふくこうかんしんけい）＝リラックス rileks — 反対（はんたい）に働（はたら）く bekerja berlawanan
 10. 表（ひょう） 交感（こうかん） | 副交感（ふくこうかん） — 心拍（しんぱく） detak jantung：↑ 速（はや）く ｜ ↓ ゆっくり ／ 血圧（けつあつ） tekanan darah：↑ ｜ ↓ ／ 呼吸（こきゅう） napas：浅（あさ）く速（はや）い ｜ 深（ふか）くゆっくり ／ 気道（きどう） saluran napas：広（ひろ）がる ｜ 狭（せま）くなる ／ 瞳孔（どうこう） pupil：散大（さんだい） melebar ｜ 縮小（しゅくしょう） mengecil ／ 消化（しょうか） pencernaan：抑（おさ）える ｜ 促（うなが）す ／ 排尿（はいにょう） buang air kecil：抑（おさ）える ｜ 促（うなが）す
-11. 覚（おぼ）えよう — 中枢神経（ちゅうすうしんけい）＝脳（のう）＋脊髄（せきずい） ／ 延髄（えんずい）＝呼吸（こきゅう）と心拍（しんぱく）の中枢（ちゅうすう） ／ 交感（こうかん）＝緊張（きんちょう）、副交感（ふくこうかん）＝リラックス — Saraf pusat: otak + sumsum tulang belakang · 延髄: pusat napas & detak jantung · 交感 tegang, 副交感 rileks
+11. 覚（おぼ）えよう — 中枢神経（ちゅうすうしんけい）＝脳（のう）＋脊髄（せきずい） ／ 延髄（えんずい）＝呼吸（こきゅう）と心拍（しんぱく）の中枢（ちゅうすう） ／ 交感（こうかん）＝緊張（きんちょう）、副交感（ふくこうかん）＝リラックス — Saraf pusat: otak + sumsum tulang belakang · 延髄（えんずい）: pusat napas & detak jantung · 交感（こうかん） tegang, 副交感（ふくこうかん） rileks
 12. クイズ — 山田（やまだ）さんは試験（しけん）の前（まえ）に緊張（きんちょう）して、胸（むね）がドキドキ。瞳孔（どうこう）と気道（きどう）はどうなる？ — 山田（やまだ）さん gugup sebelum ujian, jantungnya berdebar. Apa yang terjadi pada pupil & saluran napasnya?
 13. A. 瞳孔（どうこう）が広（ひろ）がる・気道（きどう）が狭（せま）くなる — pupil melebar, saluran napas menyempit ／ B. 瞳孔（どうこう）が広（ひろ）がる・気道（きどう）が広（ひろ）がる — pupil melebar, saluran napas melebar
 14. CTA: 保存（ほぞん） Simpan · フォロー Follow · コメント A か B？
@@ -40,10 +40,10 @@ Ini bagian tujuh jintai no kouzou to kinou, tentang nou to shinkei, otak dan sar
 Saraf dibagi dua. Chuusuu-shinkei, saraf pusat, yaitu otak dan sekizui, sumsum tulang belakang. Masshou-shinkei, saraf tepi, terdiri dari nou-shinkei dua belas pasang dan sekizui-shinkei tiga puluh satu pasang.
 
 Dainou, otak besar, punya empat lobus.
-Zeng-touyou di depan: gerak yang disadari, berbicara, dan kemauan.
-Touchouyou di atas: rasa raba, nyeri, dan suhu.
-Sokutouyou di samping: ingatan, emosi, dan memahami bahasa.
-Koutouyou di belakang: penglihatan.
+Zeng-tou-you di depan: gerak yang disadari, berbicara, dan kemauan.
+Touchou-you di bagian atas: rasa raba, nyeri, dan suhu.
+Sokutou-you di samping: pendengaran, ingatan, emosi, dan memahami bahasa.
+Koutou-you di bagian belakang: penglihatan.
 Gerak dan rasa di tubuh kanan diatur otak kiri, dan sebaliknya.
 
 Shounou, otak kecil, mengatur keseimbangan dan kelancaran gerak.
@@ -110,7 +110,7 @@ Simpan untuk diulang sebelum ujian. Jawab kuisnya di komentar: A atau B?
   - Tidak ada "ng-" sebelum vokal dan tidak ada "oe" di narasi.
   - "shinkei" ditulis tanpa "ng" mengikuti contoh koordinator (koukang-shinkei), karena n di depan k biasanya dibaca benar oleh TTS (sama alasannya dengan "intou" di video 41). Bila hasil TTS terdengar "shin-kei" terpotong, ganti menjadi "shing-kei" di semua tempat. [PERLU CEK]
   - [PERLU CEK] pelafalan Gemini TTS untuk "zeng-touyou" (jangan jadi "zeng-tou-you" terpisah aneh), "eng-zui", "noukang", "kyou" (jangan dibaca kata Indonesia), "touchouyou / koutouyou / sokutouyou" (vokal panjang, rawan tertukar), "fuku-koukang-shinkei"; cek dengan STT setelah suara dibuat.
-- **Subtitle (pemetaan ejaan TTS → ejaan layar):** romaji boleh di subtitle (seperti video 32–41), ejaan TTS dikembalikan: zeng-touyou → zentouyou, noukang → noukan, eng-zui → enzui, koukang-shinkei → koukan shinkei, fuku-koukang-shinkei → fukukoukan shinkei, chuusuu-shinkei → chuusuu shinkei, masshou-shinkei → masshou shinkei, nou-shinkei → noushinkei, sekizui-shinkei → sekizui shinkei, jiritsu-shinkei → jiritsu shinkei, shishou-kabu → shishoukabu, Yamada-sang → Yamada-san.
+- **Subtitle (pemetaan ejaan TTS → ejaan layar):** romaji boleh di subtitle (seperti video 32–41), ejaan TTS dikembalikan: zeng-tou-you → zentouyou, touchou-you → touchouyou, sokutou-you → sokutouyou, koutou-you → koutouyou, noukang → noukan, eng-zui → enzui, koukang-shinkei → koukan shinkei, fuku-koukang-shinkei → fukukoukan shinkei, chuusuu-shinkei → chuusuu shinkei, masshou-shinkei → masshou shinkei, nou-shinkei → noushinkei, sekizui-shinkei → sekizui shinkei, jiritsu-shinkei → jiritsu shinkei, shishou-kabu → shishoukabu, Yamada-sang → Yamada-san.
 - **Jumlah karakter (hitung manual per kata, mohon verifikasi dengan python len()):** Bagian 1 ≈ 900, Bagian 2 ≈ 975. Bila Bagian 2 lewat 1000: hapus "tekanan darah naik," (tetap tampil di tabel adegan 10) lalu, bila perlu, "Pusatnya di shishou-kabu." (tetap tampil di layar adegan 8). Bila Bagian 1 lewat 1000: hapus "terdiri dari nou-shinkei dua belas pasang dan sekizui-shinkei tiga puluh satu pasang" menjadi "yang menghubungkan pusat dengan seluruh tubuh." (angka tetap di layar adegan 3).
 - **Durasi:** ±1870 karakter ≈ video 38/40/41 (±163 dtk). Perkiraan 150–160 dtk.
 - Sumber cek: rujukan Unit 20 bagian 脳の部位と機能, 神経, 自律神経 (rangkuman buku Kang Adis, kalimat ditulis ulang); 社会福祉振興・試験センター https://www.sssc.or.jp/ . Tidak ada fakta di luar rujukan yang dibacakan, kecuali posisi lobus (arti kanji/anatomi umum) dan pengelompokan 脳幹 (lihat [PERLU CEK ringan] di atas).

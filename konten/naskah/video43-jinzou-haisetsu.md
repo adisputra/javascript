@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** A (pola: 41A → 42B → 43A)
 **Perkiraan durasi:** ±145–160 dtk (narasi ±1840 karakter, ±275 kata; video 41 dengan ±1920 karakter diperkirakan 150–165 dtk)
-**Status:** draf, menunggu QA `pemeriksa-konten`
+**Status:** lolos QA setelah revisi (4 Des), siap produksi
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 人体（じんたい）の構造（こうぞう）と機能（きのう）⑥; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). Tokoh pakai maskot/ikon, bukan foto lansia, fasilitas, atau seragam. Semua visual = diagram buatan sendiri (bukan gambar dari buku), tanpa foto organ. Warna oranye saja: #E8590C utama, #C2410C aksen; urin digambar kuning muda/oranye muda transparan (bukan merah). Merah hanya untuk tanda bahaya (adegan 7 ikon bakteri boleh diberi tanda "!" merah kecil). **Diagram saluran kemih** (dipakai ulang di adegan 3, 6, 7, 10, 12): siluet badan tampak depan, menghadap penonton; dua ginjal bentuk kacang di kiri-kanan, dua ureter turun ke satu kandung kemih, lalu satu uretra ke bawah. Sisi KANAN tubuh tampil di KIRI layar; beri label 右（みぎ）／左（ひだり） jelas di atas masing-masing ginjal. **Adegan 1:** angka besar 150L di kiri (ember/ikon tetes besar) dan 1〜2L di kanan (botol kecil), tanda tanya oranye tua. **Adegan 3:** diagram saluran kemih utuh; ginjal menyala saat kata "jinzou". **Adegan 4:** zoom ke satu unit penyaring sederhana: gumpalan pembuluh (糸球体) di dalam mangkuk (ボウマン嚢); titik-titik cairan keluar dari pembuluh masuk ke mangkuk; label 原尿 150〜200L/日 muncul saat kata "geng-nyou". **Adegan 5:** tabung 尿細管 berkelok; panah-panah kecil kembali ke pembuluh darah (diserap kembali) dengan ikon 水・Na・ブドウ糖・アミノ酸; di ujung tabung tersisa tetes kecil 尿 1〜2L/日. Angka 99% muncul besar. **Adegan 6:** sorot ureter (oranye tua) pada diagram; tiga titik penyempitan diberi lingkaran berdenyut; ikon batu kecil abu-abu tersangkut di salah satunya; label 約（やく）30cm. **Adegan 7:** sorot kandung kemih; isi naik seperti gelas ukur: garis 150〜300mL = 尿意（にょうい）, garis 500mL = 容量（ようりょう）. **Adegan 8:** dua panel berdampingan, siluet sederhana tanpa detail tubuh: kiri 男性（だんせい） uretra panjang 16〜18cm melewati 前立腺（ぜんりつせん） (bulatan kecil di bawah kandung kemih), kanan 女性（じょせい） uretra pendek 3〜4cm. Panjang garis uretra digambar sebanding. **Adegan 9:** panel 女性 saja; ikon bakteri bergerak naik lewat uretra pendek ke kandung kemih, tanda "!" kecil. **Adegan 10:** panah berjalan ginjal → ureter → kandung kemih → uretra, tiap bagian menyala sesuai kata di narasi Ingat._
@@ -12,12 +12,12 @@ _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 人�
 3. 腎臓（じんぞう） ginjal — 血液（けつえき）から老廃物（ろうはいぶつ）・余分（よぶん）なものをろ過（か） → 尿（にょう）として排出（はいしゅつ） — menyaring sampah & zat berlebih dari darah, dibuang sebagai urin
 4. 糸球体（しきゅうたい） gumpalan pembuluh darah kecil → ボウマン嚢（のう） kapsul Bowman ＝ 原尿（げんにょう） urin awal 約（やく）150〜200L／日（にち）
 5. 尿細管（にょうさいかん） saluran kecil ginjal — 水（みず）の約（やく）99%・ナトリウム・ブドウ糖（とう）・アミノ酸（さん）を再吸収（さいきゅうしゅう） diserap kembali ke darah → 尿（にょう） 約（やく）1〜2L／日（にち）
-6. 尿管（にょうかん） ureter — 腎盂（じんう）から膀胱（ぼうこう）へ 約（やく）30cm ／ 狭（せま）いところが3か所（しょ） 3 bagian menyempit → 尿路結石（にょうろけっせき） batu saluran kemih ができやすい
+6. 尿管（にょうかん） ureter — 腎臓（じんぞう）から膀胱（ぼうこう）へ 約（やく）30cm ／ 狭（せま）いところが3か所（しょ） 3 bagian menyempit → 尿路結石（にょうろけっせき） batu saluran kemih ができやすい
 7. 膀胱（ぼうこう） kandung kemih — 容量（ようりょう） 約（やく）500mL ／ 150〜300mLで尿意（にょうい） rasa ingin buang air kecil
 8. 尿道（にょうどう） uretra — 男性（だんせい） laki-laki 16〜18cm・前立腺（ぜんりつせん） prostat を通（とお）る ／ 女性（じょせい） perempuan 3〜4cm
 9. 女性（じょせい）は尿道（にょうどう）が短（みじか）い → 細菌（さいきん）が膀胱（ぼうこう）に入（はい）りやすい → 尿路感染症（にょうろかんせんしょう） infeksi saluran kemih になりやすい
-10. 覚（おぼ）えよう — 腎臓（じんぞう）→尿管（にょうかん）→膀胱（ぼうこう）→尿道（にょうどう） ／ 原尿（げんにょう）は百（ひゃく）L単位（たんい）、尿（にょう）は1〜2L ／ 女性（じょせい）の尿道（にょうどう）は短（みじか）い → 感染（かんせん）しやすい — Jalur urin · urin awal ratusan liter, urin 1–2 L · uretra perempuan pendek, mudah infeksi
-11. クイズ — 山田（やまだ）さんの小（ちい）さな結石（けっせき）が、3か所（しょ）ある狭（せま）いところの1つで止（と）まった。どこ？ — Batu kecil 山田（やまだ）さん tersangkut di salah satu dari 3 bagian yang menyempit. Di saluran mana?
+10. 覚（おぼ）えよう — 腎臓（じんぞう）→尿管（にょうかん）→膀胱（ぼうこう）→尿道（にょうどう） ／ 原尿（げんにょう）は約（やく）150〜200L、尿（にょう）は1〜2L ／ 女性（じょせい）の尿道（にょうどう）は短（みじか）い → 感染（かんせん）しやすい — Jalur urin · urin awal ratusan liter, urin 1–2 L · uretra perempuan pendek, lebih rentan infeksi
+11. クイズ — 山田（やまだ）さんの腎臓（じんぞう）でできた小（ちい）さな結石（けっせき）が、3か所（しょ）ある狭（せま）いところの1つで止（と）まった。どこ？ — Batu kecil dari ginjal 山田（やまだ）さん tersangkut di salah satu dari 3 bagian yang menyempit. Di saluran mana?
 12. A. 尿管（にょうかん） — ureter ／ B. 尿道（にょうどう） — uretra
 13. CTA: 保存（ほぞん） Simpan · フォロー Follow · コメント A か B？
 
@@ -38,15 +38,15 @@ Urin lalu turun lewat nyou-kang, ureter, sekitar tiga puluh senti. Nyou-kang pun
 Urin ditampung di boukou, kandung kemih, sampai sekitar lima ratus mililiter. Rasa ingin buang air kecil muncul saat isinya seratus lima puluh sampai tiga ratus mililiter.
 
 Lalu urin keluar lewat nyou-dou, uretra. Pada laki-laki panjangnya enam belas sampai delapan belas senti, melewati zeng-ritsu-seng, kelenjar prostat. Pada perempuan hanya tiga sampai empat senti.
-Karena pendek, bakteri lebih mudah naik ke boukou. Jadi perempuan lebih rentan nyouro kang-seng-shou, infeksi saluran kemih.
+Karena pendek, bakteri lebih mudah naik ke boukou. Ini salah satu alasan perempuan lebih rentan nyouro kang-seng-shou, infeksi saluran kemih.
 
 Ingat.
 Jalur urin: jinzou, nyou-kang, boukou, nyou-dou.
 Geng-nyou ratusan liter, urin satu sampai dua liter.
-Uretra perempuan pendek, jadi mudah infeksi.
+Uretra perempuan pendek, jadi lebih rentan infeksi.
 
 Sekarang, kuis.
-Batu kecil Yamada-sang tersangkut di salah satu dari tiga bagian yang menyempit. Di saluran mana?
+Batu kecil dari ginjal Yamada-sang tersangkut di salah satu dari tiga bagian yang menyempit. Di saluran mana?
 A. Nyou-kang.
 B. Nyou-dou.
 
