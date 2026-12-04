@@ -41,7 +41,7 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 | Promo 2 — Paket Contoh Gratis (CTA komen MAU) | 35 dtk | dipakai — naskah: `promo-paket-contoh-gratis.md` |
 | Video 22 landscape (contoh video panjang, cara B) | 128 dtk | disetujui sebagai format video panjang |
 | Klip 1 · 誤嚥（ごえん） | 38 dtk | draf Remotion tanpa suara — `2026-11-23-klip1-goen.md` |
-| Dokumenter 01 · Kenapa Jepang Butuh Kita? (TikTok 9:16, tanpa kuis) | ±190 dtk | naskah dicek (QA lolos dengan perbaikan, sudah diterapkan) — `dokumenter01-kenapa-jepang-butuh-kita.md` |
+| Dokumenter 01 · Kenapa Jepang Butuh Kita? (TikTok 9:16, tanpa kuis) | 205 dtk | video jadi, QA lolos; **mix suara v3 disetujui Kang Adis 4 Des** (SFX rekaman asli Openverse/Freesound, kredit di `dokumenter01-kredit-suara.md`, wajib dicantumkan di caption). Menunggu: pelafalan "EPA", teks tambahan adegan 12, caption — `dokumenter01-kenapa-jepang-butuh-kita.md` |
 
 ## Antrean
 **Video 28–36 selesai, disetujui, dan diunggah ke Drive (30 Nov).**

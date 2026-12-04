@@ -84,6 +84,7 @@ Ini cerita singkat kenapa Jepang membuka pintu untuk pekerja kaigo dari luar neg
 Jalannya tidak mudah, tapi kita sedang membangun masa depan kita sendiri.
 Kamu sendiri, kenapa memilih kaigo? Ceritakan di komentar.
 (Data: statistik resmi pemerintah Jepang 2022–2026)
+SFX: djlprojects & rbirdwise / Freesound (CC BY 3.0)
 
 ### Hashtag
 #kaigo #介護 #介護福祉士 #kerjadijepang #tokuteiginou #特定技能 #EPA #pekerjaindonesia #belajarbahasajepang #temanbelajar
