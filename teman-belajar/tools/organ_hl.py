@@ -5,6 +5,7 @@ disorot diberi garis tepi oranye #E8590C. Di video, overlay ditumpuk di atas gam
 Jalankan: python3 tools/organ_hl.py   (hasil: public/organ/hl/<gambar>_<bagian>.png)
 """
 import os
+import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -60,85 +61,146 @@ def save(name, part, arr, mask, line=6):
     Image.fromarray(out).save(os.path.join(OUT, f"{name}_{part}.png"), optimize=True)
 
 
+
 os.makedirs(OUT, exist_ok=True)
+ONLY = set(sys.argv[1:])  # optional: image names to (re)build, e.g. "eye digestive_full"
+
+
+def want(name):
+    return not ONLY or name in ONLY
+
 
 # ---------- brain_lobes.png (faces RIGHT: green = frontal, blue = parietal, orange = temporal, purple = occipital)
-im, a = load("brain_lobes.png")
-hsv = np.array(im.convert("RGB").convert("HSV")).astype(int)
-H, S, V = hsv[..., 0], hsv[..., 1], hsv[..., 2]
-A = a[..., 3] > 40
-size = im.size
-lobe_h = {"front": 69, "par": 170, "temp": 29, "occ": 212}
-d = lambda h0: np.minimum(np.abs(H - h0), 256 - np.abs(H - h0))
-cls = np.argmin(np.stack([d(h) for h in lobe_h.values()]), axis=0)
-sat = A & (S > 80)
-cbl_box = poly(size, [(70, 360), (230, 380), (330, 400), (370, 470), (300, 530), (150, 525), (80, 460)])
-stem_box = poly(size, [(330, 420), (410, 430), (380, 520), (320, 568), (260, 568), (290, 500)])
-lobes = {}
-for i, k in enumerate(lobe_h):
-    m = sat & (cls == i) & ~cbl_box & ~stem_box
-    m = morph(m, close=15, open_=11)
-    lobes[k] = fill_holes(m) & A
-    save("brain_lobes", k, a, lobes[k])
-cerebrum = morph(lobes["front"] | lobes["par"] | lobes["temp"] | lobes["occ"], close=21) & A
-save("brain_lobes", "cerebrum", a, cerebrum)
-stem = A & stem_box & (np.abs(H - 240) < 20) & (S > 50) & ~cerebrum
-stem = morph(stem, close=11, open_=3)
-cbl = A & cbl_box & (S < 70) & ~cerebrum & ~stem
-cbl = fill_holes(morph(cbl, close=11, open_=7))
-save("brain_lobes", "cbl", a, cbl)
-save("brain_lobes", "stem", a, stem)
+if want("brain_lobes"):
+    im, a = load("brain_lobes.png")
+    hsv = np.array(im.convert("RGB").convert("HSV")).astype(int)
+    H, S, V = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    A = a[..., 3] > 40
+    size = im.size
+    lobe_h = {"front": 69, "par": 170, "temp": 29, "occ": 212}
+    d = lambda h0: np.minimum(np.abs(H - h0), 256 - np.abs(H - h0))
+    cls = np.argmin(np.stack([d(h) for h in lobe_h.values()]), axis=0)
+    sat = A & (S > 80)
+    cbl_box = poly(size, [(70, 360), (230, 380), (330, 400), (370, 470), (300, 530), (150, 525), (80, 460)])
+    stem_box = poly(size, [(330, 420), (410, 430), (380, 520), (320, 568), (260, 568), (290, 500)])
+    lobes = {}
+    for i, k in enumerate(lobe_h):
+        m = sat & (cls == i) & ~cbl_box & ~stem_box
+        m = morph(m, close=15, open_=11)
+        lobes[k] = fill_holes(m) & A
+        save("brain_lobes", k, a, lobes[k])
+    cerebrum = morph(lobes["front"] | lobes["par"] | lobes["temp"] | lobes["occ"], close=21) & A
+    save("brain_lobes", "cerebrum", a, cerebrum)
+    stem = A & stem_box & (np.abs(H - 240) < 20) & (S > 50) & ~cerebrum
+    stem = morph(stem, close=11, open_=3)
+    cbl = A & cbl_box & (S < 70) & ~cerebrum & ~stem
+    cbl = fill_holes(morph(cbl, close=11, open_=7))
+    save("brain_lobes", "cbl", a, cbl)
+    save("brain_lobes", "stem", a, stem)
+
 
 # ---------- brain_sagittal.png (faces RIGHT: cerebellum left-bottom, pituitary right-bottom)
-im, a = load("brain_sagittal.png")
-size = im.size
-R, G, B, AL = [a[..., i] for i in range(4)]
-A = AL > 40
-stemcol = A & (R - G > 10) & (R > 200) & (G > 170) & (B > 175) & (G - B < 6)
-column = poly(size, [(212, 248), (284, 248), (284, 290), (298, 310), (298, 348), (272, 376), (264, 488), (204, 488), (208, 380), (212, 300)])
-allstem = morph(stemcol & column, close=13, open_=5) & A & column
-ys = np.arange(size[1])[:, None]
-for k, (y0, y1) in {"mid": (0, 280), "pons": (280, 358), "med": (358, 9999)}.items():
-    save("brain_sagittal", k, a, allstem & (ys >= y0) & (ys < y1))
-save("brain_sagittal", "stem", a, allstem)
-cbl_box = poly(size, [(55, 270), (215, 250), (225, 440), (60, 445)])
-cbl = A & cbl_box & ~((R > 230) & (G > 228) & (B > 230)) & ~(stemcol & (np.arange(size[0])[None, :] > 205))
-cbl = morph(cbl, close=9, open_=7)
-save("brain_sagittal", "cbl", a, cbl)
-hypo = ellipse(size, 318, 258, 26, 22) & A
-save("brain_sagittal", "hypo", a, hypo)
+if want("brain_sagittal"):
+    im, a = load("brain_sagittal.png")
+    size = im.size
+    R, G, B, AL = [a[..., i] for i in range(4)]
+    A = AL > 40
+    stemcol = A & (R - G > 10) & (R > 200) & (G > 170) & (B > 175) & (G - B < 6)
+    column = poly(size, [(212, 248), (284, 248), (284, 290), (298, 310), (298, 348), (272, 376), (264, 488), (204, 488), (208, 380), (212, 300)])
+    allstem = morph(stemcol & column, close=13, open_=5) & A & column
+    ys = np.arange(size[1])[:, None]
+    for k, (y0, y1) in {"mid": (0, 280), "pons": (280, 358), "med": (358, 9999)}.items():
+        save("brain_sagittal", k, a, allstem & (ys >= y0) & (ys < y1))
+    save("brain_sagittal", "stem", a, allstem)
+    cbl_box = poly(size, [(55, 270), (215, 250), (225, 440), (60, 445)])
+    cbl = A & cbl_box & ~((R > 230) & (G > 228) & (B > 230)) & ~(stemcol & (np.arange(size[0])[None, :] > 205))
+    cbl = morph(cbl, close=9, open_=7)
+    save("brain_sagittal", "cbl", a, cbl)
+    hypo = ellipse(size, 318, 258, 26, 22) & A
+    save("brain_sagittal", "hypo", a, hypo)
+
 
 # ---------- ear.png (sound from the LEFT; canal → eardrum → tympanic cavity (pink) → inner ear (brown))
-im, a = load("ear.png")
-size = im.size
-A = a[..., 3] > 40
-regions = {
-    "outer": poly(size, [(0, 150), (300, 150), (330, 490), (735, 500), (805, 690), (330, 670), (420, 1083), (0, 1083)]),
-    "canal": poly(size, [(330, 492), (735, 500), (800, 688), (330, 668)]),
-    "drum": poly(size, [(722, 500), (752, 504), (845, 692), (812, 694)]),
-    "middle": poly(size, [(745, 395), (830, 385), (860, 420), (950, 490), (935, 620), (900, 700), (845, 700), (750, 500)]),
-    "inner": poly(size, [(840, 330), (960, 300), (1080, 360), (1110, 470), (1100, 600), (1030, 610), (950, 570), (930, 480), (850, 440)]),
-    "canals": ellipse(size, 905, 385, 70, 70),
-    "cochlea": ellipse(size, 1050, 530, 62, 62),
-}
-for k, m in regions.items():
-    save("ear", k, a, m & A, line=7)
+if want("ear"):
+    im, a = load("ear.png")
+    size = im.size
+    A = a[..., 3] > 40
+    regions = {
+        "outer": poly(size, [(0, 150), (300, 150), (330, 490), (735, 500), (805, 690), (330, 670), (420, 1083), (0, 1083)]),
+        "canal": poly(size, [(330, 492), (735, 500), (800, 688), (330, 668)]),
+        "drum": poly(size, [(722, 500), (752, 504), (845, 692), (812, 694)]),
+        "middle": poly(size, [(745, 395), (830, 385), (860, 420), (950, 490), (935, 620), (900, 700), (845, 700), (750, 500)]),
+        "inner": poly(size, [(840, 330), (960, 300), (1080, 360), (1110, 470), (1100, 600), (1030, 610), (950, 570), (930, 480), (850, 440)]),
+        "canals": ellipse(size, 905, 385, 70, 70),
+        "cochlea": ellipse(size, 1050, 530, 62, 62),
+    }
+    for k, m in regions.items():
+        save("ear", k, a, m & A, line=7)
+
 
 # ---------- skin.png (3 layers by colour: epidermis = tan, dermis = blue, subcutis = yellow)
-im, a = load("skin.png")
-hsv = np.array(im.convert("RGB").convert("HSV")).astype(int)
-H, S, V = hsv[..., 0], hsv[..., 1], hsv[..., 2]
-A = a[..., 3] > 40
-size = im.size
-blue = A & (H > 118) & (H < 165) & (S > 25)
-tan = A & (H > 12) & (H < 33) & (S > 40) & (S < 160) & (V > 200)
-top = poly(size, [(140, 180), (300, 185), (700, 115), (1282, 190), (1282, 340), (1220, 370), (1150, 340), (1000, 430), (700, 380), (300, 310), (140, 310)])
-derm_box = poly(size, [(130, 260), (1282, 260), (1282, 835), (830, 995), (140, 740)])
-sub_box = poly(size, [(0, 700), (140, 700), (830, 965), (1282, 785), (1282, 1248), (0, 1248)])
-epi = morph(tan & top, close=31, open_=7) & A
-derm = fill_holes(morph(blue & derm_box, close=61, open_=9)) & A & derm_box & ~epi
-sub = morph(A & sub_box & ~derm & ~epi, close=9, open_=15)
-save("skin", "epi", a, epi, line=8)
-save("skin", "derm", a, derm, line=8)
-save("skin", "sub", a, sub, line=8)
-print("ok")
+if want("skin"):
+    im, a = load("skin.png")
+    hsv = np.array(im.convert("RGB").convert("HSV")).astype(int)
+    H, S, V = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    A = a[..., 3] > 40
+    size = im.size
+    blue = A & (H > 118) & (H < 165) & (S > 25)
+    tan = A & (H > 12) & (H < 33) & (S > 40) & (S < 160) & (V > 200)
+    top = poly(size, [(140, 180), (300, 185), (700, 115), (1282, 190), (1282, 340), (1220, 370), (1150, 340), (1000, 430), (700, 380), (300, 310), (140, 310)])
+    derm_box = poly(size, [(130, 260), (1282, 260), (1282, 835), (830, 995), (140, 740)])
+    sub_box = poly(size, [(0, 700), (140, 700), (830, 965), (1282, 785), (1282, 1248), (0, 1248)])
+    epi = morph(tan & top, close=31, open_=7) & A
+    derm = fill_holes(morph(blue & derm_box, close=61, open_=9)) & A & derm_box & ~epi
+    sub = morph(A & sub_box & ~derm & ~epi, close=9, open_=15)
+    save("skin", "epi", a, epi, line=8)
+    save("skin", "derm", a, derm, line=8)
+    save("skin", "sub", a, sub, line=8)
+
+
+# ---------- eye.png (faces LEFT: cornea left, lens, vitreous, retina = thin orange-red band, optic nerve right)
+if want("eye"):
+    im, a = load("eye.png")
+    size = im.size
+    R, G, B, AL = [a[..., i] for i in range(4)]
+    A = AL > 40
+    xs = np.arange(size[0])[None, :]
+    near = lambda c, tol=14: (np.abs(R - c[0]) < tol) & (np.abs(G - c[1]) < tol) & (np.abs(B - c[2]) < tol)
+    lens = morph(A & poly(size, [(50, 125), (115, 125), (115, 255), (50, 255)]) & (R > 235) & (G > 220) & (B > 215), close=7, open_=5)
+    save("eye", "lens", a, fill_holes(lens), line=5)
+    cil = A & near((164, 33, 73), 30) & (ellipse(size, 80, 96, 26, 22) | ellipse(size, 80, 284, 26, 22))
+    save("eye", "ciliary", a, morph(cil, close=5), line=5)
+    iris = A & poly(size, [(25, 95), (85, 95), (85, 285), (25, 285)]) & (B > R + 40)
+    save("eye", "iris", a, fill_holes(morph(iris, close=9, open_=3)), line=5)
+    red = A & near((236, 121, 95), 22)
+    save("eye", "retina", a, morph(red & (xs < 392), close=5), line=5)
+    save("eye", "nerve", a, morph(red & (xs >= 392), close=7), line=5)
+    print("ok")
+
+
+# ---------- digestive_full.png (front view, body right = image left; liver dark purple, gallbladder green,
+if want("digestive_full"):
+    # stomach/duodenum/small intestine pink, pancreas yellow, large intestine peach, spleen purple far right)
+    im, a = load("digestive_full.png")
+    R, G, B = a[..., 0], a[..., 1], a[..., 2]
+    A = a[..., 3] > 40
+    size = im.size
+    pink = A & (R >= 180) & (R - G >= 15) & (B - G >= 2)
+    peach = A & (R >= 235) & (G - B >= -2) & (G - B < 28) & (R - G >= 10)
+    dark = A & (R < 200) & (R - G >= 30) & (R > 60) & (B - G >= 0)
+    green = A & (G > R + 30) & (G > B + 60)
+    yellow = A & (R >= 235) & (G >= 200) & (G - B >= 30)
+    P = lambda pts: poly(size, pts)
+    FH = lambda m, c=9, o=7: fill_holes(morph(m, close=c, open_=o))
+    # pylorus = the narrowing at x ≈ 362–380 (stomach to the right, duodenal C around the pancreas head to the left)
+    dig = {
+        "liver": FH(dark & P([(0, 1650), (800, 1650), (800, 2000), (560, 2050), (330, 2350), (0, 2350)])),
+        "gall": FH(green, 7, 5),
+        "pancreas": FH(yellow & P([(250, 2250), (560, 2250), (560, 2560), (250, 2560)])) | FH(yellow & P([(780, 2150), (900, 2150), (900, 2280), (780, 2280)]), 9, 5),
+        "large": FH(peach & P([(0, 2400), (620, 2400), (620, 2270), (960, 2270), (960, 3608), (0, 3608)]), 11, 9),
+        "small": FH(pink & P([(150, 2560), (800, 2560), (800, 3220), (150, 3220)]), 11, 9),
+        "stomach": FH(pink & P([(500, 1850), (900, 1850), (900, 2440), (560, 2440), (380, 2345), (362, 2215), (520, 2050)])),
+        "duodenum": FH(pink & P([(150, 2180), (362, 2215), (380, 2345), (300, 2345), (300, 2420), (640, 2420), (640, 2540), (150, 2540)])),
+    }
+    for k, m in dig.items():
+        save("digestive_full", k, a, m, line=9)

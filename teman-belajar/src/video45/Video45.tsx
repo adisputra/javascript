@@ -11,7 +11,7 @@ import { WordSubtitle } from "../components/materi/WordSubtitle";
 import { Card, MateriBg, NumBadge, SAFE, SAFE_WIDTH, Tag } from "../components/materi/ui";
 import { Avatar, CtaIcon } from "../components/materi/Icons";
 import { popIn, rise, useSpringAt } from "../components/materi/motion";
-import { EYE_LABEL_POS, EyeFigure, Icon45, SkinBlock, type Icon45Kind } from "./Icons45";
+import { Icon45, SkinBlock, type Icon45Kind } from "./Icons45";
 import { OrganImg, OrganLabel } from "../components/materi/OrganImg";
 import {
   MUSIC_SEC,
@@ -104,30 +104,6 @@ const riseFade = (): TransitionPresentation<Record<string, never>> => ({ compone
 
 const ENTER_WITH: Partial<Record<SceneId, "slide">> = { ear: "slide", skin: "slide", quiz: "slide" };
 
-/** Diagram label: white pill (inactive, dimmed) or light-orange pill (active). Furigana always dark. */
-const Label: React.FC<{ jp: string; x: number; y: number; k: number; on: boolean; show?: number; size?: number }> = ({ jp, x, y, k, on, show = 1, size = 32 }) => (
-  <div
-    style={{
-      position: "absolute",
-      left: x * k,
-      top: y * k,
-      transform: "translate(-50%, -50%)",
-      background: on ? ACT : "#FFFFFF",
-      border: `4px solid ${on ? OD : "#E6D3C4"}`,
-      borderRadius: 14,
-      padding: "0 10px 2px",
-      fontSize: size,
-      fontWeight: 900,
-      color: BRAND.ink,
-      lineHeight: 1.5,
-      whiteSpace: "nowrap",
-      opacity: show * (on ? 1 : 0.62),
-      fontFamily: FONT,
-    }}
-  >
-    <Jp text={jp} kanaColor={BRAND.ink} />
-  </div>
-);
 
 // ---------- 0 · Cover (frame 0 = sampul, teks adegan 1) ----------
 const HookQuestion: React.FC = () => (
@@ -141,9 +117,34 @@ const HookQuestion: React.FC = () => (
   </>
 );
 
-const EYE_W = 720;
-const EYE_K = EYE_W / 520;
-const EYE_LEFT = SAFE.left + (SAFE_WIDTH - EYE_W) / 2;
+/** eye.png (Servier, 470×385) faces LEFT: cornea, iris, lens (82,190), vitreous, retina band, optic nerve right. */
+const EYE_W = 700;
+const EYE_LEFT = SAFE.left + (SAFE_WIDTH - EYE_W) / 2 + 20;
+const LENS: [number, number] = [82, 190];
+/** Our own overlays on the eye image (screen px via p): lens-thickness ring, light arrows, "?" badge, signal dot. */
+const EyeOverlay: React.FC<{ p: (x: number, y: number) => [number, number]; k: number; thick?: number; q?: number; light?: number; sig?: number }> = ({ p, k, thick = -1, q = 0, light = 0, sig = 0 }) => {
+  const c = p(...LENS);
+  return (
+    <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} width={1} height={1}>
+      {light > 0 &&
+        [-1, 1].map((sgn) => {
+          const a = p(-40, 190 + sgn * 70);
+          const e = p(30, 190 + sgn * 34);
+          return <line key={sgn} x1={a[0]} y1={a[1]} x2={e[0]} y2={e[1]} stroke={O} strokeWidth={light} strokeLinecap="round" opacity={0.9} />;
+        })}
+      {thick >= 0 && <ellipse cx={c[0]} cy={c[1]} rx={(15 + 16 * thick) * k} ry={56 * k} fill="none" stroke={O} strokeWidth={6} />}
+      {q > 0.01 && (
+        <g opacity={Math.min(1, q)}>
+          <circle cx={c[0]} cy={c[1]} r={34} fill="#FFFFFF" stroke={O} strokeWidth={6} />
+          <text x={c[0]} y={c[1] + 15} textAnchor="middle" fontSize={44} fontWeight={900} fill={OD} fontFamily="Noto Sans JP, sans-serif">
+            ?
+          </text>
+        </g>
+      )}
+      {sig > 0 && sig < 1 && <circle cx={p(392 + 74 * sig, 202 + 10 * sig)[0]} cy={p(392 + 74 * sig, 202 + 10 * sig)[1]} r={10} fill="#FFFFFF" stroke={O} strokeWidth={5} />}
+    </svg>
+  );
+};
 
 const Cover: React.FC = () => (
   <AbsoluteFill>
@@ -164,8 +165,10 @@ const Cover: React.FC = () => (
     <Box top={440} style={{ fontSize: 70, fontWeight: 900, color: BRAND.ink, lineHeight: 1.5, whiteSpace: "nowrap" }}>
       <HookQuestion />
     </Box>
-    <div style={{ position: "absolute", top: 720, left: EYE_LEFT, width: EYE_W }}>
-      <EyeFigure width={EYE_W} hl={{ lens: 1 }} thick={0.7} q={1} />
+    <div style={{ position: "absolute", top: 700, left: SAFE.left + (SAFE_WIDTH - 600) / 2, width: 600 }}>
+      <OrganImg name="eye" width={600} hl={{ lens: 1 }}>
+        {(p, k) => <EyeOverlay p={p} k={k} q={1} />}
+      </OrganImg>
     </div>
     <Box top={1220} style={{ fontSize: 44, fontWeight: 900, color: BRAND.ink, lineHeight: 1.25 }}>
       Lensa mata bisa menebal &amp; menipis.
@@ -185,9 +188,15 @@ const Hook: React.FC = () => {
   const q = siapa > 0.5 ? 0.7 + 0.3 * Math.sin(frame * 0.35) : 0;
   return (
     <AbsoluteFill>
-      <div style={{ position: "absolute", top: 230, left: EYE_LEFT, width: EYE_W, ...popIn(art, 0.85) }}>
-        <EyeFigure width={EYE_W} hl={{ lens: 1 }} thick={thick} rays={1} q={q} />
-        <Label jp="レンズ" x={206} y={284} k={EYE_K} on size={34} />
+      <div style={{ position: "absolute", top: 220, left: SAFE.left + (SAFE_WIDTH - 600) / 2, width: 600, ...popIn(art, 0.85) }}>
+        <OrganImg name="eye" width={600} hl={{ lens: 1 }}>
+          {(p, k) => (
+            <>
+              <EyeOverlay p={p} k={k} thick={thick} q={q} />
+              <OrganLabel jp="レンズ" at={p(170, 345)} to={p(90, 240)} on size={34} />
+            </>
+          )}
+        </OrganImg>
       </div>
       <Box top={760} style={{ fontSize: 66, fontWeight: 900, color: BRAND.ink, lineHeight: 1.5, whiteSpace: "nowrap", ...popIn(Math.max(0.35, siapa), 0.85) }}>
         <HookQuestion />
@@ -281,10 +290,17 @@ const Iris: React.FC = () => {
     <AbsoluteFill>
       <Head jp="[虹彩|こうさい]" id="iris" t={head} size={92} />
       <div style={{ position: "absolute", top: 380, left: EYE_LEFT, width: EYE_W, ...popIn(head, 0.92) }}>
-        <EyeFigure width={EYE_W} hl={{ iris: kou > 0.5 ? 1 : 0 }} pupil={pupil} rays={1} />
-        <Label jp="[虹彩|こうさい]" x={EYE_LABEL_POS.iris[0]} y={EYE_LABEL_POS.iris[1]} k={EYE_K} on={kou > 0.5} size={36} />
+        <OrganImg name="eye" width={EYE_W} hl={{ iris: kou }}>
+          {(p, k) => (
+            <>
+              <EyeOverlay p={p} k={k} light={16 - 10 * pupil} />
+              <OrganLabel jp="[虹彩|こうさい]" at={p(120, 20)} to={p(55, 120)} on={kou > 0.5} size={36} />
+              <OrganLabel jp="[角膜|かくまく]" at={p(30, 345)} to={p(22, 250)} size={30} />
+            </>
+          )}
+        </OrganImg>
       </div>
-      <Box top={900} style={popIn(Math.max(0.3, cah), 0.85)}>
+      <Box top={1010} style={popIn(Math.max(0.3, cah), 0.85)}>
         <Info icons={["sunD"].filter(() => false) as Icon45Kind[]} jp="[光|ひかり]の[量|りょう]を[調節|ちょうせつ]" id="mengatur jumlah cahaya yang masuk" size={52} />
       </Box>
     </AbsoluteFill>
@@ -319,11 +335,17 @@ const Lens: React.FC = () => {
     <AbsoluteFill>
       <Head jp="[水晶体|すいしょうたい]" id="lensa" t={head} size={84} />
       <div style={{ position: "absolute", top: 360, left: EYE_LEFT, width: EYE_W, ...popIn(head, 0.92) }}>
-        <EyeFigure width={EYE_W} hl={{ lens: 1 }} thick={thick} rays={1} />
-        <Label jp="[水晶体|すいしょうたい]" x={EYE_LABEL_POS.lens[0]} y={EYE_LABEL_POS.lens[1] + 14} k={EYE_K} on size={32} />
-        <Label jp="[毛様体|もうようたい]" x={EYE_LABEL_POS.ciliary[0] + 56} y={EYE_LABEL_POS.ciliary[1]} k={EYE_K} on={mou > 0.5} show={Math.max(0.3, mou)} size={32} />
+        <OrganImg name="eye" width={EYE_W} hl={mou > 0.5 ? { ciliary: 1 } : { lens: 1 }}>
+          {(p, k) => (
+            <>
+              <EyeOverlay p={p} k={k} thick={thick} />
+              <OrganLabel jp="[水晶体|すいしょうたい]" at={p(200, 350)} to={p(92, 235)} on={mou < 0.5} size={32} />
+              <OrganLabel jp="[毛様体|もうようたい]" at={p(210, 20)} to={p(84, 92)} on={mou > 0.5} show={Math.max(0.3, mou)} size={32} />
+            </>
+          )}
+        </OrganImg>
       </div>
-      <Box top={850} style={rise(Math.max(0.3, fokus), 12)}>
+      <Box top={960} style={rise(Math.max(0.3, fokus), 12)}>
         <div style={{ fontSize: 42, fontWeight: 900, color: BRAND.ink, lineHeight: 1.55, whiteSpace: "nowrap" }}>
           ピントを<Jp text="[合|あ]わせる" kanaColor={BRAND.ink} />
           <span style={{ fontSize: 28, color: OD }}> mengatur fokus</span>
@@ -335,7 +357,7 @@ const Lens: React.FC = () => {
           <Jp text="が[厚|あつ]さを[調節|ちょうせつ]" kanaColor={BRAND.ink} />
         </div>
       </Box>
-      <div style={{ position: "absolute", top: 1080, left: SAFE.left, width: SAFE_WIDTH, display: "flex", justifyContent: "space-between", fontFamily: FONT }}>
+      <div style={{ position: "absolute", top: 1150, left: SAFE.left, width: SAFE_WIDTH, display: "flex", justifyContent: "space-between", fontFamily: FONT }}>
         {chip("flower", "[近|ちか]く＝[厚|あつ]く", "dekat = menebal", dekat, dekat > 0.5 && !nowFar)}
         {chip("mountain", "[遠|とお]く＝[薄|うす]く", "jauh = menipis", jauh, nowFar)}
       </div>
@@ -345,7 +367,6 @@ const Lens: React.FC = () => {
 
 // ---------- 5 · 網膜 → 視神経 → 脳 ----------
 const RET_W = 640;
-const RET_K = RET_W / 520;
 const Retina: React.FC = () => {
   const b = useBeat();
   const frame = useCurrentFrame();
@@ -357,14 +378,20 @@ const Retina: React.FC = () => {
     <AbsoluteFill>
       <Head jp="[網膜|もうまく]" id="retina" t={head} size={92} />
       <div style={{ position: "absolute", top: 400, left: SAFE.left - 10, width: RET_W, ...popIn(head, 0.92) }}>
-        <EyeFigure width={RET_W} hl={{ retina: 1, nerve: sig > 0 ? 1 : 0 }} rays={1} image={img} signal={sig} />
-        <Label jp="[網膜|もうまく]" x={EYE_LABEL_POS.retina[0] - 20} y={EYE_LABEL_POS.retina[1] - 10} k={RET_K} on size={32} />
-        <Label jp="[視神経|ししんけい]" x={EYE_LABEL_POS.nerve[0] - 10} y={EYE_LABEL_POS.nerve[1] + 16} k={RET_K} on={sig > 0} show={Math.max(0.35, sig > 0 ? 1 : 0)} size={30} />
+        <OrganImg name="eye" width={RET_W} hl={sig > 0 ? { nerve: 1 } : { retina: Math.max(0.3, img) }}>
+          {(p, k) => (
+            <>
+              <EyeOverlay p={p} k={k} sig={sig} />
+              <OrganLabel jp="[網膜|もうまく]" at={p(250, -25)} to={p(290, 22)} on={sig <= 0} size={32} />
+              <OrganLabel jp="[視神経|ししんけい]" at={p(400, 330)} to={p(440, 222)} on={sig > 0} show={Math.max(0.35, sig > 0 ? 1 : 0)} size={30} />
+            </>
+          )}
+        </OrganImg>
       </div>
       <div style={{ position: "absolute", top: 470, left: SAFE.left + RET_W + 4, ...popIn(Math.max(0.25, otak), 0.6), opacity: otak > 0.5 ? 1 : 0.35, display: "flex", flexDirection: "column", alignItems: "center" }}>
         <Icon45 kind="brainBack" size={190} />
       </div>
-      <Box top={900}>
+      <Box top={980}>
         <div style={{ ...rise(Math.max(0.3, img), 12), fontSize: 44, fontWeight: 900, color: BRAND.ink, lineHeight: 1.55, whiteSpace: "nowrap" }}>
           <span style={{ color: O }}>
             <Jp text="[網膜|もうまく]" kanaColor={BRAND.ink} />
