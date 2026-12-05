@@ -15,3 +15,12 @@ Lisensi: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Nama fi
 | kidneys_section.png | File:Urinary_system_-_Kidney_3_--_Smart-Servier.png |
 | nephron.png | File:Urinary_system_-_Nephron_2_--_Smart-Servier.png |
 | kidney_section.png | File:Urinary_system_-_Kidney_1_--_Smart-Servier.png |
+
+## Overlay sorotan (`hl/`)
+File di `hl/` adalah turunan (derivative) dari gambar di atas, dibuat oleh `tools/organ_hl.py`: bagian lain diredupkan
+(krem semi-transparan) dan bagian yang dibahas diberi garis tepi oranye. Lisensi tetap CC BY-SA 3.0, kredit Servier Medical Art.
+| digestive_full.png | File:Digestive_system_-_Complete_digestive_apparatus_4_--_Smart-Servier.png |
+| stomach.png | File:Digestive_system_-_Stomach_1_--_Smart-Servier.png |
+| urinary_tract.png | File:Urinary_system_-_Urinary_tract_1_--_Smart-Servier.png |
+| bladder.png | File:Urinary_system_-_Bladder_--_Smart-Servier.png |
+| eye.png | File:Visual_system_-_Normal_eye_1_--_Smart-Servier.png |
