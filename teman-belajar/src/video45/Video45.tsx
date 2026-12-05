@@ -640,7 +640,7 @@ const Skin: React.FC = () => {
   const asam = useSpringAt(b("skAsam") - 4, 14);
   const ats = LAYERS.map((l) => b(l.beat));
   const cur = ats.reduce((c, a, i) => (frame >= a - 3 ? i : c), -1);
-  const layersDone = frame >= b("skTouch") - 3;
+  const layersDone = frame >= Math.min(b("skTouch") - 3, b("skHika") + 24);
   const hl: Partial<Record<SkinLayer, number>> = cur >= 0 && !layersDone ? { [LAYERS[cur].p]: 1 } : {};
   return (
     <AbsoluteFill>
