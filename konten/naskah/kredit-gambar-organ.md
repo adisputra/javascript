@@ -4,17 +4,28 @@ Keputusan Kang Adis (5 Des): organ tubuh memakai **ilustrasi medis berlisensi** 
 
 ## Sumber
 - **Servier Medical Art** (Laboratoires Servier), diambil lewat Wikimedia Commons.
-  - Lisensi: **CC BY-SA 3.0**. Gambar boleh dipakai, termasuk untuk konten yang dimonetisasi, asalkan kredit dicantumkan.
+  - Lisensi: **CC BY-SA 3.0**. Gambar boleh dipakai, termasuk untuk konten yang dimonetisasi, asalkan kredit dan alamat lisensi dicantumkan.
   - Gambar yang kita ubah (dipotong, diberi sorotan) tetap berlisensi CC BY-SA 3.0.
-  - Video kita sendiri tidak ikut menjadi CC BY-SA.
-- File asli disimpan di `teman-belajar/public/organ/` (di-gitignore bersama aset video lain bila perlu).
+  - Video sendiri kami anggap sebagai "kumpulan" (collection) yang memuat gambar tersebut, sehingga video tidak ikut berlisensi CC BY-SA. Penafsiran ini tidak mutlak. Bila perlu kepastian hukum, ini keputusan Kang Adis.
+- File gambar beserta daftar asalnya ada di `teman-belajar/public/organ/` (lihat `KREDIT.md` di folder itu).
 
-## Teks kredit untuk caption (wajib, tempel di akhir caption/deskripsi)
+## Teks kredit untuk caption
+Wajib ditempel di akhir caption TikTok dan deskripsi YouTube untuk video 42, 43, 44, dan 45:
 ```
-Ilustrasi organ: Servier Medical Art (smart.servier.com), CC BY-SA 3.0, via Wikimedia Commons, dimodifikasi.
+Ilustrasi organ: Servier Medical Art (smart.servier.com) via Wikimedia Commons, CC BY-SA 3.0 (creativecommons.org/licenses/by-sa/3.0), dimodifikasi.
 ```
+Di layar, kredit kecil juga dicantumkan pada kartu penutup.
 
 ## Daftar file yang dipakai
-| Video | Adegan | File Commons |
+| Video | Adegan | File Commons (Smart-Servier) |
 |---|---|---|
-| (diisi setelah editor selesai) | | |
+| 42 | Menelan (kepala–faring) | Digestive system - Mouth |
+| 42 | Organ perut | Digestive system - Complete digestive apparatus 4 |
+| 42 | Kartu judul | Digestive system - Stomach 1 |
+| 43 | Ginjal | Urinary system - Kidney 3 |
+| 43 | Ureter–kandung kemih, INGAT | Urinary system - Urinary tract 1 |
+| 44 | 4 lobus, otak kecil, hook | Nervous system - Brain 2 |
+| 44 | Batang otak, 視床下部 | Nervous system - Brain 1 |
+| 45 | Mata | Visual system - Normal eye 1 |
+| 45 | Telinga | Auditory system - Ear 2 |
+| 45 | Kulit | Dermatology - Skin |
