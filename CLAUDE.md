@@ -53,7 +53,7 @@ Per bab: materi → kuis ("Jawab dalam hati… 3, 2, 1", tanpa CTA pendek) → k
 1. Naskah → QA → suara: `tts.py` (Gemini, Algenib) → `align.py` → `splice.py` dari VideoKit (`/home/claude/`, lihat `videokit/README.md`), hasilnya `vo.wav` + `vo.json`.
 2. Salin `vo.wav`, `vo.json`, `music.wav` ke `teman-belajar/public/vNN/` (di-gitignore).
 3. Remotion: pola `teman-belajar/src/video33/` (adegan dipicu kata di `vo.json`, subtitle per kata, `TransitionSeries`, logo TB asli dari `public/`). Ikuti skill `remotion-best-practices`.
-4. Render ±6–7 menit untuk ±2 menit video. Kirim ke Kang Adis; unggah ke Drive manual (batas unggah dari sesi ±3 MB).
+4. Render ±6–7 menit untuk ±2 menit video. Kirim ke Kang Adis; unggah ke Drive manual (batas unggah konektor Drive dari sesi: 10 MB per file; video tidak boleh dikompres demi batas ini — keputusan Kang Adis 5 Des).
 
 ## Aturan layar
 - **Furigana pada semua kanji.**
