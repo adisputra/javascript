@@ -122,8 +122,9 @@ const EYE_W = 700;
 const EYE_LEFT = SAFE.left + (SAFE_WIDTH - EYE_W) / 2 + 20;
 const LENS: [number, number] = [82, 190];
 /** Our own overlays on the eye image (screen px via p): lens-thickness ring, light arrows, "?" badge, signal dot. */
-const EyeOverlay: React.FC<{ p: (x: number, y: number) => [number, number]; k: number; thick?: number; q?: number; light?: number; sig?: number }> = ({ p, k, thick = -1, q = 0, light = 0, sig = 0 }) => {
+const EyeOverlay: React.FC<{ p: (x: number, y: number) => [number, number]; k: number; thick?: number; q?: number; light?: number; sig?: number; fovea?: boolean }> = ({ p, k, thick = -1, q = 0, light = 0, sig = 0, fovea = false }) => {
   const c = p(...LENS);
+  const fv = p(370, 190);
   return (
     <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} width={1} height={1}>
       {light > 0 &&
@@ -132,7 +133,15 @@ const EyeOverlay: React.FC<{ p: (x: number, y: number) => [number, number]; k: n
           const e = p(30, 190 + sgn * 34);
           return <line key={sgn} x1={a[0]} y1={a[1]} x2={e[0]} y2={e[1]} stroke={O} strokeWidth={light} strokeLinecap="round" opacity={0.9} />;
         })}
-      {thick >= 0 && <ellipse cx={c[0]} cy={c[1]} rx={(15 + 16 * thick) * k} ry={56 * k} fill="none" stroke={O} strokeWidth={6} />}
+      {/* the black focus circle of the image is only needed in the 網膜 scene */}
+      {!fovea && <circle cx={fv[0]} cy={fv[1]} r={23 * k} fill="none" stroke="#FFF7EF" strokeWidth={8 * k} opacity={0.8} />}
+      {thick >= 0 && (
+        <>
+          {/* dim the drawn (thick) lens, then show our lens with its current thickness */}
+          <ellipse cx={c[0]} cy={c[1]} rx={31 * k} ry={61 * k} fill="#FFF7EF" opacity={0.88} />
+          <ellipse cx={c[0]} cy={c[1]} rx={(15 + 16 * thick) * k} ry={56 * k} fill="#F7EEEC" stroke={O} strokeWidth={6} />
+        </>
+      )}
       {q > 0.01 && (
         <g opacity={Math.min(1, q)}>
           <circle cx={c[0]} cy={c[1]} r={34} fill="#FFFFFF" stroke={O} strokeWidth={6} />
@@ -381,9 +390,14 @@ const Retina: React.FC = () => {
         <OrganImg name="eye" width={RET_W} hl={sig > 0 ? { nerve: 1 } : { retina: Math.max(0.3, img) }}>
           {(p, k) => (
             <>
-              <EyeOverlay p={p} k={k} sig={sig} />
-              <OrganLabel jp="[網膜|もうまく]" at={p(250, -25)} to={p(290, 22)} on={sig <= 0} size={32} />
+              <EyeOverlay p={p} k={k} sig={sig} fovea />
+              <OrganLabel jp="[網膜|もうまく]" at={p(250, -25)} to={p(290, 46)} on={sig <= 0} size={32} />
               <OrganLabel jp="[視神経|ししんけい]" at={p(400, 330)} to={p(440, 222)} on={sig > 0} show={Math.max(0.35, sig > 0 ? 1 : 0)} size={30} />
+              {/* dashed arrow: optic nerve → brain icon (right of the image) */}
+              <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: otak > 0.5 ? 1 : 0.35 }} width={1} height={1}>
+                <path d={`M${p(462, 212)[0]} ${p(462, 212)[1]} Q${p(462, 212)[0] + 60} ${p(462, 212)[1] + 10} ${p(462, 212)[0] + 84} ${p(462, 212)[1] - 34}`} fill="none" stroke={OD} strokeWidth={6} strokeDasharray="12 9" strokeLinecap="round" />
+                <path d="M-14 -11 L2 0 L-14 11" transform={`translate(${p(462, 212)[0] + 86} ${p(462, 212)[1] - 38}) rotate(-62)`} fill="none" stroke={OD} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </>
           )}
         </OrganImg>
@@ -1017,6 +1031,7 @@ const Outro: React.FC = () => {
       <div style={{ marginTop: -180, display: "flex", flexDirection: "column", alignItems: "center", gap: 40 }}>
         <Img src={staticFile("TB_logo_horizontal.png")} style={{ width: 820, ...popIn(t, 0.7) }} />
         <div style={{ height: 12, width: 520 * line, borderRadius: 6, background: `linear-gradient(90deg, ${O}, ${OD})` }} />
+        <div style={{ fontSize: 24, fontWeight: 700, color: "#6B5E57", opacity: t, whiteSpace: "nowrap" }}>Ilustrasi organ: Servier Medical Art, CC BY-SA 3.0</div>
       </div>
     </AbsoluteFill>
   );

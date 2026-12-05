@@ -920,6 +920,7 @@ const Outro: React.FC = () => {
       <div style={{ marginTop: -180, display: "flex", flexDirection: "column", alignItems: "center", gap: 40 }}>
         <Img src={staticFile("TB_logo_horizontal.png")} style={{ width: 820, ...popIn(t, 0.7) }} />
         <div style={{ height: 12, width: 520 * line, borderRadius: 6, background: `linear-gradient(90deg, ${O}, ${OD})` }} />
+        <div style={{ fontSize: 24, fontWeight: 700, color: "#6B5E57", opacity: t, whiteSpace: "nowrap" }}>Ilustrasi organ: Servier Medical Art, CC BY-SA 3.0</div>
       </div>
     </AbsoluteFill>
   );

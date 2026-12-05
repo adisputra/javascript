@@ -63,8 +63,8 @@ export const BOLUS_AT = { mouth: 0, pharynx: lenTo(3), esophagusTop: lenTo(5), b
 export const SW_LABEL_POS: Record<SwPart, { at: Pt; to: Pt }> = {
   mouth: { at: [50, 668], to: [62, 520] },
   tongue: { at: [142, 668], to: [175, 530] },
-  pharynx: { at: [440, 420], to: [318, 420] },
-  epiglottis: { at: [450, 500], to: [289, 534] },
+  pharynx: { at: [440, 410], to: [306, 482] },
+  epiglottis: { at: [450, 520], to: [258, 522] },
   trachea: { at: [150, 772], to: [240, 772] },
   esophagus: { at: [440, 720], to: [336, 720] },
 };
@@ -74,7 +74,8 @@ const ESO_SHADE = "#DDA6B0"; // = image tube shade (221,166,176)
 const CART = "#E3EBF4"; // trachea cartilage (neutral blue-grey, like Servier larynx)
 const CART_RING = "#C9D7E6";
 const LINE = "#19161A"; // = image outline colour
-const HINGE: Pt = [285, 546];
+const HINGE: Pt = [252, 556];
+const EPI_LEN = 84;
 
 export const SwallowFigure: React.FC<{
   height?: number;
@@ -107,12 +108,10 @@ export const SwallowFigure: React.FC<{
   const width = SW_IMG_W * k;
   const p = (x: number, y: number): Pt => [x * k, (y - SW_TOP) * k];
   // epiglottis: open = pointing up along the front wall, closed = folded down over the airway opening
-  const ang = -74 + 162 * clamp01(epi);
-  const rad = (ang * Math.PI) / 180;
-  const tip: Pt = [HINGE[0] + 50 * Math.cos(rad), HINGE[1] + 50 * Math.sin(rad)];
-  const nx = -Math.sin(rad) * 12;
-  const ny = Math.cos(rad) * 12;
-  const leaf = `M${HINGE[0] - nx} ${HINGE[1] - ny} Q${(HINGE[0] + tip[0]) / 2 + nx * 1.6} ${(HINGE[1] + tip[1]) / 2 + ny * 1.6} ${tip[0]} ${tip[1]} Q${(HINGE[0] + tip[0]) / 2 - nx * 0.6} ${(HINGE[1] + tip[1]) / 2 - ny * 0.6} ${HINGE[0] + nx * 0.3} ${HINGE[1] + ny * 0.3} Z`;
+  // epiglottis: open = standing up behind the tongue base, closed = tilted ~128° diagonally over the trachea opening
+  const ang = -80 + 128 * clamp01(epi);
+  const L = EPI_LEN;
+  const leaf = `M0 -5 C${L * 0.35} -21 ${L * 0.82} -17 ${L} 0 C${L * 0.82} 17 ${L * 0.35} 21 0 5 Z`;
   const b = bolus >= 0 ? pointAt(BOLUS_PATH, bolus) : null;
   const pc = clamp01(pieces);
   const s = clamp01(sense);
@@ -141,16 +140,16 @@ export const SwallowFigure: React.FC<{
           </g>
           {/* trachea (front) with the larynx opening into the pharynx just below the tongue base */}
           <g opacity={dimOf("trachea")}>
-            <path d="M238 985 V600 Q238 556 262 549 L290 547 L290 586 Q278 590 278 606 V985 Z" fill={CART} />
+            <path d="M238 985 V612 Q238 576 252 556 L294 552 L294 590 Q278 596 278 614 V985 Z" fill={CART} />
             {rings.map((y) => (
               <rect key={y} x={236} y={y} width={44} height={9} rx={4} fill={CART_RING} />
             ))}
-            <path d="M238 985 V600 Q238 556 262 549 L284 547 M278 985 V606 Q278 590 285 586" fill="none" stroke={on("trachea") ? O : LINE} strokeWidth={on("trachea") ? 7 : 3.5} strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M238 985 V612 Q238 576 252 556 M278 985 V614 Q278 596 292 590" fill="none" stroke={on("trachea") ? O : LINE} strokeWidth={on("trachea") ? 7 : 3.5} strokeLinejoin="round" strokeLinecap="round" />
           </g>
         </g>
         {/* epiglottis (喉頭蓋) */}
         <g opacity={dimOf("epiglottis")}>
-          <path d={leaf} fill="#F3E3B8" stroke={on("epiglottis") ? O : LINE} strokeWidth={on("epiglottis") ? 6 : 3.5} strokeLinejoin="round" />
+          <path d={leaf} transform={`translate(${HINGE[0]} ${HINGE[1]}) rotate(${ang})`} fill="#FFF1D2" stroke={on("epiglottis") ? O : LINE} strokeWidth={on("epiglottis") ? 8 : 6} strokeLinejoin="round" />
         </g>
         {/* tongue push arrow (口腔期) */}
         {push > 0.02 && <Arrow d="M150 492 Q205 482 252 494" head={[252, 494, 14]} color={OD} w={7} len={push} />}
@@ -188,7 +187,7 @@ export const SwallowFigure: React.FC<{
           ))}
       </svg>
       {labels.map((l) => (
-        <OrganLabel key={l.p} jp={l.jp} at={p(...SW_LABEL_POS[l.p].at)} to={p(...SW_LABEL_POS[l.p].to)} on={on(l.p)} show={l.show ?? 1} size={l.size ?? 32} />
+        <OrganLabel key={l.p} jp={l.jp} at={p(...SW_LABEL_POS[l.p].at)} to={l.p === "epiglottis" ? p(HINGE[0] + 44 * Math.cos((ang * Math.PI) / 180), HINGE[1] + 44 * Math.sin((ang * Math.PI) / 180)) : p(...SW_LABEL_POS[l.p].to)} on={on(l.p)} show={l.show ?? 1} size={l.size ?? 32} />
       ))}
       {children?.(p, k)}
     </div>
@@ -235,6 +234,8 @@ export const DigestiveFigure: React.FC<{
       {(p) => (
         <>
           <svg viewBox={`${cx} ${cy} ${cw} ${ch}`} width={width} height={ch * k} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+            {/* esophagus continues behind the liver to the cardia (hidden in the image) */}
+            <path d="M521 1738 Q526 1880 548 1990" fill="none" stroke="#6B5E57" strokeWidth={7} strokeDasharray="16 12" strokeLinecap="round" opacity={0.75} />
             {marks > 0.01 &&
               [
                 [548, 1998],

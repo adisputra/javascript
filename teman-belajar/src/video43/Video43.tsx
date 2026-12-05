@@ -456,15 +456,7 @@ const Tract: React.FC = () => {
         <SideLabels width={URI_W + 40} size={32} />
       </Box>
       <div style={{ position: "absolute", top: 262, left: SAFE.left - 10, width: URI_W, ...popIn(head, 0.92) }}>
-        <UrinaryFigure width={URI_W} hl={hl} narrows={isBl ? 0 : tiga} pulse={frame * 0.25} stone={isBl ? 1 : batu} labels={URI_LABELS}>
-          {(p) =>
-            !isBl && (
-              <div style={{ position: "absolute", left: p(820, 0)[0], top: p(0, 700)[1], transform: "translateX(-50%)", ...rise(cm, 10), fontSize: 34, fontWeight: 900, color: OD, whiteSpace: "nowrap", lineHeight: 1.5 }}>
-                <Jp text="[約|やく]30cm" kanaColor={BRAND.ink} />
-              </div>
-            )
-          }
-        </UrinaryFigure>
+        <UrinaryFigure width={URI_W} hl={hl} narrows={isBl ? 0 : tiga} pulse={frame * 0.25} stone={isBl ? 0 : batu} labels={URI_LABELS} />
       </div>
       <div key={isBl ? "bl" : "ur"} style={{ position: "absolute", top: 220, left: 536, width: 1080 - 536 - SAFE.right + 40, display: "flex", flexDirection: "column", gap: 10, fontFamily: FONT }}>
         {!isBl ? (
@@ -831,6 +823,7 @@ const Outro: React.FC = () => {
       <div style={{ marginTop: -180, display: "flex", flexDirection: "column", alignItems: "center", gap: 40 }}>
         <Img src={staticFile("TB_logo_horizontal.png")} style={{ width: 820, ...popIn(t, 0.7) }} />
         <div style={{ height: 12, width: 520 * line, borderRadius: 6, background: `linear-gradient(90deg, ${O}, ${OD})` }} />
+        <div style={{ fontSize: 24, fontWeight: 700, color: "#6B5E57", opacity: t, whiteSpace: "nowrap" }}>Ilustrasi organ: Servier Medical Art, CC BY-SA 3.0</div>
       </div>
     </AbsoluteFill>
   );

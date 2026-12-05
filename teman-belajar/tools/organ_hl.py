@@ -49,7 +49,34 @@ def fill_holes(mask):
     return ~bg
 
 
+def keep_big(mask, core=25):
+    """Drop small/thin stray pieces: keep only components that contain a core of at least `core` px
+    (morphological reconstruction: erode to the cores, then grow back inside the mask)."""
+    ys, xs = np.nonzero(mask)
+    if ys.size == 0:
+        return mask
+    y0, y1, x0, x1 = max(ys.min() - 2, 0), ys.max() + 3, max(xs.min() - 2, 0), xs.max() + 3
+    sub = mask[y0:y1, x0:x1]
+    m_img = Image.fromarray((sub * 255).astype(np.uint8))
+    marker = np.array(m_img.filter(ImageFilter.MinFilter(core | 1))) > 127
+    for _ in range(600):
+        grown = (np.array(Image.fromarray((marker * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9))) > 127) & sub
+        if (grown == marker).all():
+            break
+        marker = grown
+    out = np.zeros_like(mask)
+    out[y0:y1, x0:x1] = marker
+    return out
+
+
+def smooth(mask, r=2):
+    """Soften staircase edges from the square morph filters."""
+    m = Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))
+    return np.array(m) > 127
+
+
 def save(name, part, arr, mask, line=6):
+    mask = smooth(mask)
     alpha = arr[..., 3] > 40
     h, w = mask.shape
     out = np.zeros((h, w, 4), np.uint8)
@@ -109,8 +136,11 @@ if want("brain_sagittal"):
     column = poly(size, [(212, 248), (284, 248), (284, 290), (298, 310), (298, 348), (272, 376), (264, 488), (204, 488), (208, 380), (212, 300)])
     allstem = morph(stemcol & column, close=13, open_=5) & A & column
     ys = np.arange(size[1])[:, None]
-    for k, (y0, y1) in {"mid": (0, 280), "pons": (280, 358), "med": (358, 9999)}.items():
-        save("brain_sagittal", k, a, allstem & (ys >= y0) & (ys < y1))
+    for k, (y0, y1) in {"mid": (0, 280), "pons": (280, 358), "med": (358, 472)}.items():  # med ≈ 1.5 × the pons height
+        part = allstem & (ys >= y0) & (ys < y1)
+        if k == "med":  # rounded lower end, smooth sides
+            part = smooth(fill_holes(morph(part, close=9)) & ellipse(size, 238, 400, 44, 76), 4)
+        save("brain_sagittal", k, a, part)
     save("brain_sagittal", "stem", a, allstem)
     cbl_box = poly(size, [(55, 270), (215, 250), (225, 440), (60, 445)])
     cbl = A & cbl_box & ~((R > 230) & (G > 228) & (B > 230)) & ~(stemcol & (np.arange(size[0])[None, :] > 205))
@@ -129,7 +159,7 @@ if want("ear"):
         "outer": poly(size, [(0, 150), (300, 150), (330, 490), (735, 500), (805, 690), (330, 670), (420, 1083), (0, 1083)]),
         "canal": poly(size, [(330, 492), (735, 500), (800, 688), (330, 668)]),
         "drum": poly(size, [(722, 500), (752, 504), (845, 692), (812, 694)]),
-        "middle": poly(size, [(745, 395), (830, 385), (860, 420), (950, 490), (935, 620), (900, 700), (845, 700), (750, 500)]),
+        "middle": poly(size, [(745, 395), (830, 385), (848, 442), (928, 482), (935, 620), (900, 700), (845, 700), (750, 500)]) & ~ellipse(size, 905, 385, 74, 74),  # not into 半規管
         "inner": poly(size, [(840, 330), (960, 300), (1080, 360), (1110, 470), (1100, 600), (1030, 610), (950, 570), (930, 480), (850, 440)]),
         "canals": ellipse(size, 905, 385, 70, 70),
         "cochlea": ellipse(size, 1050, 530, 62, 62),
@@ -185,13 +215,13 @@ if want("digestive_full"):
     R, G, B = a[..., 0], a[..., 1], a[..., 2]
     A = a[..., 3] > 40
     size = im.size
-    pink = A & (R >= 180) & (R - G >= 15) & (B - G >= 2)
+    pink = A & (R >= 180) & (R - G >= 15) & (B - G >= 2) & (G >= 120)  # G ≥ 120 keeps the red aorta out
     peach = A & (R >= 235) & (G - B >= -2) & (G - B < 28) & (R - G >= 10)
-    dark = A & (R < 200) & (R - G >= 30) & (R > 60) & (B - G >= 0)
+    dark = A & (R < 200) & (R - G >= 30) & (R - G < 100) & (R > 60) & (B - G >= 0)  # R − G < 100: not the aorta
     green = A & (G > R + 30) & (G > B + 60)
     yellow = A & (R >= 235) & (G >= 200) & (G - B >= 30)
     P = lambda pts: poly(size, pts)
-    FH = lambda m, c=9, o=7: fill_holes(morph(m, close=c, open_=o))
+    FH = lambda m, c=9, o=7: fill_holes(keep_big(morph(m, close=c, open_=o)))
     # pylorus = the narrowing at x ≈ 362–380 (stomach to the right, duodenal C around the pancreas head to the left)
     dig = {
         "liver": FH(dark & P([(0, 1650), (800, 1650), (800, 2000), (560, 2050), (330, 2350), (0, 2350)])),
@@ -199,8 +229,8 @@ if want("digestive_full"):
         "pancreas": FH(yellow & P([(250, 2250), (560, 2250), (560, 2560), (250, 2560)])) | FH(yellow & P([(780, 2150), (900, 2150), (900, 2280), (780, 2280)]), 9, 5),
         "large": FH(peach & P([(0, 2400), (620, 2400), (620, 2270), (960, 2270), (960, 3608), (0, 3608)]), 11, 9),
         "small": FH(pink & P([(150, 2560), (800, 2560), (800, 3220), (150, 3220)]), 11, 9),
-        "stomach": FH(pink & P([(500, 1850), (900, 1850), (900, 2440), (560, 2440), (380, 2345), (362, 2215), (520, 2050)])),
-        "duodenum": FH(pink & P([(150, 2180), (362, 2215), (380, 2345), (300, 2345), (300, 2420), (640, 2420), (640, 2540), (150, 2540)])),
+        "stomach": morph(FH(pink & P([(500, 1850), (900, 1850), (900, 2440), (560, 2440), (380, 2345), (362, 2215), (520, 2050)])), open_=19),
+        "duodenum": FH(pink & P([(150, 2180), (362, 2215), (380, 2345), (330, 2345), (330, 2540), (150, 2540)])),  # the C only
     }
     # combined highlights used together in video 42 (name = parts joined in the order gall, duodenum, liver, …)
     dig["duodenum_small"] = dig["duodenum"] | dig["small"]
