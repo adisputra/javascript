@@ -1,5 +1,6 @@
 import React from "react";
 import { BRAND } from "../theme";
+import { OrganImg, OrganLabel } from "../components/materi/OrganImg";
 
 // Diagrams for video 43 (腎臓と泌尿器), all drawn here (no textbook images, no photos).
 // Orange palette only (no pink). Urine = light yellow-orange, translucent. Red only for the "!" danger mark.
@@ -49,48 +50,50 @@ export const Danger: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s
 );
 
 // ======================================================================
-// Urinary tract, front view (viewBox 400 × 520)
+// Urinary tract: Servier urinary_tract.png (front view, 960 × 1637; body right = image left).
+// Left: kidney from outside, right: kidney section; ureters; bladder section; short urethra (y > 1490).
 // ======================================================================
 export type UPart = "kidney" | "ureter" | "bladder" | "urethra";
+export const URI_IMG: [number, number] = [960, 1637];
 
-const KID_R = "M92 96 Q62 104 60 150 Q58 198 92 214 Q124 226 140 200 Q132 182 146 168 Q152 150 140 132 Q132 100 92 96 Z"; // body right (screen left), lower
-const KID_L = "M308 78 Q338 86 340 132 Q342 180 308 196 Q276 208 260 182 Q268 164 254 150 Q248 132 260 114 Q268 82 308 78 Z"; // body left
-const URETER_R = "M144 172 Q160 230 166 280 Q172 330 184 360";
-const URETER_L = "M256 154 Q240 220 234 280 Q228 330 216 360";
-const BLADDER = "M150 372 Q150 344 200 344 Q250 344 250 372 Q252 420 214 434 H186 Q148 420 150 372 Z";
-const URETHRA = "M200 434 V500";
-
-/** Points along the path kidney (body right) → ureter → bladder → urethra, for the flow dot. */
+/** Points along the path kidney (body right) → ureter → bladder → urethra, for the flow dot (image px). */
 export const FLOW_PATH: Pt[] = [
-  [104, 160],
-  [144, 172],
-  [160, 230],
-  [166, 280],
-  [184, 360],
-  [200, 392],
-  [200, 434],
-  [200, 500],
+  [150, 240],
+  [270, 255],
+  [333, 350],
+  [334, 450],
+  [329, 600],
+  [340, 700],
+  [362, 800],
+  [367, 900],
+  [366, 1000],
+  [342, 1100],
+  [318, 1190],
+  [400, 1300],
+  [470, 1380],
+  [477, 1500],
+  [477, 1630],
 ];
+const lenTo = (n: number) => polyLen(FLOW_PATH.slice(0, n + 1)) / polyLen(FLOW_PATH);
 /** Fractions along FLOW_PATH where each part starts. */
-export const FLOW_AT: Record<UPart, number> = { kidney: 0, ureter: 0.1, bladder: 0.62, urethra: 0.8 };
-/** Ureter narrowings (screen-left ureter). */
+export const FLOW_AT: Record<UPart, number> = { kidney: 0, ureter: lenTo(1), bladder: lenTo(11), urethra: lenTo(13) };
+/** The 3 narrowings of the (body-right) ureter: at the kidney pelvis, crossing the iliac vessels, entering the bladder. */
 export const NARROW: Pt[] = [
-  [148, 186],
-  [165, 276],
-  [183, 356],
+  [300, 300],
+  [356, 780],
+  [322, 1178],
 ];
-export const URI_LABEL_POS: Record<UPart, Pt> = {
-  kidney: [92, 252],
-  ureter: [104, 318],
-  bladder: [312, 390],
-  urethra: [256, 486],
+/** Label anchors: `at` = label centre, `to` = point on the part (image px). */
+export const URI_LABEL_POS: Record<UPart, { at: Pt; to: Pt }> = {
+  kidney: { at: [480, 150], to: [250, 140] },
+  ureter: { at: [500, 560], to: [334, 560] },
+  bladder: { at: [110, 1300], to: [290, 1300] },
+  urethra: { at: [270, 1590], to: [452, 1590] },
 };
 
 export const UrinaryFigure: React.FC<{
   width?: number;
   hl?: Partial<Record<UPart, number>>;
-  /** 0..1 bladder filling. */
-  fill?: number;
   /** 0..1 show the 3 narrowings; `pulse` animates the rings. */
   narrows?: number;
   pulse?: number;
@@ -98,54 +101,79 @@ export const UrinaryFigure: React.FC<{
   stone?: number;
   /** flow dot 0..1 along FLOW_PATH (< 0 hides). */
   flow?: number;
-}> = ({ width = 420, hl = {}, fill = 0.35, narrows = 0, pulse = 0, stone = 0, flow = -1 }) => {
+  labels?: { p: UPart; jp: string; size?: number }[];
+  children?: (p: (x: number, y: number) => [number, number], k: number) => React.ReactNode;
+}> = ({ width = 420, hl = {}, narrows = 0, pulse = 0, stone = 0, flow = -1, labels = [], children }) => {
   const on = (p: UPart) => (hl[p] ?? 0) > 0.5;
-  const tube = (d: string, p: UPart, w: number) => (
-    <g>
-      <path d={d} fill="none" stroke={on(p) ? OD : INK} strokeWidth={w + 8} strokeLinecap="round" />
-      <path d={d} fill="none" stroke={on(p) ? ACT : BASE} strokeWidth={w} strokeLinecap="round" />
-    </g>
-  );
-  const f = clamp01(fill);
-  const lvl = 432 - 84 * f;
+  const act = (["kidney", "ureter", "bladder", "urethra"] as UPart[]).filter(on);
+  // one part → its overlay; all parts (or none) → the plain image
+  const ov = act.length === 1 ? { [act[0]]: 1 } : {};
+  const [W, H] = URI_IMG;
+  const k = width / W;
   const dot = flow >= 0 ? pointAt(FLOW_PATH, flow) : null;
-  const r = 15 + 5 * Math.sin(pulse);
+  const r = 30 + 8 * Math.sin(pulse);
   return (
-    <svg viewBox="0 0 400 520" width={width} height={(width * 520) / 400} style={{ overflow: "visible", flexShrink: 0 }}>
-      {/* body silhouette */}
-      <path d="M70 20 Q200 -6 330 20 Q372 30 372 90 V440 Q372 512 300 516 H100 Q28 512 28 440 V90 Q28 30 70 20 Z" fill={LIGHT} stroke="#E6D3C4" strokeWidth={5} />
-      {/* spine hint */}
-      <path d="M200 30 V330" stroke="#E6D3C4" strokeWidth={10} strokeLinecap="round" strokeDasharray="14 10" />
-      {tube(URETER_R, "ureter", 12)}
-      {tube(URETER_L, "ureter", 12)}
-      {/* kidneys */}
-      <path d={KID_R} fill={on("kidney") ? ACT : BASE} stroke={on("kidney") ? OD : INK} strokeWidth={6} strokeLinejoin="round" />
-      <path d={KID_L} fill={on("kidney") ? ACT : BASE} stroke={on("kidney") ? OD : INK} strokeWidth={6} strokeLinejoin="round" />
-      {/* bladder with urine level */}
-      <defs>
-        <clipPath id="bl43">
-          <path d={BLADDER} />
-        </clipPath>
-      </defs>
-      <path d={BLADDER} fill={on("bladder") ? "#FFE7D2" : BASE} />
-      <rect x={140} y={lvl} width={120} height={120} fill={URINE} opacity={0.85} clipPath="url(#bl43)" />
-      <path d={BLADDER} fill="none" stroke={on("bladder") ? OD : INK} strokeWidth={6} strokeLinejoin="round" />
-      {tube(URETHRA, "urethra", 12)}
-      {/* narrowings */}
-      {narrows > 0.02 &&
-        NARROW.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={r} fill="none" stroke={OD} strokeWidth={4} opacity={clamp01(narrows)} />)}
-      {stone > 0.02 && (
-        <g opacity={clamp01(stone * 1.5)}>
-          <path d={`M${NARROW[1][0] - 8} ${NARROW[1][1] - 2} l6 -7 l8 2 l3 8 l-6 6 l-9 -2 Z`} fill={GREY} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
-        </g>
+    <OrganImg name="urinary_tract" width={width} hl={ov}>
+      {(p) => (
+        <>
+          <svg viewBox={`0 0 ${W} ${H}`} width={width} height={H * k} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+            {narrows > 0.02 &&
+              NARROW.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={r} fill="none" stroke={OD} strokeWidth={9} opacity={clamp01(narrows)} />)}
+            {stone > 0.02 && (
+              <g opacity={clamp01(stone * 1.5)} transform={`translate(${NARROW[1][0]} ${NARROW[1][1]}) scale(2.2)`}>
+                <path d="M-9 -2 l6 -7 l8 2 l3 8 l-6 6 l-9 -2 Z" fill={GREY} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+              </g>
+            )}
+            {dot && (
+              <g transform={`translate(${dot[0]} ${dot[1]}) scale(2.2)`}>
+                <circle r={13} fill="#FFFFFF" stroke={O} strokeWidth={5} />
+                <circle r={6} fill={URINE} stroke={OD} strokeWidth={2} />
+              </g>
+            )}
+          </svg>
+          {labels.map((l) => (
+            <OrganLabel key={l.p} jp={l.jp} at={p(...URI_LABEL_POS[l.p].at)} to={p(...URI_LABEL_POS[l.p].to)} on={on(l.p)} size={l.size ?? 30} />
+          ))}
+          {children?.(p, k)}
+        </>
       )}
-      {dot && (
-        <g>
-          <circle cx={dot[0]} cy={dot[1]} r={13} fill="#FFFFFF" stroke={O} strokeWidth={5} />
-          <circle cx={dot[0]} cy={dot[1]} r={6} fill={URINE} stroke={OD} strokeWidth={2} />
-        </g>
+    </OrganImg>
+  );
+};
+
+/** Both kidneys in section with the big vessels (kidneys_section.png, 717 × 410; body right = image left). */
+export const KidneysSection: React.FC<{
+  width?: number;
+  /** urine dot down the body-right ureter, 0..1 (< 0 hides) */
+  flow?: number;
+  labels?: { jp: string; at: Pt; to: Pt; on?: boolean; show?: number }[];
+}> = ({ width = 640, flow = -1, labels = [] }) => {
+  const path: Pt[] = [
+    [175, 200],
+    [218, 262],
+    [236, 330],
+    [240, 410],
+  ];
+  const dot = flow >= 0 ? pointAt(path, flow) : null;
+  const k = width / 717;
+  return (
+    <OrganImg name="kidneys_section" width={width}>
+      {(p) => (
+        <>
+          {dot && (
+            <svg viewBox="0 0 717 410" width={width} height={410 * k} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+              <g transform={`translate(${dot[0]} ${dot[1]}) scale(1.1)`}>
+                <circle r={13} fill="#FFFFFF" stroke={O} strokeWidth={5} />
+                <circle r={6} fill={URINE} stroke={OD} strokeWidth={2} />
+              </g>
+            </svg>
+          )}
+          {labels.map((l) => (
+            <OrganLabel key={l.jp} jp={l.jp} at={p(...l.at)} to={p(...l.to)} on={l.on} show={l.show} size={30} />
+          ))}
+        </>
       )}
-    </svg>
+    </OrganImg>
   );
 };
 

@@ -1,5 +1,6 @@
 import React from "react";
 import { BRAND } from "../theme";
+import { OrganImg, OrganLabel } from "../components/materi/OrganImg";
 
 // Diagrams for video 42 (消化と吸収), all drawn here (no textbook images, no photos).
 // Orange palette only (no pink). Active part = orange, the rest = light grey-beige.
@@ -8,10 +9,6 @@ import { BRAND } from "../theme";
 const INK = BRAND.ink;
 const O = BRAND.orange;
 const OD = BRAND.orangeDeep;
-const LIGHT = "#FFF0E6";
-const SKIN = "#FFE3C7";
-const ACT = "#FFB07A";
-const BASE = "#EFE3D9";
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 export type Pt = [number, number];
@@ -29,41 +26,55 @@ export const pointAt = (pts: Pt[], t: number): Pt => {
   return pts[pts.length - 1];
 };
 
-const Arrow: React.FC<{ d: string; head: [number, number, number]; color?: string; w?: number; len?: number }> = ({ d, head, color = OD, w = 7, len }) => (
+const Arrow: React.FC<{ d: string; head: [number, number, number]; color?: string; w?: number; len?: number; hs?: number }> = ({ d, head, color = OD, w = 7, len, hs = 1 }) => (
   <g>
     <path d={d} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" pathLength={len === undefined ? undefined : 1} strokeDasharray={len === undefined ? undefined : `${clamp01(len)} 2`} />
     {(len === undefined || len > 0.97) && (
-      <path d="M-14 -11 L2 0 L-14 11" transform={`translate(${head[0]} ${head[1]}) rotate(${head[2]})`} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M-14 -11 L2 0 L-14 11" transform={`translate(${head[0]} ${head[1]}) rotate(${head[2]}) scale(${hs})`} fill="none" stroke={color} strokeWidth={w / hs} strokeLinecap="round" strokeLinejoin="round" />
     )}
   </g>
 );
 
 // ======================================================================
-// Swallowing: head + neck in profile (facing left), viewBox 400 × 540
+// Swallowing: Servier head section (head_sagittal.png, faces LEFT) + our own neck continuation below the image:
+// trachea (front, neutral cartilage colours), esophagus (behind, continues the image tube), epiglottis flap,
+// neck lines. All coordinates in image px of head_sagittal.png (592 × 653); the figure shows y 170 → SW_BOTTOM.
 // ======================================================================
 export type SwPart = "mouth" | "tongue" | "pharynx" | "epiglottis" | "trachea" | "esophagus";
 
-/** Path of the food bolus (食塊): mouth → back of mouth → pharynx → past the epiglottis → down the esophagus. */
+const SW_TOP = 170;
+const SW_BOTTOM = 965;
+const SW_IMG_W = 592;
+/** Path of the food bolus (食塊): on the tongue → back of the mouth → pharynx → past the epiglottis → esophagus. */
 export const BOLUS_PATH: Pt[] = [
-  [170, 186],
-  [206, 188],
-  [227, 214],
-  [240, 270],
-  [246, 310],
-  [246, 520],
+  [150, 452],
+  [236, 455],
+  [282, 470],
+  [312, 505],
+  [318, 560],
+  [315, 600],
+  [311, 860],
 ];
+const lenTo = (n: number) => polyLen(BOLUS_PATH.slice(0, n + 1)) / polyLen(BOLUS_PATH);
 /** Fractions along BOLUS_PATH for the key places. */
-export const BOLUS_AT = { mouth: 0, pharynx: 0.2, esophagusTop: 0.42, bottom: 1 };
+export const BOLUS_AT = { mouth: 0, pharynx: lenTo(3), esophagusTop: lenTo(5), bottom: 1 };
 
-/** Label anchors (viewBox units, centre of the label) for the scene overlay. */
-export const SW_LABEL_POS: Record<SwPart, Pt> = {
-  mouth: [36, 192],
-  tongue: [128, 204],
-  pharynx: [336, 206],
-  epiglottis: [118, 282],
-  trachea: [122, 450],
-  esophagus: [318, 450],
+/** Label anchors: `at` = label centre, `to` = point on the part (image px). */
+export const SW_LABEL_POS: Record<SwPart, { at: Pt; to: Pt }> = {
+  mouth: { at: [50, 668], to: [62, 520] },
+  tongue: { at: [142, 668], to: [175, 530] },
+  pharynx: { at: [440, 420], to: [318, 420] },
+  epiglottis: { at: [450, 500], to: [289, 534] },
+  trachea: { at: [150, 772], to: [240, 772] },
+  esophagus: { at: [440, 720], to: [336, 720] },
 };
+
+const ESO_FILL = "#E6C1C7"; // = image tube colour (230,193,199)
+const ESO_SHADE = "#DDA6B0"; // = image tube shade (221,166,176)
+const CART = "#E3EBF4"; // trachea cartilage (neutral blue-grey, like Servier larynx)
+const CART_RING = "#C9D7E6";
+const LINE = "#19161A"; // = image outline colour
+const HINGE: Pt = [285, 546];
 
 export const SwallowFigure: React.FC<{
   height?: number;
@@ -72,124 +83,138 @@ export const SwallowFigure: React.FC<{
   bolus?: number;
   /** 0 = scattered pieces, 1 = one round bolus (準備期). */
   pieces?: number;
-  /** 0 = epiglottis open (up), 1 = closed over the airway. */
+  /** 0 = epiglottis open (up), 1 = closed over the airway opening. */
   epi?: number;
-  /** 0..1 tongue hump moves back (口腔期). */
+  /** 0..1 arrow along the tongue towards the back (口腔期). */
   push?: number;
-  /** 0..1 plate, sight line, smell lines and saliva (先行期). */
+  /** 0..1 plate, smell lines and saliva (先行期). */
   sense?: number;
-  /** 0..1 small up arrow at the larynx (舌骨・喉頭が上がる). */
+  /** 0..1 up arrow under the jaw (舌骨・喉頭が上がる). */
   lift?: number;
-  /** 0..1 squeeze ring above the bolus in the esophagus (蠕動運動). */
+  /** 0..1 squeeze marks above the bolus in the esophagus (蠕動運動). */
   squeeze?: number;
-}> = ({ height = 600, hl = {}, bolus = -1, pieces = 1, epi = 0, push = 0, sense = 0, lift = 0, squeeze = 0 }) => {
+  /** labels to show (Phases scene); `show` 0..1 per part */
+  labels?: { p: SwPart; jp: string; size?: number; show?: number }[];
+  /** extra screen overlay (gets the image→screen mapper) */
+  children?: (p: (x: number, y: number) => [number, number], k: number) => React.ReactNode;
+}> = ({ height = 600, hl = {}, bolus = -1, pieces = 1, epi = 0, push = 0, sense = 0, lift = 0, squeeze = 0, labels = [], children }) => {
   const on = (p: SwPart) => (hl[p] ?? 0) > 0.5;
-  const fill = (p: SwPart) => (on(p) ? ACT : BASE);
-  const tubes: { d: string; p: SwPart; w: number }[] = [
-    { d: "M227 118 V268", p: "pharynx", w: 38 },
-    { d: "M216 268 Q206 284 206 306 V540", p: "trachea", w: 24 },
-    { d: "M238 268 Q246 284 246 306 V540", p: "esophagus", w: 24 },
-  ];
-  const hx = 140 + 40 * clamp01(push);
-  const hy = 180 - 8 * clamp01(push);
-  const tongue = `M100 200 C112 192 ${hx - 26} ${hy} ${hx} ${hy} C${hx + 24} ${hy} 204 184 208 206 Q150 216 100 200 Z`;
-  // epiglottis hinge and angle: open = pointing up, closed = lying over the trachea opening
-  const ang = -66 + 98 * clamp01(epi);
+  const any = (Object.keys(hl) as SwPart[]).some(on);
+  // one overlay for the image part(s); "none" dims the whole image when only our drawn parts are active
+  const ov = on("pharynx") && on("esophagus") ? "pharesoph" : on("pharynx") ? "pharynx" : on("esophagus") ? "esophagus" : on("tongue") ? "tongue" : on("mouth") ? "mouth" : any ? "none" : "";
+  const dimOf = (p: SwPart) => (any && !on(p) ? 0.4 : 1);
+  const k = height / (SW_BOTTOM - SW_TOP);
+  const width = SW_IMG_W * k;
+  const p = (x: number, y: number): Pt => [x * k, (y - SW_TOP) * k];
+  // epiglottis: open = pointing up along the front wall, closed = folded down over the airway opening
+  const ang = -74 + 162 * clamp01(epi);
   const rad = (ang * Math.PI) / 180;
-  const ex = 204 + 38 * Math.cos(rad);
-  const ey = 262 + 38 * Math.sin(rad);
+  const tip: Pt = [HINGE[0] + 50 * Math.cos(rad), HINGE[1] + 50 * Math.sin(rad)];
+  const nx = -Math.sin(rad) * 12;
+  const ny = Math.cos(rad) * 12;
+  const leaf = `M${HINGE[0] - nx} ${HINGE[1] - ny} Q${(HINGE[0] + tip[0]) / 2 + nx * 1.6} ${(HINGE[1] + tip[1]) / 2 + ny * 1.6} ${tip[0]} ${tip[1]} Q${(HINGE[0] + tip[0]) / 2 - nx * 0.6} ${(HINGE[1] + tip[1]) / 2 - ny * 0.6} ${HINGE[0] + nx * 0.3} ${HINGE[1] + ny * 0.3} Z`;
   const b = bolus >= 0 ? pointAt(BOLUS_PATH, bolus) : null;
   const pc = clamp01(pieces);
   const s = clamp01(sense);
+  const rings = Array.from({ length: 16 }, (_, i) => 612 + i * 22);
   return (
-    <svg viewBox="0 0 400 540" width={(height * 400) / 540} height={height} style={{ overflow: "visible", flexShrink: 0 }}>
-      {/* neck + head */}
-      <rect x={166} y={214} width={100} height={326} fill={SKIN} />
-      <path d="M166 222 V540 M266 222 V540" stroke={INK} strokeWidth={6} />
-      <path
-        d="M196 26 C268 26 310 80 304 150 C300 200 270 226 230 230 L166 230 C140 228 118 214 112 196 L92 192 Q84 184 92 172 L84 158 Q78 150 86 144 L58 132 Q54 120 66 112 L96 92 C110 50 146 26 196 26 Z"
-        fill={SKIN}
-        stroke={INK}
-        strokeWidth={6}
-        strokeLinejoin="round"
-      />
-      <rect x={169} y={222} width={94} height={16} fill={SKIN} />
-      <circle cx={140} cy={92} r={7} fill={INK} />
-      {/* nasal cavity (faint) */}
-      <path d="M100 130 H222" stroke={INK} strokeWidth={19} strokeLinecap="round" opacity={0.25} />
-      <path d="M100 130 H222" stroke="#FFF7F0" strokeWidth={12} strokeLinecap="round" />
-      {/* oral cavity */}
-      <path d="M94 176 Q150 160 210 164 L214 206 Q150 218 96 196 Z" fill={on("mouth") ? "#FFD8B8" : "#FFF7F0"} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-      {/* tubes: outlines first, then fills, so junctions merge */}
-      {tubes.map((t) => (
-        <path key={`o${t.p}`} d={t.d} fill="none" stroke={INK} strokeWidth={t.w + 9} strokeLinecap="round" strokeLinejoin="round" />
-      ))}
-      {tubes.map((t) => (
-        <path key={`f${t.p}`} d={t.d} fill="none" stroke={fill(t.p)} strokeWidth={t.w} strokeLinecap="round" strokeLinejoin="round" />
-      ))}
-      {/* tongue */}
-      <path d={tongue} fill={on("tongue") ? ACT : "#F6C9A8"} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-      {/* epiglottis */}
-      <path d={`M204 262 L${ex} ${ey}`} stroke={INK} strokeWidth={14} strokeLinecap="round" />
-      <path d={`M204 262 L${ex} ${ey}`} stroke={on("epiglottis") ? O : "#D8C8BB"} strokeWidth={7} strokeLinecap="round" />
-      {/* larynx lift arrow */}
-      {lift > 0.02 && <Arrow d="M182 300 V262" head={[182, 262, -90]} color={OD} w={6} len={lift} />}
-      {/* peristalsis squeeze above the bolus */}
-      {b && squeeze > 0.02 && b[1] > 320 && (
-        <g opacity={clamp01(squeeze)}>
-          <path d={`M228 ${b[1] - 30} Q240 ${b[1] - 24} 240 ${b[1] - 24} M264 ${b[1] - 30} Q252 ${b[1] - 24} 252 ${b[1] - 24}`} stroke={OD} strokeWidth={6} strokeLinecap="round" fill="none" />
+    <div style={{ position: "relative", width, height, flexShrink: 0 }}>
+      <OrganImg name="head_sagittal" width={width} crop={[0, SW_TOP, SW_IMG_W, 653 - SW_TOP]} hl={ov ? { [ov]: 1 } : {}} />
+      <svg viewBox={`0 ${SW_TOP} ${SW_IMG_W} ${SW_BOTTOM - SW_TOP}`} width={width} height={height} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+        <defs>
+          <linearGradient id="swFade" x1="0" y1={SW_TOP} x2="0" y2={SW_BOTTOM} gradientUnits="userSpaceOnUse">
+            <stop offset={(880 - SW_TOP) / (SW_BOTTOM - SW_TOP)} stopColor="#FFFFFF" stopOpacity={1} />
+            <stop offset={1} stopColor="#FFFFFF" stopOpacity={0} />
+          </linearGradient>
+          <mask id="swMask" maskUnits="userSpaceOnUse" x={-200} y={SW_TOP} width={1000} height={SW_BOTTOM - SW_TOP + 40}>
+            <rect x={-200} y={SW_TOP} width={1000} height={SW_BOTTOM - SW_TOP + 40} fill="url(#swFade)" />
+          </mask>
+        </defs>
+        <g mask="url(#swMask)">
+          {/* neck outline (front under the jaw, back of the neck), continuing the image lines */}
+          <path d="M208 590 Q222 610 222 650 V980 M472 618 Q480 650 481 700 V980" fill="none" stroke={LINE} strokeWidth={3.5} strokeLinecap="round" opacity={any ? 0.45 : 1} />
+          {/* esophagus continuation (behind the trachea) */}
+          <g opacity={dimOf("esophagus")}>
+            <rect x={286} y={643} width={49} height={340} fill={ESO_FILL} />
+            <rect x={320} y={643} width={15} height={340} fill={ESO_SHADE} />
+            <path d="M285.5 640 V985 M335.8 640 V985" stroke={on("esophagus") ? O : LINE} strokeWidth={on("esophagus") ? 7 : 3.5} />
+          </g>
+          {/* trachea (front) with the larynx opening into the pharynx just below the tongue base */}
+          <g opacity={dimOf("trachea")}>
+            <path d="M238 985 V600 Q238 556 262 549 L290 547 L290 586 Q278 590 278 606 V985 Z" fill={CART} />
+            {rings.map((y) => (
+              <rect key={y} x={236} y={y} width={44} height={9} rx={4} fill={CART_RING} />
+            ))}
+            <path d="M238 985 V600 Q238 556 262 549 L284 547 M278 985 V606 Q278 590 285 586" fill="none" stroke={on("trachea") ? O : LINE} strokeWidth={on("trachea") ? 7 : 3.5} strokeLinejoin="round" strokeLinecap="round" />
+          </g>
         </g>
-      )}
-      {/* 先行期: plate, sight line, smell, saliva */}
-      {s > 0.02 && (
-        <g opacity={s}>
-          <circle cx={140} cy={92} r={17} fill="none" stroke={O} strokeWidth={5} />
-          {[0, 1, 2].map((i) => (
-            <path key={i} d={`M${22 + i * 16} 350 q-8 -14 0 -28 q8 -14 0 -28 q-8 -14 0 -28 q8 -14 0 -28 q-8 -14 0 -28 q8 -14 0 -28`} fill="none" stroke={OD} strokeWidth={4} strokeLinecap="round" opacity={0.75} />
+        {/* epiglottis (喉頭蓋) */}
+        <g opacity={dimOf("epiglottis")}>
+          <path d={leaf} fill="#F3E3B8" stroke={on("epiglottis") ? O : LINE} strokeWidth={on("epiglottis") ? 6 : 3.5} strokeLinejoin="round" />
+        </g>
+        {/* tongue push arrow (口腔期) */}
+        {push > 0.02 && <Arrow d="M150 492 Q205 482 252 494" head={[252, 494, 14]} color={OD} w={7} len={push} />}
+        {/* larynx lift arrow under the jaw */}
+        {lift > 0.02 && <Arrow d="M194 690 V622" head={[194, 622, -90]} color={OD} w={8} len={lift} />}
+        {/* peristalsis squeeze above the bolus */}
+        {b && squeeze > 0.02 && b[1] > 640 && (
+          <g opacity={clamp01(squeeze)}>
+            <path d={`M288 ${b[1] - 40} L300 ${b[1] - 30} M333 ${b[1] - 40} L321 ${b[1] - 30}`} stroke={OD} strokeWidth={7} strokeLinecap="round" fill="none" />
+          </g>
+        )}
+        {/* 先行期: plate with food, smell lines, saliva */}
+        {s > 0.02 && (
+          <g opacity={s}>
+            {[0, 1, 2].map((i) => (
+              <path key={i} d={`M${44 + i * 22} 880 q-9 -15 0 -30 q9 -15 0 -30 q-9 -15 0 -30 q9 -15 0 -30`} fill="none" stroke={OD} strokeWidth={5} strokeLinecap="round" opacity={0.8} />
+            ))}
+            <ellipse cx={66} cy={902} rx={62} ry={16} fill="#FFFFFF" stroke={INK} strokeWidth={5} />
+            <path d="M30 895 Q66 862 102 895 Z" fill={O} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+            <path d="M128 470 q10 15 0 22 q-10 -7 0 -22 Z" fill="#FFFFFF" stroke={OD} strokeWidth={3.5} strokeLinejoin="round" />
+          </g>
+        )}
+        {/* bolus or pieces */}
+        {b &&
+          (pc < 0.98 ? (
+            [
+              [-30, -4],
+              [-14, 6],
+              [6, -6],
+              [26, 4],
+              [-2, 10],
+            ].map(([dx, dy], i) => <circle key={i} cx={b[0] + dx * (1 - pc)} cy={b[1] + dy * (1 - pc)} r={6 + 8 * pc} fill={O} stroke={INK} strokeWidth={3} />)
+          ) : (
+            <circle cx={b[0]} cy={b[1]} r={15} fill={O} stroke={INK} strokeWidth={4} />
           ))}
-          <ellipse cx={50} cy={372} rx={50} ry={13} fill="#FFFFFF" stroke={INK} strokeWidth={5} />
-          <path d="M22 366 Q50 340 78 366 Z" fill={O} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
-          <path d="M122 196 q8 12 0 18 q-8 -6 0 -18 Z" fill="#FFFFFF" stroke={OD} strokeWidth={3} strokeLinejoin="round" />
-        </g>
-      )}
-      {/* bolus or pieces */}
-      {b &&
-        (pc < 0.98 ? (
-          [
-            [-26, -4],
-            [-12, 8],
-            [6, -8],
-            [22, 6],
-            [-2, 12],
-          ].map(([dx, dy], i) => <circle key={i} cx={b[0] + dx * (1 - pc)} cy={b[1] + dy * (1 - pc)} r={6 + 6 * pc} fill={O} stroke={INK} strokeWidth={3} />)
-        ) : (
-          <circle cx={b[0]} cy={b[1]} r={13} fill={O} stroke={INK} strokeWidth={4} />
-        ))}
-    </svg>
+      </svg>
+      {labels.map((l) => (
+        <OrganLabel key={l.p} jp={l.jp} at={p(...SW_LABEL_POS[l.p].at)} to={p(...SW_LABEL_POS[l.p].to)} on={on(l.p)} show={l.show ?? 1} size={l.size ?? 32} />
+      ))}
+      {children?.(p, k)}
+    </div>
   );
 };
 
 // ======================================================================
-// Digestive organs, front view (body right = screen left), viewBox 400 × 480
+// Digestive organs: Servier digestive_full.png (front view; body right = screen left, labels 右／左 in the scene),
+// abdomen cropped. Coordinates in image px (960 × 3608).
 // ======================================================================
 export type Organ = "esophagus" | "stomach" | "liver" | "gall" | "pancreas" | "duodenum" | "small" | "large";
+export const DG_CROP: [number, number, number, number] = [0, 1650, 960, 1570];
 
-export const ORGAN_LABEL_POS: Record<Organ | "cardia" | "pylorus", Pt> = {
-  esophagus: [176, 12],
-  stomach: [318, 150],
-  liver: [104, 92],
-  gall: [62, 186],
-  pancreas: [330, 262],
-  duodenum: [126, 262],
-  small: [200, 372],
-  large: [44, 360],
-  cardia: [318, 58],
-  pylorus: [178, 196],
+/** Label anchors: `at` = label centre, `to` = point on the organ (image px; labels sit left/right of the image). */
+export const ORGAN_LABEL_POS: Record<Organ | "cardia" | "pylorus", { at: Pt; to: Pt }> = {
+  esophagus: { at: [1180, 1700], to: [508, 1676] },
+  cardia: { at: [1180, 1880], to: [548, 1998] },
+  stomach: { at: [1180, 2090], to: [760, 2160] },
+  pancreas: { at: [1180, 2330], to: [470, 2450] },
+  small: { at: [1180, 2800], to: [640, 2820] },
+  liver: { at: [-330, 1790], to: [200, 1850] },
+  gall: { at: [-330, 2010], to: [150, 2050] },
+  pylorus: { at: [-330, 2190], to: [368, 2280] },
+  duodenum: { at: [-330, 2370], to: [215, 2340] },
+  large: { at: [-330, 2700], to: [70, 2740] },
 };
-
-const SMALL_PATH =
-  "M246 286 Q280 300 270 318 Q250 336 214 326 Q170 316 140 336 Q120 356 150 364 Q190 372 236 360 Q280 350 290 372 Q298 396 258 400 Q210 404 170 396 Q128 392 122 410 Q122 428 170 428 Q220 428 250 420";
-const LARGE_PATH = "M74 440 V310 Q74 296 90 296 H316 Q332 296 332 310 V420 Q332 446 296 448 Q250 450 222 446 Q206 446 206 462 V478";
 
 export const DigestiveFigure: React.FC<{
   width?: number;
@@ -197,60 +222,35 @@ export const DigestiveFigure: React.FC<{
   /** 0..1 bile arrow 肝臓 → 胆のう, 0..1 胆のう → 十二指腸. */
   bile1?: number;
   bile2?: number;
-}> = ({ width = 560, hl = {}, bile1 = 0, bile2 = 0 }) => {
-  const on = (o: Organ) => (hl[o] ?? 0) > 0.5;
-  const f = (o: Organ) => (on(o) ? ACT : BASE);
-  const sw = (o: Organ) => (on(o) ? OD : INK);
-  const tube = (d: string, o: Organ, w: number) => (
-    <g>
-      <path d={d} fill="none" stroke={on(o) ? OD : INK} strokeWidth={w + 9} strokeLinecap="round" strokeLinejoin="round" />
-      <path d={d} fill="none" stroke={f(o)} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />
-    </g>
-  );
+  /** pylorus/cardia marks */
+  marks?: number;
+  labels?: { o: Organ | "cardia" | "pylorus"; jp: string; size?: number; on: boolean; show: number }[];
+}> = ({ width = 420, hl = {}, bile1 = 0, bile2 = 0, marks = 0, labels = [] }) => {
+  // one overlay at a time; gall + liver / duodenum shown together use the first active in this order
+  const active = (["gall", "duodenum", "liver", "stomach", "small", "large", "pancreas"] as Organ[]).filter((o) => (hl[o] ?? 0) > 0.5);
+  const [cx, cy, cw, ch] = DG_CROP;
+  const k = width / cw;
   return (
-    <svg viewBox="0 0 400 480" width={width} height={(width * 480) / 400} style={{ overflow: "visible", flexShrink: 0 }}>
-      {/* body outline */}
-      <rect x={6} y={-10} width={388} height={496} rx={70} fill={LIGHT} stroke="#E6D3C4" strokeWidth={5} />
-      {/* large intestine (frame) */}
-      {tube(LARGE_PATH, "large", 30)}
-      {/* cecum + appendix */}
-      <path d="M74 440 Q74 462 92 462" fill="none" stroke={sw("large")} strokeWidth={6} strokeLinecap="round" />
-      {/* small intestine */}
-      {tube(SMALL_PATH, "small", 16)}
-      {/* pancreas (behind the stomach) */}
-      <path d="M186 252 Q200 232 250 236 Q310 236 346 226 Q360 232 350 246 Q300 262 250 262 Q210 266 186 252 Z" fill={f("pancreas")} stroke={sw("pancreas")} strokeWidth={5} strokeLinejoin="round" />
-      {/* duodenum: C around the pancreas head */}
-      {tube("M206 206 Q166 208 164 240 Q162 280 204 284 Q234 286 246 286", "duodenum", 16)}
-      {/* esophagus */}
-      {tube("M232 -6 Q234 50 254 92", "esophagus", 18)}
-      {/* stomach (J shape, body left = screen right) */}
-      <path
-        d="M248 86 Q300 56 346 92 Q378 132 356 186 Q330 232 268 222 Q232 216 212 210 L206 198 Q236 196 262 182 Q290 160 280 126 Q272 104 248 104 Z"
-        fill={f("stomach")}
-        stroke={sw("stomach")}
-        strokeWidth={6}
-        strokeLinejoin="round"
-      />
-      {/* liver (screen left, top) */}
-      <path d="M22 70 Q110 26 240 60 Q250 76 236 92 Q186 130 120 152 Q60 168 30 152 Q12 110 22 70 Z" fill={f("liver")} stroke={sw("liver")} strokeWidth={6} strokeLinejoin="round" />
-      {/* gallbladder under the liver */}
-      <ellipse cx={128} cy={160} rx={14} ry={20} transform="rotate(-20 128 160)" fill={f("gall")} stroke={sw("gall")} strokeWidth={5} />
-      {/* cardia / pylorus marks */}
-      <circle cx={252} cy={94} r={7} fill="#FFFFFF" stroke={OD} strokeWidth={4} opacity={on("stomach") ? 1 : 0} />
-      <circle cx={208} cy={204} r={7} fill="#FFFFFF" stroke={OD} strokeWidth={4} opacity={on("stomach") ? 1 : 0} />
-      {/* bile: liver → gallbladder → duodenum */}
-      {bile1 > 0.01 && <Arrow d="M150 120 Q146 130 138 140" head={[138, 140, 120]} color={OD} w={6} len={bile1} />}
-      {bile2 > 0.01 && <Arrow d="M140 178 Q152 196 166 214" head={[166, 214, 55]} color={OD} w={6} len={bile2} />}
-    </svg>
+    <OrganImg name="digestive_full" width={width} crop={DG_CROP} hl={active.length ? { [active.join("_")]: 1 } : {}}>
+      {(p) => (
+        <>
+          <svg viewBox={`${cx} ${cy} ${cw} ${ch}`} width={width} height={ch * k} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+            {marks > 0.01 &&
+              [
+                [548, 1998],
+                [368, 2280],
+              ].map(([x, y]) => <circle key={x} cx={x} cy={y} r={17} fill="#FFFFFF" stroke={OD} strokeWidth={9} opacity={marks} />)}
+            {bile1 > 0.01 && <Arrow d="M300 1935 Q262 1985 222 2012" head={[222, 2012, 150]} color={OD} w={14} hs={2.2} len={bile1} />}
+            {bile2 > 0.01 && <Arrow d="M240 2062 Q300 2080 306 2140 L306 2215" head={[306, 2215, 90]} color={OD} w={14} hs={2.2} len={bile2} />}
+          </svg>
+          {labels.map((l) => (
+            <OrganLabel key={l.o} jp={l.jp} at={p(...ORGAN_LABEL_POS[l.o].at)} to={p(...ORGAN_LABEL_POS[l.o].to)} on={l.on} show={l.show} size={l.size ?? 32} />
+          ))}
+        </>
+      )}
+    </OrganImg>
   );
 };
 
-/** Small stomach icon for the title card. */
-export const MiniStomach: React.FC<{ size?: number }> = ({ size = 160 }) => (
-  <svg viewBox="0 0 120 120" width={size} height={size} style={{ flexShrink: 0 }}>
-    <circle cx={60} cy={60} r={57} fill={LIGHT} />
-    <path d="M50 12 Q52 26 58 34" stroke={INK} strokeWidth={14} strokeLinecap="round" fill="none" />
-    <path d="M50 12 Q52 26 58 34" stroke={SKIN} strokeWidth={7} strokeLinecap="round" fill="none" />
-    <path d="M54 30 Q78 20 94 40 Q104 64 88 84 Q70 100 44 92 Q30 88 24 80 L28 72 Q44 78 60 70 Q74 60 68 46 Q64 38 54 40 Z" fill={O} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-  </svg>
-);
+/** Small stomach (Servier stomach.png) for the title card. */
+export const MiniStomach: React.FC<{ size?: number }> = ({ size = 160 }) => <OrganImg name="stomach" width={size * 1.2} />;

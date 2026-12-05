@@ -24,3 +24,8 @@ Lisensi: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Nama fi
 ## Overlay sorotan (`hl/`)
 File di `hl/` adalah turunan (derivative) dari gambar di atas, dibuat oleh `tools/organ_hl.py`: bagian lain diredupkan
 (krem semi-transparan) dan bagian yang dibahas diberi garis tepi oranye. Lisensi tetap CC BY-SA 3.0, kredit Servier Medical Art.
+
+## Tambahan gambar sendiri di video
+- Video 42: di bawah `head_sagittal.png` (terpotong di leher) ditambahkan gambar sendiri: lanjutan 食道, 気管 dengan cincin
+  tulang rawan, 喉頭蓋, garis leher, gumpalan makanan, dan panah. Ini bukan bagian ilustrasi Servier.
+- Penanda (titik aliran urin, batu, lingkaran penyempitan, panah empedu) di video 42/43 juga gambar sendiri.

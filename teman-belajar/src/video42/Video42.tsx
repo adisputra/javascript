@@ -12,7 +12,7 @@ import { Card, MateriBg, NumBadge, SAFE, SAFE_WIDTH, Tag } from "../components/m
 import { Avatar, CtaIcon } from "../components/materi/Icons";
 import { popIn, rise, useSpringAt } from "../components/materi/motion";
 import { SideLabels } from "../video40/Icons40";
-import { BOLUS_AT, DigestiveFigure, MiniStomach, ORGAN_LABEL_POS, SW_LABEL_POS, SwallowFigure, type Organ, type SwPart } from "./Icons42";
+import { BOLUS_AT, DG_CROP, DigestiveFigure, MiniStomach, SwallowFigure, type Organ, type SwPart } from "./Icons42";
 import {
   MUSIC_SEC,
   MUSIC_SRC,
@@ -112,31 +112,6 @@ const RiseFade: React.FC<TransitionPresentationComponentProps<Record<string, nev
 const riseFade = (): TransitionPresentation<Record<string, never>> => ({ component: RiseFade, props: {} });
 
 const ENTER_WITH: Partial<Record<SceneId, "slide">> = { phases: "slide", organs: "slide", quiz: "slide" };
-
-/** Diagram label: white pill (inactive, dimmed) or light-orange pill (active). Furigana always dark. */
-const Label: React.FC<{ jp: string; x: number; y: number; k: number; on: boolean; show?: number; size?: number }> = ({ jp, x, y, k, on, show = 1, size = 32 }) => (
-  <div
-    style={{
-      position: "absolute",
-      left: x * k,
-      top: y * k,
-      transform: "translate(-50%, -50%)",
-      background: on ? ACT : "#FFFFFF",
-      border: `4px solid ${on ? OD : "#E6D3C4"}`,
-      borderRadius: 14,
-      padding: "0 10px 2px",
-      fontSize: size,
-      fontWeight: 900,
-      color: BRAND.ink,
-      lineHeight: 1.5,
-      whiteSpace: "nowrap",
-      opacity: show * (on ? 1 : 0.62),
-      fontFamily: FONT,
-    }}
-  >
-    <Jp text={jp} kanaColor={BRAND.ink} />
-  </div>
-);
 
 // ---------- 0 · Cover (frame 0 = sampul, teks adegan 1) ----------
 const HookQuestion: React.FC = () => (
@@ -299,7 +274,7 @@ const ModelRow: React.FC<{ i: number; p: (typeof PHASES)[number]; at: number }> 
 
 // ---------- 4–8 · 5期 (one continuous scene: same diagram, bar ①–⑤, panel per phase) ----------
 const SW_H = 700;
-const SW_K = SW_H / 540;
+const SW_W = (SW_H * 592) / 795;
 const SW_LABELS: { p: SwPart; jp: string; size?: number }[] = [
   { p: "mouth", jp: "[口|くち]" },
   { p: "tongue", jp: "[舌|した]", size: 28 },
@@ -363,16 +338,27 @@ const Phases: React.FC = () => {
   return (
     <AbsoluteFill>
       {/* diagram */}
-      <div style={{ position: "absolute", top: 290, left: SAFE.left - 24, width: (SW_H * 400) / 540, height: SW_H, ...popIn(head, 0.9) }}>
-        <SwallowFigure height={SW_H} hl={hl} bolus={bolus} pieces={cur === 1 ? pieces : 1} epi={cur >= 3 ? epi : 0} push={cur === 2 ? push : 0} sense={sense} lift={lift} squeeze={cur === 4 ? 1 : 0} />
-        {SW_LABELS.map((l) => (
-          <Label key={l.p} jp={l.jp} x={SW_LABEL_POS[l.p][0]} y={SW_LABEL_POS[l.p][1]} k={SW_K} on={(hl[l.p] ?? 0) > 0.5} show={l.p === "mouth" && cur === 0 ? 0 : 1} size={l.size} />
-        ))}
-        {cur === 4 && (
-          <div style={{ position: "absolute", left: 290 * SW_K, top: 500 * SW_K, ...rise(toStomach, 10), fontSize: 38, fontWeight: 900, color: OD, whiteSpace: "nowrap", lineHeight: 1.5 }}>
-            ↓ <Jp text="[胃|い]へ" kanaColor={BRAND.ink} />
-          </div>
-        )}
+      <div style={{ position: "absolute", top: 290, left: SAFE.left - 24, width: SW_W, height: SW_H, ...popIn(head, 0.9) }}>
+        <SwallowFigure
+          height={SW_H}
+          hl={hl}
+          bolus={bolus}
+          pieces={cur === 1 ? pieces : 1}
+          epi={cur >= 3 ? epi : 0}
+          push={cur === 2 ? push : 0}
+          sense={sense}
+          lift={lift}
+          squeeze={cur === 4 ? 1 : 0}
+          labels={SW_LABELS.map((l) => ({ ...l, show: l.p === "mouth" && cur === 0 ? 0 : 1 }))}
+        >
+          {(p) =>
+            cur === 4 && (
+              <div style={{ position: "absolute", left: p(372, 0)[0], top: p(0, 850)[1], ...rise(toStomach, 10), fontSize: 38, fontWeight: 900, color: OD, whiteSpace: "nowrap", lineHeight: 1.5 }}>
+                ↓ <Jp text="[胃|い]へ" kanaColor={BRAND.ink} />
+              </div>
+            )
+          }
+        </SwallowFigure>
       </div>
       {/* panel */}
       <div key={cur} style={{ position: "absolute", top: 236, left: 590, width: 1080 - 590 - SAFE.right + 40, display: "flex", flexDirection: "column", gap: 14, fontFamily: FONT }}>
@@ -486,8 +472,8 @@ const GoenPanel: React.FC<{ at: number }> = ({ at }) => {
 };
 
 // ---------- 9–13 · Organ pencernaan (one continuous scene: same diagram, panel per organ) ----------
-const DG_W = 520;
-const DG_K = DG_W / 400;
+const DG_W = 410;
+const DG_TOP = 282;
 const ORGAN_LABELS: { o: Organ | "cardia" | "pylorus"; jp: string; size?: number }[] = [
   { o: "esophagus", jp: "[食道|しょくどう]", size: 28 },
   { o: "liver", jp: "[肝臓|かんぞう]" },
@@ -529,16 +515,20 @@ const Organs: React.FC = () => {
     <AbsoluteFill>
       <Box top={196} style={rise(head, 12)}>
         <Row>
-          <SideLabels width={DG_W} size={38} />
+          <SideLabels width={520} size={38} />
         </Row>
       </Box>
-      <div style={{ position: "absolute", top: 290, left: SAFE.left + (SAFE_WIDTH - DG_W) / 2, width: DG_W, ...popIn(head, 0.92) }}>
-        <DigestiveFigure width={DG_W} hl={hl} bile1={bile1} bile2={bile2} />
-        {ORGAN_LABELS.map((l) => (
-          <Label key={l.o} jp={l.jp} x={ORGAN_LABEL_POS[l.o][0]} y={ORGAN_LABEL_POS[l.o][1]} k={DG_K} on={isOn(l.o)} show={showLabel(l.o)} size={l.size} />
-        ))}
+      <div style={{ position: "absolute", top: DG_TOP, left: SAFE.left + (SAFE_WIDTH - DG_W) / 2, width: DG_W, ...popIn(head, 0.92) }}>
+        <DigestiveFigure
+          width={DG_W}
+          hl={hl}
+          bile1={bile1}
+          bile2={bile2}
+          marks={cur === 0 && frame >= b("orFun") - 4 ? 1 : 0}
+          labels={ORGAN_LABELS.map((l) => ({ ...l, on: isOn(l.o), show: showLabel(l.o) }))}
+        />
       </div>
-      <div key={cur} style={{ position: "absolute", top: 940, left: SAFE.left, width: SAFE_WIDTH, fontFamily: FONT, textAlign: "center" }}>
+      <div key={cur} style={{ position: "absolute", top: DG_TOP + (DG_CROP[3] * DG_W) / DG_CROP[2] + 16, left: SAFE.left, width: SAFE_WIDTH, fontFamily: FONT, textAlign: "center" }}>
         <OrganPanel n={cur} at={at[cur]} />
       </div>
     </AbsoluteFill>

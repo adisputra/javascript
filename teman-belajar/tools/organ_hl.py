@@ -202,5 +202,45 @@ if want("digestive_full"):
         "stomach": FH(pink & P([(500, 1850), (900, 1850), (900, 2440), (560, 2440), (380, 2345), (362, 2215), (520, 2050)])),
         "duodenum": FH(pink & P([(150, 2180), (362, 2215), (380, 2345), (300, 2345), (300, 2420), (640, 2420), (640, 2540), (150, 2540)])),
     }
+    # combined highlights used together in video 42 (name = parts joined in the order gall, duodenum, liver, …)
+    dig["duodenum_small"] = dig["duodenum"] | dig["small"]
+    dig["gall_liver"] = dig["gall"] | dig["liver"]
+    dig["gall_duodenum_liver"] = dig["gall"] | dig["duodenum"] | dig["liver"]
     for k, m in dig.items():
         save("digestive_full", k, a, m, line=9)
+
+# ---------- head_sagittal.png (faces LEFT; oral cavity + tongue (pale), pharynx tube x ≈ 283–337, ring at y ≈ 577 =
+# start of the esophagus; image ends at y ≈ 653 — trachea/epiglottis/neck below are drawn in the video)
+if want("head_sagittal"):
+    im, a = load("head_sagittal.png")
+    R, G, B = a[..., 0], a[..., 1], a[..., 2]
+    A = a[..., 3] > 40
+    size = im.size
+    P = lambda pts: poly(size, pts)
+    light = R + G + B > 360
+    pale = A & (R >= 236) & (G >= 212) & (np.abs(G - B) <= 8)
+    tongue = fill_holes(morph(pale & P([(72, 445), (300, 445), (300, 600), (72, 600)]), close=9, open_=9))
+    lips = A & light & ellipse(size, 78, 520, 50, 66)
+    mouth = fill_holes(morph(tongue | lips, close=25, open_=9))
+    phar = fill_holes(morph(A & light & ~pale & P([(284, 318), (346, 318), (346, 576), (270, 576), (272, 505), (244, 462), (262, 450), (286, 452)]), close=7, open_=5))
+    eso = fill_holes(morph(A & light & P([(266, 579), (346, 579), (346, 660), (266, 660)]), close=5))
+    for k, m in {"tongue": tongue, "mouth": mouth | tongue, "pharynx": phar, "esophagus": eso, "pharesoph": phar | eso, "none": np.zeros_like(A)}.items():
+        save("head_sagittal", k, a, m, line=7)
+
+# ---------- urinary_tract.png (front view; body right = image left: outer kidney (maroon) on the left, kidney section
+# on the right, ureters light orange, bladder section (pink) at the bottom, short urethra below y ≈ 1490)
+if want("urinary_tract"):
+    im, a = load("urinary_tract.png")
+    R, G, B = a[..., 0], a[..., 1], a[..., 2]
+    A = a[..., 3] > 40
+    size = im.size
+    P = lambda pts: poly(size, pts)
+    ur = A & (R > 240) & (G >= 180) & (G <= 215) & (B >= 95) & (B <= 145)
+    kid_box = P([(0, 0), (960, 0), (960, 470), (700, 470), (690, 445), (640, 445), (640, 300), (360, 300), (340, 490), (0, 490)])
+    kidney = fill_holes(morph(A & kid_box & ~(ur & P([(255, 230), (360, 230), (360, 490), (255, 490)])), close=7, open_=5))
+    ureter = fill_holes(morph(ur & ~kidney & P([(250, 200), (720, 200), (720, 1215), (250, 1215)]), close=19, open_=3)) & ~kidney
+    urethra = fill_holes(morph(A & P([(420, 1492), (540, 1492), (540, 1637), (420, 1637)]), close=5))
+    stubs = ellipse(size, 318, 1172, 20, 42) | ellipse(size, 645, 1172, 20, 42)  # ureter ends above the dome
+    bladder = fill_holes(morph(A & ~ur & ~ureter & ~stubs & P([(250, 1105), (720, 1105), (720, 1492), (250, 1492)]), close=7, open_=7))
+    for k, m in {"kidney": kidney, "ureter": ureter, "bladder": bladder, "urethra": urethra}.items():
+        save("urinary_tract", k, a, m, line=9)

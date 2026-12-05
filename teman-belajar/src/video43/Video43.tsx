@@ -12,7 +12,7 @@ import { Card, MateriBg, NumBadge, SAFE, SAFE_WIDTH, Tag } from "../components/m
 import { Avatar, CtaIcon } from "../components/materi/Icons";
 import { popIn, rise, useSpringAt } from "../components/materi/motion";
 import { SideLabels } from "../video40/Icons40";
-import { BigDrop, BladderGauge, FILTER_LABEL_POS, FLOW_AT, FilterUnit, SmallBottle, Tubule, URI_LABEL_POS, UrethraPanel, UrinaryFigure, gaugeY, type UPart } from "./Icons43";
+import { BigDrop, BladderGauge, FILTER_LABEL_POS, FLOW_AT, FilterUnit, SmallBottle, Tubule, KidneysSection, UrethraPanel, UrinaryFigure, gaugeY, type UPart } from "./Icons43";
 import {
   MUSIC_SEC,
   MUSIC_SRC,
@@ -237,7 +237,7 @@ const Title: React.FC = () => {
             </span>
           </div>
           <div style={{ fontSize: 48, fontWeight: 900, color: BRAND.ink }}>Ginjal &amp; saluran kemih</div>
-          <UrinaryFigure width={190} hl={{ kidney: 1, ureter: hin > 0.5 ? 1 : 0, bladder: hin > 0.5 ? 1 : 0, urethra: hin > 0.5 ? 1 : 0 }} />
+          <UrinaryFigure width={150} hl={{ kidney: 1, ureter: hin > 0.5 ? 1 : 0, bladder: hin > 0.5 ? 1 : 0, urethra: hin > 0.5 ? 1 : 0 }} />
         </Card>
       </Box>
     </AbsoluteFill>
@@ -246,20 +246,13 @@ const Title: React.FC = () => {
 
 // ---------- 3 · 腎臓 ----------
 const URI_W = 440;
-const URI_K = URI_W / 400;
 const URI_LABELS: { p: UPart; jp: string }[] = [
   { p: "kidney", jp: "[腎臓|じんぞう]" },
   { p: "ureter", jp: "[尿管|にょうかん]" },
   { p: "bladder", jp: "[膀胱|ぼうこう]" },
   { p: "urethra", jp: "[尿道|にょうどう]" },
 ];
-const UriLabels: React.FC<{ hl: Partial<Record<UPart, number>>; only?: UPart[] }> = ({ hl, only }) => (
-  <>
-    {URI_LABELS.filter((l) => !only || only.includes(l.p)).map((l) => (
-      <Label key={l.p} jp={l.jp} x={URI_LABEL_POS[l.p][0]} y={URI_LABEL_POS[l.p][1]} k={URI_K} on={(hl[l.p] ?? 0) > 0.5} size={30} />
-    ))}
-  </>
-);
+const KS_W = 700;
 
 const Kidney: React.FC = () => {
   const b = useBeat();
@@ -267,8 +260,7 @@ const Kidney: React.FC = () => {
   const head = useSpringAt(0, 12);
   const sampah = useSpringAt(b("kdSampah") - 4, 14);
   const urin = useSpringAt(b("kdUrin") - 4, 14);
-  const flow = frame >= b("kdUrin") ? FLOW_AT.bladder * prog(frame, b("kdUrin"), 40) : -1;
-  const hl = { kidney: 1 };
+  const flow = frame >= b("kdUrin") ? prog(frame, b("kdUrin"), 40) : -1;
   return (
     <AbsoluteFill>
       <Box top={196}>
@@ -284,9 +276,15 @@ const Kidney: React.FC = () => {
           <SideLabels width={URI_W + 60} size={34} />
         </Row>
       </Box>
-      <div style={{ position: "absolute", top: 420, left: SAFE.left + (SAFE_WIDTH - URI_W) / 2, width: URI_W, ...popIn(head, 0.92) }}>
-        <UrinaryFigure width={URI_W} hl={hl} flow={flow} fill={0.35} />
-        <UriLabels hl={hl} only={["kidney"]} />
+      <div style={{ position: "absolute", top: 440, left: SAFE.left + (SAFE_WIDTH - KS_W) / 2, width: KS_W, ...popIn(head, 0.92) }}>
+        <KidneysSection
+          width={KS_W}
+          flow={flow}
+          labels={[
+            { jp: "[腎臓|じんぞう]", at: [70, 465], to: [60, 330], on: true },
+            { jp: "[尿管|にょうかん]", at: [330, 465], to: [242, 392], on: flow >= 0, show: Math.max(0.6, urin) },
+          ]}
+        />
       </div>
       <Box top={1030}>
         <Card accent={O} style={{ ...rise(sampah, 20), display: "inline-block", padding: "4px 26px 12px" }}>
@@ -458,13 +456,15 @@ const Tract: React.FC = () => {
         <SideLabels width={URI_W + 40} size={32} />
       </Box>
       <div style={{ position: "absolute", top: 262, left: SAFE.left - 10, width: URI_W, ...popIn(head, 0.92) }}>
-        <UrinaryFigure width={URI_W} hl={hl} fill={level} narrows={isBl ? 0 : tiga} pulse={frame * 0.25} stone={isBl ? 1 : batu} />
-        <UriLabels hl={hl} />
-        {!isBl && (
-          <div style={{ position: "absolute", left: 280 * URI_K, top: 262 * URI_K, ...rise(cm, 10), fontSize: 34, fontWeight: 900, color: OD, whiteSpace: "nowrap", lineHeight: 1.5 }}>
-            <Jp text="[約|やく]30cm" kanaColor={BRAND.ink} />
-          </div>
-        )}
+        <UrinaryFigure width={URI_W} hl={hl} narrows={isBl ? 0 : tiga} pulse={frame * 0.25} stone={isBl ? 1 : batu} labels={URI_LABELS}>
+          {(p) =>
+            !isBl && (
+              <div style={{ position: "absolute", left: p(820, 0)[0], top: p(0, 700)[1], transform: "translateX(-50%)", ...rise(cm, 10), fontSize: 34, fontWeight: 900, color: OD, whiteSpace: "nowrap", lineHeight: 1.5 }}>
+                <Jp text="[約|やく]30cm" kanaColor={BRAND.ink} />
+              </div>
+            )
+          }
+        </UrinaryFigure>
       </div>
       <div key={isBl ? "bl" : "ur"} style={{ position: "absolute", top: 220, left: 536, width: 1080 - 536 - SAFE.right + 40, display: "flex", flexDirection: "column", gap: 10, fontFamily: FONT }}>
         {!isBl ? (
@@ -627,7 +627,7 @@ const Recap: React.FC = () => {
         </Row>
       </Box>
       <div style={{ position: "absolute", top: 370, left: SAFE.left + 30, width: SAFE_WIDTH - 30, display: "flex", alignItems: "flex-start", gap: 40, fontFamily: FONT, ...rise(r1, 20) }}>
-        <UrinaryFigure width={300} hl={hl} flow={flow} fill={0.35} />
+        <UrinaryFigure width={300} hl={hl} flow={flow} />
         <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 6 }}>
             <NumBadge n={1} size={60} bg={O} />
