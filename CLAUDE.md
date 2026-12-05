@@ -57,8 +57,9 @@ Per bab: materi → kuis ("Jawab dalam hati… 3, 2, 1", tanpa CTA pendek) → k
 
 ## Aturan layar
 - **Furigana pada semua kanji.**
-- **Tidak ada romaji di layar**: hanya kanji + furigana + bahasa Indonesia. Subtitle tetap ada.
+- **Tidak ada romaji di layar**: hanya kanji + furigana + bahasa Indonesia. Subtitle tetap ada; **romaji di subtitle boleh** (mengikuti narasi, ejaan TTS dikembalikan ke ejaan normal; disetujui Kang Adis 5 Des).
 - Teks besar & tebal, warna merek **oranye saja**: utama `#E8590C`, oranye tua `#C2410C` untuk aksen. **Jangan pakai merah muda/pink** (permintaan Kang Adis, 28 Nov). Merah hanya untuk tanda bahaya/salah, hijau untuk benar. Untuk klip singkat: 1–2 baris, 3–7 kata per tampilan.
+- **Gambar organ tubuh**: pakai ilustrasi medis berlisensi dengan **warna alami** (pengecualian aturan oranye, keputusan Kang Adis 5 Des). Sumber utama Servier Medical Art via Wikimedia Commons (CC BY-SA 3.0); simpan di `teman-belajar/public/organ/` dan catat asalnya di `KREDIT.md`. Label, sorotan, dan panah tetap oranye; bagian yang dibahas disorot (bagian lain diredupkan), organ tidak diwarnai ulang. Kredit wajib: kecil di kartu penutup + teks di caption (lihat `konten/naskah/kredit-gambar-organ.md`).
 - Frame pertama sudah berisi teks pembuka (= gambar sampul).
 - Penutup: logo TB + "Teman Belajar".
 
