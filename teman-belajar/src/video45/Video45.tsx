@@ -11,7 +11,8 @@ import { WordSubtitle } from "../components/materi/WordSubtitle";
 import { Card, MateriBg, NumBadge, SAFE, SAFE_WIDTH, Tag } from "../components/materi/ui";
 import { Avatar, CtaIcon } from "../components/materi/Icons";
 import { popIn, rise, useSpringAt } from "../components/materi/motion";
-import { EAR_LABEL_POS, EAR_ZONE_X, EYE_LABEL_POS, EarFigure, EyeFigure, Icon45, SkinBlock, type EarPart, type Icon45Kind, type SkinLayer } from "./Icons45";
+import { EYE_LABEL_POS, EyeFigure, Icon45, SkinBlock, type Icon45Kind } from "./Icons45";
+import { OrganImg, OrganLabel } from "../components/materi/OrganImg";
 import {
   MUSIC_SEC,
   MUSIC_SRC,
@@ -384,36 +385,27 @@ const Retina: React.FC = () => {
 };
 
 // ---------- 6–9 · Telinga ----------
-const EAR_W = 860;
-const EAR_K = EAR_W / 660;
-const EAR_LEFT = SAFE.left + (SAFE_WIDTH - EAR_W) / 2;
-const EAR_TOP = 520;
-/** Bracket over a zone range (in ear viewBox units) with a label above. */
+/** ear.png (Servier): sound from the LEFT; canal → eardrum → middle ear (pink cavity) → inner ear (brown). */
+const EAR_CROP: [number, number, number, number] = [0, 140, 1256, 860];
+const EAR_W = SAFE_WIDTH;
+const EAR_K = EAR_W / EAR_CROP[2];
+const EAR_LEFT = SAFE.left;
+const EAR_TOP = 450;
+const EAR_H = EAR_CROP[3] * EAR_K;
+/** Bracket over an x range of the ear image (image px) with a label above. */
 const Bracket: React.FC<{ x0: number; x1: number; t: number; children: React.ReactNode }> = ({ x0, x1, t, children }) => (
   <div style={{ position: "absolute", top: EAR_TOP - 122, left: EAR_LEFT + x0 * EAR_K, width: (x1 - x0) * EAR_K, ...popIn(Math.max(0.2, t), 0.8), opacity: t > 0.5 ? 1 : 0.3, fontFamily: FONT }}>
     <div style={{ textAlign: "center", fontSize: 42, fontWeight: 900, color: OD, lineHeight: 1.55, whiteSpace: "nowrap" }}>{children}</div>
     <div style={{ height: 22, borderTop: `7px solid ${OD}`, borderLeft: `7px solid ${OD}`, borderRight: `7px solid ${OD}`, borderRadius: "14px 14px 0 0", margin: "0 6px" }} />
   </div>
 );
-const ZoneLabels: React.FC<{ ts: [number, number, number]; on: [boolean, boolean, boolean] }> = ({ ts, on }) => {
-  const Z: { z: keyof typeof EAR_ZONE_X; jp: string; id: string }[] = [
-    { z: "outer", jp: "[外耳|がいじ]", id: "telinga luar" },
-    { z: "middle", jp: "[中耳|ちゅうじ]", id: "telinga tengah" },
-    { z: "inner", jp: "[内耳|ないじ]", id: "telinga dalam" },
-  ];
-  return (
-    <>
-      {Z.map((z, i) => (
-        <div key={z.z} style={{ position: "absolute", top: EAR_TOP + 380 * EAR_K + 10, left: EAR_LEFT + EAR_ZONE_X[z.z][0] * EAR_K, width: (EAR_ZONE_X[z.z][1] - EAR_ZONE_X[z.z][0]) * EAR_K, textAlign: "center", fontFamily: FONT, ...rise(Math.max(0.25, ts[i]), 10), opacity: ts[i] < 0.5 ? 0.3 : on[i] ? 1 : 0.5 }}>
-          <div style={{ fontSize: 48, fontWeight: 900, color: on[i] ? O : BRAND.ink, lineHeight: 1.5, whiteSpace: "nowrap" }}>
-            <Jp text={z.jp} kanaColor={BRAND.ink} />
-          </div>
-          <div style={{ fontSize: 26, fontWeight: 900, color: OD, whiteSpace: "nowrap" }}>{z.id}</div>
-        </div>
-      ))}
-    </>
-  );
-};
+const EarImg: React.FC<{ hl?: Record<string, number>; t: number; children?: (p: (x: number, y: number) => [number, number]) => React.ReactNode }> = ({ hl, t, children }) => (
+  <div style={{ position: "absolute", top: EAR_TOP, left: EAR_LEFT, width: EAR_W, ...popIn(t, 0.94) }}>
+    <OrganImg name="ear" width={EAR_W} crop={EAR_CROP} hl={hl}>
+      {(p) => children?.(p)}
+    </OrganImg>
+  </div>
+);
 
 const Ear: React.FC = () => {
   const b = useBeat();
@@ -423,19 +415,26 @@ const Ear: React.FC = () => {
   const nai = useSpringAt(b("erNai") - 4, 14);
   const frame = useCurrentFrame();
   const cur = frame >= b("erNai") - 3 ? 2 : frame >= b("erChuu") - 3 ? 1 : frame >= b("erGai") - 3 ? 0 : -1;
-  const zones: [number, number, number] = [cur === 0 ? 1 : 0.5, cur === 1 ? 1 : 0.5, cur === 2 ? 1 : 0.5];
+  const ZONES: { part: string; jp: string; id: string; at: [number, number]; to: [number, number]; t: number }[] = [
+    { part: "outer", jp: "[外耳|がいじ]", id: "telinga luar", at: [190, 250], to: [140, 470], t: gai },
+    { part: "middle", jp: "[中耳|ちゅうじ]", id: "telinga tengah", at: [700, 930], to: [860, 520], t: chuu },
+    { part: "inner", jp: "[内耳|ないじ]", id: "telinga dalam", at: [1110, 230], to: [990, 420], t: nai },
+  ];
   return (
     <AbsoluteFill>
       <Head jp="[耳|みみ]は3つの[部分|ぶぶん]" id="telinga dibagi 3" t={head} size={76} />
-      <div style={{ position: "absolute", top: EAR_TOP, left: EAR_LEFT, width: EAR_W, ...popIn(head, 0.94) }}>
-        <EarFigure width={EAR_W} zones={cur < 0 ? [1, 1, 1] : zones} />
-      </div>
-      <ZoneLabels ts={[gai, chuu, nai]} on={[cur === 0, cur === 1, cur === 2]} />
+      <EarImg t={head} hl={cur >= 0 ? { [ZONES[cur].part]: 1 } : {}}>
+        {(p) =>
+          ZONES.map((z, i) => (
+            <OrganLabel key={z.part} jp={z.jp} id={z.id} at={p(...z.at)} to={p(...z.to)} on={i === cur} show={z.t > 0.5 ? 1 : 0.35} size={44} />
+          ))
+        }
+      </EarImg>
     </AbsoluteFill>
   );
 };
 
-const BONES: { p: EarPart; beat: string; jp: string }[] = [
+const BONES: { p: string; beat: string; jp: string }[] = [
   { p: "bone1", beat: "cdTsuchi", jp: "ツチ[骨|こつ]" },
   { p: "bone2", beat: "cdKinuta", jp: "キヌタ[骨|こつ]" },
   { p: "bone3", beat: "cdAbumi", jp: "アブミ[骨|こつ]" },
@@ -448,21 +447,26 @@ const Conduct: React.FC = () => {
   const jisho = useSpringAt(b("cdJisho") - 4, 14);
   const wave = frame < b("cdSuara") - 2 ? -1 : Math.min(1, prog(frame, b("cdSuara") - 2, Math.max(10, b("cdKomaku") - b("cdSuara"))));
   const drumOn = frame >= b("cdKomaku") - 3;
-  const shake = drumOn && frame < b("cdJisho") + 20 ? 1 : 0;
-  const hl: Partial<Record<EarPart, number>> = { canal: frame >= b("cdSuara") - 3 && !drumOn ? 1 : 0, drum: drumOn ? 1 : 0 };
-  BONES.forEach((x) => (hl[x.p] = frame >= b(x.beat) - 3 ? 1 : 0));
+  const midOn = frame >= b("cdJisho") - 3;
+  const part = midOn ? "middle" : drumOn ? "drum" : frame >= b("cdSuara") - 3 ? "canal" : "";
+  const hl: Record<string, number> = part ? { [part]: 1 } : {};
   return (
     <AbsoluteFill>
       <Head jp="[伝音系|でんおんけい]" id="penghantar suara" t={head} size={80} />
-      <Bracket x0={0} x1={410} t={den}>
+      <Bracket x0={20} x1={950} t={den}>
         <Jp text="[外耳|がいじ]＋[中耳|ちゅうじ]" kanaColor={BRAND.ink} />
       </Bracket>
-      <div style={{ position: "absolute", top: EAR_TOP, left: EAR_LEFT, width: EAR_W, ...popIn(head, 0.94) }}>
-        <EarFigure width={EAR_W} zones={[1, 1, 0.3]} hl={hl} wave={wave} drumShake={shake} frame={frame} />
-        <Label jp="[外耳道|がいじどう]" x={EAR_LABEL_POS.canal[0]} y={EAR_LABEL_POS.canal[1]} k={EAR_K} on={(hl.canal ?? 0) > 0.5} show={wave >= 0 ? 1 : 0.4} size={30} />
-        <Label jp="[鼓膜|こまく]" x={EAR_LABEL_POS.drum[0]} y={EAR_LABEL_POS.drum[1]} k={EAR_K} on={drumOn} show={drumOn ? 1 : 0.4} size={32} />
-      </div>
-      <div style={{ position: "absolute", top: EAR_TOP + 380 * EAR_K + 16, left: SAFE.left, width: SAFE_WIDTH, textAlign: "center", fontFamily: FONT, ...rise(Math.max(0.25, jisho), 12), opacity: jisho > 0.5 ? 1 : 0.35 }}>
+      <EarImg t={head} hl={hl}>
+        {(p) => (
+          <>
+            {wave >= 0 && wave < 1 && <SoundWave at={p(400 + 330 * wave, 585)} />}
+            <OrganLabel jp="[外耳道|がいじどう]" at={p(470, 820)} to={p(520, 590)} on={part === "canal"} show={wave >= 0 ? 1 : 0.4} size={34} />
+            <OrganLabel jp="[鼓膜|こまく]" at={p(640, 330)} to={p(786, 596)} on={part === "drum"} show={drumOn ? 1 : 0.4} size={34} />
+            <OrganLabel jp="[中耳|ちゅうじ]" at={p(1040, 860)} to={p(870, 560)} on={part === "middle"} show={midOn ? 1 : 0.4} size={34} />
+          </>
+        )}
+      </EarImg>
+      <div style={{ position: "absolute", top: EAR_TOP + EAR_H + 16, left: SAFE.left, width: SAFE_WIDTH, textAlign: "center", fontFamily: FONT, ...rise(Math.max(0.25, jisho), 12), opacity: jisho > 0.5 ? 1 : 0.35 }}>
         <div style={{ fontSize: 44, fontWeight: 900, color: BRAND.ink, lineHeight: 1.55, whiteSpace: "nowrap" }}>
           <span style={{ color: O }}>
             <Jp text="[耳小骨|じしょうこつ]" kanaColor={BRAND.ink} />
@@ -499,19 +503,23 @@ const Sense: React.FC = () => {
   const han = useSpringAt(b("snHan") - 4, 14);
   const sig = prog(frame, b("snSinyal") - 2, 24);
   const isHan = frame >= b("snHan") - 3;
-  const hl: Partial<Record<EarPart, number>> = { cochlea: kag > 0.5 && !isHan ? 1 : 0, canals: isHan ? 1 : 0 };
+  const hl: Record<string, number> = isHan ? { canals: 1 } : kag > 0.5 ? { cochlea: 1 } : { inner: Math.max(0, kan) };
   return (
     <AbsoluteFill>
       <Head jp="[感音系|かんおんけい]" id="penerima suara" t={head} size={80} />
-      <Bracket x0={410} x1={660} t={kan}>
+      <Bracket x0={850} x1={1130} t={kan}>
         <Jp text="[内耳|ないじ]" kanaColor={BRAND.ink} />
       </Bracket>
-      <div style={{ position: "absolute", top: EAR_TOP, left: EAR_LEFT, width: EAR_W, ...popIn(head, 0.94) }}>
-        <EarFigure width={EAR_W} zones={[0.3, 0.3, 1]} hl={hl} signal={isHan ? 0 : sig} />
-        <Label jp="[蝸牛|かぎゅう]" x={EAR_LABEL_POS.cochlea[0] - 70} y={EAR_LABEL_POS.cochlea[1]} k={EAR_K} on={(hl.cochlea ?? 0) > 0.5} show={Math.max(0.35, kag > 0.5 ? 1 : 0)} size={32} />
-        <Label jp="[半規管|はんきかん]" x={EAR_LABEL_POS.canals[0] - 110} y={EAR_LABEL_POS.canals[1] + 10} k={EAR_K} on={isHan} show={Math.max(0.35, han > 0.5 ? 1 : 0)} size={32} />
-      </div>
-      <div style={{ position: "absolute", top: EAR_TOP + 380 * EAR_K + 20, left: SAFE.left, width: SAFE_WIDTH, display: "flex", justifyContent: "space-between", fontFamily: FONT }}>
+      <EarImg t={head} hl={hl}>
+        {(p) => (
+          <>
+            {!isHan && sig > 0 && sig < 1 && <SignalDot at={p(1100 + 140 * sig, 560 + 40 * sig)} />}
+            <OrganLabel jp="[蝸牛|かぎゅう]" at={p(1120, 800)} to={p(1050, 540)} on={kag > 0.5 && !isHan} show={Math.max(0.35, kag > 0.5 ? 1 : 0)} size={36} />
+            <OrganLabel jp="[半規管|はんきかん]" at={p(690, 300)} to={p(900, 380)} on={isHan} show={Math.max(0.35, han > 0.5 ? 1 : 0)} size={36} />
+          </>
+        )}
+      </EarImg>
+      <div style={{ position: "absolute", top: EAR_TOP + EAR_H + 20, left: SAFE.left, width: SAFE_WIDTH, display: "flex", justifyContent: "space-between", fontFamily: FONT }}>
         <SenseCard t={kag} on={kag > 0.5 && !isHan} jp="[蝸牛|かぎゅう]" id="getaran → sinyal saraf">
           <Icon45 kind="sound" size={84} />
           <span style={{ fontSize: 34, fontWeight: 900, color: OD }}>→</span>
@@ -524,6 +532,19 @@ const Sense: React.FC = () => {
     </AbsoluteFill>
   );
 };
+/** Orange sound-wave arcs (our own graphic, drawn over the canal). */
+const SoundWave: React.FC<{ at: [number, number] }> = ({ at }) => (
+  <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} width={1} height={1}>
+    {[0, 16, 32].map((o) => (
+      <path key={o} d={`M${at[0] + o} ${at[1] - 18} Q${at[0] + o + 11} ${at[1]} ${at[0] + o} ${at[1] + 18}`} fill="none" stroke={O} strokeWidth={6} strokeLinecap="round" />
+    ))}
+  </svg>
+);
+const SignalDot: React.FC<{ at: [number, number] }> = ({ at }) => (
+  <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} width={1} height={1}>
+    <circle cx={at[0]} cy={at[1]} r={10} fill="#FFFFFF" stroke={O} strokeWidth={5} />
+  </svg>
+);
 const SenseCard: React.FC<{ t: number; on: boolean; jp: string; id: string; children: React.ReactNode }> = ({ t, on, jp, id, children }) => (
   <Card accent={on ? O : undefined} style={{ ...popIn(Math.max(0.25, t), 0.7), opacity: t < 0.5 ? 0.3 : on ? 1 : 0.6, width: 420, boxSizing: "border-box", padding: "8px 14px 14px", display: "flex", flexDirection: "column", alignItems: "center" }}>
     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>{children}</div>
@@ -578,7 +599,9 @@ const Aging: React.FC = () => {
         </div>
       </Box>
       <div style={{ position: "absolute", top: 800, left: SAFE.left, width: SAFE_WIDTH, display: "flex", alignItems: "center", justifyContent: "center", gap: 16, fontFamily: FONT, ...popIn(Math.max(0.25, kan), 0.85), opacity: kan > 0.5 ? 1 : 0.35 }}>
-        <EarFigure width={380} zones={[0.3, 0.3, 1]} alert={kan > 0.5 ? 1 : 0} />
+        <OrganImg name="ear" width={380} crop={[640, 230, 616, 560]} hl={{ inner: kan > 0.5 ? 1 : 0 }}>
+          {(p) => (kan > 0.5 ? <AlertBadge at={p(1150, 300)} /> : null)}
+        </OrganImg>
         <div style={{ textAlign: "left" }}>
           <div style={{ fontSize: 42, fontWeight: 900, color: BRAND.ink, lineHeight: 1.55, whiteSpace: "nowrap" }}>
             <span style={{ color: O }}>
@@ -602,6 +625,14 @@ const Aging: React.FC = () => {
     </AbsoluteFill>
   );
 };
+/** "!" in deep orange (not red: no danger sign in this video). */
+const AlertBadge: React.FC<{ at: [number, number] }> = ({ at }) => (
+  <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} width={1} height={1}>
+    <circle cx={at[0]} cy={at[1]} r={28} fill={OD} stroke="#FFFFFF" strokeWidth={5} />
+    <path d={`M${at[0]} ${at[1] - 15} V${at[1] + 4}`} stroke="#FFFFFF" strokeWidth={8} strokeLinecap="round" />
+    <circle cx={at[0]} cy={at[1] + 15} r={5} fill="#FFFFFF" />
+  </svg>
+);
 const TipWord: React.FC<{ at: number; jp: string; id: string; sep: boolean }> = ({ at, jp, id, sep }) => {
   const t = useSpringAt(at - 4, 12);
   return (
@@ -618,12 +649,13 @@ const TipWord: React.FC<{ at: number; jp: string; id: string; sep: boolean }> = 
 };
 
 // ---------- 10 · 皮膚 ----------
-const SK_W = 560;
-const SK_K = SK_W / 560;
-const LAYERS: { p: SkinLayer; beat: string; jp: string; y: number }[] = [
-  { p: "epi", beat: "skHyou", jp: "[表皮|ひょうひ]", y: 70 },
-  { p: "derm", beat: "skShin", jp: "[真皮|しんぴ]", y: 145 },
-  { p: "sub", beat: "skHika", jp: "[皮下組織|ひかそしき]", y: 262 },
+/** skin.png (Servier): epidermis = tan top layer, dermis = blue, subcutis = yellow. */
+const SK_W = 480;
+const SK_TOP = 330;
+const LAYERS: { p: string; beat: string; jp: string; at: [number, number]; to: [number, number] }[] = [
+  { p: "epi", beat: "skHyou", jp: "[表皮|ひょうひ]", at: [1560, 160], to: [1000, 225] },
+  { p: "derm", beat: "skShin", jp: "[真皮|しんぴ]", at: [1560, 560], to: [1060, 620] },
+  { p: "sub", beat: "skHika", jp: "[皮下組織|ひかそしき]", at: [1560, 1000], to: [1100, 1040] },
 ];
 const SKIN_FN: { beat: string; kind: Icon45Kind; jp: string; id: string }[] = [
   { beat: "skTouch", kind: "hand", jp: "[触覚|しょっかく]", id: "sentuhan" },
@@ -641,21 +673,20 @@ const Skin: React.FC = () => {
   const ats = LAYERS.map((l) => b(l.beat));
   const cur = ats.reduce((c, a, i) => (frame >= a - 3 ? i : c), -1);
   const layersDone = frame >= Math.min(b("skTouch") - 3, b("skHika") + 24);
-  const hl: Partial<Record<SkinLayer, number>> = cur >= 0 && !layersDone ? { [LAYERS[cur].p]: 1 } : {};
+  const hl: Record<string, number> = cur >= 0 && !layersDone ? { [LAYERS[cur].p]: 1 } : {};
   return (
     <AbsoluteFill>
       <Head jp="[皮膚|ひふ]は3[層|そう]" id="kulit 3 lapis" t={head} size={84} />
-      <div style={{ position: "absolute", top: 340, left: SAFE.left - 10, width: SK_W, ...popIn(head, 0.94) }}>
-        <SkinBlock width={SK_W} hl={hl} />
+      <div style={{ position: "absolute", top: SK_TOP, left: SAFE.left + 20, width: SK_W, ...popIn(head, 0.94) }}>
+        <OrganImg name="skin" width={SK_W} hl={hl}>
+          {(p) =>
+            LAYERS.map((l, i) => (
+              <OrganLabel key={l.p} jp={l.jp} at={p(...l.at)} to={p(...l.to)} on={i === cur && !layersDone} show={frame >= ats[i] - 4 ? 1 : 0.3} size={36} />
+            ))
+          }
+        </OrganImg>
       </div>
-      {LAYERS.map((l, i) => (
-        <div key={l.p} style={{ position: "absolute", top: 340 + l.y * SK_K - 34, left: SAFE.left + SK_W - 30, fontFamily: FONT, ...rise(frame >= ats[i] - 4 ? 1 : 0.3, 8), opacity: frame >= ats[i] - 4 ? 1 : 0.3 }}>
-          <div style={{ background: i === cur && !layersDone ? ACT : "#FFFFFF", border: `4px solid ${i === cur && !layersDone ? OD : "#E6D3C4"}`, borderRadius: 14, padding: "0 12px 2px", fontSize: 36, fontWeight: 900, color: BRAND.ink, lineHeight: 1.5, whiteSpace: "nowrap" }}>
-            <Jp text={l.jp} kanaColor={BRAND.ink} />
-          </div>
-        </div>
-      ))}
-      <div style={{ position: "absolute", top: 740, left: SAFE.left, width: SAFE_WIDTH, display: "flex", justifyContent: "space-between", fontFamily: FONT }}>
+      <div style={{ position: "absolute", top: 830, left: SAFE.left, width: SAFE_WIDTH, display: "flex", justifyContent: "space-between", fontFamily: FONT }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, ...rise(frame >= b("skTouch") - 4 ? 1 : 0, 8), opacity: frame >= b("skTouch") - 4 ? 1 : 0.3 }}>
           <div style={{ fontSize: 34, fontWeight: 900, color: OD, lineHeight: 1.55 }}>
             <Jp text="[感|かん]じる" kanaColor={BRAND.ink} />
@@ -673,7 +704,7 @@ const Skin: React.FC = () => {
           ))}
         </div>
       </div>
-      <Box top={1110} style={popIn(Math.max(0.2, asam), 0.85)}>
+      <Box top={1120} style={popIn(Math.max(0.2, asam), 0.85)}>
         <Card accent={asam > 0.5 ? O : undefined} style={{ display: "inline-flex", alignItems: "center", gap: 14, padding: "4px 26px 10px", opacity: asam > 0.5 ? 1 : 0.3 }}>
           <span style={{ fontSize: 42, fontWeight: 900, color: BRAND.ink, lineHeight: 1.55, whiteSpace: "nowrap" }}>
             <Jp text="[表面|ひょうめん]は" kanaColor={BRAND.ink} />

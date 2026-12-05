@@ -12,7 +12,8 @@ import { Card, MateriBg, NumBadge, SAFE, SAFE_WIDTH, Tag } from "../components/m
 import { Avatar, CtaIcon } from "../components/materi/Icons";
 import { popIn, rise, useSpringAt } from "../components/materi/motion";
 import { SideLabels } from "../video40/Icons40";
-import { BRAIN_LABEL_POS, BrainFigure, CentralIcon, CrossFigure, Face44, Icon44, PeripheralIcon, type BrainPart, type IconKind } from "./Icons44";
+import { CentralIcon, CrossFigure, Face44, Icon44, PeripheralIcon, type IconKind } from "./Icons44";
+import { OrganImg, OrganLabel } from "../components/materi/OrganImg";
 import {
   MUSIC_SEC,
   MUSIC_SRC,
@@ -160,9 +161,9 @@ const Cover: React.FC = () => (
     <Box top={440} style={{ fontSize: 66, fontWeight: 900, color: BRAND.ink, lineHeight: 1.5, whiteSpace: "nowrap" }}>
       <HookQuestion />
     </Box>
-    <Box top={700}>
+    <Box top={680}>
       <Row>
-        <BrainFigure width={540} shades q={1} />
+        <OrganImg name="brain_lobes" width={600}>{(p) => <QBadge at={p(...LOBE_TO.stem)} q={1} />}</OrganImg>
       </Row>
     </Box>
     <Box top={1190} style={{ fontSize: 46, fontWeight: 900, color: BRAND.ink, lineHeight: 1.25 }}>
@@ -180,14 +181,15 @@ const Hook: React.FC = () => {
   const art = useSpringAt(0, 14);
   const mana = useSpringAt(b("hkMana") - 4, 12);
   const cur = frame >= b("hkMana") - 3 ? 3 : frame >= b("hkBatang") - 3 ? 2 : frame >= b("hkKecil") - 3 ? 1 : 0;
-  const hl: Partial<Record<BrainPart, number>> =
-    cur === 0 ? { front: 1, par: 1, temp: 1, occ: 1 } : cur === 1 ? { cbl: 1 } : cur === 2 ? { mid: 1, pons: 1, med: 1 } : {};
-  const q = cur === 3 ? 0.65 + 0.35 * Math.sin(frame * 0.35) : 0;
+  const hl: Record<string, number> = cur === 0 ? { cerebrum: 1 } : cur === 1 ? { cbl: 1 } : cur === 2 ? { stem: 1 } : {};
+  const q = cur === 3 ? 1 : 0;
   return (
     <AbsoluteFill>
       <Box top={200} style={popIn(art, 0.8)}>
         <Row>
-          <BrainFigure width={560} hl={hl} shades q={q} />
+          <OrganImg name="brain_lobes" width={640} hl={hl}>
+            {(p) => <QBadge at={p(...LOBE_TO.stem)} q={q} />}
+          </OrganImg>
         </Row>
       </Box>
       <Box top={720} style={{ fontSize: 64, fontWeight: 900, color: BRAND.ink, lineHeight: 1.5, whiteSpace: "nowrap", ...popIn(Math.max(0.35, mana), 0.85) }}>
@@ -228,7 +230,7 @@ const Title: React.FC = () => {
             <Jp text="[脳|のう]と[神経|しんけい]" kanaColor={BRAND.ink} />
           </div>
           <div style={{ fontSize: 50, fontWeight: 900, color: BRAND.ink }}>Otak &amp; saraf</div>
-          <BrainFigure width={250} shades />
+          <OrganImg name="brain_lobes" width={260} style={{ marginTop: 8 }} />
         </Card>
       </Box>
     </AbsoluteFill>
@@ -298,8 +300,20 @@ const Nerves: React.FC = () => {
 };
 
 // ---------- 4 · 大脳: 4 lobus ----------
-const BR_W = 620;
-const BR_K = BR_W / 400;
+const BR_W = 680;
+/** brain_lobes.png faces RIGHT: green = frontal (right), blue = parietal (top), orange = temporal (bottom), purple = occipital (left). */
+const LOBE_TO: Record<string, [number, number]> = { front: [640, 230], par: [330, 110], temp: [460, 380], occ: [100, 250], cbl: [190, 450], stem: [335, 515] };
+const LOBE_AT: Record<string, [number, number]> = { front: [760, -40], par: [330, -60], temp: [600, 610], occ: [60, -40] };
+/** "?" badge with an orange ring (one-directional fade-in, then hold). */
+const QBadge: React.FC<{ at: [number, number]; q: number }> = ({ at, q }) =>
+  q > 0.01 ? (
+    <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: Math.min(1, q) }} width={1} height={1}>
+      <circle cx={at[0]} cy={at[1]} r={34} fill="#FFFFFF" stroke={O} strokeWidth={6} />
+      <text x={at[0]} y={at[1] + 15} textAnchor="middle" fontSize={44} fontWeight={900} fill={OD} fontFamily="Noto Sans JP, sans-serif">
+        ?
+      </text>
+    </svg>
+  ) : null;
 const LOBE_INFO: { p: "front" | "par" | "temp" | "occ"; beat: string; jp: string; fn: string; id: string; icons: IconKind[] }[] = [
   { p: "front", beat: "lbFront", jp: "[前頭葉|ぜんとうよう]", fn: "[体|からだ]を[自分|じぶん]の[意思|いし]で[動|うご]かす・[話|はな]す・[意欲|いよく]", id: "gerak sadar, bicara, kemauan", icons: ["hand", "talk"] },
   { p: "par", beat: "lbPar", jp: "[頭頂葉|とうちょうよう]", fn: "[触覚|しょっかく]・[痛|いた]み・[温度|おんど]", id: "raba, nyeri, suhu", icons: ["hand"] },
@@ -315,7 +329,7 @@ const Lobes: React.FC = () => {
   const ats = LOBE_INFO.map((l) => b(l.beat));
   const cur = ats.reduce((c, a, i) => (frame >= a - 2 ? i : c), -1);
   const tIn = useSpringAt((cur >= 0 ? ats[cur] : 0) - 2, 14);
-  const hl: Partial<Record<BrainPart, number>> = cur >= 0 ? { [LOBE_INFO[cur].p]: 1 } : {};
+  const hl: Record<string, number> = cur >= 0 ? { [LOBE_INFO[cur].p]: Math.max(0.3, tIn) } : {};
   const L = cur >= 0 ? LOBE_INFO[cur] : null;
   return (
     <AbsoluteFill>
@@ -330,14 +344,15 @@ const Lobes: React.FC = () => {
           </Tag>
         </Row>
       </Box>
-      <div style={{ position: "absolute", top: 360, left: SAFE.left + (SAFE_WIDTH - BR_W) / 2, width: BR_W, ...popIn(head, 0.92) }}>
-        <BrainFigure width={BR_W} hl={hl} shades />
-        {LOBE_INFO.map((l, i) => (
-          <Label key={l.p} jp={l.jp} x={BRAIN_LABEL_POS[l.p][0]} y={BRAIN_LABEL_POS[l.p][1]} k={BR_K} on={i === cur} size={30} />
-        ))}
+      <div style={{ position: "absolute", top: 400, left: SAFE.left + (SAFE_WIDTH - BR_W) / 2, width: BR_W, ...popIn(head, 0.92) }}>
+        <OrganImg name="brain_lobes" width={BR_W} hl={hl}>
+          {(p) =>
+            LOBE_INFO.map((l, i) => <OrganLabel key={l.p} jp={l.jp} at={p(...LOBE_AT[l.p])} to={p(...LOBE_TO[l.p])} on={i === cur} size={30} />)
+          }
+        </OrganImg>
       </div>
       {L && (
-        <Box key={cur} top={960} style={popIn(tIn, 0.85)}>
+        <Box key={cur} top={990} style={popIn(tIn, 0.85)}>
           <Card accent={O} style={{ display: "inline-flex", alignItems: "center", gap: 18, padding: "8px 26px 14px", maxWidth: SAFE_WIDTH, boxSizing: "border-box" }}>
             <div style={{ display: "flex", gap: 6 }}>
               {L.icons.map((k) => (
@@ -420,9 +435,10 @@ const Cerebellum: React.FC = () => {
           <span style={{ fontSize: 44, fontWeight: 900, color: BRAND.ink, marginTop: 30 }}>otak kecil</span>
         </Row>
       </Box>
-      <div style={{ position: "absolute", top: 360, left: SAFE.left + (SAFE_WIDTH - BR_W) / 2, width: BR_W, ...popIn(head, 0.92) }}>
-        <BrainFigure width={BR_W} hl={{ cbl: 1 }} />
-        <Label jp="[小脳|しょうのう]" x={BRAIN_LABEL_POS.cbl[0]} y={BRAIN_LABEL_POS.cbl[1] + 22} k={BR_K} on size={32} />
+      <div style={{ position: "absolute", top: 380, left: SAFE.left + (SAFE_WIDTH - BR_W) / 2, width: BR_W, ...popIn(head, 0.92) }}>
+        <OrganImg name="brain_lobes" width={BR_W} hl={{ cbl: Math.max(0.3, head) }}>
+          {(p) => <OrganLabel jp="[小脳|しょうのう]" at={p(90, 620)} to={p(...LOBE_TO.cbl)} on size={34} />}
+        </OrganImg>
       </div>
       <Box top={980} style={popIn(Math.max(0.3, sei), 0.85)}>
         <Card accent={O} style={{ display: "inline-flex", alignItems: "center", gap: 22, padding: "8px 30px 14px" }}>
@@ -440,7 +456,11 @@ const Cerebellum: React.FC = () => {
 };
 
 // ---------- 7 · 脳幹: 中脳・橋・延髄 ----------
-const STEM: { p: BrainPart; beat: string; jp: string }[] = [
+/** brain_sagittal.png faces RIGHT (cerebellum bottom-left). Midbrain / pons / medulla along the stem. */
+const SAG_W = 600;
+const STEM_TO: Record<string, [number, number]> = { mid: [262, 266], pons: [272, 322], med: [242, 425] };
+const STEM_AT: Record<string, [number, number]> = { mid: [450, 300], pons: [450, 372], med: [420, 452] };
+const STEM: { p: string; beat: string; jp: string }[] = [
   { p: "mid", beat: "stChuu", jp: "[中脳|ちゅうのう]" },
   { p: "pons", beat: "stKyou", jp: "[橋|きょう]" },
   { p: "med", beat: "stEn", jp: "[延髄|えんずい]" },
@@ -457,7 +477,7 @@ const Stem: React.FC = () => {
   const en2 = useSpringAt(b("stEn2") - 4, 14);
   const ats = STEM.map((s) => b(s.beat));
   const cur = ats.reduce((c, a, i) => (frame >= a - 3 ? i : c), -1);
-  const hl: Partial<Record<BrainPart, number>> = cur < 0 ? { mid: 1, pons: 1, med: 1 } : { [STEM[cur].p]: 1 };
+  const hl: Record<string, number> = cur < 0 ? { stem: 1 } : { [STEM[cur].p]: 1 };
   return (
     <AbsoluteFill>
       <Box top={196}>
@@ -468,11 +488,14 @@ const Stem: React.FC = () => {
           <span style={{ fontSize: 42, fontWeight: 900, color: BRAND.ink, marginTop: 30 }}>batang otak</span>
         </Row>
       </Box>
-      <div style={{ position: "absolute", top: 330, left: SAFE.left + (SAFE_WIDTH - BR_W) / 2 - 20, width: BR_W, ...popIn(head, 0.92) }}>
-        <BrainFigure width={BR_W} hl={hl} fade={1} />
-        {STEM.map((s, i) => (
-          <Label key={s.p} jp={s.jp} x={BRAIN_LABEL_POS[s.p][0] - 14} y={BRAIN_LABEL_POS[s.p][1]} k={BR_K} on={i === cur || (cur === -1 && false)} show={frame >= ats[i] - 4 ? 1 : 0} size={i === 2 ? 34 : 30} />
-        ))}
+      <div style={{ position: "absolute", top: 330, left: SAFE.left + (SAFE_WIDTH - SAG_W) / 2 - 40, width: SAG_W, ...popIn(head, 0.92) }}>
+        <OrganImg name="brain_sagittal" width={SAG_W} hl={hl}>
+          {(p) =>
+            STEM.map((s, i) => (
+              <OrganLabel key={s.p} jp={s.jp} at={p(...STEM_AT[s.p])} to={p(...STEM_TO[s.p])} on={i === cur} show={frame >= ats[i] - 4 ? 1 : 0} size={i === 2 ? 34 : 30} />
+            ))
+          }
+        </OrganImg>
       </div>
       <Box top={920} style={rise(Math.max(0.25, en2), 16)}>
         <div style={{ fontSize: 44, fontWeight: 900, color: BRAND.ink, lineHeight: 1.55, whiteSpace: "nowrap" }}>
@@ -536,7 +559,7 @@ const Auto: React.FC = () => {
         <div style={{ fontSize: 30, fontWeight: 900, color: OD }}>mengatur organ dalam tanpa disadari</div>
       </Box>
       <div style={{ position: "absolute", top: 800, left: SAFE.left, width: SAFE_WIDTH, display: "flex", alignItems: "center", justifyContent: "center", gap: 20, fontFamily: FONT, ...popIn(Math.max(0.2, pusat), 0.85) }}>
-        <BrainFigure width={300} hypo={pusat > 0.5 ? 1 : 0.4} />
+        <OrganImg name="brain_sagittal" width={330} hl={{ hypo: pusat }} />
         <Card accent={pusat > 0.5 ? O : undefined} style={{ padding: "6px 24px 12px" }}>
           <div style={{ fontSize: 44, fontWeight: 900, color: BRAND.ink, lineHeight: 1.55, whiteSpace: "nowrap" }}>
             <Jp text="[中枢|ちゅうすう]＝" kanaColor={BRAND.ink} />
