@@ -1,0 +1,23 @@
+# Jalankan dari folder teman-belajar:  docker compose -f deploy/docker-compose.yml up -d --build
+services:
+  web:
+    build:
+      context: ..
+      args:
+        SITE_URL: https://temanbelajar.com   # TODO: ganti dengan domain asli
+    restart: unless-stopped
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?isi ADMIN_TOKEN di file .env}
+    volumes:
+      - kontak:/data
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [web]
+volumes:
+  kontak:
+  caddy_data:

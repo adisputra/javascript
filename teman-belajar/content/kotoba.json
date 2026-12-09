@@ -1,0 +1,3488 @@
+[
+ {
+  "no": 1,
+  "jp": "最も適切なもの",
+  "kana": "もっとてきせつ",
+  "id": "yang paling tepat"
+ },
+ {
+  "no": 2,
+  "jp": "正しいもの",
+  "kana": "ただ",
+  "id": "yang benar"
+ },
+ {
+  "no": 3,
+  "jp": "適切",
+  "kana": "てきせつ",
+  "id": "tepat, sesuai"
+ },
+ {
+  "no": 4,
+  "jp": "不適切",
+  "kana": "ふてきせつ",
+  "id": "tidak tepat"
+ },
+ {
+  "no": 5,
+  "jp": "該当する",
+  "kana": "がいとう",
+  "id": "termasuk / sesuai dengan (kriteria)"
+ },
+ {
+  "no": 6,
+  "jp": "次のうち",
+  "kana": "つぎ",
+  "id": "di antara yang berikut"
+ },
+ {
+  "no": 7,
+  "jp": "選びなさい",
+  "kana": "えら",
+  "id": "pilihlah"
+ },
+ {
+  "no": 8,
+  "jp": "事例",
+  "kana": "じれい",
+  "id": "kasus (soal cerita)"
+ },
+ {
+  "no": 9,
+  "jp": "対応",
+  "kana": "たいおう",
+  "id": "penanganan, respons"
+ },
+ {
+  "no": 10,
+  "jp": "配慮",
+  "kana": "はいりょ",
+  "id": "pertimbangan, kepedulian"
+ },
+ {
+  "no": 11,
+  "jp": "留意点",
+  "kana": "りゅういてん",
+  "id": "hal yang perlu diperhatikan"
+ },
+ {
+  "no": 12,
+  "jp": "優先",
+  "kana": "ゆうせん",
+  "id": "prioritas, didahulukan"
+ },
+ {
+  "no": 13,
+  "jp": "促す",
+  "kana": "うなが",
+  "id": "mendorong, menganjurkan"
+ },
+ {
+  "no": 14,
+  "jp": "見守る",
+  "kana": "みまも",
+  "id": "mengawasi (sambil membiarkan mandiri)"
+ },
+ {
+  "no": 15,
+  "jp": "勧める",
+  "kana": "すす",
+  "id": "menyarankan"
+ },
+ {
+  "no": 16,
+  "jp": "確認する",
+  "kana": "かくにん",
+  "id": "memastikan, mengecek"
+ },
+ {
+  "no": 17,
+  "jp": "観察",
+  "kana": "かんさつ",
+  "id": "pengamatan"
+ },
+ {
+  "no": 18,
+  "jp": "把握",
+  "kana": "はあく",
+  "id": "memahami / menangkap keadaan"
+ },
+ {
+  "no": 19,
+  "jp": "尊重",
+  "kana": "そんちょう",
+  "id": "menghormati"
+ },
+ {
+  "no": 20,
+  "jp": "意向",
+  "kana": "いこう",
+  "id": "keinginan, kehendak"
+ },
+ {
+  "no": 21,
+  "jp": "本人",
+  "kana": "ほんにん",
+  "id": "orang yang bersangkutan"
+ },
+ {
+  "no": 22,
+  "jp": "利用者",
+  "kana": "りようしゃ",
+  "id": "pengguna layanan"
+ },
+ {
+  "no": 23,
+  "jp": "家族",
+  "kana": "かぞく",
+  "id": "keluarga"
+ },
+ {
+  "no": 24,
+  "jp": "介護職",
+  "kana": "かいごしょく",
+  "id": "staf perawat (kaigo)"
+ },
+ {
+  "no": 25,
+  "jp": "介護福祉職",
+  "kana": "かいごふくししょく",
+  "id": "tenaga kesejahteraan kaigo"
+ },
+ {
+  "no": 26,
+  "jp": "状態",
+  "kana": "じょうたい",
+  "id": "kondisi"
+ },
+ {
+  "no": 27,
+  "jp": "状況",
+  "kana": "じょうきょう",
+  "id": "situasi"
+ },
+ {
+  "no": 28,
+  "jp": "訴え",
+  "kana": "うった",
+  "id": "keluhan"
+ },
+ {
+  "no": 29,
+  "jp": "様子",
+  "kana": "ようす",
+  "id": "keadaan, gelagat"
+ },
+ {
+  "no": 30,
+  "jp": "目的",
+  "kana": "もくてき",
+  "id": "tujuan"
+ },
+ {
+  "no": 31,
+  "jp": "原則",
+  "kana": "げんそく",
+  "id": "prinsip (aturan dasar)"
+ },
+ {
+  "no": 32,
+  "jp": "義務",
+  "kana": "ぎむ",
+  "id": "kewajiban"
+ },
+ {
+  "no": 33,
+  "jp": "努力義務",
+  "kana": "どりょくぎむ",
+  "id": "kewajiban berupaya"
+ },
+ {
+  "no": 34,
+  "jp": "禁止",
+  "kana": "きんし",
+  "id": "larangan"
+ },
+ {
+  "no": 35,
+  "jp": "尊厳",
+  "kana": "そんげん",
+  "id": "martabat"
+ },
+ {
+  "no": 36,
+  "jp": "自立",
+  "kana": "じりつ",
+  "id": "kemandirian (fisik/ekonomi/menentukan sendiri)"
+ },
+ {
+  "no": 37,
+  "jp": "自律",
+  "kana": "じりつ",
+  "id": "otonomi, mengatur diri sendiri"
+ },
+ {
+  "no": 38,
+  "jp": "自己決定",
+  "kana": "じこけってい",
+  "id": "keputusan sendiri"
+ },
+ {
+  "no": 39,
+  "jp": "自己選択",
+  "kana": "じこせんたく",
+  "id": "pilihan sendiri"
+ },
+ {
+  "no": 40,
+  "jp": "人権",
+  "kana": "じんけん",
+  "id": "hak asasi manusia"
+ },
+ {
+  "no": 41,
+  "jp": "生存権",
+  "kana": "せいぞんけん",
+  "id": "hak untuk hidup layak"
+ },
+ {
+  "no": 42,
+  "jp": "権利擁護",
+  "kana": "けんりようご",
+  "id": "advokasi / perlindungan hak"
+ },
+ {
+  "no": 43,
+  "jp": "アドボカシー",
+  "kana": "",
+  "id": "advokasi"
+ },
+ {
+  "no": 44,
+  "jp": "エンパワメント",
+  "kana": "",
+  "id": "pemberdayaan"
+ },
+ {
+  "no": 45,
+  "jp": "ノーマライゼーション",
+  "kana": "",
+  "id": "normalisasi"
+ },
+ {
+  "no": 46,
+  "jp": "ソーシャルインクルージョン",
+  "kana": "",
+  "id": "inklusi sosial"
+ },
+ {
+  "no": 47,
+  "jp": "QOL",
+  "kana": "",
+  "id": "kualitas hidup"
+ },
+ {
+  "no": 48,
+  "jp": "ADL",
+  "kana": "",
+  "id": "aktivitas dasar sehari-hari"
+ },
+ {
+  "no": 49,
+  "jp": "IADL",
+  "kana": "",
+  "id": "aktivitas sehari-hari instrumental (masak, belanja dll.)"
+ },
+ {
+  "no": 50,
+  "jp": "残存機能",
+  "kana": "ざんぞんきのう",
+  "id": "fungsi yang masih tersisa"
+ },
+ {
+  "no": 51,
+  "jp": "個別ケア",
+  "kana": "こべつ",
+  "id": "perawatan individual"
+ },
+ {
+  "no": 52,
+  "jp": "利用者主体",
+  "kana": "りようしゃしゅたい",
+  "id": "berpusat pada pengguna"
+ },
+ {
+  "no": 53,
+  "jp": "秘密保持義務",
+  "kana": "ひみつほじぎむ",
+  "id": "kewajiban menjaga rahasia"
+ },
+ {
+  "no": 54,
+  "jp": "信用失墜行為",
+  "kana": "しんようしっついこうい",
+  "id": "perbuatan yang merusak kepercayaan"
+ },
+ {
+  "no": 55,
+  "jp": "誠実義務",
+  "kana": "せいじつぎむ",
+  "id": "kewajiban bekerja dengan tulus"
+ },
+ {
+  "no": 56,
+  "jp": "名称独占",
+  "kana": "めいしょうどくせん",
+  "id": "monopoli nama (gelar)"
+ },
+ {
+  "no": 57,
+  "jp": "業務独占",
+  "kana": "ぎょうむどくせん",
+  "id": "monopoli pekerjaan"
+ },
+ {
+  "no": 58,
+  "jp": "倫理綱領",
+  "kana": "りんりこうりょう",
+  "id": "kode etik"
+ },
+ {
+  "no": 59,
+  "jp": "身体拘束",
+  "kana": "しんたいこうそく",
+  "id": "pengekangan fisik"
+ },
+ {
+  "no": 60,
+  "jp": "切迫性",
+  "kana": "せっぱくせい",
+  "id": "urgensi (mendesak)"
+ },
+ {
+  "no": 61,
+  "jp": "非代替性",
+  "kana": "ひだいたいせい",
+  "id": "tidak ada alternatif"
+ },
+ {
+  "no": 62,
+  "jp": "一時性",
+  "kana": "いちじせい",
+  "id": "bersifat sementara"
+ },
+ {
+  "no": 63,
+  "jp": "虐待",
+  "kana": "ぎゃくたい",
+  "id": "kekerasan / penganiayaan"
+ },
+ {
+  "no": 64,
+  "jp": "身体的虐待",
+  "kana": "しんたいてきぎゃくたい",
+  "id": "kekerasan fisik"
+ },
+ {
+  "no": 65,
+  "jp": "心理的虐待",
+  "kana": "しんりてきぎゃくたい",
+  "id": "kekerasan psikologis"
+ },
+ {
+  "no": 66,
+  "jp": "性的虐待",
+  "kana": "せいてきぎゃくたい",
+  "id": "kekerasan seksual"
+ },
+ {
+  "no": 67,
+  "jp": "経済的虐待",
+  "kana": "けいざいてきぎゃくたい",
+  "id": "kekerasan ekonomi"
+ },
+ {
+  "no": 68,
+  "jp": "介護放棄",
+  "kana": "かいごほうき",
+  "id": "penelantaran (neglect)"
+ },
+ {
+  "no": 69,
+  "jp": "通報",
+  "kana": "つうほう",
+  "id": "melapor (ke instansi)"
+ },
+ {
+  "no": 70,
+  "jp": "成年後見制度",
+  "kana": "せいねんこうけんせいど",
+  "id": "sistem perwalian orang dewasa"
+ },
+ {
+  "no": 71,
+  "jp": "後見人",
+  "kana": "こうけんにん",
+  "id": "wali"
+ },
+ {
+  "no": 72,
+  "jp": "日常生活自立支援事業",
+  "kana": "にちじょうせいかつじりつしえんじぎょう",
+  "id": "program dukungan hidup mandiri sehari-hari"
+ },
+ {
+  "no": 73,
+  "jp": "苦情解決",
+  "kana": "くじょうかいけつ",
+  "id": "penyelesaian keluhan"
+ },
+ {
+  "no": 74,
+  "jp": "リスクマネジメント",
+  "kana": "",
+  "id": "manajemen risiko"
+ },
+ {
+  "no": 75,
+  "jp": "ヒヤリハット",
+  "kana": "",
+  "id": "nyaris celaka (near miss)"
+ },
+ {
+  "no": 76,
+  "jp": "事故報告書",
+  "kana": "じこほうこくしょ",
+  "id": "laporan kecelakaan"
+ },
+ {
+  "no": 77,
+  "jp": "感染予防",
+  "kana": "かんせんよぼう",
+  "id": "pencegahan infeksi"
+ },
+ {
+  "no": 78,
+  "jp": "標準予防策",
+  "kana": "ひょうじゅんよぼうさく",
+  "id": "kewaspadaan standar"
+ },
+ {
+  "no": 79,
+  "jp": "手指衛生",
+  "kana": "しゅしえいせい",
+  "id": "kebersihan tangan"
+ },
+ {
+  "no": 80,
+  "jp": "バーンアウト",
+  "kana": "",
+  "id": "kelelahan kerja (burnout)"
+ },
+ {
+  "no": 81,
+  "jp": "社会保障",
+  "kana": "しゃかいほしょう",
+  "id": "jaminan sosial"
+ },
+ {
+  "no": 82,
+  "jp": "社会保険",
+  "kana": "しゃかいほけん",
+  "id": "asuransi sosial"
+ },
+ {
+  "no": 83,
+  "jp": "公的扶助",
+  "kana": "こうてきふじょ",
+  "id": "bantuan publik"
+ },
+ {
+  "no": 84,
+  "jp": "社会福祉",
+  "kana": "しゃかいふくし",
+  "id": "kesejahteraan sosial"
+ },
+ {
+  "no": 85,
+  "jp": "公衆衛生",
+  "kana": "こうしゅうえいせい",
+  "id": "kesehatan masyarakat"
+ },
+ {
+  "no": 86,
+  "jp": "高齢化率",
+  "kana": "こうれいかりつ",
+  "id": "rasio penduduk lansia"
+ },
+ {
+  "no": 87,
+  "jp": "少子高齢化",
+  "kana": "しょうしこうれいか",
+  "id": "angka kelahiran rendah & penuaan"
+ },
+ {
+  "no": 88,
+  "jp": "合計特殊出生率",
+  "kana": "ごうけいとくしゅしゅっしょうりつ",
+  "id": "angka kelahiran total (TFR)"
+ },
+ {
+  "no": 89,
+  "jp": "平均寿命",
+  "kana": "へいきんじゅみょう",
+  "id": "harapan hidup rata-rata"
+ },
+ {
+  "no": 90,
+  "jp": "健康寿命",
+  "kana": "けんこうじゅみょう",
+  "id": "harapan hidup sehat"
+ },
+ {
+  "no": 91,
+  "jp": "世帯",
+  "kana": "せたい",
+  "id": "rumah tangga"
+ },
+ {
+  "no": 92,
+  "jp": "単独世帯",
+  "kana": "たんどくせたい",
+  "id": "rumah tangga satu orang"
+ },
+ {
+  "no": 93,
+  "jp": "核家族",
+  "kana": "かくかぞく",
+  "id": "keluarga inti"
+ },
+ {
+  "no": 94,
+  "jp": "親族",
+  "kana": "しんぞく",
+  "id": "kerabat"
+ },
+ {
+  "no": 95,
+  "jp": "扶養",
+  "kana": "ふよう",
+  "id": "menanggung (nafkah)"
+ },
+ {
+  "no": 96,
+  "jp": "地域包括ケアシステム",
+  "kana": "ちいきほうかつ",
+  "id": "sistem perawatan terpadu berbasis komunitas"
+ },
+ {
+  "no": 97,
+  "jp": "自助",
+  "kana": "じじょ",
+  "id": "swadaya (bantu diri sendiri)"
+ },
+ {
+  "no": 98,
+  "jp": "互助",
+  "kana": "ごじょ",
+  "id": "gotong royong informal"
+ },
+ {
+  "no": 99,
+  "jp": "共助",
+  "kana": "きょうじょ",
+  "id": "bantuan bersama (asuransi sosial)"
+ },
+ {
+  "no": 100,
+  "jp": "公助",
+  "kana": "こうじょ",
+  "id": "bantuan pemerintah"
+ },
+ {
+  "no": 101,
+  "jp": "市町村",
+  "kana": "しちょうそん",
+  "id": "kota/desa (pemerintah lokal)"
+ },
+ {
+  "no": 102,
+  "jp": "都道府県",
+  "kana": "とどうふけん",
+  "id": "prefektur"
+ },
+ {
+  "no": 103,
+  "jp": "福祉事務所",
+  "kana": "ふくしじむしょ",
+  "id": "kantor kesejahteraan"
+ },
+ {
+  "no": 104,
+  "jp": "保健所",
+  "kana": "ほけんじょ",
+  "id": "pusat kesehatan masyarakat"
+ },
+ {
+  "no": 105,
+  "jp": "⺠生委員",
+  "kana": "みんせいいいん",
+  "id": "relawan kesejahteraan daerah"
+ },
+ {
+  "no": 106,
+  "jp": "社会福祉協議会",
+  "kana": "しゃかいふくしきょうぎかい",
+  "id": "dewan kesejahteraan sosial (社 協)"
+ },
+ {
+  "no": 107,
+  "jp": "社会福祉法人",
+  "kana": "しゃかいふくしほうじん",
+  "id": "badan hukum kesejahteraan sosial"
+ },
+ {
+  "no": 108,
+  "jp": "特定非営利活動法人",
+  "kana": "とくていひえいりかつどうほうじん",
+  "id": "NPO"
+ },
+ {
+  "no": 109,
+  "jp": "医療保険",
+  "kana": "いりょうほけん",
+  "id": "asuransi kesehatan"
+ },
+ {
+  "no": 110,
+  "jp": "国⺠健康保険",
+  "kana": "こくみんけんこうほけん",
+  "id": "asuransi kesehatan nasional"
+ },
+ {
+  "no": 111,
+  "jp": "後期高齢者医療制度",
+  "kana": "こうきこうれいしゃいりょうせいど",
+  "id": "sistem medis lansia 75+"
+ },
+ {
+  "no": 112,
+  "jp": "年金",
+  "kana": "ねんきん",
+  "id": "pensiun"
+ },
+ {
+  "no": 113,
+  "jp": "国⺠年金",
+  "kana": "こくみんねんきん",
+  "id": "pensiun nasional"
+ },
+ {
+  "no": 114,
+  "jp": "厚生年金",
+  "kana": "こうせいねんきん",
+  "id": "pensiun karyawan"
+ },
+ {
+  "no": 115,
+  "jp": "雇用保険",
+  "kana": "こようほけん",
+  "id": "asuransi ketenagakerjaan"
+ },
+ {
+  "no": 116,
+  "jp": "労災保険",
+  "kana": "ろうさいほけん",
+  "id": "asuransi kecelakaan kerja"
+ },
+ {
+  "no": 117,
+  "jp": "生活保護",
+  "kana": "せいかつほご",
+  "id": "bantuan hidup (kesejahteraan publik)"
+ },
+ {
+  "no": 118,
+  "jp": "扶助",
+  "kana": "ふじょ",
+  "id": "bantuan (jenis tunjangan)"
+ },
+ {
+  "no": 119,
+  "jp": "保険者",
+  "kana": "ほけんしゃ",
+  "id": "penyelenggara asuransi"
+ },
+ {
+  "no": 120,
+  "jp": "被保険者",
+  "kana": "ひほけんしゃ",
+  "id": "peserta asuransi"
+ },
+ {
+  "no": 121,
+  "jp": "保険料",
+  "kana": "ほけんりょう",
+  "id": "iuran asuransi"
+ },
+ {
+  "no": 122,
+  "jp": "自己負担",
+  "kana": "じこふたん",
+  "id": "biaya ditanggung sendiri"
+ },
+ {
+  "no": 123,
+  "jp": "応益負担",
+  "kana": "おうえきふたん",
+  "id": "bayar sesuai manfaat"
+ },
+ {
+  "no": 124,
+  "jp": "応能負担",
+  "kana": "おうのうふたん",
+  "id": "bayar sesuai kemampuan"
+ },
+ {
+  "no": 125,
+  "jp": "措置制度",
+  "kana": "そちせいど",
+  "id": "sistem penempatan oleh pemerintah"
+ },
+ {
+  "no": 126,
+  "jp": "契約制度",
+  "kana": "けいやくせいど",
+  "id": "sistem kontrak"
+ },
+ {
+  "no": 127,
+  "jp": "育児休業",
+  "kana": "いくじきゅうぎょう",
+  "id": "cuti mengasuh anak"
+ },
+ {
+  "no": 128,
+  "jp": "介護休業",
+  "kana": "かいごきゅうぎょう",
+  "id": "cuti merawat keluarga"
+ },
+ {
+  "no": 129,
+  "jp": "介護休暇",
+  "kana": "かいごきゅうか",
+  "id": "libur merawat keluarga"
+ },
+ {
+  "no": 130,
+  "jp": "難病",
+  "kana": "なんびょう",
+  "id": "penyakit langka/sulit"
+ },
+ {
+  "no": 131,
+  "jp": "介護保険",
+  "kana": "かいごほけん",
+  "id": "asuransi perawatan jangka panjang"
+ },
+ {
+  "no": 132,
+  "jp": "第1号被保険者",
+  "kana": "だいいちごうひほけんしゃ",
+  "id": "peserta kategori 1 (65+)"
+ },
+ {
+  "no": 133,
+  "jp": "第2号被保険者",
+  "kana": "だいにごうひほけんしゃ",
+  "id": "peserta kategori 2 (40–64)"
+ },
+ {
+  "no": 134,
+  "jp": "要介護認定",
+  "kana": "ようかいごにんてい",
+  "id": "sertifikasi kebutuhan perawatan"
+ },
+ {
+  "no": 135,
+  "jp": "要支援",
+  "kana": "ようしえん",
+  "id": "butuh dukungan (tingkat ringan)"
+ },
+ {
+  "no": 136,
+  "jp": "要介護",
+  "kana": "ようかいご",
+  "id": "butuh perawatan"
+ },
+ {
+  "no": 137,
+  "jp": "一次判定",
+  "kana": "いちじはんてい",
+  "id": "penilaian tahap 1 (komputer)"
+ },
+ {
+  "no": 138,
+  "jp": "二次判定",
+  "kana": "にじはんてい",
+  "id": "penilaian tahap 2 (komite)"
+ },
+ {
+  "no": 139,
+  "jp": "介護認定審査会",
+  "kana": "かいごにんていしんさかい",
+  "id": "komite penilaian sertifikasi"
+ },
+ {
+  "no": 140,
+  "jp": "主治医意見書",
+  "kana": "しゅじいいけんしょ",
+  "id": "surat pendapat dokter utama"
+ },
+ {
+  "no": 141,
+  "jp": "特定疾病",
+  "kana": "とくていしっぺい",
+  "id": "penyakit tertentu (16 jenis)"
+ },
+ {
+  "no": 142,
+  "jp": "区分支給限度基準額",
+  "kana": "くぶんしきゅうげんどきじゅんがく",
+  "id": "batas manfaat bulanan"
+ },
+ {
+  "no": 143,
+  "jp": "ケアプラン",
+  "kana": "",
+  "id": "rencana perawatan"
+ },
+ {
+  "no": 144,
+  "jp": "居宅サービス計画",
+  "kana": "きょたくけいかく",
+  "id": "rencana layanan di rumah"
+ },
+ {
+  "no": 145,
+  "jp": "介護支援専門員",
+  "kana": "かいごしえんせんもんいん",
+  "id": "care manager (ケアマネジャー)"
+ },
+ {
+  "no": 146,
+  "jp": "地域包括支援センター",
+  "kana": "ちいきほうかつしえん",
+  "id": "pusat dukungan komunitas terpadu"
+ },
+ {
+  "no": 147,
+  "jp": "介護予防",
+  "kana": "かいごよぼう",
+  "id": "pencegahan kebutuhan perawatan"
+ },
+ {
+  "no": 148,
+  "jp": "居宅サービス",
+  "kana": "きょたく",
+  "id": "layanan di rumah"
+ },
+ {
+  "no": 149,
+  "jp": "施設サービス",
+  "kana": "しせつ",
+  "id": "layanan di fasilitas"
+ },
+ {
+  "no": 150,
+  "jp": "地域密着型サービス",
+  "kana": "ちいきみっちゃくがた",
+  "id": "layanan berbasis komunitas"
+ },
+ {
+  "no": 151,
+  "jp": "訪問介護",
+  "kana": "ほうもんかいご",
+  "id": "perawatan kunjungan rumah"
+ },
+ {
+  "no": 152,
+  "jp": "訪問看護",
+  "kana": "ほうもんかんご",
+  "id": "perawat kunjungan rumah"
+ },
+ {
+  "no": 153,
+  "jp": "訪問入浴介護",
+  "kana": "ほうもんにゅうよくかいご",
+  "id": "mandi kunjungan rumah"
+ },
+ {
+  "no": 154,
+  "jp": "通所介護",
+  "kana": "つうしょかいご",
+  "id": "layanan harian (day service)"
+ },
+ {
+  "no": 155,
+  "jp": "通所リハビリテーション",
+  "kana": "つうしょ",
+  "id": "rehabilitasi harian (day care)"
+ },
+ {
+  "no": 156,
+  "jp": "短期入所生活介護",
+  "kana": "たんきにゅうしょせいかつかいご",
+  "id": "inap singkat (short stay)"
+ },
+ {
+  "no": 157,
+  "jp": "小規模多機能型居宅介護",
+  "kana": "しょうきぼたきのうがたきょたくかいご",
+  "id": "layanan multifungsi skala kecil"
+ },
+ {
+  "no": 158,
+  "jp": "認知症対応型共同生活介護",
+  "kana": "にんちしょうたいおうがたきょうどうせいかつかいご",
+  "id": "grup home demensia"
+ },
+ {
+  "no": 159,
+  "jp": "介護老人福祉施設",
+  "kana": "かいごろうじんふくししせつ",
+  "id": "panti lansia khusus (特養)"
+ },
+ {
+  "no": 160,
+  "jp": "介護老人保健施設",
+  "kana": "かいごろうじんほけんしせつ",
+  "id": "fasilitas kesehatan lansia (老健)"
+ },
+ {
+  "no": 161,
+  "jp": "介護医療院",
+  "kana": "かいごいりょういん",
+  "id": "fasilitas medis-kaigo"
+ },
+ {
+  "no": 162,
+  "jp": "特別養護老人ホーム",
+  "kana": "とくべつようごろうじん",
+  "id": "panti werdha perawatan khusus"
+ },
+ {
+  "no": 163,
+  "jp": "有料老人ホーム",
+  "kana": "ゆうりょうろうじん",
+  "id": "panti lansia berbayar (swasta)"
+ },
+ {
+  "no": 164,
+  "jp": "軽費老人ホーム",
+  "kana": "けいひろうじん",
+  "id": "panti lansia biaya rendah"
+ },
+ {
+  "no": 165,
+  "jp": "養護老人ホーム",
+  "kana": "ようごろうじん",
+  "id": "panti lansia (alasan ekonomi/lingkungan)"
+ },
+ {
+  "no": 166,
+  "jp": "サービス付き高齢者向け住宅",
+  "kana": "つこうれいしゃむじゅうたく",
+  "id": "hunian lansia dengan layanan"
+ },
+ {
+  "no": 167,
+  "jp": "福祉用具貸与",
+  "kana": "ふくしようぐたいよ",
+  "id": "sewa alat bantu"
+ },
+ {
+  "no": 168,
+  "jp": "特定福祉用具販売",
+  "kana": "とくていふくしようぐはんばい",
+  "id": "penjualan alat bantu khusus"
+ },
+ {
+  "no": 169,
+  "jp": "住宅改修",
+  "kana": "じゅうたくかいしゅう",
+  "id": "renovasi rumah"
+ },
+ {
+  "no": 170,
+  "jp": "サービス担当者会議",
+  "kana": "たんとうしゃかいぎ",
+  "id": "rapat penanggung jawab layanan"
+ },
+ {
+  "no": 171,
+  "jp": "国⺠健康保険団体連合会",
+  "kana": "こくみんけんこうほけんだんたいれんごうか",
+  "id": "federasi asuransi kesehatan nasional (国保連)"
+ },
+ {
+  "no": 172,
+  "jp": "介護報酬",
+  "kana": "かいごほうしゅう",
+  "id": "tarif jasa kaigo"
+ },
+ {
+  "no": 173,
+  "jp": "障害者",
+  "kana": "しょうがいしゃ",
+  "id": "penyandang disabilitas"
+ },
+ {
+  "no": 174,
+  "jp": "障害児",
+  "kana": "しょうがいじ",
+  "id": "anak penyandang disabilitas"
+ },
+ {
+  "no": 175,
+  "jp": "身体障害",
+  "kana": "しんたいしょうがい",
+  "id": "disabilitas fisik"
+ },
+ {
+  "no": 176,
+  "jp": "知的障害",
+  "kana": "ちてきしょうがい",
+  "id": "disabilitas intelektual"
+ },
+ {
+  "no": 177,
+  "jp": "精神障害",
+  "kana": "せいしんしょうがい",
+  "id": "disabilitas mental"
+ },
+ {
+  "no": 178,
+  "jp": "発達障害",
+  "kana": "はったつしょうがい",
+  "id": "gangguan perkembangan"
+ },
+ {
+  "no": 179,
+  "jp": "肢体不自由",
+  "kana": "したいふじゆう",
+  "id": "disabilitas gerak (anggota badan)"
+ },
+ {
+  "no": 180,
+  "jp": "内部障害",
+  "kana": "ないぶしょうがい",
+  "id": "disabilitas organ dalam"
+ },
+ {
+  "no": 181,
+  "jp": "視覚障害",
+  "kana": "しかくしょうがい",
+  "id": "tunanetra"
+ },
+ {
+  "no": 182,
+  "jp": "聴覚障害",
+  "kana": "ちょうかくしょうがい",
+  "id": "tunarungu"
+ },
+ {
+  "no": 183,
+  "jp": "盲ろう",
+  "kana": "もう",
+  "id": "tunanetra-tunarungu"
+ },
+ {
+  "no": 184,
+  "jp": "高次脳機能障害",
+  "kana": "こうじのうきのうしょうがい",
+  "id": "gangguan fungsi otak tinggi"
+ },
+ {
+  "no": 185,
+  "jp": "障害者総合支援法",
+  "kana": "しょうがいしゃそうごうしえんほう",
+  "id": "UU dukungan menyeluruh disabilitas"
+ },
+ {
+  "no": 186,
+  "jp": "障害支援区分",
+  "kana": "しょうがいしえんくぶん",
+  "id": "klasifikasi kebutuhan dukungan"
+ },
+ {
+  "no": 187,
+  "jp": "自立支援給付",
+  "kana": "じりつしえんきゅうふ",
+  "id": "tunjangan dukungan kemandirian"
+ },
+ {
+  "no": 188,
+  "jp": "居宅介護",
+  "kana": "きょたくかいご",
+  "id": "perawatan di rumah (disabilitas)"
+ },
+ {
+  "no": 189,
+  "jp": "重度訪問介護",
+  "kana": "じゅうどほうもんかいご",
+  "id": "kunjungan perawatan berat"
+ },
+ {
+  "no": 190,
+  "jp": "同行援護",
+  "kana": "どうこうえんご",
+  "id": "pendampingan tunanetra"
+ },
+ {
+  "no": 191,
+  "jp": "行動援護",
+  "kana": "こうどうえんご",
+  "id": "bantuan perilaku"
+ },
+ {
+  "no": 192,
+  "jp": "生活介護",
+  "kana": "せいかつかいご",
+  "id": "perawatan kehidupan (siang)"
+ },
+ {
+  "no": 193,
+  "jp": "短期入所",
+  "kana": "たんきにゅうしょ",
+  "id": "inap singkat"
+ },
+ {
+  "no": 194,
+  "jp": "施設入所支援",
+  "kana": "しせつにゅうしょしえん",
+  "id": "dukungan tinggal di fasilitas (malam)"
+ },
+ {
+  "no": 195,
+  "jp": "共同生活援助",
+  "kana": "きょうどうせいかつえんじょ",
+  "id": "grup home disabilitas"
+ },
+ {
+  "no": 196,
+  "jp": "就労移行支援",
+  "kana": "しゅうろういこうしえん",
+  "id": "dukungan transisi kerja"
+ },
+ {
+  "no": 197,
+  "jp": "就労継続支援",
+  "kana": "しゅうろうけいぞくしえん",
+  "id": "dukungan kerja berkelanjutan"
+ },
+ {
+  "no": 198,
+  "jp": "自立訓練",
+  "kana": "じりつくんれん",
+  "id": "pelatihan kemandirian"
+ },
+ {
+  "no": 199,
+  "jp": "計画相談支援",
+  "kana": "けいかくそうだんしえん",
+  "id": "dukungan konsultasi perencanaan"
+ },
+ {
+  "no": 200,
+  "jp": "サービス等利用計画",
+  "kana": "とうりようけいかく",
+  "id": "rencana pemakaian layanan"
+ },
+ {
+  "no": 201,
+  "jp": "個別支援計画",
+  "kana": "こべつしえんけいかく",
+  "id": "rencana dukungan individual"
+ },
+ {
+  "no": 202,
+  "jp": "移動支援",
+  "kana": "いどうしえん",
+  "id": "dukungan mobilitas (keluar rumah)"
+ },
+ {
+  "no": 203,
+  "jp": "地域活動支援センター",
+  "kana": "ちいきかつどうしえん",
+  "id": "pusat dukungan kegiatan komunitas"
+ },
+ {
+  "no": 204,
+  "jp": "補装具",
+  "kana": "ほそうぐ",
+  "id": "alat bantu (prostetik dll.)"
+ },
+ {
+  "no": 205,
+  "jp": "日常生活用具",
+  "kana": "にちじょうせいかつようぐ",
+  "id": "perlengkapan hidup sehari-hari"
+ },
+ {
+  "no": 206,
+  "jp": "児童発達支援",
+  "kana": "じどうはったつしえん",
+  "id": "dukungan perkembangan anak"
+ },
+ {
+  "no": 207,
+  "jp": "放課後等デイサービス",
+  "kana": "ほうかごとう",
+  "id": "layanan sepulang sekolah"
+ },
+ {
+  "no": 208,
+  "jp": "障害受容",
+  "kana": "しょうがいじゅよう",
+  "id": "penerimaan disabilitas"
+ },
+ {
+  "no": 209,
+  "jp": "合理的配慮",
+  "kana": "ごうりてきはいりょ",
+  "id": "akomodasi yang layak"
+ },
+ {
+  "no": 210,
+  "jp": "社会的障壁",
+  "kana": "しゃかいてきしょうへき",
+  "id": "hambatan sosial"
+ },
+ {
+  "no": 211,
+  "jp": "バリアフリー",
+  "kana": "",
+  "id": "bebas hambatan"
+ },
+ {
+  "no": 212,
+  "jp": "ユニバーサルデザイン",
+  "kana": "",
+  "id": "desain universal"
+ },
+ {
+  "no": 213,
+  "jp": "身体障害者手帳",
+  "kana": "しんたいしょうがいしゃてちょう",
+  "id": "buku disabilitas fisik"
+ },
+ {
+  "no": 214,
+  "jp": "療育手帳",
+  "kana": "りょういくてちょう",
+  "id": "buku disabilitas intelektual"
+ },
+ {
+  "no": 215,
+  "jp": "精神障害者保健福祉手帳",
+  "kana": "せいしんしょうがいしゃほけんふくしてちょ",
+  "id": "buku disabilitas mental"
+ },
+ {
+  "no": 216,
+  "jp": "法定雇用率",
+  "kana": "ほうていこようりつ",
+  "id": "kuota kerja wajib disabilitas"
+ },
+ {
+  "no": 217,
+  "jp": "強度行動障害",
+  "kana": "きょうどこうどうしょうがい",
+  "id": "gangguan perilaku berat"
+ },
+ {
+  "no": 218,
+  "jp": "骨",
+  "kana": "ほね",
+  "id": "tulang"
+ },
+ {
+  "no": 219,
+  "jp": "関節",
+  "kana": "かんせつ",
+  "id": "sendi"
+ },
+ {
+  "no": 220,
+  "jp": "筋肉",
+  "kana": "きんにく",
+  "id": "otot"
+ },
+ {
+  "no": 221,
+  "jp": "脊椎",
+  "kana": "せきつい",
+  "id": "tulang belakang"
+ },
+ {
+  "no": 222,
+  "jp": "脊髄",
+  "kana": "せきずい",
+  "id": "sumsum tulang belakang"
+ },
+ {
+  "no": 223,
+  "jp": "頸椎",
+  "kana": "けいつい",
+  "id": "tulang leher"
+ },
+ {
+  "no": 224,
+  "jp": "腰椎",
+  "kana": "ようつい",
+  "id": "tulang pinggang"
+ },
+ {
+  "no": 225,
+  "jp": "骨盤",
+  "kana": "こつばん",
+  "id": "panggul"
+ },
+ {
+  "no": 226,
+  "jp": "大腿骨",
+  "kana": "だいたいこつ",
+  "id": "tulang paha"
+ },
+ {
+  "no": 227,
+  "jp": "大転子",
+  "kana": "だいてんし",
+  "id": "trokanter mayor (tonjolan paha atas)"
+ },
+ {
+  "no": 228,
+  "jp": "脳",
+  "kana": "のう",
+  "id": "otak"
+ },
+ {
+  "no": 229,
+  "jp": "大脳",
+  "kana": "だいのう",
+  "id": "otak besar"
+ },
+ {
+  "no": 230,
+  "jp": "小脳",
+  "kana": "しょうのう",
+  "id": "otak kecil"
+ },
+ {
+  "no": 231,
+  "jp": "脳幹",
+  "kana": "のうかん",
+  "id": "batang otak"
+ },
+ {
+  "no": 232,
+  "jp": "視床下部",
+  "kana": "ししょうかぶ",
+  "id": "hipotalamus"
+ },
+ {
+  "no": 233,
+  "jp": "自律神経",
+  "kana": "じりつしんけい",
+  "id": "saraf otonom"
+ },
+ {
+  "no": 234,
+  "jp": "交感神経",
+  "kana": "こうかんしんけい",
+  "id": "saraf simpatis"
+ },
+ {
+  "no": 235,
+  "jp": "副交感神経",
+  "kana": "ふくこうかんしんけい",
+  "id": "saraf parasimpatis"
+ },
+ {
+  "no": 236,
+  "jp": "心臓",
+  "kana": "しんぞう",
+  "id": "jantung"
+ },
+ {
+  "no": 237,
+  "jp": "血管",
+  "kana": "けっかん",
+  "id": "pembuluh darah"
+ },
+ {
+  "no": 238,
+  "jp": "動脈",
+  "kana": "どうみゃく",
+  "id": "arteri"
+ },
+ {
+  "no": 239,
+  "jp": "静脈",
+  "kana": "じょうみゃく",
+  "id": "vena"
+ },
+ {
+  "no": 240,
+  "jp": "血液",
+  "kana": "けつえき",
+  "id": "darah"
+ },
+ {
+  "no": 241,
+  "jp": "赤血球",
+  "kana": "せっけっきゅう",
+  "id": "sel darah merah"
+ },
+ {
+  "no": 242,
+  "jp": "白血球",
+  "kana": "はっけっきゅう",
+  "id": "sel darah putih"
+ },
+ {
+  "no": 243,
+  "jp": "血小板",
+  "kana": "けっしょうばん",
+  "id": "trombosit"
+ },
+ {
+  "no": 244,
+  "jp": "肺",
+  "kana": "はい",
+  "id": "paru-paru"
+ },
+ {
+  "no": 245,
+  "jp": "気管",
+  "kana": "きかん",
+  "id": "trakea"
+ },
+ {
+  "no": 246,
+  "jp": "咽頭",
+  "kana": "いんとう",
+  "id": "faring"
+ },
+ {
+  "no": 247,
+  "jp": "喉頭",
+  "kana": "こうとう",
+  "id": "laring"
+ },
+ {
+  "no": 248,
+  "jp": "食道",
+  "kana": "しょくどう",
+  "id": "kerongkongan"
+ },
+ {
+  "no": 249,
+  "jp": "胃",
+  "kana": "い",
+  "id": "lambung"
+ },
+ {
+  "no": 250,
+  "jp": "小腸",
+  "kana": "しょうちょう",
+  "id": "usus halus"
+ },
+ {
+  "no": 251,
+  "jp": "大腸",
+  "kana": "だいちょう",
+  "id": "usus besar"
+ },
+ {
+  "no": 252,
+  "jp": "肝臓",
+  "kana": "かんぞう",
+  "id": "hati"
+ },
+ {
+  "no": 253,
+  "jp": "膵臓",
+  "kana": "すいぞう",
+  "id": "pankreas"
+ },
+ {
+  "no": 254,
+  "jp": "腎臓",
+  "kana": "じんぞう",
+  "id": "ginjal"
+ },
+ {
+  "no": 255,
+  "jp": "膀胱",
+  "kana": "ぼうこう",
+  "id": "kandung kemih"
+ },
+ {
+  "no": 256,
+  "jp": "尿道",
+  "kana": "にょうどう",
+  "id": "uretra"
+ },
+ {
+  "no": 257,
+  "jp": "肛門",
+  "kana": "こうもん",
+  "id": "anus"
+ },
+ {
+  "no": 258,
+  "jp": "唾液",
+  "kana": "だえき",
+  "id": "air liur"
+ },
+ {
+  "no": 259,
+  "jp": "嚥下",
+  "kana": "えんげ",
+  "id": "menelan"
+ },
+ {
+  "no": 260,
+  "jp": "咀嚼",
+  "kana": "そしゃく",
+  "id": "mengunyah"
+ },
+ {
+  "no": 261,
+  "jp": "誤嚥",
+  "kana": "ごえん",
+  "id": "tersedak masuk saluran napas (aspirasi)"
+ },
+ {
+  "no": 262,
+  "jp": "蠕動運動",
+  "kana": "ぜんどううんどう",
+  "id": "gerak peristaltik"
+ },
+ {
+  "no": 263,
+  "jp": "皮膚",
+  "kana": "ひふ",
+  "id": "kulit"
+ },
+ {
+  "no": 264,
+  "jp": "汗腺",
+  "kana": "かんせん",
+  "id": "kelenjar keringat"
+ },
+ {
+  "no": 265,
+  "jp": "体温",
+  "kana": "たいおん",
+  "id": "suhu tubuh"
+ },
+ {
+  "no": 266,
+  "jp": "ホルモン",
+  "kana": "",
+  "id": "hormon"
+ },
+ {
+  "no": 267,
+  "jp": "老化",
+  "kana": "ろうか",
+  "id": "penuaan"
+ },
+ {
+  "no": 268,
+  "jp": "加齢",
+  "kana": "かれい",
+  "id": "bertambahnya usia"
+ },
+ {
+  "no": 269,
+  "jp": "フレイル",
+  "kana": "",
+  "id": "kerapuhan (frailty)"
+ },
+ {
+  "no": 270,
+  "jp": "サルコペニア",
+  "kana": "",
+  "id": "penurunan massa otot"
+ },
+ {
+  "no": 271,
+  "jp": "廃用症候群",
+  "kana": "はいようしょうこうぐん",
+  "id": "sindrom disuse (akibat tak bergerak)"
+ },
+ {
+  "no": 272,
+  "jp": "脱水",
+  "kana": "だっすい",
+  "id": "dehidrasi"
+ },
+ {
+  "no": 273,
+  "jp": "低栄養",
+  "kana": "ていえいよう",
+  "id": "malnutrisi"
+ },
+ {
+  "no": 274,
+  "jp": "便秘",
+  "kana": "べんぴ",
+  "id": "sembelit"
+ },
+ {
+  "no": 275,
+  "jp": "下痢",
+  "kana": "げり",
+  "id": "diare"
+ },
+ {
+  "no": 276,
+  "jp": "褥瘡",
+  "kana": "じょくそう",
+  "id": "luka tekan (dekubitus)"
+ },
+ {
+  "no": 277,
+  "jp": "骨粗鬆症",
+  "kana": "こつそしょうしょう",
+  "id": "osteoporosis"
+ },
+ {
+  "no": 278,
+  "jp": "骨折",
+  "kana": "こっせつ",
+  "id": "patah tulang"
+ },
+ {
+  "no": 279,
+  "jp": "転倒",
+  "kana": "てんとう",
+  "id": "terjatuh"
+ },
+ {
+  "no": 280,
+  "jp": "変形性膝関節症",
+  "kana": "へんけいせいしつかんせつしょう",
+  "id": "osteoartritis lutut"
+ },
+ {
+  "no": 281,
+  "jp": "関節リウマチ",
+  "kana": "かんせつ",
+  "id": "rematik sendi"
+ },
+ {
+  "no": 282,
+  "jp": "脳卒中",
+  "kana": "のうそっちゅう",
+  "id": "stroke"
+ },
+ {
+  "no": 283,
+  "jp": "脳梗塞",
+  "kana": "のうこうそく",
+  "id": "infark otak"
+ },
+ {
+  "no": 284,
+  "jp": "脳出血",
+  "kana": "のうしゅっけつ",
+  "id": "perdarahan otak"
+ },
+ {
+  "no": 285,
+  "jp": "くも膜下出血",
+  "kana": "まくかしゅっけつ",
+  "id": "perdarahan subaraknoid"
+ },
+ {
+  "no": 286,
+  "jp": "片麻痺",
+  "kana": "かたまひ",
+  "id": "lumpuh separuh badan"
+ },
+ {
+  "no": 287,
+  "jp": "失語症",
+  "kana": "しつごしょう",
+  "id": "afasia"
+ },
+ {
+  "no": 288,
+  "jp": "構音障害",
+  "kana": "こうおんしょうがい",
+  "id": "gangguan artikulasi (pelo)"
+ },
+ {
+  "no": 289,
+  "jp": "半側空間無視",
+  "kana": "はんそくくうかんむし",
+  "id": "pengabaian sisi ruang"
+ },
+ {
+  "no": 290,
+  "jp": "パーキンソン病",
+  "kana": "びょう",
+  "id": "penyakit Parkinson"
+ },
+ {
+  "no": 291,
+  "jp": "筋萎縮性側索硬化症",
+  "kana": "きんいしゅくせいそくさくこうかしょう",
+  "id": "ALS"
+ },
+ {
+  "no": 292,
+  "jp": "脊髄損傷",
+  "kana": "せきずいそんしょう",
+  "id": "cedera sumsum tulang belakang"
+ },
+ {
+  "no": 293,
+  "jp": "高血圧",
+  "kana": "こうけつあつ",
+  "id": "tekanan darah tinggi"
+ },
+ {
+  "no": 294,
+  "jp": "心筋梗塞",
+  "kana": "しんきんこうそく",
+  "id": "serangan jantung"
+ },
+ {
+  "no": 295,
+  "jp": "心不全",
+  "kana": "しんふぜん",
+  "id": "gagal jantung"
+ },
+ {
+  "no": 296,
+  "jp": "不整脈",
+  "kana": "ふせいみゃく",
+  "id": "aritmia"
+ },
+ {
+  "no": 297,
+  "jp": "糖尿病",
+  "kana": "とうにょうびょう",
+  "id": "diabetes"
+ },
+ {
+  "no": 298,
+  "jp": "低血糖",
+  "kana": "ていけっとう",
+  "id": "hipoglikemia"
+ },
+ {
+  "no": 299,
+  "jp": "腎不全",
+  "kana": "じんふぜん",
+  "id": "gagal ginjal"
+ },
+ {
+  "no": 300,
+  "jp": "肺炎",
+  "kana": "はいえん",
+  "id": "pneumonia"
+ },
+ {
+  "no": 301,
+  "jp": "誤嚥性肺炎",
+  "kana": "ごえんせいはいえん",
+  "id": "pneumonia aspirasi"
+ },
+ {
+  "no": 302,
+  "jp": "慢性閉塞性肺疾患",
+  "kana": "まんせいへいそくせいはいしっかん",
+  "id": "PPOK (COPD)"
+ },
+ {
+  "no": 303,
+  "jp": "結核",
+  "kana": "けっかく",
+  "id": "tuberkulosis"
+ },
+ {
+  "no": 304,
+  "jp": "インフルエンザ",
+  "kana": "",
+  "id": "influenza"
+ },
+ {
+  "no": 305,
+  "jp": "ノロウイルス",
+  "kana": "",
+  "id": "norovirus"
+ },
+ {
+  "no": 306,
+  "jp": "疥癬",
+  "kana": "かいせん",
+  "id": "kudis (skabies)"
+ },
+ {
+  "no": 307,
+  "jp": "白内障",
+  "kana": "はくないしょう",
+  "id": "katarak"
+ },
+ {
+  "no": 308,
+  "jp": "緑内障",
+  "kana": "りょくないしょう",
+  "id": "glaukoma"
+ },
+ {
+  "no": 309,
+  "jp": "難聴",
+  "kana": "なんちょう",
+  "id": "gangguan pendengaran"
+ },
+ {
+  "no": 310,
+  "jp": "悪性新生物",
+  "kana": "あくせいしんせいぶつ",
+  "id": "kanker (tumor ganas)"
+ },
+ {
+  "no": 311,
+  "jp": "統合失調症",
+  "kana": "とうごうしっちょうしょう",
+  "id": "skizofrenia"
+ },
+ {
+  "no": 312,
+  "jp": "うつ病",
+  "kana": "びょう",
+  "id": "depresi"
+ },
+ {
+  "no": 313,
+  "jp": "せん妄",
+  "kana": "もう",
+  "id": "delirium"
+ },
+ {
+  "no": 314,
+  "jp": "自閉症スペクトラム障害",
+  "kana": "じへいしょうしょう",
+  "id": "gangguan spektrum autisme"
+ },
+ {
+  "no": 315,
+  "jp": "注意欠陥多動性障害",
+  "kana": "ちゅういけっかんたどうせいしょうがい",
+  "id": "ADHD"
+ },
+ {
+  "no": 316,
+  "jp": "ダウン症候群",
+  "kana": "しょうこうぐん",
+  "id": "sindrom Down"
+ },
+ {
+  "no": 317,
+  "jp": "脳性麻痺",
+  "kana": "のうせいまひ",
+  "id": "cerebral palsy"
+ },
+ {
+  "no": 318,
+  "jp": "筋ジストロフィー",
+  "kana": "きん",
+  "id": "distrofi otot"
+ },
+ {
+  "no": 319,
+  "jp": "感染症",
+  "kana": "かんせんしょう",
+  "id": "penyakit infeksi"
+ },
+ {
+  "no": 320,
+  "jp": "認知症",
+  "kana": "にんちしょう",
+  "id": "demensia"
+ },
+ {
+  "no": 321,
+  "jp": "アルツハイマー型認知症",
+  "kana": "がたにんちしょ",
+  "id": "demensia Alzheimer"
+ },
+ {
+  "no": 322,
+  "jp": "血管性認知症",
+  "kana": "けっかんせいにんちしょう",
+  "id": "demensia vaskular"
+ },
+ {
+  "no": 323,
+  "jp": "レビー小体型認知症",
+  "kana": "しょうたいがたにんちしょう",
+  "id": "demensia badan Lewy"
+ },
+ {
+  "no": 324,
+  "jp": "前頭側頭型認知症",
+  "kana": "ぜんとうそくとうがたにんちしょう",
+  "id": "demensia frontotemporal"
+ },
+ {
+  "no": 325,
+  "jp": "若年性認知症",
+  "kana": "じゃくねんせいにんちしょう",
+  "id": "demensia usia muda (<65)"
+ },
+ {
+  "no": 326,
+  "jp": "軽度認知障害",
+  "kana": "けいどにんちしょうがい",
+  "id": "gangguan kognitif ringan (MCI)"
+ },
+ {
+  "no": 327,
+  "jp": "中核症状",
+  "kana": "ちゅうかくしょうじょう",
+  "id": "gejala inti"
+ },
+ {
+  "no": 328,
+  "jp": "行動・心理症状",
+  "kana": "こうどうしんりしょうじょう",
+  "id": "gejala perilaku & psikologis (BPSD)"
+ },
+ {
+  "no": 329,
+  "jp": "記憶障害",
+  "kana": "きおくしょうがい",
+  "id": "gangguan ingatan"
+ },
+ {
+  "no": 330,
+  "jp": "見当識障害",
+  "kana": "けんとうしきしょうがい",
+  "id": "disorientasi"
+ },
+ {
+  "no": 331,
+  "jp": "実行機能障害",
+  "kana": "じっこうきのうしょうがい",
+  "id": "gangguan fungsi eksekutif"
+ },
+ {
+  "no": 332,
+  "jp": "失行",
+  "kana": "しっこう",
+  "id": "apraksia"
+ },
+ {
+  "no": 333,
+  "jp": "失認",
+  "kana": "しつにん",
+  "id": "agnosia"
+ },
+ {
+  "no": 334,
+  "jp": "徘徊",
+  "kana": "はいかい",
+  "id": "berkeliaran"
+ },
+ {
+  "no": 335,
+  "jp": "物盗られ妄想",
+  "kana": "ものともうそう",
+  "id": "delusi barang dicuri"
+ },
+ {
+  "no": 336,
+  "jp": "幻視",
+  "kana": "げんし",
+  "id": "halusinasi visual"
+ },
+ {
+  "no": 337,
+  "jp": "作話",
+  "kana": "さくわ",
+  "id": "konfabulasi (mengarang cerita)"
+ },
+ {
+  "no": 338,
+  "jp": "帰宅願望",
+  "kana": "きたくがんぼう",
+  "id": "keinginan pulang"
+ },
+ {
+  "no": 339,
+  "jp": "異食",
+  "kana": "いしょく",
+  "id": "makan benda bukan makanan"
+ },
+ {
+  "no": 340,
+  "jp": "弄便",
+  "kana": "ろうべん",
+  "id": "memainkan feses"
+ },
+ {
+  "no": 341,
+  "jp": "暴言",
+  "kana": "ぼうげん",
+  "id": "kata-kata kasar"
+ },
+ {
+  "no": 342,
+  "jp": "介護拒否",
+  "kana": "かいごきょひ",
+  "id": "menolak dirawat"
+ },
+ {
+  "no": 343,
+  "jp": "⻑谷川式認知症スケール",
+  "kana": "はせがわしきにんちしょう",
+  "id": "skala demensia Hasegawa (HDS-R)"
+ },
+ {
+  "no": 344,
+  "jp": "回想法",
+  "kana": "かいそうほう",
+  "id": "terapi kenangan"
+ },
+ {
+  "no": 345,
+  "jp": "リアリティ・オリエンテーション",
+  "kana": "",
+  "id": "orientasi realitas"
+ },
+ {
+  "no": 346,
+  "jp": "バリデーション",
+  "kana": "",
+  "id": "validasi"
+ },
+ {
+  "no": 347,
+  "jp": "パーソン・センタード・ケア",
+  "kana": "",
+  "id": "perawatan berpusat pada orang"
+ },
+ {
+  "no": 348,
+  "jp": "ユマニチュード",
+  "kana": "",
+  "id": "Humanitude"
+ },
+ {
+  "no": 349,
+  "jp": "認知症ケアパス",
+  "kana": "にんちしょう",
+  "id": "alur perawatan demensia"
+ },
+ {
+  "no": 350,
+  "jp": "認知症サポーター",
+  "kana": "にんちしょう",
+  "id": "pendukung demensia"
+ },
+ {
+  "no": 351,
+  "jp": "認知症カフェ",
+  "kana": "にんちしょう",
+  "id": "kafe demensia"
+ },
+ {
+  "no": 352,
+  "jp": "認知症初期集中支援チーム",
+  "kana": "にんちしょうしょきしゅうちゅうしえん",
+  "id": "tim dukungan intensif awal demensia"
+ },
+ {
+  "no": 353,
+  "jp": "欲求",
+  "kana": "よっきゅう",
+  "id": "kebutuhan, hasrat"
+ },
+ {
+  "no": 354,
+  "jp": "欲求階層説",
+  "kana": "よっきゅうかいそうせつ",
+  "id": "teori hierarki kebutuhan (Maslow)"
+ },
+ {
+  "no": 355,
+  "jp": "自己実現",
+  "kana": "じこじつげん",
+  "id": "aktualisasi diri"
+ },
+ {
+  "no": 356,
+  "jp": "防衛機制",
+  "kana": "ぼうえいきせい",
+  "id": "mekanisme pertahanan diri"
+ },
+ {
+  "no": 357,
+  "jp": "合理化",
+  "kana": "ごうりか",
+  "id": "rasionalisasi"
+ },
+ {
+  "no": 358,
+  "jp": "退行",
+  "kana": "たいこう",
+  "id": "regresi"
+ },
+ {
+  "no": 359,
+  "jp": "昇華",
+  "kana": "しょうか",
+  "id": "sublimasi"
+ },
+ {
+  "no": 360,
+  "jp": "投影",
+  "kana": "とうえい",
+  "id": "proyeksi"
+ },
+ {
+  "no": 361,
+  "jp": "抑圧",
+  "kana": "よくあつ",
+  "id": "represi"
+ },
+ {
+  "no": 362,
+  "jp": "補償",
+  "kana": "ほしょう",
+  "id": "kompensasi"
+ },
+ {
+  "no": 363,
+  "jp": "記憶",
+  "kana": "きおく",
+  "id": "ingatan"
+ },
+ {
+  "no": 364,
+  "jp": "短期記憶",
+  "kana": "たんききおく",
+  "id": "ingatan jangka pendek"
+ },
+ {
+  "no": 365,
+  "jp": "エピソード記憶",
+  "kana": "きおく",
+  "id": "ingatan episodik"
+ },
+ {
+  "no": 366,
+  "jp": "手続き記憶",
+  "kana": "てつづきおく",
+  "id": "ingatan prosedural"
+ },
+ {
+  "no": 367,
+  "jp": "意欲",
+  "kana": "いよく",
+  "id": "motivasi, kemauan"
+ },
+ {
+  "no": 368,
+  "jp": "発達段階",
+  "kana": "はったつだんかい",
+  "id": "tahap perkembangan"
+ },
+ {
+  "no": 369,
+  "jp": "発達課題",
+  "kana": "はったつかだい",
+  "id": "tugas perkembangan"
+ },
+ {
+  "no": 370,
+  "jp": "愛着",
+  "kana": "あいちゃく",
+  "id": "keterikatan (attachment)"
+ },
+ {
+  "no": 371,
+  "jp": "人見知り",
+  "kana": "ひとみし",
+  "id": "takut orang asing"
+ },
+ {
+  "no": 372,
+  "jp": "喪失体験",
+  "kana": "そうしつたいけん",
+  "id": "pengalaman kehilangan"
+ },
+ {
+  "no": 373,
+  "jp": "悲嘆",
+  "kana": "ひたん",
+  "id": "duka"
+ },
+ {
+  "no": 374,
+  "jp": "グリーフケア",
+  "kana": "",
+  "id": "pendampingan duka"
+ },
+ {
+  "no": 375,
+  "jp": "適応",
+  "kana": "てきおう",
+  "id": "adaptasi"
+ },
+ {
+  "no": 376,
+  "jp": "ストレス",
+  "kana": "",
+  "id": "stres"
+ },
+ {
+  "no": 377,
+  "jp": "コーピング",
+  "kana": "",
+  "id": "cara mengatasi stres"
+ },
+ {
+  "no": 378,
+  "jp": "医療的ケア",
+  "kana": "いりょうてき",
+  "id": "perawatan medis"
+ },
+ {
+  "no": 379,
+  "jp": "喀痰吸引",
+  "kana": "かくたんきゅういん",
+  "id": "penyedotan dahak"
+ },
+ {
+  "no": 380,
+  "jp": "口腔内",
+  "kana": "こうくうない",
+  "id": "dalam rongga mulut"
+ },
+ {
+  "no": 381,
+  "jp": "鼻腔内",
+  "kana": "びくうない",
+  "id": "dalam rongga hidung"
+ },
+ {
+  "no": 382,
+  "jp": "気管カニューレ",
+  "kana": "きかん",
+  "id": "kanula trakea"
+ },
+ {
+  "no": 383,
+  "jp": "経管栄養",
+  "kana": "けいかんえいよう",
+  "id": "nutrisi lewat selang"
+ },
+ {
+  "no": 384,
+  "jp": "胃ろう",
+  "kana": "い",
+  "id": "gastrostomi (selang ke lambung)"
+ },
+ {
+  "no": 385,
+  "jp": "経鼻経管栄養",
+  "kana": "けいびけいかんえいよう",
+  "id": "nutrisi lewat selang hidung"
+ },
+ {
+  "no": 386,
+  "jp": "指示書",
+  "kana": "しじしょ",
+  "id": "surat instruksi (dokter)"
+ },
+ {
+  "no": 387,
+  "jp": "清潔",
+  "kana": "せいけつ",
+  "id": "bersih"
+ },
+ {
+  "no": 388,
+  "jp": "消毒",
+  "kana": "しょうどく",
+  "id": "disinfeksi"
+ },
+ {
+  "no": 389,
+  "jp": "滅菌",
+  "kana": "めっきん",
+  "id": "sterilisasi"
+ },
+ {
+  "no": 390,
+  "jp": "バイタルサイン",
+  "kana": "",
+  "id": "tanda vital"
+ },
+ {
+  "no": 391,
+  "jp": "脈拍",
+  "kana": "みゃくはく",
+  "id": "nadi"
+ },
+ {
+  "no": 392,
+  "jp": "呼吸",
+  "kana": "こきゅう",
+  "id": "pernapasan"
+ },
+ {
+  "no": 393,
+  "jp": "血圧",
+  "kana": "けつあつ",
+  "id": "tekanan darah"
+ },
+ {
+  "no": 394,
+  "jp": "意識レベル",
+  "kana": "いしき",
+  "id": "tingkat kesadaran"
+ },
+ {
+  "no": 395,
+  "jp": "発熱",
+  "kana": "はつねつ",
+  "id": "demam"
+ },
+ {
+  "no": 396,
+  "jp": "チアノーゼ",
+  "kana": "",
+  "id": "sianosis (kebiruan)"
+ },
+ {
+  "no": 397,
+  "jp": "経皮的動脈血酸素飽和度",
+  "kana": "けいひてきどうみゃくけつさんそほうわ",
+  "id": "saturasi oksigen (SpO2)"
+ },
+ {
+  "no": 398,
+  "jp": "在宅酸素療法",
+  "kana": "ざいたくさんそりょうほう",
+  "id": "terapi oksigen di rumah"
+ },
+ {
+  "no": 399,
+  "jp": "人工透析",
+  "kana": "じんこうとうせき",
+  "id": "cuci darah"
+ },
+ {
+  "no": 400,
+  "jp": "ストーマ",
+  "kana": "",
+  "id": "stoma"
+ },
+ {
+  "no": 401,
+  "jp": "服薬",
+  "kana": "ふくやく",
+  "id": "minum obat"
+ },
+ {
+  "no": 402,
+  "jp": "副作用",
+  "kana": "ふくさよう",
+  "id": "efek samping"
+ },
+ {
+  "no": 403,
+  "jp": "誤薬",
+  "kana": "ごやく",
+  "id": "salah obat"
+ },
+ {
+  "no": 404,
+  "jp": "食後",
+  "kana": "しょくご",
+  "id": "setelah makan"
+ },
+ {
+  "no": 405,
+  "jp": "食前",
+  "kana": "しょくぜん",
+  "id": "sebelum makan"
+ },
+ {
+  "no": 406,
+  "jp": "食間",
+  "kana": "しょっかん",
+  "id": "di antara waktu makan"
+ },
+ {
+  "no": 407,
+  "jp": "頓服",
+  "kana": "とんぷく",
+  "id": "obat saat diperlukan"
+ },
+ {
+  "no": 408,
+  "jp": "心肺蘇生",
+  "kana": "しんぱいそせい",
+  "id": "resusitasi jantung paru (RJP)"
+ },
+ {
+  "no": 409,
+  "jp": "胸骨圧迫",
+  "kana": "きょうこつあっぱく",
+  "id": "kompresi dada"
+ },
+ {
+  "no": 410,
+  "jp": "回復体位",
+  "kana": "かいふくたいい",
+  "id": "posisi pemulihan"
+ },
+ {
+  "no": 411,
+  "jp": "救急車",
+  "kana": "きゅうきゅうしゃ",
+  "id": "ambulans"
+ },
+ {
+  "no": 412,
+  "jp": "窒息",
+  "kana": "ちっそく",
+  "id": "tercekik / sesak"
+ },
+ {
+  "no": 413,
+  "jp": "ヒートショック",
+  "kana": "",
+  "id": "syok suhu"
+ },
+ {
+  "no": 414,
+  "jp": "熱中症",
+  "kana": "ねっちゅうしょう",
+  "id": "serangan panas (heatstroke)"
+ },
+ {
+  "no": 415,
+  "jp": "健側",
+  "kana": "けんそく",
+  "id": "sisi sehat"
+ },
+ {
+  "no": 416,
+  "jp": "患側",
+  "kana": "かんそく",
+  "id": "sisi sakit/lumpuh"
+ },
+ {
+  "no": 417,
+  "jp": "麻痺側",
+  "kana": "まひそく",
+  "id": "sisi yang lumpuh"
+ },
+ {
+  "no": 418,
+  "jp": "脱健着患",
+  "kana": "だっけんちゃっかん",
+  "id": "lepas dari sisi sehat, pakai dari sisi sakit"
+ },
+ {
+  "no": 419,
+  "jp": "食事介助",
+  "kana": "しょくじかいじょ",
+  "id": "bantuan makan"
+ },
+ {
+  "no": 420,
+  "jp": "食形態",
+  "kana": "しょくけいたい",
+  "id": "bentuk makanan"
+ },
+ {
+  "no": 421,
+  "jp": "きざみ食",
+  "kana": "しょく",
+  "id": "makanan cincang"
+ },
+ {
+  "no": 422,
+  "jp": "ミキサー食",
+  "kana": "しょく",
+  "id": "makanan diblender"
+ },
+ {
+  "no": 423,
+  "jp": "とろみ",
+  "kana": "",
+  "id": "pengental"
+ },
+ {
+  "no": 424,
+  "jp": "嚥下体操",
+  "kana": "えんげたいそう",
+  "id": "senam menelan"
+ },
+ {
+  "no": 425,
+  "jp": "口腔ケア",
+  "kana": "こうくう",
+  "id": "perawatan mulut"
+ },
+ {
+  "no": 426,
+  "jp": "義⻭",
+  "kana": "ぎし",
+  "id": "gigi palsu"
+ },
+ {
+  "no": 427,
+  "jp": "入浴",
+  "kana": "にゅうよく",
+  "id": "mandi berendam"
+ },
+ {
+  "no": 428,
+  "jp": "シャワー浴",
+  "kana": "よく",
+  "id": "mandi pancuran"
+ },
+ {
+  "no": 429,
+  "jp": "清拭",
+  "kana": "せいしき",
+  "id": "mengelap badan"
+ },
+ {
+  "no": 430,
+  "jp": "部分浴",
+  "kana": "ぶぶんよく",
+  "id": "mandi sebagian"
+ },
+ {
+  "no": 431,
+  "jp": "手浴",
+  "kana": "しゅよく",
+  "id": "merendam tangan"
+ },
+ {
+  "no": 432,
+  "jp": "足浴",
+  "kana": "そくよく",
+  "id": "merendam kaki"
+ },
+ {
+  "no": 433,
+  "jp": "洗髪",
+  "kana": "せんぱつ",
+  "id": "keramas"
+ },
+ {
+  "no": 434,
+  "jp": "爪切り",
+  "kana": "つめき",
+  "id": "memotong kuku"
+ },
+ {
+  "no": 435,
+  "jp": "整容",
+  "kana": "せいよう",
+  "id": "merapikan diri (grooming)"
+ },
+ {
+  "no": 436,
+  "jp": "排泄",
+  "kana": "はいせつ",
+  "id": "buang air (ekskresi)"
+ },
+ {
+  "no": 437,
+  "jp": "排尿",
+  "kana": "はいにょう",
+  "id": "buang air kecil"
+ },
+ {
+  "no": 438,
+  "jp": "排便",
+  "kana": "はいべん",
+  "id": "buang air besar"
+ },
+ {
+  "no": 439,
+  "jp": "失禁",
+  "kana": "しっきん",
+  "id": "inkontinensia (mengompol)"
+ },
+ {
+  "no": 440,
+  "jp": "腹圧性尿失禁",
+  "kana": "ふくあつせいにょうしっきん",
+  "id": "inkontinensia stres"
+ },
+ {
+  "no": 441,
+  "jp": "切迫性尿失禁",
+  "kana": "せっぱくせいにょうしっきん",
+  "id": "inkontinensia urgensi"
+ },
+ {
+  "no": 442,
+  "jp": "機能性尿失禁",
+  "kana": "きのうせいにょうしっきん",
+  "id": "inkontinensia fungsional"
+ },
+ {
+  "no": 443,
+  "jp": "おむつ",
+  "kana": "",
+  "id": "popok"
+ },
+ {
+  "no": 444,
+  "jp": "ポータブルトイレ",
+  "kana": "",
+  "id": "toilet portabel"
+ },
+ {
+  "no": 445,
+  "jp": "尿器",
+  "kana": "にょうき",
+  "id": "pispot urin"
+ },
+ {
+  "no": 446,
+  "jp": "便器",
+  "kana": "べんき",
+  "id": "pispot / kloset"
+ },
+ {
+  "no": 447,
+  "jp": "陰部洗浄",
+  "kana": "いんぶせんじょう",
+  "id": "membersihkan kemaluan"
+ },
+ {
+  "no": 448,
+  "jp": "着脱",
+  "kana": "ちゃくだつ",
+  "id": "memakai & melepas pakaian"
+ },
+ {
+  "no": 449,
+  "jp": "前開き",
+  "kana": "まえびら",
+  "id": "bukaan depan (baju)"
+ },
+ {
+  "no": 450,
+  "jp": "寝衣",
+  "kana": "しんい",
+  "id": "baju tidur"
+ },
+ {
+  "no": 451,
+  "jp": "移動",
+  "kana": "いどう",
+  "id": "berpindah tempat"
+ },
+ {
+  "no": 452,
+  "jp": "移乗",
+  "kana": "いじょう",
+  "id": "transfer (pindah dari kasur ke kursi dll.)"
+ },
+ {
+  "no": 453,
+  "jp": "歩行",
+  "kana": "ほこう",
+  "id": "berjalan"
+ },
+ {
+  "no": 454,
+  "jp": "体位変換",
+  "kana": "たいいへんかん",
+  "id": "mengubah posisi tubuh"
+ },
+ {
+  "no": 455,
+  "jp": "仰臥位",
+  "kana": "ぎょうがい",
+  "id": "telentang"
+ },
+ {
+  "no": 456,
+  "jp": "側臥位",
+  "kana": "そくがい",
+  "id": "berbaring miring"
+ },
+ {
+  "no": 457,
+  "jp": "腹臥位",
+  "kana": "ふくがい",
+  "id": "tengkurap"
+ },
+ {
+  "no": 458,
+  "jp": "座位",
+  "kana": "ざい",
+  "id": "posisi duduk"
+ },
+ {
+  "no": 459,
+  "jp": "端座位",
+  "kana": "たんざい",
+  "id": "duduk di tepi kasur"
+ },
+ {
+  "no": 460,
+  "jp": "⻑座位",
+  "kana": "ちょうざい",
+  "id": "duduk kaki lurus"
+ },
+ {
+  "no": 461,
+  "jp": "半座位",
+  "kana": "はんざい",
+  "id": "setengah duduk (Fowler)"
+ },
+ {
+  "no": 462,
+  "jp": "立位",
+  "kana": "りつい",
+  "id": "berdiri"
+ },
+ {
+  "no": 463,
+  "jp": "良肢位",
+  "kana": "りょうしい",
+  "id": "posisi anggota badan yang baik"
+ },
+ {
+  "no": 464,
+  "jp": "ボディメカニクス",
+  "kana": "",
+  "id": "mekanika tubuh"
+ },
+ {
+  "no": 465,
+  "jp": "支持基底面",
+  "kana": "しじきていめん",
+  "id": "bidang tumpuan"
+ },
+ {
+  "no": 466,
+  "jp": "重心",
+  "kana": "じゅうしん",
+  "id": "titik berat"
+ },
+ {
+  "no": 467,
+  "jp": "車いす",
+  "kana": "くるま",
+  "id": "kursi roda"
+ },
+ {
+  "no": 468,
+  "jp": "杖",
+  "kana": "つえ",
+  "id": "tongkat"
+ },
+ {
+  "no": 469,
+  "jp": "歩行器",
+  "kana": "ほこうき",
+  "id": "walker"
+ },
+ {
+  "no": 470,
+  "jp": "手すり",
+  "kana": "て",
+  "id": "pegangan tangan"
+ },
+ {
+  "no": 471,
+  "jp": "スロープ",
+  "kana": "",
+  "id": "jalan landai"
+ },
+ {
+  "no": 472,
+  "jp": "移動用リフト",
+  "kana": "いどうよう",
+  "id": "lift pemindah"
+ },
+ {
+  "no": 473,
+  "jp": "スライディングボード",
+  "kana": "",
+  "id": "papan geser"
+ },
+ {
+  "no": 474,
+  "jp": "自助具",
+  "kana": "じじょぐ",
+  "id": "alat bantu mandiri"
+ },
+ {
+  "no": 475,
+  "jp": "特殊寝台",
+  "kana": "とくしゅしんだい",
+  "id": "tempat tidur khusus (elektrik)"
+ },
+ {
+  "no": 476,
+  "jp": "床ずれ防止用具",
+  "kana": "とこぼうしようぐ",
+  "id": "alat anti dekubitus"
+ },
+ {
+  "no": 477,
+  "jp": "白杖",
+  "kana": "はくじょう",
+  "id": "tongkat putih"
+ },
+ {
+  "no": 478,
+  "jp": "点字",
+  "kana": "てんじ",
+  "id": "huruf braille"
+ },
+ {
+  "no": 479,
+  "jp": "手話",
+  "kana": "しゅわ",
+  "id": "bahasa isyarat"
+ },
+ {
+  "no": 480,
+  "jp": "筆談",
+  "kana": "ひつだん",
+  "id": "komunikasi tulisan"
+ },
+ {
+  "no": 481,
+  "jp": "補聴器",
+  "kana": "ほちょうき",
+  "id": "alat bantu dengar"
+ },
+ {
+  "no": 482,
+  "jp": "段差",
+  "kana": "だんさ",
+  "id": "beda tinggi lantai"
+ },
+ {
+  "no": 483,
+  "jp": "睡眠",
+  "kana": "すいみん",
+  "id": "tidur"
+ },
+ {
+  "no": 484,
+  "jp": "不眠",
+  "kana": "ふみん",
+  "id": "insomnia"
+ },
+ {
+  "no": 485,
+  "jp": "入眠障害",
+  "kana": "にゅうみんしょうがい",
+  "id": "sulit mulai tidur"
+ },
+ {
+  "no": 486,
+  "jp": "中途覚醒",
+  "kana": "ちゅうとかくせい",
+  "id": "sering terbangun malam"
+ },
+ {
+  "no": 487,
+  "jp": "早朝覚醒",
+  "kana": "そうちょうかくせい",
+  "id": "bangun terlalu pagi"
+ },
+ {
+  "no": 488,
+  "jp": "熟眠障害",
+  "kana": "じゅくみんしょうがい",
+  "id": "tidur tidak nyenyak"
+ },
+ {
+  "no": 489,
+  "jp": "レム睡眠",
+  "kana": "すいみん",
+  "id": "tidur REM"
+ },
+ {
+  "no": 490,
+  "jp": "ノンレム睡眠",
+  "kana": "すいみん",
+  "id": "tidur non-REM"
+ },
+ {
+  "no": 491,
+  "jp": "体内時計",
+  "kana": "たいないどけい",
+  "id": "jam biologis"
+ },
+ {
+  "no": 492,
+  "jp": "睡眠薬",
+  "kana": "すいみんやく",
+  "id": "obat tidur"
+ },
+ {
+  "no": 493,
+  "jp": "終末期",
+  "kana": "しゅうまつき",
+  "id": "masa akhir hayat"
+ },
+ {
+  "no": 494,
+  "jp": "看取り",
+  "kana": "みと",
+  "id": "mendampingi saat menjelang wafat"
+ },
+ {
+  "no": 495,
+  "jp": "緩和ケア",
+  "kana": "かんわ",
+  "id": "perawatan paliatif"
+ },
+ {
+  "no": 496,
+  "jp": "尊厳死",
+  "kana": "そんげんし",
+  "id": "mati bermartabat"
+ },
+ {
+  "no": 497,
+  "jp": "リビングウィル",
+  "kana": "",
+  "id": "surat wasiat medis (living will)"
+ },
+ {
+  "no": 498,
+  "jp": "アドバンス・ケア・プランニング",
+  "kana": "",
+  "id": "ACP (perencanaan perawatan lanjut)"
+ },
+ {
+  "no": 499,
+  "jp": "死の受容",
+  "kana": "しじゅよう",
+  "id": "penerimaan kematian"
+ },
+ {
+  "no": 500,
+  "jp": "死亡診断書",
+  "kana": "しぼうしんだんしょ",
+  "id": "surat keterangan kematian"
+ },
+ {
+  "no": 501,
+  "jp": "死後のケア",
+  "kana": "しご",
+  "id": "perawatan jenazah (エンゼル ケア)"
+ },
+ {
+  "no": 502,
+  "jp": "死斑",
+  "kana": "しはん",
+  "id": "lebam mayat"
+ },
+ {
+  "no": 503,
+  "jp": "死後硬直",
+  "kana": "しごこうちょく",
+  "id": "kaku mayat"
+ },
+ {
+  "no": 504,
+  "jp": "下顎呼吸",
+  "kana": "かがくこきゅう",
+  "id": "napas rahang bawah"
+ },
+ {
+  "no": 505,
+  "jp": "喘鳴",
+  "kana": "ぜんめい",
+  "id": "napas berbunyi (mengi)"
+ },
+ {
+  "no": 506,
+  "jp": "デスカンファレンス",
+  "kana": "",
+  "id": "rapat refleksi setelah wafat"
+ },
+ {
+  "no": 507,
+  "jp": "家計",
+  "kana": "かけい",
+  "id": "keuangan rumah tangga"
+ },
+ {
+  "no": 508,
+  "jp": "消費支出",
+  "kana": "しょうひししゅつ",
+  "id": "pengeluaran konsumsi"
+ },
+ {
+  "no": 509,
+  "jp": "可処分所得",
+  "kana": "かしょぶんしょとく",
+  "id": "pendapatan siap pakai"
+ },
+ {
+  "no": 510,
+  "jp": "クーリング・オフ",
+  "kana": "",
+  "id": "pembatalan kontrak (cooling-off)"
+ },
+ {
+  "no": 511,
+  "jp": "悪質商法",
+  "kana": "あくしつしょうほう",
+  "id": "penipuan dagang"
+ },
+ {
+  "no": 512,
+  "jp": "栄養素",
+  "kana": "えいようそ",
+  "id": "zat gizi"
+ },
+ {
+  "no": 513,
+  "jp": "炭水化物",
+  "kana": "たんすいかぶつ",
+  "id": "karbohidrat"
+ },
+ {
+  "no": 514,
+  "jp": "脂質",
+  "kana": "ししつ",
+  "id": "lemak"
+ },
+ {
+  "no": 515,
+  "jp": "たんぱく質",
+  "kana": "しつ",
+  "id": "protein"
+ },
+ {
+  "no": 516,
+  "jp": "食物繊維",
+  "kana": "しょくもつせんい",
+  "id": "serat makanan"
+ },
+ {
+  "no": 517,
+  "jp": "主食",
+  "kana": "しゅしょく",
+  "id": "makanan pokok"
+ },
+ {
+  "no": 518,
+  "jp": "主菜",
+  "kana": "しゅさい",
+  "id": "lauk utama"
+ },
+ {
+  "no": 519,
+  "jp": "副菜",
+  "kana": "ふくさい",
+  "id": "lauk pendamping"
+ },
+ {
+  "no": 520,
+  "jp": "汁物",
+  "kana": "しるもの",
+  "id": "sup"
+ },
+ {
+  "no": 521,
+  "jp": "食中毒",
+  "kana": "しょくちゅうどく",
+  "id": "keracunan makanan"
+ },
+ {
+  "no": 522,
+  "jp": "賞味期限",
+  "kana": "しょうみきげん",
+  "id": "batas paling enak dimakan"
+ },
+ {
+  "no": 523,
+  "jp": "消費期限",
+  "kana": "しょうひきげん",
+  "id": "batas aman dimakan"
+ },
+ {
+  "no": 524,
+  "jp": "洗濯",
+  "kana": "せんたく",
+  "id": "mencuci pakaian"
+ },
+ {
+  "no": 525,
+  "jp": "漂白剤",
+  "kana": "ひょうはくざい",
+  "id": "pemutih"
+ },
+ {
+  "no": 526,
+  "jp": "しみ抜き",
+  "kana": "ぬ",
+  "id": "menghilangkan noda"
+ },
+ {
+  "no": 527,
+  "jp": "陰干し",
+  "kana": "かげぼ",
+  "id": "jemur di tempat teduh"
+ },
+ {
+  "no": 528,
+  "jp": "換気",
+  "kana": "かんき",
+  "id": "ventilasi"
+ },
+ {
+  "no": 529,
+  "jp": "照明",
+  "kana": "しょうめい",
+  "id": "pencahayaan"
+ },
+ {
+  "no": 530,
+  "jp": "湿度",
+  "kana": "しつど",
+  "id": "kelembapan"
+ },
+ {
+  "no": 531,
+  "jp": "室温",
+  "kana": "しつおん",
+  "id": "suhu ruangan"
+ },
+ {
+  "no": 532,
+  "jp": "引き戶",
+  "kana": "ひど",
+  "id": "pintu geser"
+ },
+ {
+  "no": 533,
+  "jp": "開き戶",
+  "kana": "ひらど",
+  "id": "pintu ayun"
+ },
+ {
+  "no": 534,
+  "jp": "浴槽",
+  "kana": "よくそう",
+  "id": "bak mandi"
+ },
+ {
+  "no": 535,
+  "jp": "脱衣所",
+  "kana": "だついじょ",
+  "id": "ruang ganti"
+ },
+ {
+  "no": 536,
+  "jp": "廊下",
+  "kana": "ろうか",
+  "id": "lorong"
+ },
+ {
+  "no": 537,
+  "jp": "玄関",
+  "kana": "げんかん",
+  "id": "pintu masuk rumah"
+ },
+ {
+  "no": 538,
+  "jp": "防災",
+  "kana": "ぼうさい",
+  "id": "pencegahan bencana"
+ },
+ {
+  "no": 539,
+  "jp": "避難",
+  "kana": "ひなん",
+  "id": "evakuasi"
+ },
+ {
+  "no": 540,
+  "jp": "傾聴",
+  "kana": "けいちょう",
+  "id": "mendengarkan dengan aktif"
+ },
+ {
+  "no": 541,
+  "jp": "共感",
+  "kana": "きょうかん",
+  "id": "empati"
+ },
+ {
+  "no": 542,
+  "jp": "受容",
+  "kana": "じゅよう",
+  "id": "penerimaan"
+ },
+ {
+  "no": 543,
+  "jp": "ラポール",
+  "kana": "",
+  "id": "hubungan saling percaya"
+ },
+ {
+  "no": 544,
+  "jp": "自己覚知",
+  "kana": "じこかくち",
+  "id": "kesadaran diri"
+ },
+ {
+  "no": 545,
+  "jp": "非言語コミュニケーション",
+  "kana": "ひげんご",
+  "id": "komunikasi nonverbal"
+ },
+ {
+  "no": 546,
+  "jp": "閉じられた質問",
+  "kana": "としつもん",
+  "id": "pertanyaan tertutup"
+ },
+ {
+  "no": 547,
+  "jp": "開かれた質問",
+  "kana": "ひらしつもん",
+  "id": "pertanyaan terbuka"
+ },
+ {
+  "no": 548,
+  "jp": "相づち",
+  "kana": "あい",
+  "id": "tanggapan singkat (ya, hmm)"
+ },
+ {
+  "no": 549,
+  "jp": "うなずき",
+  "kana": "",
+  "id": "mengangguk"
+ },
+ {
+  "no": 550,
+  "jp": "言い換え",
+  "kana": "いか",
+  "id": "parafrase"
+ },
+ {
+  "no": 551,
+  "jp": "要約",
+  "kana": "ようやく",
+  "id": "merangkum"
+ },
+ {
+  "no": 552,
+  "jp": "直面化",
+  "kana": "ちょくめんか",
+  "id": "konfrontasi (menunjukkan kontradiksi)"
+ },
+ {
+  "no": 553,
+  "jp": "アサーティブ",
+  "kana": "",
+  "id": "asertif"
+ },
+ {
+  "no": 554,
+  "jp": "報告",
+  "kana": "ほうこく",
+  "id": "laporan"
+ },
+ {
+  "no": 555,
+  "jp": "連絡",
+  "kana": "れんらく",
+  "id": "pemberitahuan / kontak"
+ },
+ {
+  "no": 556,
+  "jp": "相談",
+  "kana": "そうだん",
+  "id": "konsultasi"
+ },
+ {
+  "no": 557,
+  "jp": "申し送り",
+  "kana": "もうおく",
+  "id": "serah terima tugas (antar- shift)"
+ },
+ {
+  "no": 558,
+  "jp": "記録",
+  "kana": "きろく",
+  "id": "catatan"
+ },
+ {
+  "no": 559,
+  "jp": "主観的情報",
+  "kana": "しゅかんてきじょうほう",
+  "id": "informasi subjektif"
+ },
+ {
+  "no": 560,
+  "jp": "客観的情報",
+  "kana": "きゃっかんてきじょうほう",
+  "id": "informasi objektif"
+ },
+ {
+  "no": 561,
+  "jp": "個人情報",
+  "kana": "こじんじょうほう",
+  "id": "informasi pribadi"
+ },
+ {
+  "no": 562,
+  "jp": "チームアプローチ",
+  "kana": "",
+  "id": "pendekatan tim"
+ },
+ {
+  "no": 563,
+  "jp": "多職種連携",
+  "kana": "たしょくしゅれんけい",
+  "id": "kerja sama multiprofesi"
+ },
+ {
+  "no": 564,
+  "jp": "ケアカンファレンス",
+  "kana": "",
+  "id": "konferensi perawatan"
+ },
+ {
+  "no": 565,
+  "jp": "スーパービジョン",
+  "kana": "",
+  "id": "supervisi"
+ },
+ {
+  "no": 566,
+  "jp": "介護過程",
+  "kana": "かいごかてい",
+  "id": "proses kaigo"
+ },
+ {
+  "no": 567,
+  "jp": "アセスメント",
+  "kana": "",
+  "id": "asesmen (pengkajian)"
+ },
+ {
+  "no": 568,
+  "jp": "生活課題",
+  "kana": "せいかつかだい",
+  "id": "masalah kehidupan"
+ },
+ {
+  "no": 569,
+  "jp": "⻑期目標",
+  "kana": "ちょうきもくひょう",
+  "id": "tujuan jangka panjang"
+ },
+ {
+  "no": 570,
+  "jp": "短期目標",
+  "kana": "たんきもくひょう",
+  "id": "tujuan jangka pendek"
+ },
+ {
+  "no": 571,
+  "jp": "介護計画",
+  "kana": "かいごけいかく",
+  "id": "rencana kaigo"
+ },
+ {
+  "no": 572,
+  "jp": "実施",
+  "kana": "じっし",
+  "id": "pelaksanaan"
+ },
+ {
+  "no": 573,
+  "jp": "評価",
+  "kana": "ひょうか",
+  "id": "evaluasi"
+ },
+ {
+  "no": 574,
+  "jp": "モニタリング",
+  "kana": "",
+  "id": "pemantauan"
+ },
+ {
+  "no": 575,
+  "jp": "理学療法士",
+  "kana": "りがくりょうほうし",
+  "id": "fisioterapis (PT)"
+ },
+ {
+  "no": 576,
+  "jp": "作業療法士",
+  "kana": "さぎょうりょうほうし",
+  "id": "terapis okupasi (OT)"
+ },
+ {
+  "no": 577,
+  "jp": "言語聴覚士",
+  "kana": "げんごちょうかくし",
+  "id": "terapis wicara (ST)"
+ },
+ {
+  "no": 578,
+  "jp": "看護師",
+  "kana": "かんごし",
+  "id": "perawat (medis)"
+ },
+ {
+  "no": 579,
+  "jp": "管理栄養士",
+  "kana": "かんりえいようし",
+  "id": "ahli gizi terdaftar"
+ },
+ {
+  "no": 580,
+  "jp": "社会福祉士",
+  "kana": "しゃかいふくしし",
+  "id": "pekerja sosial"
+ },
+ {
+  "no": 581,
+  "jp": "介護福祉士",
+  "kana": "かいごふくしし",
+  "id": "pekerja kaigo bersertifikat"
+ }
+]

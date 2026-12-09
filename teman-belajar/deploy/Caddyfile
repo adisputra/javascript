@@ -1,0 +1,8 @@
+# Caddy mengurus sertifikat Let's Encrypt otomatis (Rencana Bab 7).
+# TODO: ganti domain di bawah dengan domain asli dan arahkan DNS A-record ke IP VPS.
+temanbelajar.com, www.temanbelajar.com {
+	encode zstd gzip
+	@aset path /css/* /js/* /img/* /unduh/*
+	header @aset Cache-Control "public, max-age=604800"
+	reverse_proxy web:3100
+}
