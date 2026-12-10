@@ -28,6 +28,8 @@ import { FPS as VIDEO43_FPS, calculateVideo43Metadata } from "./video43/timeline
 import { Video44 } from "./video44/Video44";
 import { FPS as VIDEO44_FPS, calculateVideo44Metadata } from "./video44/timeline";
 import { Video45 } from "./video45/Video45";
+import { UNIT15 } from "./unit15";
+import { FPS as UNIT15_FPS } from "./unit15/engine";
 import { FPS as VIDEO45_FPS, calculateVideo45Metadata } from "./video45/timeline";
 import { Hari02 } from "./hari02/Hari02";
 import { FPS as HARI02_FPS, calculateHari02Metadata } from "./hari02/timeline";
@@ -198,6 +200,20 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{ captions: [], pages: [] }}
       calculateMetadata={calculateVideo45Metadata}
     />
+    {UNIT15.map((u) => (
+      <Composition
+        key={u.id}
+        id={u.id}
+        component={u.component}
+        // Real duration comes from public/vNN/vo.json (see unit15/engine.ts makeMetadata).
+        durationInFrames={UNIT15_FPS * 160}
+        fps={UNIT15_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ captions: [], pages: [] }}
+        calculateMetadata={u.calculateMetadata}
+      />
+    ))}
     <Composition
       id="Hari02-IzinMasukKamar"
       component={Hari02}

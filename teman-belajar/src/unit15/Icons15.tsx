@@ -1,0 +1,497 @@
+import React from "react";
+import { BRAND } from "../theme";
+
+// Flat, simple icons for Unit 15 (障害者総合支援法). Own drawings, orange palette only
+// (orange / deep orange / ink / cream / grey). viewBox 0 0 100 100.
+const O = BRAND.orange;
+const OD = BRAND.orangeDeep;
+const INK = BRAND.ink;
+const CR = "#FFE6D3";
+const G = "#B9ADA5";
+const W = "#FFFFFF";
+
+export type Icon15Kind =
+  | "body"
+  | "bulb"
+  | "heart"
+  | "pill"
+  | "box"
+  | "doc"
+  | "calendar"
+  | "thought"
+  | "house"
+  | "house24"
+  | "eyeWalk"
+  | "alert"
+  | "sun"
+  | "moon"
+  | "building"
+  | "contractOk"
+  | "contractNo"
+  | "groupHome"
+  | "briefcase"
+  | "coin"
+  | "wallet"
+  | "wheelchair"
+  | "medical"
+  | "consult"
+  | "scale"
+  | "handSign"
+  | "walkPair"
+  | "center"
+  | "japan"
+  | "japanMix"
+  | "cityHall"
+  | "pref"
+  | "shield"
+  | "clipboard"
+  | "computer"
+  | "meeting"
+  | "envelope"
+  | "magnifier"
+  | "gavel"
+  | "card"
+  | "family"
+  | "child"
+  | "adult"
+  | "question"
+  | "people"
+  | "dignity"
+  | "barrier"
+  | "choose"
+  | "plan"
+  | "train"
+  | "pen"
+  | "check"
+  | "refund"
+  | "stairs";
+
+const Person: React.FC<{ x: number; y: number; s?: number; c?: string }> = ({ x, y, s = 1, c = O }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <circle cx={0} cy={-22} r={11} fill={c} />
+    <path d="M-17 18 Q-17 -6 0 -6 Q17 -6 17 18 Z" fill={c} />
+  </g>
+);
+
+const shapes: Record<Icon15Kind, React.ReactNode> = {
+  body: (
+    <g>
+      <circle cx={50} cy={20} r={12} fill={O} />
+      <rect x={36} y={35} width={28} height={34} rx={10} fill={O} />
+      <rect x={22} y={38} width={10} height={30} rx={5} fill={OD} />
+      <rect x={68} y={38} width={10} height={30} rx={5} fill={OD} />
+      <rect x={38} y={66} width={10} height={28} rx={5} fill={OD} />
+      <rect x={52} y={66} width={10} height={28} rx={5} fill={OD} />
+    </g>
+  ),
+  bulb: (
+    <g>
+      <path d="M22 92 L22 70 Q8 58 12 40 Q18 14 46 12 Q72 12 78 38 L86 54 L78 56 L78 70 Q78 78 68 78 L58 78 L58 92 Z" fill={O} />
+      <circle cx={48} cy={40} r={15} fill={W} />
+      <path d="M42 54 L54 54 M43 59 L53 59" stroke={W} strokeWidth={4} strokeLinecap="round" />
+      <path d="M48 20 L48 15 M30 28 L26 24 M66 28 L70 24" stroke={W} strokeWidth={4} strokeLinecap="round" />
+    </g>
+  ),
+  heart: <path d="M50 88 Q14 62 12 38 Q12 16 32 14 Q44 14 50 28 Q56 14 68 14 Q88 16 88 38 Q86 62 50 88 Z" fill={O} />,
+  pill: (
+    <g transform="rotate(-35 50 50)">
+      <rect x={14} y={34} width={72} height={32} rx={16} fill={CR} stroke={OD} strokeWidth={5} />
+      <path d="M50 34 L66 34 Q86 34 86 50 Q86 66 66 66 L50 66 Z" fill={O} />
+    </g>
+  ),
+  box: (
+    <g>
+      <path d="M50 14 L86 30 L86 72 L50 88 L14 72 L14 30 Z" fill={O} />
+      <path d="M14 30 L50 46 L86 30 M50 46 L50 88" stroke={W} strokeWidth={5} fill="none" strokeLinejoin="round" />
+    </g>
+  ),
+  doc: (
+    <g>
+      <path d="M22 8 L62 8 L80 26 L80 92 L22 92 Z" fill={W} stroke={OD} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M62 8 L62 26 L80 26" fill={CR} stroke={OD} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M33 42 L69 42 M33 56 L69 56 M33 70 L56 70" stroke={O} strokeWidth={6} strokeLinecap="round" />
+    </g>
+  ),
+  calendar: (
+    <g>
+      <rect x={12} y={18} width={76} height={72} rx={10} fill={W} stroke={OD} strokeWidth={5} />
+      <rect x={12} y={18} width={76} height={20} rx={8} fill={O} />
+      <path d="M30 10 L30 26 M70 10 L70 26" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+      {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => <rect key={`${r}${c}`} x={22 + c * 16} y={46 + r * 13} width={9} height={8} rx={2} fill={r === 1 && c === 2 ? O : CR} />))}
+    </g>
+  ),
+  thought: (
+    <g>
+      <path d="M20 58 Q6 54 10 40 Q8 24 26 24 Q32 10 50 14 Q66 8 76 22 Q94 24 90 42 Q96 58 78 62 Q70 72 54 66 Q40 74 30 64 Q22 66 20 58 Z" fill={O} />
+      <circle cx={22} cy={76} r={7} fill={O} />
+      <circle cx={12} cy={90} r={4.5} fill={O} />
+    </g>
+  ),
+  house: (
+    <g>
+      <path d="M50 12 L90 46 L80 46 L80 88 L20 88 L20 46 L10 46 Z" fill={O} strokeLinejoin="round" />
+      <rect x={42} y={60} width={16} height={28} rx={3} fill={W} />
+    </g>
+  ),
+  house24: (
+    <g>
+      <path d="M40 16 L72 44 L64 44 L64 84 L16 84 L16 44 L8 44 Z" fill={O} />
+      <circle cx={70} cy={30} r={20} fill={W} stroke={OD} strokeWidth={5} />
+      <text x={70} y={37} textAnchor="middle" fontSize={19} fontWeight={900} fill={OD} fontFamily="sans-serif">
+        24
+      </text>
+      <path d="M58 70 L92 70 M82 60 L92 70 L82 80" stroke={OD} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  ),
+  eyeWalk: (
+    <g>
+      <path d="M8 34 Q30 10 52 34 Q30 58 8 34 Z" fill={W} stroke={OD} strokeWidth={5} />
+      <circle cx={30} cy={34} r={9} fill={O} />
+      <path d="M10 14 L50 54" stroke={OD} strokeWidth={6} strokeLinecap="round" />
+      <path d="M44 78 L88 78 M76 66 L88 78 L76 90" stroke={O} strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M74 20 L60 72" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+    </g>
+  ),
+  alert: (
+    <g>
+      <path d="M50 8 L94 86 L6 86 Z" fill={O} strokeLinejoin="round" />
+      <rect x={45} y={34} width={10} height={30} rx={5} fill={W} />
+      <circle cx={50} cy={74} r={6} fill={W} />
+    </g>
+  ),
+  sun: (
+    <g>
+      <circle cx={50} cy={50} r={20} fill={O} />
+      {Array.from({ length: 8 }).map((_, i) => {
+        const a = (i * Math.PI) / 4;
+        return <line key={i} x1={50 + 29 * Math.cos(a)} y1={50 + 29 * Math.sin(a)} x2={50 + 42 * Math.cos(a)} y2={50 + 42 * Math.sin(a)} stroke={O} strokeWidth={7} strokeLinecap="round" />;
+      })}
+    </g>
+  ),
+  moon: (
+    <g>
+      <path d="M62 10 Q30 18 30 50 Q30 82 62 90 Q20 96 12 56 Q8 16 62 10 Z" fill={OD} />
+      <circle cx={74} cy={28} r={4} fill={O} />
+      <circle cx={84} cy={50} r={3} fill={O} />
+    </g>
+  ),
+  building: (
+    <g>
+      <rect x={18} y={22} width={64} height={70} rx={4} fill={O} />
+      <rect x={30} y={10} width={40} height={14} rx={3} fill={OD} />
+      {[0, 1, 2].map((r) => [0, 1, 2].map((c) => <rect key={`${r}${c}`} x={27 + c * 17} y={32 + r * 15} width={11} height={9} rx={2} fill={W} />))}
+      <rect x={42} y={76} width={16} height={16} fill={W} />
+    </g>
+  ),
+  contractOk: (
+    <g>
+      <path d="M18 8 L64 8 L80 24 L80 92 L18 92 Z" fill={W} stroke={OD} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M30 30 L68 30 M30 44 L68 44" stroke={G} strokeWidth={5} strokeLinecap="round" />
+      <circle cx={66} cy={72} r={22} fill={O} />
+      <path d="M55 72 L63 80 L78 63" stroke={W} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  ),
+  contractNo: (
+    <g>
+      <path d="M18 8 L64 8 L80 24 L80 92 L18 92 Z" fill={W} stroke={G} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M30 30 L68 30 M30 44 L68 44 M30 58 L56 58" stroke={G} strokeWidth={5} strokeLinecap="round" />
+      <path d="M12 88 L88 12" stroke={OD} strokeWidth={8} strokeLinecap="round" />
+    </g>
+  ),
+  groupHome: (
+    <g>
+      <path d="M50 8 L94 44 L84 44 L84 92 L16 92 L16 44 L6 44 Z" fill={CR} stroke={O} strokeWidth={5} strokeLinejoin="round" />
+      <Person x={32} y={76} s={0.62} />
+      <Person x={50} y={72} s={0.7} c={OD} />
+      <Person x={68} y={76} s={0.62} />
+      <path d="M70 18 Q80 12 84 22" stroke={OD} strokeWidth={0} />
+    </g>
+  ),
+  briefcase: (
+    <g>
+      <rect x={10} y={30} width={80} height={56} rx={8} fill={O} />
+      <path d="M36 30 L36 20 Q36 14 42 14 L58 14 Q64 14 64 20 L64 30" stroke={OD} strokeWidth={6} fill="none" />
+      <rect x={10} y={50} width={80} height={6} fill={OD} />
+      <rect x={44} y={46} width={12} height={14} rx={2} fill={W} />
+    </g>
+  ),
+  coin: (
+    <g>
+      <circle cx={50} cy={50} r={38} fill={O} />
+      <circle cx={50} cy={50} r={29} fill="none" stroke="#FFC38F" strokeWidth={4} />
+      <text x={50} y={64} textAnchor="middle" fontSize={40} fontWeight={900} fill={W} fontFamily='"Noto Sans JP", sans-serif'>
+        円
+      </text>
+    </g>
+  ),
+  wallet: (
+    <g>
+      <rect x={8} y={24} width={84} height={62} rx={10} fill={O} />
+      <path d="M14 24 L64 10 L72 24" fill={OD} />
+      <rect x={58} y={44} width={34} height={22} rx={6} fill={OD} />
+      <circle cx={70} cy={55} r={5} fill={W} />
+    </g>
+  ),
+  wheelchair: (
+    <g>
+      <circle cx={42} cy={66} r={24} fill="none" stroke={O} strokeWidth={7} />
+      <circle cx={42} cy={66} r={4} fill={O} />
+      <circle cx={80} cy={86} r={6} fill={OD} />
+      <path d="M26 20 L32 48 L66 48 L80 80" stroke={OD} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M18 20 L32 20" stroke={OD} strokeWidth={7} strokeLinecap="round" />
+    </g>
+  ),
+  medical: (
+    <g>
+      <rect x={10} y={10} width={80} height={80} rx={18} fill={O} />
+      <path d="M50 26 L50 74 M26 50 L74 50" stroke={W} strokeWidth={14} strokeLinecap="round" />
+    </g>
+  ),
+  consult: (
+    <g>
+      <path d="M8 18 Q8 10 16 10 L58 10 Q66 10 66 18 L66 44 Q66 52 58 52 L30 52 L16 64 L18 52 L16 52 Q8 52 8 44 Z" fill={O} />
+      <path d="M38 40 Q38 34 44 34 L86 34 Q92 34 92 40 L92 68 Q92 74 86 74 L82 74 L84 88 L68 74 L44 74 Q38 74 38 68 Z" fill={OD} />
+      <circle cx={54} cy={54} r={4} fill={W} />
+      <circle cx={65} cy={54} r={4} fill={W} />
+      <circle cx={76} cy={54} r={4} fill={W} />
+    </g>
+  ),
+  scale: (
+    <g>
+      <path d="M50 12 L50 86 M28 88 L72 88 M18 26 L82 26" stroke={OD} strokeWidth={6} strokeLinecap="round" />
+      <path d="M18 26 L6 56 L30 56 Z M82 26 L70 56 L94 56 Z" fill={O} strokeLinejoin="round" />
+      <circle cx={50} cy={12} r={6} fill={O} />
+    </g>
+  ),
+  handSign: (
+    <g>
+      <path d="M30 92 L30 52 Q22 44 18 36 Q16 30 22 30 Q28 32 34 42 L34 14 Q34 8 40 8 Q46 8 46 14 L46 40 L46 10 Q46 4 52 4 Q58 4 58 10 L58 40 L58 14 Q58 8 64 8 Q70 8 70 14 L70 44 L70 26 Q70 20 76 20 Q82 20 82 26 L82 62 Q82 82 66 92 Z" fill={O} />
+      <path d="M8 20 Q4 12 10 8 M92 50 Q98 56 94 64" stroke={OD} strokeWidth={4} fill="none" strokeLinecap="round" />
+    </g>
+  ),
+  walkPair: (
+    <g>
+      <Person x={34} y={58} s={1.05} />
+      <Person x={68} y={60} s={1.0} c={OD} />
+      <path d="M44 62 L58 62" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+      <path d="M14 92 L88 92" stroke={G} strokeWidth={5} strokeLinecap="round" strokeDasharray="8 8" />
+    </g>
+  ),
+  center: (
+    <g>
+      <path d="M40 22 L74 50 L66 50 L66 90 L14 90 L14 50 L6 50 Z" fill={O} />
+      <rect x={32} y={66} width={16} height={24} fill={W} />
+      <path d="M58 10 Q58 4 64 4 L90 4 Q96 4 96 10 L96 26 Q96 32 90 32 L74 32 L66 40 L66 32 L64 32 Q58 32 58 26 Z" fill={OD} />
+      <circle cx={70} cy={18} r={3} fill={W} />
+      <circle cx={78} cy={18} r={3} fill={W} />
+      <circle cx={86} cy={18} r={3} fill={W} />
+    </g>
+  ),
+  japan: (
+    <g fill={O}>
+      <path d="M70 6 Q84 6 86 16 Q80 24 70 22 Q62 16 70 6 Z" />
+      <path d="M66 28 Q74 30 72 42 Q66 56 56 64 Q44 74 30 76 Q22 74 26 68 Q40 62 50 52 Q60 40 66 28 Z" />
+      <path d="M24 78 Q30 80 28 88 Q20 94 14 88 Q16 80 24 78 Z" />
+      <path d="M36 80 Q42 80 42 86 Q38 90 32 88 Z" />
+    </g>
+  ),
+  japanMix: (
+    <g>
+      <path d="M70 6 Q84 6 86 16 Q80 24 70 22 Q62 16 70 6 Z" fill={OD} />
+      <path d="M66 28 Q74 30 72 42 Q68 48 62 52 L54 42 Q60 36 66 28 Z" fill={O} />
+      <path d="M62 52 Q56 60 50 64 L42 56 Q48 50 54 42 Z" fill="#F4A261" />
+      <path d="M50 64 Q40 72 30 76 Q22 74 26 68 Q34 64 42 56 Z" fill={OD} />
+      <path d="M24 78 Q30 80 28 88 Q20 94 14 88 Q16 80 24 78 Z" fill={O} />
+      <path d="M36 80 Q42 80 42 86 Q38 90 32 88 Z" fill="#F4A261" />
+    </g>
+  ),
+  cityHall: (
+    <g>
+      <path d="M10 40 L50 16 L90 40 Z" fill={OD} strokeLinejoin="round" />
+      <rect x={14} y={40} width={72} height={8} fill={O} />
+      {[0, 1, 2, 3].map((i) => (
+        <rect key={i} x={20 + i * 18} y={50} width={8} height={30} fill={O} />
+      ))}
+      <rect x={10} y={80} width={80} height={10} rx={2} fill={OD} />
+    </g>
+  ),
+  pref: (
+    <g>
+      <rect x={14} y={30} width={72} height={60} rx={4} fill={OD} />
+      <rect x={36} y={8} width={28} height={24} rx={3} fill={O} />
+      <path d="M50 8 L50 0" stroke={O} strokeWidth={0} />
+      {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => <rect key={`${r}${c}`} x={22 + c * 15} y={40 + r * 14} width={9} height={8} rx={2} fill={W} />))}
+      <rect x={42} y={78} width={16} height={12} fill={W} />
+    </g>
+  ),
+  shield: (
+    <g>
+      <path d="M50 6 L86 20 L86 46 Q86 76 50 94 Q14 76 14 46 L14 20 Z" fill={O} />
+      <path d="M32 50 L46 64 L70 38" stroke={W} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  ),
+  clipboard: (
+    <g>
+      <rect x={16} y={12} width={68} height={82} rx={8} fill={W} stroke={OD} strokeWidth={5} />
+      <rect x={34} y={6} width={32} height={14} rx={4} fill={O} />
+      <path d="M28 36 L34 42 L42 32 M28 56 L34 62 L42 52 M28 76 L34 82 L42 72" stroke={O} strokeWidth={5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M50 38 L72 38 M50 58 L72 58 M50 78 L72 78" stroke={G} strokeWidth={5} strokeLinecap="round" />
+    </g>
+  ),
+  computer: (
+    <g>
+      <rect x={10} y={12} width={80} height={56} rx={6} fill={OD} />
+      <rect x={17} y={19} width={66} height={42} rx={3} fill={CR} />
+      <path d="M26 52 L40 38 L52 46 L72 28" stroke={O} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M40 68 L36 86 L64 86 L60 68 Z" fill={O} />
+    </g>
+  ),
+  meeting: (
+    <g>
+      <Person x={22} y={50} s={0.8} c={OD} />
+      <Person x={50} y={42} s={0.8} />
+      <Person x={78} y={50} s={0.8} c={OD} />
+      <path d="M8 66 L92 66 L84 76 L16 76 Z" fill={O} />
+      <path d="M24 76 L24 92 M76 76 L76 92" stroke={OD} strokeWidth={6} strokeLinecap="round" />
+    </g>
+  ),
+  envelope: (
+    <g>
+      <rect x={8} y={22} width={84} height={58} rx={8} fill={O} />
+      <path d="M8 28 L50 58 L92 28" stroke={W} strokeWidth={6} fill="none" strokeLinejoin="round" />
+    </g>
+  ),
+  magnifier: (
+    <g>
+      <circle cx={42} cy={42} r={26} fill={CR} stroke={O} strokeWidth={9} />
+      <path d="M62 62 L88 88" stroke={OD} strokeWidth={13} strokeLinecap="round" />
+    </g>
+  ),
+  gavel: (
+    <g>
+      <g transform="rotate(-40 50 40)">
+        <rect x={24} y={22} width={52} height={24} rx={6} fill={O} />
+        <rect x={46} y={46} width={8} height={40} rx={4} fill={OD} />
+      </g>
+      <rect x={10} y={80} width={50} height={12} rx={4} fill={OD} />
+    </g>
+  ),
+  card: (
+    <g>
+      <rect x={6} y={20} width={88} height={60} rx={10} fill={O} />
+      <circle cx={30} cy={46} r={11} fill={W} />
+      <path d="M17 70 Q17 58 30 58 Q43 58 43 70 Z" fill={W} />
+      <path d="M52 40 L84 40 M52 54 L84 54 M52 66 L72 66" stroke={W} strokeWidth={5} strokeLinecap="round" />
+    </g>
+  ),
+  family: (
+    <g>
+      <Person x={28} y={62} s={1.0} c={OD} />
+      <Person x={72} y={62} s={1.0} c={OD} />
+      <Person x={50} y={74} s={0.7} />
+    </g>
+  ),
+  child: (
+    <g>
+      <circle cx={50} cy={40} r={16} fill={O} />
+      <path d="M26 92 Q26 60 50 60 Q74 60 74 92 Z" fill={O} />
+      <path d="M38 22 Q50 8 62 22" stroke={OD} strokeWidth={5} fill="none" strokeLinecap="round" />
+    </g>
+  ),
+  adult: (
+    <g>
+      <circle cx={50} cy={22} r={14} fill={OD} />
+      <path d="M24 94 Q24 42 50 42 Q76 42 76 94 Z" fill={OD} />
+    </g>
+  ),
+  question: (
+    <g>
+      <circle cx={50} cy={50} r={42} fill={O} />
+      <text x={50} y={68} textAnchor="middle" fontSize={54} fontWeight={900} fill={W} fontFamily="sans-serif">
+        ?
+      </text>
+    </g>
+  ),
+  people: (
+    <g>
+      <Person x={22} y={68} s={0.8} c={OD} />
+      <Person x={50} y={64} s={0.95} />
+      <Person x={78} y={68} s={0.8} c={OD} />
+      <path d="M8 92 L92 92" stroke={G} strokeWidth={5} strokeLinecap="round" />
+    </g>
+  ),
+  dignity: (
+    <g>
+      <Person x={50} y={70} s={1.2} />
+      <path d="M50 4 L55 16 L68 16 L58 24 L62 36 L50 28 L38 36 L42 24 L32 16 L45 16 Z" fill={OD} />
+    </g>
+  ),
+  barrier: (
+    <g>
+      <rect x={10} y={36} width={80} height={22} rx={4} fill={O} />
+      <path d="M22 36 L34 58 M44 36 L56 58 M66 36 L78 58" stroke={W} strokeWidth={7} />
+      <path d="M18 58 L18 92 M82 58 L82 92" stroke={OD} strokeWidth={7} strokeLinecap="round" />
+    </g>
+  ),
+  choose: (
+    <g>
+      <path d="M50 92 L50 50 M50 50 L22 22 M50 50 L78 22" stroke={O} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M12 26 L20 12 L32 18 Z M88 26 L80 12 L68 18 Z" fill={OD} />
+      <path d="M12 12 L30 12 L12 30 Z" fill={OD} />
+      <path d="M88 12 L70 12 L88 30 Z" fill={OD} />
+    </g>
+  ),
+  plan: (
+    <g>
+      <rect x={14} y={10} width={64} height={82} rx={6} fill={W} stroke={OD} strokeWidth={5} />
+      <path d="M26 30 L64 30 M26 46 L64 46 M26 62 L50 62" stroke={O} strokeWidth={6} strokeLinecap="round" />
+      <g transform="rotate(35 74 64)">
+        <rect x={68} y={30} width={12} height={52} rx={3} fill={OD} />
+        <path d="M68 82 L74 94 L80 82 Z" fill={INK} />
+      </g>
+    </g>
+  ),
+  train: (
+    <g>
+      <circle cx={50} cy={22} r={13} fill={O} />
+      <path d="M30 54 L50 38 L70 54" stroke={O} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M50 38 L50 70 L34 92 M50 70 L66 92" stroke={O} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M72 30 L90 30 L90 48" stroke={OD} strokeWidth={6} fill="none" strokeLinecap="round" />
+    </g>
+  ),
+  pen: (
+    <g transform="rotate(40 50 50)">
+      <rect x={42} y={6} width={16} height={66} rx={4} fill={O} />
+      <path d="M42 72 L50 92 L58 72 Z" fill={OD} />
+    </g>
+  ),
+  check: (
+    <g>
+      <circle cx={50} cy={50} r={42} fill={O} />
+      <path d="M30 52 L44 66 L72 36" stroke={W} strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  ),
+  refund: (
+    <g>
+      <circle cx={36} cy={56} r={24} fill={O} />
+      <text x={36} y={67} textAnchor="middle" fontSize={28} fontWeight={900} fill={W} fontFamily='"Noto Sans JP", sans-serif'>
+        円
+      </text>
+      <path d="M70 80 Q94 56 74 28 Q60 10 40 16" stroke={OD} strokeWidth={7} fill="none" strokeLinecap="round" />
+      <path d="M48 6 L36 16 L50 24" stroke={OD} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  ),
+  stairs: (
+    <g>
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <rect key={i} x={8 + i * 14} y={84 - (i + 1) * 12} width={14} height={(i + 1) * 12 + 4} fill={i === 5 ? OD : O} opacity={0.45 + i * 0.11} />
+      ))}
+    </g>
+  ),
+};
+
+export const Icon15: React.FC<{ kind: Icon15Kind; size?: number; dim?: boolean; style?: React.CSSProperties }> = ({ kind, size = 100, dim, style }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" style={{ overflow: "visible", flexShrink: 0, filter: dim ? "grayscale(1)" : undefined, opacity: dim ? 0.45 : 1, ...style }}>
+    {shapes[kind]}
+  </svg>
+);
