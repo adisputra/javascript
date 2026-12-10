@@ -161,7 +161,7 @@ export const SPEC49: UnitSpec = {
         steps: [
           { cue: "permohonan", icon: "envelope", jp: "[申請|しんせい]：[市町村|しちょうそん]へ", id: "permohonan ke [市町村|しちょうそん]" },
           { cue: "nintei", icon: "clipboard", jp: "[認定調査|にんていちょうさ] 80[項目|こうもく]", id: "survei 80 item" },
-          { cue: "Hasilnya", icon: "computer", jp: "[一次判定|いちじはんてい]：コンピュータ", id: "penilaian pertama + [医師意見書|いしいけんしょ] (surat pendapat dokter)", size: 42 },
+          { cue: "Hasilnya", icon: "computer", jp: "[一次判定|いちじはんてい]：コンピュータ＋[医師意見書|いしいけんしょ]", id: "penilaian 1: komputer + surat pendapat dokter", size: 36 },
           { cue: "Kemudian", icon: "meeting", jp: "[二次判定|にじはんてい]：[市町村審査会|しちょうそんしんさかい]", id: "penilaian kedua oleh dewan pemeriksa", size: 40 },
           { cue: "Kubun", icon: "stairs", jp: "[区分|くぶん]の[認定|にんてい]", id: "penetapan [区分|くぶん]" },
         ],
