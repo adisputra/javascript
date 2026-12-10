@@ -36,9 +36,13 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 43 | 人体の構造と機能 | ⑥ 腎臓（じんぞう）と排泄（はいせつ） | ★★★ | ±150 dtk (perkiraan) | A 尿管（にょうかん） | 143 dtk (status: disetujui Kang Adis 5 Des, gambar organ Servier, naskah di Drive, `video43-jinzou-haisetsu.md`) |
 | 44 | 人体の構造と機能 | ⑦ 脳（のう）と神経（しんけい） | ★★★ | ±155 dtk (perkiraan) | B 気道（きどう）が広（ひろ）がる | 158 dtk (status: disetujui Kang Adis 5 Des, gambar organ Servier, naskah di Drive, `video44-nou-shinkei.md`) |
 | 45 | 人体の構造と機能 | ⑧ 感覚器（かんかくき）と皮膚（ひふ） | ★★★ | ±150 dtk (perkiraan) | A 半規管（はんきかん） | 158 dtk (status: disetujui Kang Adis 5 Des, gambar organ Servier, naskah di Drive, `video45-kankakuki-hifu.md`) |
+| 46 | 障害者総合支援法（しょうがいしゃそうごうしえんほう） | ① 目的（もくてき）と対象（たいしょう） | ★★★ | ±150–160 dtk (perkiraan) | B 児童福祉法（じどうふくしほう） (anak 16 th, 通所（つうしょ）) | — (status: naskah, menunggu QA, `video46-sougou-shien-mokuteki.md`) |
+| 47 | 障害者総合支援法 | ② 自立支援給付（じりつしえんきゅうふ） | ★★★ | ±155–165 dtk (perkiraan) | A 行動援護（こうどうえんご） | — (status: naskah, menunggu QA, `video47-jiritsu-shien-kyuufu.md`) |
+| 48 | 障害者総合支援法（しょうがいしゃそうごうしえんほう） | ③ 地域生活支援事業（ちいきせいかつしえんじぎょう） | ★★★ | ±145–160 dtk (perkiraan) | B 同行援護（どうこうえんご）＝自立支援給付 | — (status: naskah, menunggu QA, `video48-chiiki-seikatsu-shien.md`) |
+| 49 | 障害者総合支援法 | ④ 障害支援区分（しょうがいしえんくぶん） | ★★★ | ±145–158 dtk (perkiraan) | A 重度訪問介護（じゅうどほうもんかいご）＝区分4以上 | — (status: naskah, menunggu QA, `video49-shougai-shien-kubun.md`) |
 | 50 | 障害者総合支援法（しょうがいしゃそうごうしえんほう） | ⑤ 利用（りよう）の流（なが）れ・費用（ひよう） | ★★★ | ±160 dtk (perkiraan) | B 12,000円（えん） (1割（わり） < 上限（じょうげん）) | — (status: naskah, belum QA, `video50-riyou-nagare-hiyou.md`) |
 
-Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B 39A → **video 40 jawabannya B** bila pola selang-seling dipertahankan.
+Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B 39A 40B 41A 42B 43A 44B 45A 46B 47A 48B 49A 50B → **video 51 jawabannya A** bila pola selang-seling dipertahankan.
 
 Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★★★: 5–13 soal tiap ujian.
 
@@ -57,7 +61,7 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 **Berikutnya: putaran ★★★ video 37–79** (disetujui Kang Adis 30 Nov), urutan lengkap di `RENCANA-video-pendek.md` dan tab "Rencana Berikutnya" spreadsheet Status Video:
 - 37: ジョハリの窓（まど）・アサーティブ・対人距離（たいじんきょり） (Unit 59) — jawaban kuis A. Topik 失語症 dipindah ke Unit 23 (★★) karena di buku materinya ada di sana.
 - 38–45: 人体の構造と機能（じんたいのこうぞうときのう） (Unit 20) — 38 骨・筋肉 naskah selesai (jawaban B); 39 関節の動き naskah selesai (jawaban A); 40 = jawaban B
-- 46–50: 障害者総合支援法 (Unit 15) — 50 利用の流れ・費用 naskah selesai (jawaban B) · 51–54: 障害者福祉 (Unit 14) · lalu 食事・入浴・排泄・移動・睡眠・終末期・緊急時・加齢・介護過程・記録
+- 46–50: 障害者総合支援法 (Unit 15) — 46 目的と対象 naskah selesai (jawaban B); 47 自立支援給付 naskah selesai (jawaban A); 48 地域生活支援事業 naskah selesai (jawaban B); 49 障害支援区分 naskah selesai (jawaban A); 50 利用の流れ・費用 naskah selesai (jawaban B) · 51–54: 障害者福祉 (Unit 14) · lalu 食事・入浴・排泄・移動・睡眠・終末期・緊急時・加齢・介護過程・記録
 - Usulan lama 38–40 dibatalkan (難聴・視覚障害 pindah ke putaran ★★).
 
 **Video panjang (landscape):** rencana lengkap ±20 video (Unit 6–63, ±5 jam) ada di `RENCANA-video-panjang.md`. Dibuat per unit setelah semua video pendeknya lengkap, ★★★ dulu, suara klon ElevenLabs Kang Adis. Sudah lengkap: No 9 認知症 (Unit 24) dan No 3 介護保険 (Unit 10).
