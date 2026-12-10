@@ -73,9 +73,9 @@ const Balloon: React.FC<{
           boxShadow: "0 12px 0 rgba(120,60,20,0.08)",
         }}
       >
-        <div style={{ display: "inline-flex", alignItems: "center", gap: 10, background: who === "S" ? O : OD, color: "#FFFFFF", borderRadius: 999, padding: "0 18px 4px", fontSize: 28, fontWeight: 900, lineHeight: 1.45 }}>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 10, background: who === "S" ? O : OD, color: "#FFFFFF", borderRadius: 999, padding: "0 20px 6px", fontSize: 36, fontWeight: 900, lineHeight: 1.45 }}>
           <Jp text={WHO[who].jp} kanaColor="#FFFFFF" />
-          <span style={{ fontSize: 22 }}>{idLabel ?? WHO[who].id}</span>
+          <span style={{ fontSize: 28 }}>{idLabel ?? WHO[who].id}</span>
         </div>
         <div style={{ marginTop: 4 }}>{children}</div>
         {/* tail */}
@@ -151,9 +151,13 @@ const DoorTitle: React.FC = () => {
   if (frame < b("knockLine") - 4) return <TitleQ />;
   if (frame < b("minta") - 4)
     return (
-      <Box top={200}>
-        <StepChip n={1} jp="ノック" id="ketuk pelan" t={k} />
-        <Card accent={O} style={{ ...rise(nm, 20), display: "inline-block", marginTop: 14, padding: "4px 26px 10px" }}>
+      <Box top={176}>
+        {frame < b("callName") - 4 ? (
+          <StepChip n={1} jp="ノック" id="ketuk pelan" t={k} />
+        ) : (
+          <StepChip n={2} jp="[役割|やくわり]を[伝|つた]える" id="sebut peran" t={nm} />
+        )}
+        <Card accent={O} style={{ ...rise(nm, 20), display: "inline-block", marginTop: 6, padding: "4px 26px 10px" }}>
           <div style={{ fontSize: 46, fontWeight: 900, color: INK, lineHeight: 1.6, whiteSpace: "nowrap" }}>
             <Jp text="[利用者|りようしゃ]の[名前|なまえ]" kanaColor={INK} />
             <span style={{ ...rise(pr, 0, -20), display: "inline-block", color: O }}>
@@ -170,9 +174,9 @@ const DoorTitle: React.FC = () => {
   if (frame < b("noAns") - 4)
     return (
       <Box top={206} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-        <StepChip n={2} jp="[許可|きょか]を[求|もと]める" id="minta izin" t={mi} on={frame < b("tunggu") - 4} />
+        <StepChip n={3} jp="[許可|きょか]を[求|もと]める" id="minta izin" t={mi} on={frame < b("tunggu") - 4} />
         <div style={{ opacity: Math.min(1, tu * 2), display: "flex", alignItems: "center", gap: 10 }}>
-          <StepChip n={3} jp="[返事|へんじ]を[待|ま]つ" id="tunggu jawaban" t={tu} />
+          <StepChip n={4} jp="[返事|へんじ]を[待|ま]つ" id="tunggu jawaban" t={tu} />
           <WaitDots start={b("tunggu")} end={b("t1")} />
         </div>
       </Box>
@@ -193,7 +197,13 @@ const DoorTitle: React.FC = () => {
     );
   return (
     <Box top={206} style={rise(op, 20)}>
-      <StepChip n={4} jp="[失礼|しつれい]します" id="permisi" t={op} />
+      <div style={{ display: "inline-flex", alignItems: "center", gap: 18, whiteSpace: "nowrap" }}>
+        <span style={{ fontSize: 40, fontWeight: 900, color: INK, marginTop: 24 }}>Saat masuk</span>
+        <span style={{ fontSize: 66, fontWeight: 900, color: O, lineHeight: 1.5 }}>
+          <Jp text="[失礼|しつれい]します" kanaColor={INK} />
+        </span>
+        <span style={{ fontSize: 34, fontWeight: 900, color: OD, marginTop: 24 }}>permisi</span>
+      </div>
       <div style={{ fontSize: 34, fontWeight: 900, color: INK, marginTop: 6 }}>Ucapkan saat membuka pintu</div>
     </Box>
   );

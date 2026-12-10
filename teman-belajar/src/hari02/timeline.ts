@@ -12,7 +12,7 @@ import { SUBTITLE_FONT_SIZE, SUBTITLE_FONT_WEIGHT, SUBTITLE_TEXT_WIDTH } from ".
 
 export const FPS = 30;
 export const VO_OFFSET = 0.6; // s
-export const END_HOLD = 2.6; // s after the last word
+export const END_HOLD = 2.0; // s after the last word
 export const VO_SRC = "h02/vo.wav";
 export const VO_JSON = "h02/vo.json";
 export const MUSIC_SRC = "h02/music.wav";
