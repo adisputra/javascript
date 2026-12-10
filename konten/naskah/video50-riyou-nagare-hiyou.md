@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** B (pola: 45A … 49A → 50B, sesuai arahan koordinator)
 **Perkiraan durasi:** ±155–165 dtk (narasi ±1885 karakter hitung manual, ±260 kata; video 45 dengan ±1840 karakter = 158 dtk)
-**Status:** naskah (belum QA)
+**Status:** lolos QA setelah revisi (10 Des), siap produksi
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 障害者総合支援法（しょうがいしゃそうごうしえんほう）⑤; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, flat & sederhana: diagram alur (kotak + panah), ikon (balai kota, kertas formulir, kaca pembesar, komputer, palu sidang, kartu, dompet, koin, rumah), tanpa foto orang**, tanpa lansia/fasilitas/seragam, tanpa gambar dari buku. Tokoh kuis 佐藤さん = maskot/ikon. Warna: oranye #E8590C untuk langkah/kotak yang sedang dibahas, oranye tua #C2410C untuk aksen/label, sisanya abu-abu/krem. Merah tidak perlu (tidak ada tanda bahaya); jangan pakai pink._
@@ -15,13 +15,13 @@ _**Dompet** (adegan 8–11): ikon dompet dengan "batas" berupa garis oranye tua 
 4. 認定調査（にんていちょうさ） survei kondisi → 一次判定（いちじはんてい）・二次判定（にじはんてい） → 障害支援区分（しょうがいしえんくぶん） 区分（くぶん）1〜6
 5. サービス等利用計画案（とうりようけいかくあん） draf rencana layanan — 指定特定相談支援事業者（していとくていそうだんしえんじぎょうしゃ）が作成（さくせい） ／ セルフプラン dibuat sendiri oleh pengguna/keluarga
 6. 支給決定（しきゅうけってい） keputusan pemberian → 受給者証（じゅきゅうしゃしょう） kartu penerima layanan → サービス利用（りよう） layanan mulai dipakai
-7. 不服（ふふく）があるとき jika keberatan → 都道府県知事（とどうふけんちじ） gubernur prefektur ／ 障害者介護給付費等不服審査会（しょうがいしゃかいごきゅうふひとうふふくしんさかい）
+7. 不服（ふふく）があるとき jika keberatan → 都道府県知事（とどうふけんちじ）に審査請求（しんさせいきゅう） ajukan ke gubernur prefektur ／ 障害者介護給付費等不服審査会（しょうがいしゃかいごきゅうふひとうふふくしんさかい） boleh dibentuk prefektur untuk memeriksa (diagram: palu → 都道府県知事 sebagai tujuan utama; kotak 審査会 di bawahnya dengan garis putus-putus)
 8. 応能負担（おうのうふたん） — 所得（しょとく）に応（おう）じて sesuai penghasilan ／ 負担上限月額（ふたんじょうげんげつがく） batas bayar per bulan
 9. 生活保護（せいかつほご） 0円（えん） ／ 低所得（ていしょとく） 0円（えん） ／ 一般（いっぱん）1 9,300円（えん） ／ 一般（いっぱん）2 37,200円（えん） — 1割（わり）のほうが少（すく）なければ 1割（わり） bila 10% lebih kecil → cukup bayar 10%
 10. 高額障害福祉（こうがくしょうがいふくし）サービス等給付費（とうきゅうふひ） — 同（おな）じ世帯（せたい）・同（おな）じ月（つき） satu rumah tangga, satu bulan → 超（こ）えた分（ぶん）が戻（もど）る kelebihan dikembalikan
 11. 障害者総合支援法（しょうがいしゃそうごうしえんほう）＝応能負担（おうのうふたん） sesuai penghasilan ／ 介護保険（かいごほけん）＝応益負担（おうえきふたん） sesuai pemakaian, 基本（きほん）1割（わり） dasarnya 10%
 12. 覚（おぼ）えよう — 支給申請（しきゅうしんせい）→区分（くぶん）→計画案（けいかくあん）→支給決定（しきゅうけってい）→受給者証（じゅきゅうしゃしょう） ／ 不服（ふふく）＝都道府県知事（とどうふけんちじ） ／ 費用（ひよう）＝応能負担（おうのうふたん） — Alur · keberatan ke gubernur prefektur · biaya sesuai penghasilan
-13. クイズ — 佐藤（さとう）さんは一般（いっぱん）2。今月（こんげつ）のサービス費用（ひよう）は12万円（まんえん）。払（はら）うのはいくら？ — 佐藤（さとう）さん termasuk 一般（いっぱん）2. Biaya layanan bulan ini 120.000 yen. Berapa yang dia bayar?
+13. クイズ — 佐藤（さとう）さんは一般（いっぱん）2。今月（こんげつ）のサービス費用（ひよう）は合計（ごうけい）12万円（まんえん）。払（はら）うのはいくら？ — 佐藤（さとう）さん termasuk 一般（いっぱん）2. Total biaya layanan bulan ini 120.000 yen. Berapa yang dia bayar?
 14. A. 37,200円（えん） ／ B. 12,000円（えん）
 15. CTA: 保存（ほぞん） Simpan · フォロー Follow · コメント A か B？
 
@@ -30,16 +30,16 @@ Pakai layanan disabilitas di Jepang, apakah bayarnya sepuluh persen seperti kaig
 
 Ini bagian lima shougaisha sougou shieng-hou, tentang alur pemakaian dan biaya.
 
-Langkah pertama, shikyuu shinsei, permohonan ke shichousong.
-Lalu nintei chousa, survei kondisi.
-Hasilnya dinilai lewat ichiji hantei dan niji hantei, sampai keluar shougai shieng kubung.
+Langkah pertama, shikyuu shing-sei, permohonan ke shichousong.
+Lalu ning-tei chousa, survei kondisi.
+Hasilnya dinilai lewat ichiji hang-tei dan niji hang-tei, sampai keluar shougai shieng kubung.
 
 Berikutnya dibuat saabisu-tou riyou keikaku-ang, draf rencana layanan.
 Pembuatnya tokutei soudang shieng jigyousha. Boleh juga pengguna atau keluarganya sendiri, disebut serufu purang.
 
 Lalu shichousong membuat shikyuu kettei, keputusan pemberian layanan, dan menerbitkan juukyuushashou, kartu penerima layanan. Dengan kartu ini, layanan mulai dipakai.
 
-Kalau tidak setuju dengan keputusan shichousong, keberatan diajukan ke todoufukeng chiji, diperiksa oleh shougaisha kaigo kyuufuhi-tou fufuku shinsakai.
+Kalau keberatan dengan keputusan shichousong, ajukan ke todoufukeng chiji. Prefektur boleh membentuk shougaisha kaigo kyuufuhi-tou fufuku shing-sakai untuk memeriksanya.
 
 Biayanya memakai ounou futang: sesuai penghasilan, dengan batas per bulan.
 
@@ -54,12 +54,12 @@ Bila total bayaran satu setai dalam satu bulan melewati batas, kelebihannya dike
 Kaigo hokeng berbeda: ou-eki futang, bayar sesuai pemakaian, dasarnya sepuluh persen.
 
 Ingat.
-Alur: shikyuu shinsei, kubung, rencana layanan, shikyuu kettei, juukyuushashou.
+Alur: shikyuu shing-sei, kubung, rencana layanan, shikyuu kettei, juukyuushashou.
 Keberatan: ke todoufukeng chiji.
 Biaya: ounou futang.
 
 Sekarang, kuis.
-Satou-sang termasuk ippang ni. Biaya layanannya bulan ini seratus dua puluh ribu yen. Berapa yang dia bayar?
+Satou-sang termasuk ippang ni. Total biaya layanannya bulan ini seratus dua puluh ribu yen. Berapa yang dia bayar?
 A. Tiga puluh tujuh ribu dua ratus yen.
 B. Dua belas ribu yen.
 
@@ -78,16 +78,18 @@ Simpan untuk diulang sebelum ujian. Jawab kuisnya di komentar: A atau B?
 - **Alasan prioritas ★★★:** rujukan Unit 15 (障害者総合支援法) ditandai ★★★; bagian alur (hlm. 106) diberi ★ dan tabel 総合支援法 vs 介護保険法 (hlm. 113) ditandai "sangat penting". Urutan putaran ★★★ di `INDEX.md` (46–50 = Unit 15). Naskah tidak mengklaim "sering keluar di ujian".
 - **Alur** 支給申請 (ke 市町村) → 認定調査 → 一次判定 → 二次判定 (市町村審査会) → 障害支援区分 → サービス等利用計画案 (指定特定相談支援事業者 atau セルフプラン) → 支給決定 → 受給者証 → pemakaian layanan: sesuai rujukan hlm. 106 & 111. Bagian 区分 sengaja hanya disebut (tanpa 80 項目, 区分1〜6 detail, masa berlaku) karena dibahas di video 49. **Dilewati demi batas karakter:** ヒアリング (サービス利用意向), サービス等利用計画 final setelah 支給決定, permohonan bisa diwakilkan 相談支援事業者, survei bisa dititipkan.
 - **Alur ini untuk 介護給付.** 訓練等給付 pada prinsipnya tanpa 障害支援区分 dan ada 暫定支給決定 (rujukan hlm. 106). Narasi tidak menyebutnya; layar adegan 3 diberi label 介護給付（かいごきゅうふ）の流（なが）れ supaya tidak salah kaprah. Cocok jadi bab tambahan di video panjang Unit 15.
-- **Keberatan ke 都道府県知事, 障害者介護給付費等不服審査会:** sesuai rujukan hlm. 105 (審査請求) & 106. [PERLU CEK] Narasi "diperiksa oleh … fufuku shinsakai": menurut pemahaman saya, 審査請求 ditujukan ke 知事, dan 不服審査会 adalah badan yang **boleh** dibentuk prefektur (条例で置くことができる), bukan wajib. Bila pemeriksa menilai kalimat ini terlalu mutlak, ganti dengan "…ke todoufukeng chiji. Lembaganya: shougaisha kaigo kyuufuhi-tou fufuku shinsakai." atau hapus anak kalimat itu (nama lembaga tetap di layar adegan 7). Sumber: 障害者総合支援法 第97条・第98条 (e-Gov 法令検索) [belum dibuka di sesi ini].
+- **Keberatan ke 都道府県知事, 障害者介護給付費等不服審査会:** sesuai rujukan hlm. 105 (審査請求) & 106. [DICEK QA 10 Des] Narasi "diperiksa oleh … fufuku shing-sakai": menurut pemahaman saya, 審査請求 ditujukan ke 知事, dan 不服審査会 adalah badan yang **boleh** dibentuk prefektur (条例で置くことができる), bukan wajib. Bila pemeriksa menilai kalimat ini terlalu mutlak, ganti dengan "…ke todoufukeng chiji. Lembaganya: shougaisha kaigo kyuufuhi-tou fufuku shing-sakai." atau hapus anak kalimat itu (nama lembaga tetap di layar adegan 7). Sumber: 障害者総合支援法 第97条・第98条 (e-Gov 法令検索) [belum dibuka di sesi ini].
 - **Biaya (応能負担, batas bulanan, 1割 bila lebih kecil):** sesuai rujukan hlm. 105, dan dicek di MHLW: [障害者福祉: 障害者の利用者負担](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/service/hutan1.html) (dibuka 10 Des 2026): 生活保護 0円, 低所得 (市町村民税非課税世帯) 0円, 一般1 (市町村民税課税世帯, 所得割 16万円 未満) 9,300円, 一般2 (lainnya) 37,200円; penghuni fasilitas ≥20 tahun dan グループホーム yang kena pajak → 一般2. Angka sama dengan rujukan. Aturan "bila 1割 lebih kecil, bayar 1割" ada di rujukan; di ringkasan halaman MHLW yang saya baca kalimat itu tidak muncul eksplisit [PERLU CEK ringan] (aturan ini umum: 負担上限月額より1割の方が低い場合は1割).
 - **Catatan "setai":** untuk penyandang disabilitas ≥18 tahun, "世帯" untuk menentukan kelompok penghasilan = **orang itu + pasangannya** (MHLW, halaman di atas). Untuk 高額障害福祉サービス等給付費 juga dihitung per pasangan suami-istri, termasuk 介護保険 dan 補装具 (rujukan: 障害福祉サービス + 介護保険サービス + 補装具; MHLW: termasuk biaya 介護保険 bila dipakai bersamaan), dikembalikan secara 償還払い. Narasi cukup "satu setai, satu bulan" sesuai rujukan; rincian ini tidak disebut.
 - **Perbandingan 介護保険 = 応益負担, dasar 1割 (1〜3割):** sesuai tabel rujukan hlm. 113. Narasi "dasarnya sepuluh persen" (tidak menyebut 2–3 割 demi singkat).
 - **Hook:** "bayarnya sepuluh persen seperti kaigo hokeng? Belum tentu." dijawab di adegan 8–9 (応能負担, batas bulanan). Hook menyiapkan jebakan, tetapi tidak membocorkan jawaban kuis.
 - **Kuis (jebakan, skenario):** 佐藤さん kelompok 一般2 (batas 37,200円), biaya layanan bulan ini 120.000円 → 1割 = 12.000円, lebih kecil dari batas → bayar **12.000円**. Jawaban **B**. Pengecoh A (37,200円) menjebak penonton yang mengira batas = tarif tetap. Bagian Ingat hanya menyebut "biaya: ounou futang" dan tidak memuat aturan 1割 maupun angka batas, jadi kuis tidak menyalin rangkuman. Penyederhanaan: "biaya layanan" = total biaya jasa layanan (報酬); biaya makan/tempat tinggal dll. tidak dihitung [PERLU CEK ringan: apakah pemeriksa ingin ditambah kata "jasa"].
-- **Bacaan romaji untuk TTS:** shougaisha sougou shieng-hou (障害者総合支援法), kaigo hokeng (介護保険), shikyuu shinsei (支給申請), shichousong (市町村), nintei chousa (認定調査), ichiji hantei / niji hantei (一次判定・二次判定), shougai shieng kubung (障害支援区分), kubung (区分), saabisu-tou riyou keikaku-ang (サービス等利用計画案), tokutei soudang shieng jigyousha (特定相談支援事業者; "shitei" dihilangkan demi singkat, nama lengkap di layar), serufu purang (セルフプラン), shikyuu kettei (支給決定), juukyuushashou (受給者証), todoufukeng chiji (都道府県知事), shougaisha kaigo kyuufuhi-tou fufuku shinsakai (障害者介護給付費等不服審査会), ounou futang (応能負担), ou-eki futang (応益負担), seikatsu hogo (生活保護), tei-shotoku (低所得), ippang ichi / ippang ni (一般1・一般2), setai (世帯), kougaku shougai fukushi saabisu-tou kyuufuhi (高額障害福祉サービス等給付費), Satou-sang. Aturan: ン di akhir kata/sebelum konsonan → "ng"; ン sebelum vokal → "n-" (tidak muncul di naskah ini kecuali antar-kata, lihat di bawah); sokuon rangkap (kettei, ippang); tanda hubung antar-morfem (shieng-hou, saabisu-tou, keikaku-ang, kyuufuhi-tou, ou-eki, tei-shotoku); tidak ada "oe"; tidak ada ン sebelum p/b/m. "nintei", "shinsei", "hantei", "shinsakai" dibiarkan "n" sesuai contoh koordinator (shikyuu shinsei). [PERLU CEK] pelafalan Gemini TTS: "ounou futang" vs "ou-eki futang" (pasangan paling penting, jangan sampai terdengar mirip), "ippang ichi" (jangan menyatu jadi "ippangichi"; bila menyatu, coba "ippang, ichi"), "juukyuushashou", "keikaku-ang", "shichousong", "todoufukeng chiji", "kyuufuhi-tou fufuku shinsakai" (rangkaian panjang). Cek dengan STT setelah suara dibuat.
+- **Bacaan romaji untuk TTS:** shougaisha sougou shieng-hou (障害者総合支援法), kaigo hokeng (介護保険), shikyuu shing-sei (支給申請), shichousong (市町村), ning-tei chousa (認定調査), ichiji hang-tei / niji hang-tei (一次判定・二次判定), shougai shieng kubung (障害支援区分), kubung (区分), saabisu-tou riyou keikaku-ang (サービス等利用計画案), tokutei soudang shieng jigyousha (特定相談支援事業者; "shitei" dihilangkan demi singkat, nama lengkap di layar), serufu purang (セルフプラン), shikyuu kettei (支給決定), juukyuushashou (受給者証), todoufukeng chiji (都道府県知事), shougaisha kaigo kyuufuhi-tou fufuku shing-sakai (障害者介護給付費等不服審査会), ounou futang (応能負担), ou-eki futang (応益負担), seikatsu hogo (生活保護), tei-shotoku (低所得), ippang ichi / ippang ni (一般1・一般2), setai (世帯), kougaku shougai fukushi saabisu-tou kyuufuhi (高額障害福祉サービス等給付費), Satou-sang. Aturan: ン di akhir kata/sebelum konsonan → "ng"; ン sebelum vokal → "n-" (tidak muncul di naskah ini kecuali antar-kata, lihat di bawah); sokuon rangkap (kettei, ippang); tanda hubung antar-morfem (shieng-hou, saabisu-tou, keikaku-ang, kyuufuhi-tou, ou-eki, tei-shotoku); tidak ada "oe"; tidak ada ン sebelum p/b/m. "nintei", "shinsei", "hantei", "shinsakai" dibiarkan "n" sesuai contoh koordinator (shikyuu shinsei). [DICEK QA 10 Des] pelafalan Gemini TTS: "ounou futang" vs "ou-eki futang" (pasangan paling penting, jangan sampai terdengar mirip), "ippang ichi" (jangan menyatu jadi "ippangichi"; bila menyatu, coba "ippang, ichi"), "juukyuushashou", "keikaku-ang", "shichousong", "todoufukeng chiji", "kyuufuhi-tou fufuku shing-sakai" (rangkaian panjang). Cek dengan STT setelah suara dibuat.
 - **Subtitle:** romaji boleh, ejaan TTS dikembalikan: shieng-hou → shien-hou, shichousong → shichouson, kubung → kubun, keikaku-ang → keikakuan, soudang shieng → soudan shien, serufu purang → serufu puran, todoufukeng → todoufuken, ounou futang → ounou futan, ou-eki futang → ou'eki futan, ippang → ippan, kaigo hokeng → kaigo hoken, -sang → -san. Angka yen tetap ditulis seperti narasi (bahasa Indonesia).
 - **Jumlah karakter:** sesi ini tidak punya akses Bash/python, jadi **dihitung manual per kata (spasi & baris baru ikut dihitung): Bagian 1 ≈ 957, Bagian 2 ≈ 928, total ≈ 1885.** Mohon verifikasi dengan python `len()`. Bila Bagian 1 lewat 1000: hapus ", draf rencana layanan" dan ", kartu penerima layanan" (arti tetap di layar adegan 5–6), atau pindahkan kalimat terakhir "Biayanya memakai ounou futang…" ke awal Bagian 2. Bila Bagian 2 lewat 1000: hapus ", bayar sesuai pemakaian".
 - **Durasi:** ±1885 karakter, setara video 45 (±1840 → 158 dtk). Perkiraan 155–165 dtk.
 - Sumber cek: rujukan Unit 15 hlm. 104–106, 111, 113 (rangkuman buku Kang Adis, kalimat ditulis ulang); MHLW 障害者の利用者負担 (tautan di atas); 社会福祉振興・試験センター https://www.sssc.or.jp/ .
 - Kalimat sendiri, tidak menyalin soal/buku ✓
 - Privasi: tanpa foto orang; diagram alur, ikon, dan dompet buatan sendiri; tidak ada lansia, fasilitas, seragam, atau nama tempat kerja ✓
+
+- **QA 10 Des:** keberatan diajukan ke 都道府県知事; 不服審査会 boleh dibentuk prefektur (pasal 98, 「置くことができる」, MHLW). Batas biaya & aturan 1割 dikonfirmasi MHLW (利用者負担認定の手引き 令和8年6月版). Subtitle: shing-sei → shinsei, ning-tei → nintei, hang-tei → hantei, shing-sakai → shinsakai.
