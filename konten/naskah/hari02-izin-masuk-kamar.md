@@ -5,7 +5,7 @@
 **Label layar:** HARI 02
 **Prioritas:** — (percakapan praktik kerja, bukan materi ujian bertanda bintang)
 **Kuis A/B:** tidak ada. Bagian latihan diakhiri jawaban sendiri dan CTA "jawab di komentar".
-**Status:** lolos QA setelah revisi (10 Des), siap produksi. Durasi ±90–95 dtk (format seri belum ditetapkan, satu video dulu).
+**Status:** video disetujui Kang Adis (10 Des), naskah di Drive. Durasi video 103,6 dtk (format seri belum ditetapkan, satu video dulu).
 
 ## Keputusan Kang Adis (10 Des)
 - **Dialog sapa tetap** 「田中さん、介護職員です。」 seperti naskah asli. Kartu penutup memakai 役割を伝える (sebut peran), bukan 名乗る.
