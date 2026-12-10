@@ -36,10 +36,10 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 43 | 人体の構造と機能 | ⑥ 腎臓（じんぞう）と排泄（はいせつ） | ★★★ | ±150 dtk (perkiraan) | A 尿管（にょうかん） | 143 dtk (status: disetujui Kang Adis 5 Des, gambar organ Servier, naskah di Drive, `video43-jinzou-haisetsu.md`) |
 | 44 | 人体の構造と機能 | ⑦ 脳（のう）と神経（しんけい） | ★★★ | ±155 dtk (perkiraan) | B 気道（きどう）が広（ひろ）がる | 158 dtk (status: disetujui Kang Adis 5 Des, gambar organ Servier, naskah di Drive, `video44-nou-shinkei.md`) |
 | 45 | 人体の構造と機能 | ⑧ 感覚器（かんかくき）と皮膚（ひふ） | ★★★ | ±150 dtk (perkiraan) | A 半規管（はんきかん） | 158 dtk (status: disetujui Kang Adis 5 Des, gambar organ Servier, naskah di Drive, `video45-kankakuki-hifu.md`) |
-| 46 | 障害者総合支援法（しょうがいしゃそうごうしえんほう） | ① 目的（もくてき）と対象（たいしょう） | ★★★ | ±150–160 dtk (perkiraan) | B 児童福祉法（じどうふくしほう） (anak 16 th, 通所（つうしょ）) | — (status: naskah, menunggu QA, `video46-sougou-shien-mokuteki.md`) |
-| 47 | 障害者総合支援法 | ② 自立支援給付（じりつしえんきゅうふ） | ★★★ | ±155–165 dtk (perkiraan) | A 行動援護（こうどうえんご） | — (status: naskah, menunggu QA, `video47-jiritsu-shien-kyuufu.md`) |
-| 48 | 障害者総合支援法（しょうがいしゃそうごうしえんほう） | ③ 地域生活支援事業（ちいきせいかつしえんじぎょう） | ★★★ | ±145–160 dtk (perkiraan) | B 同行援護（どうこうえんご）＝自立支援給付 | — (status: naskah, menunggu QA, `video48-chiiki-seikatsu-shien.md`) |
-| 49 | 障害者総合支援法 | ④ 障害支援区分（しょうがいしえんくぶん） | ★★★ | ±145–158 dtk (perkiraan) | A 重度訪問介護（じゅうどほうもんかいご）＝区分4以上 | — (status: naskah, menunggu QA, `video49-shougai-shien-kubun.md`) |
+| 46 | 障害者総合支援法（しょうがいしゃそうごうしえんほう） | ① 目的（もくてき）と対象（たいしょう） | ★★★ | ±150–160 dtk (perkiraan) | B 児童福祉法（じどうふくしほう） (anak 10 th, 通所（つうしょ）) | — (status: naskah lolos QA setelah revisi 10 Des, siap produksi, `video46-sougou-shien-mokuteki.md`) |
+| 47 | 障害者総合支援法 | ② 自立支援給付（じりつしえんきゅうふ） | ★★★ | ±155–165 dtk (perkiraan) | A 行動援護（こうどうえんご） | — (status: naskah lolos QA setelah revisi 10 Des, siap produksi, `video47-jiritsu-shien-kyuufu.md`) |
+| 48 | 障害者総合支援法（しょうがいしゃそうごうしえんほう） | ③ 地域生活支援事業（ちいきせいかつしえんじぎょう） | ★★★ | ±145–160 dtk (perkiraan) | B 同行援護（どうこうえんご）＝自立支援給付 | — (status: naskah lolos QA setelah revisi 10 Des, siap produksi, `video48-chiiki-seikatsu-shien.md`) |
+| 49 | 障害者総合支援法 | ④ 障害支援区分（しょうがいしえんくぶん） | ★★★ | ±145–158 dtk (perkiraan) | A 重度訪問介護（じゅうどほうもんかいご）＝区分4以上 | — (status: naskah lolos QA setelah revisi 10 Des, siap produksi, `video49-shougai-shien-kubun.md`) |
 | 50 | 障害者総合支援法（しょうがいしゃそうごうしえんほう） | ⑤ 利用（りよう）の流（なが）れ・費用（ひよう） | ★★★ | ±160 dtk (perkiraan) | B 12,000円（えん） (1割（わり） < 上限（じょうげん）) | — (status: naskah, belum QA, `video50-riyou-nagare-hiyou.md`) |
 
 Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B 39A 40B 41A 42B 43A 44B 45A 46B 47A 48B 49A 50B → **video 51 jawabannya A** bila pola selang-seling dipertahankan.
