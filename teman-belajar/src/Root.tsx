@@ -29,6 +29,8 @@ import { Video44 } from "./video44/Video44";
 import { FPS as VIDEO44_FPS, calculateVideo44Metadata } from "./video44/timeline";
 import { Video45 } from "./video45/Video45";
 import { FPS as VIDEO45_FPS, calculateVideo45Metadata } from "./video45/timeline";
+import { Hari02 } from "./hari02/Hari02";
+import { FPS as HARI02_FPS, calculateHari02Metadata } from "./hari02/timeline";
 import { Sampul } from "./sampul/Sampul";
 import { Dok01Sample } from "./dokumenter01/Dok01Sample";
 import { FPS as DOK01_FPS, calculateDok01Metadata } from "./dokumenter01/timeline";
@@ -195,6 +197,17 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{ captions: [], pages: [] }}
       calculateMetadata={calculateVideo45Metadata}
+    />
+    <Composition
+      id="Hari02-IzinMasukKamar"
+      component={Hari02}
+      // Real duration comes from public/h02/vo.json (see calculateHari02Metadata).
+      durationInFrames={HARI02_FPS * 105}
+      fps={HARI02_FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ captions: [], pages: [], marks: { knock: 0, count: 0 } }}
+      calculateMetadata={calculateHari02Metadata}
     />
     <Composition
       id="Dok01-Sample"
