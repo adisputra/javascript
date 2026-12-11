@@ -53,7 +53,8 @@ Data demo (2 pelanggan, 4 booking) dibuat pada run pertama agar dashboard langsu
 | `PORT` | `3000` | Port server |
 | `DB_FILE` | `data/rental.db` | Lokasi file database |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | `admin@rental.local` / `admin123` | Akun admin awal |
-| `SEED_DEMO` | `1` | `0` = tanpa transaksi demo |
+| `SEED_DEMO` | `0` | `1` = isi transaksi contoh |
+| `HOST` | (semua alamat) | mis. `127.0.0.1` bila di belakang Caddy/Nginx |
 | `CORS_ORIGIN` | `*` | Batasi domain yang boleh memanggil API |
 | `ANTHROPIC_API_KEY` | – | Opsional. Jika diisi, chatbot memakai AI Claude |
 | `CHATBOT_MODEL` | `claude-opus-5-5` | Model AI untuk chatbot |

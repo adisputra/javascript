@@ -28,11 +28,14 @@ function createApp() {
 
 if (require.main === module) {
   const PORT = Number(process.env.PORT) || 3000;
-  createApp().listen(PORT, () => {
+  const HOST = process.env.HOST; // mis. 127.0.0.1 di VPS, supaya hanya bisa diakses lewat Caddy
+  const onListen = () => {
     console.log(`Website  : http://localhost:${PORT}`);
     console.log(`Admin    : http://localhost:${PORT}/admin`);
     console.log(`Chatbot  : ${process.env.ANTHROPIC_API_KEY ? 'AI (Claude)' : 'otomatis (tanpa API key)'}`);
-  });
+  };
+  if (HOST) createApp().listen(PORT, HOST, onListen);
+  else createApp().listen(PORT, onListen);
 }
 
 module.exports = { createApp };
