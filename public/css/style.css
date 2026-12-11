@@ -20,28 +20,6 @@
   --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #121614;
-    --surface: #1a201c;
-    --surface-2: #222a25;
-    --text: #e8ece9;
-    --muted: #9aa59e;
-    --line: #2d3631;
-    --primary: #5fae6c;
-    --primary-ink: #0d140f;
-    --primary-soft: #1f3324;
-    --accent: #f0b04d;
-    --accent-soft: #3a2e19;
-    --danger: #ef7466;
-    --danger-soft: #3b201d;
-    --info: #6aa8e8;
-    --info-soft: #1b2a3a;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
-    color-scheme: dark;
-  }
-}
-
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -102,7 +80,6 @@ textarea { resize: vertical; min-height: 90px; }
 .badge.warn, .badge.dp, .badge.menunggu { background: var(--accent-soft); color: #9a5d00; }
 .badge.bad, .badge.belum, .badge.dibatalkan { background: var(--danger-soft); color: var(--danger); }
 .badge.info, .badge.dikonfirmasi, .badge.diambil { background: var(--info-soft); color: var(--info); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .badge.warn, :root:not([data-theme='light']) .badge.dp, :root:not([data-theme='light']) .badge.menunggu { color: var(--accent); } }
 
 /* ===== Navbar ===== */
 .nav { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
