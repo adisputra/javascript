@@ -2,7 +2,7 @@
 
 Seri HARI (situasi kerja kaigo sehari-hari) · 9:16 (1080×1920) · 103,6 dtk · tanpa kuis A/B, tanpa teaser.
 Naskah: `konten/naskah/hari02-izin-masuk-kamar.md` · Video disetujui Kang Adis (10 Des). Format seri HARI masih disetujui sementara.
-Status: **FINAL DRAF, belum diposting. Menunggu persetujuan akhir Kang Adis.** Caption TikTok & YouTube lolos QA `pemeriksa-konten` (10 Des, saran diterapkan). Bagian Instagram (baru, 11 Des) memakai ulang kalimat yang sudah lolos QA; sebaiknya dicek singkat `pemeriksa-konten` sebelum tayang. Kang Adis yang mengunggah.
+Status: **FINAL DRAF, belum diposting. Menunggu persetujuan akhir Kang Adis.** Caption TikTok & YouTube lolos QA `pemeriksa-konten` (10 Des, saran diterapkan). Bagian Instagram lolos QA `pemeriksa-konten` (11 Des). Kang Adis yang mengunggah.
 Jadwal: **Rabu 16 Des 2026** (lihat `jadwal-unggah-13-50.md`).
 
 Pola mengikuti `paket-unggah-video37.md`: istilah Jepang ditulis kanji + cara baca hiragana dalam kurung, tanpa romaji di teks utama, tanpa emoji, tanpa link.
@@ -85,7 +85,7 @@ Alasan: belum ada data Instagram, jadi jam diletakkan di blok malam yang sama de
 
 **Teks sampul (cover):**
 - Pakai **frame 0 dtk** (sudah berisi ノックだけでいい？ / Ketuk saja cukup? + label HARI 02). Tidak perlu desain sampul baru.
-- Cek potongan di grid profil: teks harus tetap terbaca di bagian tengah (grid Instagram memotong video 9:16 menjadi lebih pendek). Bila teks terpotong, geser posisi potongan saat memilih sampul, jangan ganti teksnya.
+- Cek potongan di grid profil: teks harus tetap terbaca di bagian tengah (grid Instagram memotong video 9:16 menjadi lebih pendek). Saat mengatur potongan grid, geser ke paling atas supaya label HARI 02 dan judul ノックだけでいい？ terlihat (teks ada di y ±50–310 px, grid 3:4 memotong bagian atas). Bila tetap terpotong, buat sampul khusus IG dengan teks yang sama.
 - Teks sampul tidak berisi kanji, jadi tidak perlu furigana.
 
 **Caption (siap tempel):**
