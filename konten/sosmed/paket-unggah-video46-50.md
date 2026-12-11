@@ -2,7 +2,7 @@
 
 Unit 15 · ★★★ · 9:16 (1080×1920) · Naskah disetujui Kang Adis 11 Des.
 Kuis: jawaban **tidak diungkap** di caption, deskripsi, maupun komentar pin.
-Status: **DRAF, belum diposting.** Syarat sebelum unggah: tiap video lolos `pemeriksa-konten` (QA video) dan paket ini disetujui Kang Adis. Kang Adis yang mengunggah.
+Status: **DRAF (lolos QA 11 Des setelah revisi), belum diposting.** Syarat sebelum unggah: tiap video lolos `pemeriksa-konten` (QA video) dan paket ini disetujui Kang Adis. Kang Adis yang mengunggah.
 Tanpa link, tanpa nama buku, tanpa produk berbayar, tanpa teaser video berikutnya. Unit ini tidak memakai gambar organ, jadi tidak ada kredit Servier.
 
 | No | Judul layar | Durasi | Hashtag spesifik |
@@ -10,10 +10,10 @@ Tanpa link, tanpa nama buku, tanpa produk berbayar, tanpa teaser video berikutny
 | 46 | ① 目的（もくてき）と対象（たいしょう） | 2:39 (159 dtk) | #障害者総合支援法 |
 | 47 | ② 自立支援給付（じりつしえんきゅうふ） | 2:54 (174 dtk) | #障害福祉サービス |
 | 48 | ③ 地域生活支援事業（ちいきせいかつしえんじぎょう） | 2:59 (179 dtk) | #地域生活支援事業 |
-| 49 | ④ 障害支援区分（しょうがいしえんくぶん） | 2:41 (161 dtk) | #障害支援区分 |
+| 49 | ④ 障害支援区分（しょうがいしえんくぶん） | 2:40 (160 dtk) | #障害支援区分 |
 | 50 | ⑤ 利用（りよう）の流（なが）れ・費用（ひよう） | 2:27 (147 dtk) | #応能負担 |
 
-Catatan durasi YouTube Shorts: batas Shorts 3:00. Video 48 (2:59) dan 47 (2:54) mepet; pastikan file akhir **di bawah 3:00** (cek di properti file sebelum unggah). Bila 3:00 atau lebih, YouTube memperlakukannya sebagai video biasa, bukan Shorts.
+Catatan durasi YouTube Shorts: batas Shorts 3:00. Sudah dicek dengan ffprobe (11 Des): 47 = 174,2 dtk, 48 = 178,6 dtk, keduanya di bawah 3:00. Cek ulang hanya bila file dirender ulang. Bila 3:00 atau lebih, YouTube memperlakukannya sebagai video biasa, bukan Shorts.
 
 ---
 
@@ -49,7 +49,7 @@ Penderita penyakit sulit juga bisa memakai layanan disabilitas?
 **Caption (siap tempel):**
 ```
 Penderita penyakit sulit (難病（なんびょう）) juga bisa memakai layanan disabilitas? Jawabannya ada di video!
-Seri 障害者総合支援法（しょうがいしゃそうごうしえんほう） bagian 1: tujuan, 基本理念（きほんりねん）, siapa sasarannya, batas usia 18 tahun, dan cara hitung biayanya. Materi ujian 介護福祉士（かいごふくしし） ★★★.
+Seri 障害者総合支援法（しょうがいしゃそうごうしえんほう） bagian 1: tujuan, 基本理念（きほんりねん）, siapa sasarannya, batas usia 18 tahun, dan prinsip biayanya (応能負担（おうのうふたん）). Materi ujian 介護福祉士（かいごふくしし） ★★★.
 Simpan untuk diulang sebelum ujian, follow Teman Belajar, dan jawab kuisnya di komentar: A atau B?
 Materi ujian lain ada di profil.
 
@@ -101,7 +101,7 @@ Seri 障害者総合支援法（しょうがいしゃそうごうしえんほう
 Simpan untuk diulang sebelum ujian, follow Teman Belajar, dan jawab kuisnya di komentar: A atau B?
 Materi ujian lain ada di profil.
 
-#介護福祉士 #kaigo #ujiankaigo #kerjadijepang #tokuteiginou #障害福祉サービス
+#介護福祉士 #kaigo #ujiankaigo #kerjadijepang #tokuteiginou #障害者総合支援法 #障害福祉サービス
 ```
 
 **Komentar pin:**
@@ -122,7 +122,7 @@ Seri 障害者総合支援法（しょうがいしゃそうごうしえんほう
 - 訓練等給付（くんれんとうきゅうふ）: 就労移行支援（しゅうろういこうしえん）, 就労継続支援（しゅうろうけいぞくしえん） A型（がた）・B型（がた）, 共同生活援助（きょうどうせいかつえんじょ）
 Simpan video ini, subscribe Teman Belajar, dan jawab kuisnya di komentar: A atau B?
 
-#Shorts #介護福祉士 #kaigo #ujiankaigo #kerjadijepang #障害福祉サービス
+#Shorts #介護福祉士 #kaigo #ujiankaigo #kerjadijepang #障害者総合支援法 #障害福祉サービス
 ```
 **Komentar pin:**
 ```
@@ -147,7 +147,7 @@ Seri 障害者総合支援法（しょうがいしゃそうごうしえんほう
 Simpan untuk diulang sebelum ujian, follow Teman Belajar, dan jawab kuisnya di komentar: A atau B?
 Materi ujian lain ada di profil.
 
-#介護福祉士 #kaigo #ujiankaigo #kerjadijepang #tokuteiginou #地域生活支援事業
+#介護福祉士 #kaigo #ujiankaigo #kerjadijepang #tokuteiginou #障害者総合支援法 #地域生活支援事業
 ```
 
 **Komentar pin:**
@@ -169,7 +169,7 @@ Seri 障害者総合支援法（しょうがいしゃそうごうしえんほう
 - Peran 都道府県（とどうふけん）: keahlian tinggi & lintas wilayah
 Simpan video ini, subscribe Teman Belajar, dan jawab kuisnya di komentar: A atau B?
 
-#Shorts #介護福祉士 #kaigo #ujiankaigo #kerjadijepang #地域生活支援事業
+#Shorts #介護福祉士 #kaigo #ujiankaigo #kerjadijepang #障害者総合支援法 #地域生活支援事業
 ```
 **Komentar pin:**
 ```
@@ -178,7 +178,7 @@ Kuis: layanan mana yang membuktikan Yamada-san keliru, A atau B? Tulis di koment
 
 ---
 
-## Video 49 · ④ 障害支援区分 · 2:41
+## Video 49 · ④ 障害支援区分 · 2:40
 
 **Teks sampul (frame pertama):**
 ```
@@ -194,7 +194,7 @@ Seri 障害者総合支援法（しょうがいしゃそうごうしえんほう
 Simpan untuk diulang sebelum ujian, follow Teman Belajar, dan jawab kuisnya di komentar: A atau B?
 Materi ujian lain ada di profil.
 
-#介護福祉士 #kaigo #ujiankaigo #kerjadijepang #tokuteiginou #障害支援区分
+#介護福祉士 #kaigo #ujiankaigo #kerjadijepang #tokuteiginou #障害者総合支援法 #障害支援区分
 ```
 
 **Komentar pin:**
@@ -216,11 +216,11 @@ Seri 障害者総合支援法（しょうがいしゃそうごうしえんほう
 - Masa berlaku dan syarat 区分 untuk layanan 介護給付（かいごきゅうふ）
 Simpan video ini, subscribe Teman Belajar, dan jawab kuisnya di komentar: A atau B?
 
-#Shorts #介護福祉士 #kaigo #ujiankaigo #kerjadijepang #障害支援区分
+#Shorts #介護福祉士 #kaigo #ujiankaigo #kerjadijepang #障害者総合支援法 #障害支援区分
 ```
 **Komentar pin:**
 ```
-Kuis: Kimura-san 55 tahun, 区分（くぶん）3. Layanan mana yang belum bisa dia pakai, A atau B? Tulis di komentar. Yang ragu, tonton lagi tabel syarat 区分.
+Kuis: Kimura-san 55 tahun, 区分（くぶん）3. Dilihat dari syarat 区分 saja, layanan mana yang belum bisa dia pakai, A atau B? Tulis di komentar. Yang ragu, tonton lagi tabel syarat 区分.
 ```
 
 ---
@@ -241,7 +241,7 @@ Seri 障害者総合支援法（しょうがいしゃそうごうしえんほう
 Simpan untuk diulang sebelum ujian, follow Teman Belajar, dan jawab kuisnya di komentar: A atau B?
 Materi ujian lain ada di profil.
 
-#介護福祉士 #kaigo #ujiankaigo #kerjadijepang #tokuteiginou #応能負担
+#介護福祉士 #kaigo #ujiankaigo #kerjadijepang #tokuteiginou #障害者総合支援法 #応能負担
 ```
 
 **Komentar pin:**
@@ -263,7 +263,7 @@ Seri 障害者総合支援法（しょうがいしゃそうごうしえんほう
 - Biaya: 応能負担（おうのうふたん）, sesuai penghasilan, ada batas per bulan
 Simpan video ini, subscribe Teman Belajar, dan jawab kuisnya di komentar: A atau B?
 
-#Shorts #介護福祉士 #kaigo #ujiankaigo #kerjadijepang #応能負担
+#Shorts #介護福祉士 #kaigo #ujiankaigo #kerjadijepang #障害者総合支援法 #応能負担
 ```
 **Komentar pin:**
 ```
@@ -273,7 +273,7 @@ Kuis: Satou-san (一般（いっぱん）2) dengan biaya layanan 120.000 yen bay
 ---
 
 ## Catatan untuk balasan komentar
-Draf balasan disiapkan saat komentar masuk; semua balasan menunggu persetujuan Kang Adis. Jawaban kuis tidak diungkap dalam balasan (cukup "Terima kasih sudah menjawab! Alasannya sudah tepat/coba tonton lagi bagian ...").
+Draf balasan disiapkan saat komentar masuk; semua balasan menunggu persetujuan Kang Adis. Jawaban kuis tidak diungkap dalam balasan (satu balasan netral yang sama untuk semua jawaban, tanpa menilai benar/salah: "Terima kasih sudah menjawab! Yang ragu, coba tonton lagi bagian ... ya.").
 
 Pertanyaan yang **jangan dijawab dulu**, teruskan ke `pemeriksa-konten`:
 - 46: daftar/jumlah 難病（なんびょう） yang termasuk; apakah 障害者手帳（しょうがいしゃてちょう） wajib untuk memakai layanan.
