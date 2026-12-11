@@ -29,6 +29,7 @@ import { Video44 } from "./video44/Video44";
 import { FPS as VIDEO44_FPS, calculateVideo44Metadata } from "./video44/timeline";
 import { Video45 } from "./video45/Video45";
 import { UNIT15 } from "./unit15";
+import { UNIT14 } from "./unit14";
 import { FPS as UNIT15_FPS } from "./unit15/engine";
 import { FPS as VIDEO45_FPS, calculateVideo45Metadata } from "./video45/timeline";
 import { Hari02 } from "./hari02/Hari02";
@@ -202,7 +203,7 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{ captions: [], pages: [] }}
       calculateMetadata={calculateVideo45Metadata}
     />
-    {UNIT15.map((u) => (
+    {[...UNIT15, ...UNIT14].map((u) => (
       <Composition
         key={u.id}
         id={u.id}

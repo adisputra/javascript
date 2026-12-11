@@ -61,6 +61,8 @@ export type UnitSpec = {
   part: number;
   /** furigana markup for the series label, e.g. "[障害者総合支援法|しょうがいしゃそうごうしえんほう]①" */
   series: string;
+  /** Indonesian name of the series under the label on the title card. */
+  seriesId?: string;
   stars: number;
   dir: string; // public/<dir>/
   musicSec: number;

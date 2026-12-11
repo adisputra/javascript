@@ -593,7 +593,7 @@ const Title: React.FC = () => {
         <Jp text={s.series} kanaColor={INK} />
       </Box>
       <Box top={480} style={{ ...rise(Math.max(0.5, t0), 20), fontSize: 40, fontWeight: 900, color: INK }}>
-        UU Dukungan Menyeluruh Penyandang Disabilitas
+        {s.seriesId ?? "UU Dukungan Menyeluruh Penyandang Disabilitas"}
       </Box>
       <Box top={600}>
         <Card accent={O} style={{ ...rise(Math.max(0.35, card), 40), padding: "26px 44px 34px", display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
