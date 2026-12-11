@@ -2,18 +2,18 @@
 **Judul layar:** 障害者総合支援法（しょうがいしゃそうごうしえんほう）④ 障害支援区分（しょうがいしえんくぶん） UU Dukungan Menyeluruh Penyandang Disabilitas ④: tingkat kebutuhan dukungan
 **Prioritas:** ★★★
 **Jawaban kuis:** A (pola: 48B → 49A)
-**Perkiraan durasi:** ±145–158 dtk (narasi ±1805 karakter, ±250 kata; video 45 dengan ±1840 karakter = 158 dtk)
-**Status:** lolos QA setelah revisi (10 Des), siap produksi
+**Perkiraan durasi:** ±163–167 dtk setelah dipersingkat (narasi ±1626 karakter; versi lama 1833 karakter = 185,8 dtk)
+**Status:** dipersingkat 11 Des, menunggu QA
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 障害者総合支援法（しょうがいしゃそうごうしえんほう）④; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). **Semua diagram dan ikon dibuat sendiri (flat, sederhana), tanpa foto orang**, tanpa foto lansia/penyandang disabilitas, fasilitas, formulir asli, atau kantor pemerintah. Tokoh = maskot. Warna: oranye #E8590C untuk bagian yang sedang dibahas, oranye tua #C2410C untuk aksen/label, sisanya abu-abu/krem. Tidak perlu merah (tidak ada tanda bahaya). Jangan pakai pink._
-_**Adegan 3 (tangga tingkat):** 6 anak tangga naik dari kiri ke kanan, 区分1 (rendah, oranye muda) → 区分6 (tinggi, oranye tua) dengan panah "重（おも）い". Di bawahnya, tangga kecil abu-abu 7 anak tangga untuk 介護保険 (要支援1・2 + 要介護1〜5) sebagai pembanding; jangan sampai lebih menonjol dari tangga 区分._
+_**Adegan 3 (tangga tingkat):** 6 anak tangga naik dari kiri ke kanan, 区分1 (rendah, oranye muda) → 区分6 (tinggi, oranye tua) dengan panah "重（おも）い". (Revisi 11 Des: tangga pembanding 介護保険 dihapus.)_
 _**Adegan 4 (alur):** bagan alur kiri → kanan atau atas → bawah, tiap kotak menyala sesuai narasi: 申請 (ikon amplop → balai kota sederhana) → 認定調査 (ikon papan klip + "80") → 一次判定 (ikon komputer + ikon dokumen dokter kecil) → 二次判定 (ikon meja rapat) → 区分 (anak tangga). Adegan 5: ikon kalender "3年（ねん）"._
 _**Adegan 7 (tabel syarat):** 4 baris menyala satu per satu sesuai narasi. Pada baris 施設入所支援, bagian "50歳以上は区分3以上" diberi kotak oranye tua (ini bahan kuis, tapi jangan diberi tanda jawaban)._
 _**Adegan 9–10:** maskot dengan kartu "55歳（さい）・区分（くぶん）3"; jangan menampilkan jawaban._
 1. 障害支援区分（しょうがいしえんくぶん）6は、軽（かる）い？重（おも）い？ — 区分（くぶん）6: paling ringan atau paling berat?
 2. 障害者総合支援法（しょうがいしゃそうごうしえんほう）④ 障害支援区分（しょうがいしえんくぶん） — UU Dukungan Menyeluruh Penyandang Disabilitas ④: tingkat kebutuhan dukungan
-3. 区分（くぶん）1〜6 — 数字（すうじ）が大（おお）きいほど重（おも）い makin besar angkanya, makin berat ／ (kecil) 介護保険（かいごほけん）：要支援（ようしえん）1・2＋要介護（ようかいご）1〜5＝7段階（だんかい） 7 tingkat ・ 認定調査（にんていちょうさ）74項目（こうもく）・介護認定審査会（かいごにんていしんさかい）
+3. 区分（くぶん）1〜6 — 数字（すうじ）が大（おお）きいほど重（おも）い makin besar angkanya, makin berat
 4. 流（なが）れ alur — 申請（しんせい）：市町村（しちょうそん）へ permohonan ke 市町村（しちょうそん） → 認定調査（にんていちょうさ） 80項目（こうもく） survei 80 item → 一次判定（いちじはんてい） penilaian pertama：コンピュータ komputer ＋ 医師意見書（いしいけんしょ） surat pendapat dokter → 二次判定（にじはんてい） penilaian kedua：市町村審査会（しちょうそんしんさかい） dewan pemeriksa → 区分（くぶん）の認定（にんてい） penetapan 区分（くぶん）
 5. 有効期間（ゆうこうきかん） masa berlaku：原則（げんそく）3年（ねん） pada prinsipnya 3 tahun
 6. 訓練等給付（くんれんとうきゅうふ）：原則（げんそく）区分（くぶん）は不要（ふよう） umumnya tidak perlu 区分（くぶん） ／ 例外（れいがい） pengecualian：共同生活援助（きょうどうせいかつえんじょ）（グループホーム）で身体介護（しんたいかいご）を伴（ともな）う場合（ばあい） bila memerlukan perawatan fisik
@@ -26,17 +26,16 @@ _**Adegan 9–10:** maskot dengan kartu "55歳（さい）・区分（くぶん�
 ### Naskah suara — Bagian 1 (≤ ±1000 karakter)
 Shougai shieng kubung enam. Paling ringan, atau paling berat?
 
-Ini bagian empat shougaisha sougou shieng hou, tentang shougai shieng kubung, tingkat kebutuhan dukungan disabilitas.
+Ini bagian empat shougaisha sougou shieng hou, tentang shougai shieng kubung.
 
 Tingkatnya ada enam, kubung satu sampai kubung enam. Makin besar angkanya, makin berat.
-Jangan tertukar dengan kaigo hokeng: you-shieng satu dan dua, plus you-kaigo satu sampai lima, total tujuh tingkat.
 
-Alurnya begini. Pertama, permohonan diajukan ke shichousong. Lalu ning-tei chousa, survei delapan puluh item.
+Pertama, permohonan diajukan ke shichousong. Lalu ning-tei chousa, survei delapan puluh item.
 Hasilnya, ditambah sebagian isi ishi ikeng-sho, surat pendapat dokter, diolah komputer menjadi ichiji hang-tei, penilaian pertama.
-Kemudian shichousong shing-sakai, dewan pemeriksa, melakukan niji hang-tei, penilaian kedua. Kubung ditetapkan shichousong.
+Kemudian shichousong shing-sakai melakukan niji hang-tei, penilaian kedua. Kubung ditetapkan shichousong.
 Masa berlakunya pada prinsipnya tiga tahun.
 
-Catatan penting. Untuk kung-reng-tou kyuufu, umumnya tidak perlu kubung. Pengecualiannya kyoudou seikatsu eng-jo, guruupu hoomu, bila memerlukan perawatan fisik.
+Untuk kung-reng-tou kyuufu, umumnya tidak perlu kubung. Pengecualiannya kyoudou seikatsu eng-jo, guruupu hoomu, bila memerlukan perawatan fisik.
 
 ### Naskah suara — Bagian 2 (≤ ±1000 karakter)
 Sebaliknya, banyak layanan kaigo kyuufu punya syarat kubung minimal. Contohnya:
@@ -89,3 +88,13 @@ Simpan untuk diulang sebelum ujian. Jawab kuisnya di komentar: A atau B?
 - Kalimat sendiri, tidak menyalin soal/buku ✓
 - Privasi: tanpa visual orang, lansia, fasilitas, seragam, atau nama tempat; adegan pakai maskot/ikon/diagram buatan sendiri ✓
 - **Layar (QA 10 Des):** semua teks diagram wajib berfurigana: 区分（くぶん）1〜6, 要支援（ようしえん）・要介護（ようかいご）, 申請（しんせい）/認定調査（にんていちょうさ）/一次判定（いちじはんてい）/二次判定（にじはんてい）, 重（おも）い. 審査会 hanya menilai; yang menetapkan (認定) adalah 市町村. Tokoh kuis diganti 木村さん (佐藤さん sudah dipakai di video 50).
+
+### Revisi durasi 11 Des (catatan untuk editor)
+Target video < 3 menit (keputusan Kang Adis 11 Des). Versi lama 185,8 dtk (B1 958 + B2 875 karakter). Fakta, kuis, INGAT, CTA, ejaan TTS tidak diubah. Bagian 2 tidak diubah.
+- Kalimat "Jangan tertukar dengan kaigo hokeng: you-shieng satu dan dua, plus you-kaigo satu sampai lima, total tujuh tingkat." dihapus → adegan 3 diubah: tangga kecil pembanding 介護保険 (要支援1・2＋要介護1〜5＝7段階, 74項目, 介護認定審査会) dihapus; adegan 3 hanya tangga 区分1〜6.
+- Anak kalimat ", tingkat kebutuhan dukungan disabilitas" dihapus dari kalimat pembuka seri → adegan 2 tidak berubah (arti tetap di judul layar).
+- "Alurnya begini." dihapus → adegan 4 tidak berubah; bila adegan 4 dipicu kata "Alurnya", ganti pemicu ke "Pertama".
+- ", dewan pemeriksa," dihapus → adegan 4 tidak berubah (label "dewan pemeriksa" tetap di kotak 二次判定).
+- "Catatan penting." dihapus → adegan 6 tidak berubah; bila dipicu kata "Catatan", ganti pemicu ke "kung-reng-tou".
+- Caption masih memuat "Jangan tertukar dengan 要介護認定!" — perbandingan tidak lagi dibahas di video; `manajer-sosmed` boleh menghapus frasa ini.
+- Perkiraan karakter (hitung manual): Bagian 1 ≈ 751, Bagian 2 = 875 (tidak berubah), total ≈ 1626 (−207). Mohon ukur ulang dengan len().

@@ -2,8 +2,8 @@
 **Judul layar:** 障害者総合支援法（しょうがいしゃそうごうしえんほう）⑤ 利用（りよう）の流（なが）れ・費用（ひよう） UU Dukungan Menyeluruh Penyandang Disabilitas ⑤: alur pemakaian & biaya
 **Prioritas:** ★★★
 **Jawaban kuis:** B (pola: 45A … 49A → 50B, sesuai arahan koordinator)
-**Perkiraan durasi:** ±155–165 dtk (narasi ±1885 karakter hitung manual, ±260 kata; video 45 dengan ±1840 karakter = 158 dtk)
-**Status:** lolos QA setelah revisi (10 Des), siap produksi
+**Perkiraan durasi:** ±165–168 dtk setelah dipersingkat (narasi ±1675 karakter; versi lama 1918 karakter = 190,6 dtk)
+**Status:** dipersingkat 11 Des, menunggu QA
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 障害者総合支援法（しょうがいしゃそうごうしえんほう）⑤; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, flat & sederhana: diagram alur (kotak + panah), ikon (balai kota, kertas formulir, kaca pembesar, komputer, palu sidang, kartu, dompet, koin, rumah), tanpa foto orang**, tanpa lansia/fasilitas/seragam, tanpa gambar dari buku. Tokoh kuis 佐藤さん = maskot/ikon. Warna: oranye #E8590C untuk langkah/kotak yang sedang dibahas, oranye tua #C2410C untuk aksen/label, sisanya abu-abu/krem. Merah tidak perlu (tidak ada tanda bahaya); jangan pakai pink._
@@ -15,7 +15,7 @@ _**Dompet** (adegan 8–11): ikon dompet dengan "batas" berupa garis oranye tua 
 4. 認定調査（にんていちょうさ） survei kondisi → 一次判定（いちじはんてい）・二次判定（にじはんてい） → 障害支援区分（しょうがいしえんくぶん） 区分（くぶん）1〜6
 5. サービス等利用計画案（とうりようけいかくあん） draf rencana layanan — 指定特定相談支援事業者（していとくていそうだんしえんじぎょうしゃ）が作成（さくせい） ／ セルフプラン dibuat sendiri oleh pengguna/keluarga
 6. 支給決定（しきゅうけってい） keputusan pemberian → 受給者証（じゅきゅうしゃしょう） kartu penerima layanan → サービス利用（りよう） layanan mulai dipakai
-7. 不服（ふふく）があるとき jika keberatan → 都道府県知事（とどうふけんちじ）に審査請求（しんさせいきゅう） ajukan ke gubernur prefektur ／ 障害者介護給付費等不服審査会（しょうがいしゃかいごきゅうふひとうふふくしんさかい） boleh dibentuk prefektur untuk memeriksa (diagram: palu → 都道府県知事 sebagai tujuan utama; kotak 審査会 di bawahnya dengan garis putus-putus)
+7. 不服（ふふく）があるとき jika keberatan → 都道府県知事（とどうふけんちじ）に審査請求（しんさせいきゅう） ajukan ke gubernur prefektur (diagram: palu → 都道府県知事. Revisi 11 Des: kotak 障害者介護給付費等不服審査会 dihapus karena tidak lagi dibacakan)
 8. 応能負担（おうのうふたん） — 所得（しょとく）に応（おう）じて sesuai penghasilan ／ 負担上限月額（ふたんじょうげんげつがく） batas bayar per bulan
 9. 生活保護（せいかつほご） 0円（えん） ／ 低所得（ていしょとく） 0円（えん） ／ 一般（いっぱん）1 9,300円（えん） ／ 一般（いっぱん）2 37,200円（えん） — 1割（わり）のほうが少（すく）なければ 1割（わり） bila 10% lebih kecil → cukup bayar 10%
 10. 高額障害福祉（こうがくしょうがいふくし）サービス等給付費（とうきゅうふひ） — 同（おな）じ世帯（せたい）・同（おな）じ月（つき） satu rumah tangga, satu bulan → 超（こ）えた分（ぶん）が戻（もど）る kelebihan dikembalikan
@@ -28,18 +28,17 @@ _**Dompet** (adegan 8–11): ikon dompet dengan "batas" berupa garis oranye tua 
 ### Naskah suara — Bagian 1 (≤ ±1000 karakter)
 Pakai layanan disabilitas di Jepang, apakah bayarnya sepuluh persen seperti kaigo hokeng? Belum tentu.
 
-Ini bagian lima shougaisha sougou shieng-hou, tentang alur pemakaian dan biaya.
+Ini bagian lima shougaisha sougou shieng-hou.
 
 Langkah pertama, shikyuu shing-sei, permohonan ke shichousong.
-Lalu ning-tei chousa, survei kondisi.
-Hasilnya dinilai lewat ichiji hang-tei dan niji hang-tei, sampai keluar shougai shieng kubung.
+Lalu ning-tei chousa, ichiji hang-tei, dan niji hang-tei, sampai keluar shougai shieng kubung.
 
-Berikutnya dibuat saabisu-tou riyou keikaku-ang, draf rencana layanan.
+Berikutnya dibuat saabisu-tou riyou keikaku-ang.
 Pembuatnya tokutei soudang shieng jigyousha. Boleh juga pengguna atau keluarganya sendiri, disebut serufu purang.
 
-Lalu shichousong membuat shikyuu kettei, keputusan pemberian layanan, dan menerbitkan juukyuushashou, kartu penerima layanan. Dengan kartu ini, layanan mulai dipakai.
+Lalu shichousong membuat shikyuu kettei dan menerbitkan juukyuushashou, kartu penerima layanan. Dengan kartu ini, layanan mulai dipakai.
 
-Kalau keberatan dengan keputusan shichousong, ajukan ke todoufukeng chiji. Prefektur boleh membentuk shougaisha kaigo kyuufuhi-tou fufuku shing-sakai untuk memeriksanya.
+Kalau keberatan dengan keputusan shichousong, ajukan ke todoufukeng chiji.
 
 Biayanya memakai ounou futang: sesuai penghasilan, dengan batas per bulan.
 
@@ -51,7 +50,7 @@ Kalau sepuluh persen biaya layanan lebih kecil, cukup bayar sepuluh persen.
 
 Bila total bayaran satu setai dalam satu bulan melewati batas, kelebihannya dikembalikan lewat kougaku shougai fukushi saabisu-tou kyuufuhi.
 
-Kaigo hokeng berbeda: ou-eki futang, bayar sesuai pemakaian, dasarnya sepuluh persen.
+Kaigo hokeng berbeda: ou-eki futang, dasarnya sepuluh persen.
 
 Ingat.
 Alur: shikyuu shing-sei, kubung, rencana layanan, shikyuu kettei, juukyuushashou.
@@ -93,3 +92,13 @@ Simpan untuk diulang sebelum ujian. Jawab kuisnya di komentar: A atau B?
 - Privasi: tanpa foto orang; diagram alur, ikon, dan dompet buatan sendiri; tidak ada lansia, fasilitas, seragam, atau nama tempat kerja ✓
 
 - **QA 10 Des:** keberatan diajukan ke 都道府県知事; 不服審査会 boleh dibentuk prefektur (pasal 98, 「置くことができる」, MHLW). Batas biaya & aturan 1割 dikonfirmasi MHLW (利用者負担認定の手引き 令和8年6月版). Subtitle: shing-sei → shinsei, ning-tei → nintei, hang-tei → hantei, shing-sakai → shinsakai.
+
+### Revisi durasi 11 Des (catatan untuk editor)
+Target video < 3 menit (keputusan Kang Adis 11 Des). Versi lama 190,6 dtk (B1 981 + B2 937 karakter). Fakta, kuis, INGAT, CTA, ejaan TTS tidak diubah.
+- ", tentang alur pemakaian dan biaya" dihapus dari kalimat pembuka seri → adegan 2 tidak berubah (arti tetap di judul layar).
+- "Lalu ning-tei chousa, survei kondisi. / Hasilnya dinilai lewat ichiji hang-tei dan niji hang-tei, sampai keluar shougai shieng kubung." digabung menjadi "Lalu ning-tei chousa, ichiji hang-tei, dan niji hang-tei, sampai keluar shougai shieng kubung." → adegan 4 tidak berubah (label "survei kondisi" tetap di layar); kotak menyala mengikuti kata ning-tei / ichiji / niji / kubung.
+- ", draf rencana layanan" dihapus → adegan 5 tidak berubah (arti tetap di layar).
+- ", keputusan pemberian layanan," dihapus → adegan 6 tidak berubah (arti tetap di layar).
+- Kalimat "Prefektur boleh membentuk shougaisha kaigo kyuufuhi-tou fufuku shing-sakai untuk memeriksanya." dihapus → adegan 7 diubah: kotak 障害者介護給付費等不服審査会 (garis putus-putus) dihapus; adegan 7 hanya palu → 都道府県知事に審査請求. Bila pemicu adegan memakai kata "fufuku shing-sakai", hapus pemicu itu.
+- ", bayar sesuai pemakaian" dihapus → adegan 11 tidak berubah (teks layar "sesuai pemakaian" tetap).
+- Perkiraan karakter (hitung manual): Bagian 1 ≈ 762, Bagian 2 ≈ 913, total ≈ 1675 (−243). Mohon ukur ulang dengan len().
