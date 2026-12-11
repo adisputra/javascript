@@ -31,23 +31,23 @@ const Stairs: React.FC = () => {
       {[0, 1, 2, 3, 4, 5].map((i) => {
         const at = s0 + ((s1 - s0) * i) / 5;
         const t = interpolate(frame, [at - 6, at + 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-        const h = 104 + i * stepH;
+        const h = 130 + i * stepH;
         return (
           <div key={i} style={{ position: "absolute", left: L + i * (stepW + 6), top: base - h, width: stepW, height: h, opacity: t, translate: `0px ${(1 - t) * 40}px` }}>
             <div style={{ width: "100%", height: "100%", background: mix([255, 192, 140], [194, 65, 12], i / 5), borderRadius: "14px 14px 0 0" }} />
             <div style={{ position: "absolute", top: 4, width: "100%", textAlign: "center", fontSize: 30, fontWeight: 900, color: i > 2 ? "#FFFFFF" : INK, lineHeight: 1.5 }}>
               <Jp text="[区分|くぶん]" kanaColor={i > 2 ? "#FFFFFF" : INK} />
-              <div style={{ fontSize: 46, lineHeight: 1 }}>{i + 1}</div>
+              <div style={{ fontSize: 46, lineHeight: 1, marginTop: 4 }}>{i + 1}</div>
             </div>
           </div>
         );
       })}
       {/* heavy arrow */}
       <svg style={{ position: "absolute", left: 0, top: 0, opacity: heavy }} width={1080} height={1920}>
-        <path d={`M${L + 40} ${base - 120} L${L + 5 * (stepW + 6) + 40} ${base - 104 - 5 * stepH - 40}`} stroke={OD} strokeWidth={10} strokeLinecap="round" />
-        <path d={`M${L + 5 * (stepW + 6) + 40} ${base - 104 - 5 * stepH - 40} l-40 6 l22 30 Z`} fill={OD} />
+        <path d={`M${L + 40} ${base - 190} L${L + 5 * (stepW + 6) + 40} ${base - 130 - 5 * stepH - 90}`} stroke={OD} strokeWidth={10} strokeLinecap="round" />
+        <path d={`M${L + 5 * (stepW + 6) + 40} ${base - 130 - 5 * stepH - 90} l-40 6 l22 30 Z`} fill={OD} />
       </svg>
-      <div style={{ position: "absolute", left: L, top: base - 330, fontSize: 56, fontWeight: 900, color: OD, ...rise(heavy, 20), lineHeight: 1.5 }}>
+      <div style={{ position: "absolute", left: L, top: base - 380, fontSize: 56, fontWeight: 900, color: OD, ...rise(heavy, 20), lineHeight: 1.5 }}>
         <Jp text="[重|おも]い" kanaColor={INK} />
       </div>
       <div style={{ position: "absolute", left: SAFE.left, top: base + 16, width: SAFE_WIDTH, textAlign: "center", ...rise(heavy, 20) }}>
@@ -188,7 +188,7 @@ export const SPEC49: UnitSpec = {
         head: { jp: "[介護給付|かいごきゅうふ]の[区分|くぶん]の[条件|じょうけん]", id: "syarat [区分|くぶん] minimal", size: 66 },
         gap: 22,
         items: [
-          { cue: "Koudou", icon: "alert", jp: "[行動援護|こうどうえんご]：[区分|くぶん]3[以上|いじょう]", size: 46 },
+          { cue: "syarat", icon: "alert", jp: "[行動援護|こうどうえんご]：[区分|くぶん]3[以上|いじょう]", size: 46 },
           { cue: "Juudo", icon: "house24", jp: "[重度訪問介護|じゅうどほうもんかいご]：[区分|くぶん]4[以上|いじょう]", size: 44 },
           { cue: "Shisetsu", icon: "moon", jp: "[施設入所支援|しせつにゅうしょしえん]：[区分|くぶん]4[以上|いじょう]", size: 44, boxed: "50[歳以上|さいいじょう]は[区分|くぶん]3[以上|いじょう]", id: "usia 50 tahun ke atas: cukup [区分|くぶん]3" },
           { cue: "shougaishatou", icon: "shield", jp: "[重度障害者等包括支援|じゅうどしょうがいしゃとうほうかつしえん]：[区分|くぶん]6", size: 38 },

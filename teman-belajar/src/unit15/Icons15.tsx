@@ -204,7 +204,6 @@ const shapes: Record<Icon15Kind, React.ReactNode> = {
       <Person x={32} y={76} s={0.62} />
       <Person x={50} y={72} s={0.7} c={OD} />
       <Person x={68} y={76} s={0.62} />
-      <path d="M70 18 Q80 12 84 22" stroke={OD} strokeWidth={0} />
     </g>
   ),
   briefcase: (
