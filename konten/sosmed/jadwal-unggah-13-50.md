@@ -1,10 +1,12 @@
-# Jadwal unggah · Video materi 13–50 + Hari 02
+# Jadwal unggah · Video materi 13–50 + Hari 02 & Hari 03
 
 Disusun 11 Des 2026 oleh `manajer-sosmed`. Status: **DRAF, menunggu persetujuan Kang Adis.** Tidak ada yang diposting oleh agen; Kang Adis yang mengunggah.
 
-Dasar: keputusan Kang Adis 11 Des. Yang sudah tayang hanya video materi 01–12, Bedah Soal 01, dan dua animasi (`status-tayang.md`). Jadi **38 video materi (13–50) + Hari 02 = 39 unggahan** masih antre.
+Dasar: keputusan Kang Adis 11 Des. Yang sudah tayang hanya video materi 01–12, Bedah Soal 01, dan dua animasi (`status-tayang.md`). Jadi **38 video materi (13–50) + Hari 02 + Hari 03 = 40 unggahan** masih antre.
 
-Jadwal ini **menggantikan** "Saran jadwal" 14–22 Des di `paket-unggah-video46-50.md` (46–50 sekarang tayang akhir Jan–awal Feb, urut nomor).
+**Pembaruan 11 Des (Hari 03):** Hari 03 "Teh atau air?" disisipkan pada **Selasa 5 Jan 2027**, setelah seri 神経疾患 (25–27) selesai dan sebelum seri 介護の基本 (28–35) dimulai. Video 28–50 bergeser satu hari kerja; video 50 kini tayang **Jumat 5 Feb** (slot yang sebelumnya kosong). Minggu 1–3 dan video 13–27 tidak berubah.
+
+Jadwal ini **menggantikan** "Saran jadwal" 14–22 Des di `paket-unggah-video46-50.md` (46–50 sekarang tayang 1–5 Feb 2027, urut nomor).
 
 ---
 
@@ -12,9 +14,9 @@ Jadwal ini **menggantikan** "Saran jadwal" 14–22 Des di `paket-unggah-video46-
 
 | Pilihan | Selesai (video 50) | Catatan |
 |---|---|---|
-| 1 video/hari (7/minggu) | Kamis 21 Jan 2027 | Paling cepat, tetapi tanpa hari cadangan. Satu kali lembur atau shift malam langsung menggeser seluruh jadwal. |
-| **5 video/minggu (Sen–Jum)** | **Kamis 4 Feb 2027** | **Usulan.** Sabtu–Minggu jadi hari cadangan dan hari menyiapkan unggahan minggu berikutnya. |
-| 3–4 video/minggu (target lama `strategi.md`) | ±awal Maret 2027 | Terlalu lambat untuk 39 antrean; video baru (51 dst.) terus bertambah, antrean tidak pernah habis. |
+| 1 video/hari (7/minggu) | Jumat 22 Jan 2027 | Paling cepat, tetapi tanpa hari cadangan. Satu kali lembur atau shift malam langsung menggeser seluruh jadwal. |
+| **5 video/minggu (Sen–Jum)** | **Jumat 5 Feb 2027** | **Usulan.** Sabtu–Minggu jadi hari cadangan dan hari menyiapkan unggahan minggu berikutnya. |
+| 3–4 video/minggu (target lama `strategi.md`) | ±awal Maret 2027 | Terlalu lambat untuk 40 antrean; video baru (51 dst.) terus bertambah, antrean tidak pernah habis. |
 
 Alasan memilih 5/minggu:
 - **Beban kerja nyata.** Satu video = 3 platform (TikTok, Instagram, YouTube) + sampul + 3 komentar pin, ±15–20 menit per hari. Untuk satu orang yang bekerja penuh waktu dengan shift, 5 hari masih realistis; 7 hari tanpa jeda mudah putus.
@@ -78,47 +80,60 @@ Akhir tahun: bila Kang Adis ingin libur 31 Des–1 Jan, video 25–26 digeser ke
 | Tanggal | Video | Seri / topik | Durasi | Paket caption |
 |---|---|---|---|---|
 | Sen 4 Jan | 27 | 神経疾患③ 脊髄損傷（せきずいそんしょう） ★★ | 107 dtk | BELUM |
-| Sel 5 Jan | 28 | 介護（かいご）の基本（きほん）① カタカナ用語（ようご） ★★★ | 107 dtk | BELUM |
-| Rab 6 Jan | 29 | 介護の基本② 身体拘束（しんたいこうそく）の禁止（きんし） ★★★ | 109 dtk | BELUM |
-| Kam 7 Jan | 30 | 介護の基本③ 感染対策（かんせんたいさく） ★★ | 101 dtk | BELUM |
-| Jum 8 Jan | 31 | 介護の基本④ 腰痛予防（ようつうよぼう） ★★ | 94 dtk | BELUM |
+| Sel 5 Jan | **Hari 03** (selingan) | Teh atau air? Menawarkan minum dengan pilihan | 116 dtk | **ADA** (`caption-hari03-teh-atau-air.md`, termasuk IG; caption belum QA, video menunggu persetujuan Kang Adis) |
+| Rab 6 Jan | 28 | 介護（かいご）の基本（きほん）① カタカナ用語（ようご） ★★★ | 107 dtk | BELUM |
+| Kam 7 Jan | 29 | 介護の基本② 身体拘束（しんたいこうそく）の禁止（きんし） ★★★ | 109 dtk | BELUM |
+| Jum 8 Jan | 30 | 介護の基本③ 感染対策（かんせんたいさく） ★★ | 101 dtk | BELUM |
+
+Alasan posisi Hari 03:
+- **Tidak memotong seri.** Diletakkan tepat di antara akhir seri 神経疾患 (27, Senin 4 Jan) dan awal seri 介護の基本 (28), sama seperti Hari 02 yang diletakkan sebelum seri 認知症. Seri 認知症 (15–24, 17–30 Des) terlalu panjang untuk disela, jadi slot lebih awal yang bersih tidak ada.
+- **Jarak wajar dari Hari 02** (16 Des → 5 Jan, ±3 minggu), sehingga format HARI muncul berkala, bukan beruntun. Data Hari 02 dan evaluasi jam (±28 Des) sudah bisa dilihat sebelum Hari 03 tayang.
+- **Tema menyambung.** 自己決定 (menghormati pilihan) adalah pengantar alami untuk seri 介護の基本 yang dimulai keesokan harinya.
+- **Setelah libur akhir tahun.** Bila 25–26 digeser ke 2–3 Jan, posisi Hari 03 tetap.
+- Akibatnya video 28–50 bergeser satu hari kerja; video 50 masuk Jumat 5 Feb (slot yang dulu kosong). Alternatif bila Kang Adis tidak ingin menggeser: Hari 03 di **Sabtu 2 Jan** (hari cadangan) atau **Kamis 31 Des** (antara 認知症 dan 神経疾患, tetapi malam tahun baru, penonton kemungkinan sepi).
 
 ### Minggu 5 · 11–15 Jan
 | Tanggal | Video | Seri / topik | Durasi | Paket caption |
 |---|---|---|---|---|
-| Sen 11 Jan | 32 | 介護の基本⑤ 援助関係（えんじょかんけい） ★★ | 156 dtk | DRAF NASKAH |
-| Sel 12 Jan | 33 | 介護の基本⑥ ヒヤリハット ★★ | 128 dtk | DRAF NASKAH |
-| Rab 13 Jan | 34 | 介護の基本⑦ ストレス・コーピング ★★ | 149 dtk | DRAF NASKAH |
-| Kam 14 Jan | 35 | 介護の基本⑧ 災害対策（さいがいたいさく） ★★ | 140 dtk | DRAF NASKAH |
-| Jum 15 Jan | 36 | コミュニケーション技術（ぎじゅつ）① 質問（しつもん）の技法（ぎほう）と傾聴（けいちょう） ★★★ | 163 dtk | DRAF NASKAH |
+| Sen 11 Jan | 31 | 介護の基本④ 腰痛予防（ようつうよぼう） ★★ | 94 dtk | BELUM |
+| Sel 12 Jan | 32 | 介護の基本⑤ 援助関係（えんじょかんけい） ★★ | 156 dtk | DRAF NASKAH |
+| Rab 13 Jan | 33 | 介護の基本⑥ ヒヤリハット ★★ | 128 dtk | DRAF NASKAH |
+| Kam 14 Jan | 34 | 介護の基本⑦ ストレス・コーピング ★★ | 149 dtk | DRAF NASKAH |
+| Jum 15 Jan | 35 | 介護の基本⑧ 災害対策（さいがいたいさく） ★★ | 140 dtk | DRAF NASKAH |
 
 ### Minggu 6 · 18–22 Jan
 | Tanggal | Video | Seri / topik | Durasi | Paket caption |
 |---|---|---|---|---|
-| Sen 18 Jan | 37 | コミュニケーション技術② ジョハリの窓（まど）・アサーティブ ★★★ | 151 dtk | **ADA** (`paket-unggah-video37.md`, termasuk IG) |
-| Sel 19 Jan | 38 | 人体（じんたい）の構造（こうぞう）と機能（きのう）① 骨（ほね）・筋肉（きんにく） ★★★ | 163 dtk | DRAF NASKAH |
-| Rab 20 Jan | 39 | 人体② 関節（かんせつ）の動（うご）き ★★★ | 157 dtk | DRAF NASKAH |
-| Kam 21 Jan | 40 | 人体③ 心臓（しんぞう）と血液循環（けつえきじゅんかん） ★★★ | 154 dtk | DRAF NASKAH |
-| Jum 22 Jan | 41 | 人体④ 呼吸器（こきゅうき） ★★★ | 162 dtk | DRAF NASKAH |
+| Sen 18 Jan | 36 | コミュニケーション技術（ぎじゅつ）① 質問（しつもん）の技法（ぎほう）と傾聴（けいちょう） ★★★ | 163 dtk | DRAF NASKAH |
+| Sel 19 Jan | 37 | コミュニケーション技術② ジョハリの窓（まど）・アサーティブ ★★★ | 151 dtk | **ADA** (`paket-unggah-video37.md`, termasuk IG) |
+| Rab 20 Jan | 38 | 人体（じんたい）の構造（こうぞう）と機能（きのう）① 骨（ほね）・筋肉（きんにく） ★★★ | 163 dtk | DRAF NASKAH |
+| Kam 21 Jan | 39 | 人体② 関節（かんせつ）の動（うご）き ★★★ | 157 dtk | DRAF NASKAH |
+| Jum 22 Jan | 40 | 人体③ 心臓（しんぞう）と血液循環（けつえきじゅんかん） ★★★ | 154 dtk | DRAF NASKAH |
 
 ### Minggu 7 · 25–29 Jan
 | Tanggal | Video | Seri / topik | Durasi | Paket caption |
 |---|---|---|---|---|
-| Sen 25 Jan | 42 | 人体⑤ 消化（しょうか）と吸収（きゅうしゅう） ★★★ | 161 dtk | DRAF NASKAH + kredit organ wajib |
-| Sel 26 Jan | 43 | 人体⑥ 腎臓（じんぞう）と排泄（はいせつ） ★★★ | 143 dtk | DRAF NASKAH + kredit organ wajib |
-| Rab 27 Jan | 44 | 人体⑦ 脳（のう）と神経（しんけい） ★★★ | 158 dtk | DRAF NASKAH + kredit organ wajib |
-| Kam 28 Jan | 45 | 人体⑧ 感覚器（かんかくき）と皮膚（ひふ） ★★★ | 158 dtk | DRAF NASKAH + kredit organ wajib |
-| Jum 29 Jan | 46 | 障害者総合支援法（しょうがいしゃそうごうしえんほう）① 目的（もくてき）と対象（たいしょう） ★★★ | 159 dtk | **ADA** (`paket-unggah-video46-50.md`, tanpa IG) |
+| Sen 25 Jan | 41 | 人体④ 呼吸器（こきゅうき） ★★★ | 162 dtk | DRAF NASKAH |
+| Sel 26 Jan | 42 | 人体⑤ 消化（しょうか）と吸収（きゅうしゅう） ★★★ | 161 dtk | DRAF NASKAH + kredit organ wajib |
+| Rab 27 Jan | 43 | 人体⑥ 腎臓（じんぞう）と排泄（はいせつ） ★★★ | 143 dtk | DRAF NASKAH + kredit organ wajib |
+| Kam 28 Jan | 44 | 人体⑦ 脳（のう）と神経（しんけい） ★★★ | 158 dtk | DRAF NASKAH + kredit organ wajib |
+| Jum 29 Jan | 45 | 人体⑧ 感覚器（かんかくき）と皮膚（ひふ） ★★★ | 158 dtk | DRAF NASKAH + kredit organ wajib |
 
-### Minggu 8 · 1–4 Feb
+### Minggu 8 · 1–5 Feb
 | Tanggal | Video | Seri / topik | Durasi | Paket caption |
 |---|---|---|---|---|
-| Sen 1 Feb | 47 | 障害者総合支援法② 自立支援給付（じりつしえんきゅうふ） ★★★ | 174 dtk | **ADA** (tanpa IG) |
-| Sel 2 Feb | 48 | 障害者総合支援法③ 地域生活支援事業（ちいきせいかつしえんじぎょう） ★★★ | 179 dtk | **ADA** (tanpa IG) |
-| Rab 3 Feb | 49 | 障害者総合支援法④ 障害支援区分（しょうがいしえんくぶん） ★★★ | 160 dtk | **ADA** (tanpa IG) |
-| Kam 4 Feb | 50 | 障害者総合支援法⑤ 利用（りよう）の流（なが）れ・費用（ひよう） ★★★ | 147 dtk | **ADA** (tanpa IG) |
+| Sen 1 Feb | 46 | 障害者総合支援法（しょうがいしゃそうごうしえんほう）① 目的（もくてき）と対象（たいしょう） ★★★ | 159 dtk | **ADA** (`paket-unggah-video46-50.md`, tanpa IG) |
+| Sel 2 Feb | 47 | 障害者総合支援法② 自立支援給付（じりつしえんきゅうふ） ★★★ | 174 dtk | **ADA** (tanpa IG) |
+| Rab 3 Feb | 48 | 障害者総合支援法③ 地域生活支援事業（ちいきせいかつしえんじぎょう） ★★★ | 179 dtk | **ADA** (tanpa IG) |
+| Kam 4 Feb | 49 | 障害者総合支援法④ 障害支援区分（しょうがいしえんくぶん） ★★★ | 160 dtk | **ADA** (tanpa IG) |
+| Jum 5 Feb | 50 | 障害者総合支援法⑤ 利用（りよう）の流（なが）れ・費用（ひよう） ★★★ | 147 dtk | **ADA** (tanpa IG) |
 
-Jumat 5 Feb kosong: slot untuk video 51 atau Hari 03 (bila format HARI dilanjutkan).
+### Minggu 9 · 8 Feb
+| Tanggal | Video | Seri / topik | Durasi | Paket caption |
+|---|---|---|---|---|
+| Sen 8 Feb | 51 | 障害者福祉（しょうがいしゃふくし）① 障害者基本法（しょうがいしゃきほんほう） ★★★ | 150 dtk (2:30) | **ADA** (`caption-video51-shougaisha-kihonhou.md`, TikTok + YouTube, tanpa IG) |
+
+Video 51 ditambahkan setelah 50 karena Hari 03 menggeser 28–50 satu hari kerja (sebelumnya slot 51 = Jumat 5 Feb). Slot berikutnya (Selasa 9 Feb dst.): video 52 dst. atau Hari 04 (bila format HARI dilanjutkan).
 
 ---
 
