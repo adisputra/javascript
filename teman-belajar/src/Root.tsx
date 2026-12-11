@@ -33,6 +33,8 @@ import { FPS as UNIT15_FPS } from "./unit15/engine";
 import { FPS as VIDEO45_FPS, calculateVideo45Metadata } from "./video45/timeline";
 import { Hari02 } from "./hari02/Hari02";
 import { FPS as HARI02_FPS, calculateHari02Metadata } from "./hari02/timeline";
+import { Hari03 } from "./hari03/Hari03";
+import { FPS as HARI03_FPS, calculateHari03Metadata } from "./hari03/timeline";
 import { Sampul } from "./sampul/Sampul";
 import { Dok01Sample } from "./dokumenter01/Dok01Sample";
 import { FPS as DOK01_FPS, calculateDok01Metadata } from "./dokumenter01/timeline";
@@ -224,6 +226,17 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{ captions: [], pages: [], marks: { knock: 0, count: 0 } }}
       calculateMetadata={calculateHari02Metadata}
+    />
+    <Composition
+      id="Hari03-TehAtauAir"
+      component={Hari03}
+      // Real duration comes from public/h03/vo.json (see calculateHari03Metadata).
+      durationInFrames={HARI03_FPS * 115}
+      fps={HARI03_FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ captions: [], pages: [], marks: { wait: 0, count: 0 } }}
+      calculateMetadata={calculateHari03Metadata}
     />
     <Composition
       id="Dok01-Sample"
