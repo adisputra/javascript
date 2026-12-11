@@ -41,7 +41,7 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 48 | 障害者総合支援法（しょうがいしゃそうごうしえんほう） | ③ 地域生活支援事業（ちいきせいかつしえんじぎょう） | ★★★ | ±145–160 dtk (perkiraan) | B 同行援護（どうこうえんご）＝自立支援給付 | 179 dtk (status: disetujui Kang Adis 11 Des, naskah di Drive, `video48-chiiki-seikatsu-shien.md`) |
 | 49 | 障害者総合支援法 | ④ 障害支援区分（しょうがいしえんくぶん） | ★★★ | ±165 dtk (perkiraan, versi lama 185,8 dtk) | A 重度訪問介護（じゅうどほうもんかいご）＝区分4以上 | 160 dtk (status: disetujui Kang Adis 11 Des, naskah di Drive, `video49-shougai-shien-kubun.md`) |
 | 50 | 障害者総合支援法（しょうがいしゃそうごうしえんほう） | ⑤ 利用（りよう）の流（なが）れ・費用（ひよう） | ★★★ | ±166 dtk (perkiraan, versi lama 190,6 dtk) | B 12,000円（えん） (1割（わり） < 上限（じょうげん）) | 147 dtk (status: disetujui Kang Adis 11 Des, naskah di Drive, `video50-riyou-nagare-hiyou.md`) |
-| 51 | 障害者福祉（しょうがいしゃふくし） | ① 障害者基本法（しょうがいしゃきほんほう） | ★★★ | ±150–160 dtk (perkiraan, ±1660 karakter) | A 内閣府（ないかくふ） (障害者政策委員会) | — (status: lolos QA (11 Des), siap produksi, `video51-shougaisha-kihonhou.md`) |
+| 51 | 障害者福祉（しょうがいしゃふくし） | ① 障害者基本法（しょうがいしゃきほんほう） | ★★★ | ±150–160 dtk (perkiraan, ±1660 karakter) | A 内閣府（ないかくふ） (障害者政策委員会) | — (status: video lolos QA 11 Des, 150 dtk, menunggu persetujuan Kang Adis, siap produksi, `video51-shougaisha-kihonhou.md`) |
 
 Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B 39A 40B 41A 42B 43A 44B 45A 46B 47A 48B 49A 50B 51A → **video 52 jawabannya B** bila pola selang-seling dipertahankan.
 
