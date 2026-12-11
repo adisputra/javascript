@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** B (pola: 45A → 46B)
 **Perkiraan durasi:** ±150–160 dtk (narasi ±1860 karakter, ±255 kata; video 45 dengan ±1840 karakter = 158 dtk)
-**Status:** lolos QA setelah revisi (10 Des), siap produksi
+**Status:** video disetujui Kang Adis (11 Des), naskah di Drive.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 障害者総合支援法（しょうがいしゃそうごうしえんほう）①; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). **Semua visual berupa diagram/ikon buatan sendiri (flat, sederhana), tanpa foto orang**, tanpa foto lansia, penyandang disabilitas, fasilitas, atau seragam; tokoh memakai maskot. Ikon disabilitas memakai simbol netral (ikon tubuh, kepala dengan bola lampu, hati, ikon obat untuk 難病), bukan gambar orang sungguhan. Warna oranye saja (#E8590C utama, #C2410C aksen); tidak perlu merah/hijau; jangan pakai pink._

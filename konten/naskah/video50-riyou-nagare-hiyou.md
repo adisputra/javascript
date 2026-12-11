@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** B (pola: 45A … 49A → 50B, sesuai arahan koordinator)
 **Perkiraan durasi:** ±165–168 dtk setelah dipersingkat (narasi ±1675 karakter; versi lama 1918 karakter = 190,6 dtk)
-**Status:** dipersingkat 11 Des, lolos QA, siap produksi
+**Status:** video disetujui Kang Adis (11 Des), naskah di Drive.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 障害者総合支援法（しょうがいしゃそうごうしえんほう）⑤; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, flat & sederhana: diagram alur (kotak + panah), ikon (balai kota, kertas formulir, kaca pembesar, komputer, palu sidang, kartu, dompet, koin, rumah), tanpa foto orang**, tanpa lansia/fasilitas/seragam, tanpa gambar dari buku. Tokoh kuis 佐藤さん = maskot/ikon. Warna: oranye #E8590C untuk langkah/kotak yang sedang dibahas, oranye tua #C2410C untuk aksen/label, sisanya abu-abu/krem. Merah tidak perlu (tidak ada tanda bahaya); jangan pakai pink._
