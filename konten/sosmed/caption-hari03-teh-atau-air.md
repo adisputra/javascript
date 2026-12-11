@@ -37,8 +37,8 @@ Label kecil: HARI 03. Di semua platform pilih frame 0 dtk sebagai sampul.
 
 **Caption (siap tempel):**
 ```
-Menawarkan minum ke lansia, cukup tanya "mau minum apa?"? Pertanyaan terbuka kadang sulit dijawab, terutama bagi lansia yang sulit mengungkapkan keinginan.
-Coba beri dua pilihan: 「お茶（ちゃ）とお水（みず）、どちらがいいですか」, lalu tunggu jawabannya, jangan memilihkan. Ulangi pilihannya: お茶（ちゃ）ですね。 Yang memilih beliau sendiri, ini disebut 自己決定（じこけってい）.
+Menawarkan minum ke lansia, cukup tanya "mau minum apa"? Pertanyaan terbuka kadang sulit dijawab, terutama bagi lansia yang sulit mengungkapkan keinginan.
+Coba beri dua pilihan: 「お茶（ちゃ）とお水（みず）、どちらがいいですか」 (Teh atau air, mana yang Anda mau?), lalu tunggu jawabannya, jangan memilihkan. Ulangi pilihannya: お茶（ちゃ）ですね。 (Teh ya.) Yang memilih beliau sendiri, ini disebut 自己決定（じこけってい）.
 Kalau menolak, jangan dipaksa: tanyakan alasannya, lalu laporkan ke atasan atau perawat. Ada aturan minum atau sulit menelan? Sebelum menawarkan, cek dan ikuti rencana perawatan.
 Simpan video ini untuk latihan, follow Teman Belajar, dan tulis di komentar: kalimat Jepang untuk menawarkan teh atau air apa?
 Materi ujian lain ada di profil.
@@ -65,7 +65,7 @@ Tawarkan minum ke lansia, teh atau air? お茶（ちゃ）とお水（みず）�
 
 **Deskripsi (siap tempel):**
 ```
-Menawarkan minum ke lansia, cukup tanya "mau minum apa?"? Pertanyaan terbuka kadang sulit dijawab, terutama bagi lansia yang sulit mengungkapkan keinginan. Coba beri dua pilihan yang jelas.
+Menawarkan minum ke lansia, cukup tanya "mau minum apa"? Pertanyaan terbuka kadang sulit dijawab, terutama bagi lansia yang sulit mengungkapkan keinginan. Coba beri dua pilihan yang jelas.
 Empat langkah:
 1. 声（こえ）をかける: sapa dan tawarkan, mis. 田中（たなか）さん、お飲（の）み物（もの）はいかがですか。 (Mau minum sesuatu?)
 2. 選択肢（せんたくし）を示（しめ）す: beri pilihan, お茶（ちゃ）とお水（みず）、どちらがいいですか。 (Teh atau air, mana yang Anda mau?)
@@ -100,7 +100,7 @@ Alasan sama dengan Hari 02: belum ada data Instagram, jam di blok malam yang sam
 
 **Caption (siap tempel):**
 ```
-Menawarkan minum ke lansia, cukup tanya "mau minum apa?"? Pertanyaan terbuka kadang sulit dijawab. Coba beri dua pilihan yang jelas.
+Menawarkan minum ke lansia, cukup tanya "mau minum apa"? Pertanyaan terbuka kadang sulit dijawab. Coba beri dua pilihan yang jelas.
 
 Empat langkah:
 1. Sapa dan tawarkan: 田中（たなか）さん、お飲（の）み物（もの）はいかがですか。 (Mau minum sesuatu?)
@@ -156,10 +156,27 @@ Berlaku untuk TikTok, Instagram, dan YouTube.
 ```
 Betul! お茶（ちゃ）とお水（みず）、どちらがいいですか。 Setelah bertanya, tunggu jawabannya dulu ya, jangan langsung memilihkan.
 ```
-- Bila ada yang menulis kalimat lain (mis. どちらにしますか, 何（なに）を飲（の）みますか):
+- Bila menjawab dengan どちらにしますか:
 ```
-Terima kasih sudah berbagi! Cara bertanya bisa berbeda di tiap tempat kerja. Intinya: beri pilihan yang jelas, tunggu jawabannya, lalu ulangi pilihannya. Di video ini memakai お茶（ちゃ）とお水（みず）、どちらがいいですか。
+Bisa dipakai juga, artinya sama. Untuk lansia, どちらがいいですか atau どちらになさいますか terdengar lebih halus.
 ```
+- Bila menjawab dengan 何（なに）を飲（の）みますか:
+```
+Terima kasih! Itu pertanyaan terbuka, boleh dipakai kalau beliau mudah menjawab. Bentuk yang lebih sopan: お飲（の）み物（もの）は何（なに）がいいですか。 Kalau sulit dijawab, beri dua pilihan: お茶（ちゃ）とお水（みず）、どちらがいいですか。
+```
+- Bila bertanya "jadi pertanyaan terbuka itu salah?":
+```
+Tidak salah kok. Kalau beliau bisa menjawab, bertanya "mau minum apa?" itu bagus, karena pilihannya bebas. Dua pilihan dipakai kalau pertanyaan terbuka terasa sulit dijawab.
+```
+- Bila bertanya soal とろみ/jumlah minum:
+```
+Kekentalan minuman (とろみ) dan jumlah minum tiap lansia ditentukan tim medis dan tertulis di rencana perawatan. Ikuti itu ya, dan laporkan ke perawat kalau beliau tampak tersedak, jarang minum, atau tampak lemas.
+```
+- Bila bertanya soal lansia yang sulit menjawab (mis. demensia berat):
+```
+Kalau beliau sulit menjawab dengan kata, coba tunjukkan minumannya langsung atau pakai gambar, lalu perhatikan ekspresi dan gerak tubuhnya. Jangan terburu-buru. Diskusikan juga dengan tim dan ikuti rencana perawatan.
+```
+- Jawaban lain: nilai satu per satu, jangan pakai template "Betul!". Mis. どれがいいですか dipakai untuk 3 pilihan atau lebih; koreksi dengan halus.
 - Bila menjawab latihan pin YouTube (teh atau kopi) dengan benar:
 ```
 Betul! お茶（ちゃ）とコーヒー、どちらがいいですか。 Polanya sama: A と B、どちらがいいですか。
@@ -178,3 +195,6 @@ Untuk lansia yang punya aturan minum atau sulit menelan, cek dan ikuti rencana p
 1. Setujui video Hari 03 (lolos QA video 11 Des) dan paket ini (TikTok, YouTube Shorts, Instagram Reels) untuk diunggah **Selasa 5 Jan 2027**.
 2. Tanggal: Hari 03 disisipkan setelah seri 神経疾患（しんけいしっかん） selesai dan sebelum seri 介護（かいご）の基本（きほん） dimulai, sehingga video 28–50 bergeser satu hari kerja (50 tayang Jumat 5 Feb). Setuju, atau pilih alternatif di `jadwal-unggah-13-50.md`?
 3. Caption ini perlu lewat `pemeriksa-konten` (kalimat Jepang, komentar pin YouTube お茶とコーヒー, dan draf balasan) sebelum tayang.
+
+---
+Status: lolos QA pemeriksa-konten (11 Des) setelah revisi; menunggu persetujuan Kang Adis.

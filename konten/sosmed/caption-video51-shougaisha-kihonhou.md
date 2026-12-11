@@ -20,7 +20,7 @@ Dasarnya undang-undang apa?
 **Caption (siap tempel):**
 ```
 3–9 Desember adalah 障害者週間（しょうがいしゃしゅうかん）, Minggu Penyandang Disabilitas. Dasarnya undang-undang apa?
-Seri 障害者福祉（しょうがいしゃふくし） bagian 1: 障害者基本法（しょうがいしゃきほんほう), fondasi kebijakan disabilitas sejak 1970. Bedanya dengan 障害者総合支援法（しょうがいしゃそうごうしえんほう）, definisi 障害者 (disabilitas + 社会的障壁（しゃかいてきしょうへき）), larangan diskriminasi, 合理的配慮（ごうりてきはいりょ）, dan 手話（しゅわ）. Materi ujian 介護福祉士（かいごふくしし） ★★★.
+Seri 障害者福祉（しょうがいしゃふくし） bagian 1: 障害者基本法（しょうがいしゃきほんほう）, fondasi kebijakan disabilitas sejak 1970. Bedanya dengan 障害者総合支援法（しょうがいしゃそうごうしえんほう）, definisi 障害者（しょうがいしゃ） (disabilitas + 社会的障壁（しゃかいてきしょうへき）), larangan diskriminasi, 合理的配慮（ごうりてきはいりょ）, dan 手話（しゅわ）. Materi ujian 介護福祉士（かいごふくしし） ★★★.
 Simpan untuk diulang sebelum ujian, follow Teman Belajar, dan jawab kuisnya di komentar: A atau B?
 Materi ujian lain ada di profil.
 
@@ -61,7 +61,7 @@ Kuis: Itou-san yakin 障害者政策委員会（しょうがいしゃせいさ�
 ---
 
 ## Jadwal
-Tanggal mengikuti `jadwal-unggah-13-50.md` (baris 51 disisipkan oleh agen yang mengurus jadwal Hari 03; urutan: setelah video 50). TikTok 20.30 JST (18.30 WIB), YouTube Shorts 21.00 JST (19.00 WIB). Instagram mengikuti keputusan Kang Adis untuk video materi (belum diputuskan); bila dipakai, caption TikTok bisa dipakai ulang, jam 20.45 JST.
+Tayang **Senin 8 Feb 2027** (setelah video 50, Jumat 5 Feb), sesuai `jadwal-unggah-13-50.md`. TikTok 20.30 JST (18.30 WIB), YouTube Shorts 21.00 JST (19.00 WIB). Instagram mengikuti keputusan Kang Adis untuk video materi (belum diputuskan); bila dipakai, caption TikTok bisa dipakai ulang, jam 20.45 JST.
 
 ## Catatan untuk balasan komentar
 Semua balasan berupa draf dan menunggu persetujuan Kang Adis. Jawaban kuis tidak diungkap; satu balasan netral yang sama untuk A maupun B, tanpa menilai benar/salah:
@@ -79,4 +79,7 @@ Pertanyaan yang **jangan dijawab dulu**, teruskan ke `pemeriksa-konten`:
 
 ## Perlu keputusan Kang Adis
 1. Setuju caption, judul, deskripsi, dan komentar pin di atas?
-2. Tanggal tayang video 51 (setelah video 50, Kamis 4 Feb) sesuai jadwal di `jadwal-unggah-13-50.md`.
+2. Tanggal tayang video 51: **Senin 8 Feb 2027** (setelah video 50, Jumat 5 Feb), sesuai jadwal di `jadwal-unggah-13-50.md`.
+
+---
+Status: lolos QA pemeriksa-konten (11 Des) setelah revisi; menunggu persetujuan Kang Adis.
