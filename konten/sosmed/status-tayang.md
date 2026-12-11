@@ -12,6 +12,8 @@ Per 11 Des 2026:
 | Animasi kenri yogo (portrait v2) | sudah tayang |
 | Video materi 13–50 | belum tayang |
 | Hari 02 | belum tayang (akan diunggah juga ke Instagram Teman Belajar) |
+| Hari 03 | belum tayang (jadwal Selasa 5 Jan 2027, TikTok + IG + YouTube) |
+| Video materi 51 | belum tayang (jadwal Senin 8 Feb 2027) |
 
 Aturan (Kang Adis, 11 Des): video yang tidak ada di folder itu = belum tayang.
 

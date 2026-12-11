@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** A (pola: 50B → 51A)
 **Perkiraan durasi:** ±150–160 dtk (narasi ±1660 karakter; video 50 dengan ±1675 karakter = 147 dtk)
-**Status:** lolos QA (11 Des), siap produksi
+**Status:** video disetujui Kang Adis (11 Des), naskah di Drive.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 障害者福祉（しょうがいしゃふくし）①; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, flat & sederhana: ikon kalender, bangunan fondasi, timbangan, tangga, tangan (bahasa isyarat, ikon netral), dokumen rencana, kaca pembesar, gedung pemerintah; tanpa foto orang**, tanpa lansia/fasilitas/seragam, tanpa gambar dari buku. Tokoh kuis 伊藤さん = maskot/ikon. Warna: oranye #E8590C utama, #C2410C aksen, sisanya abu-abu/krem; merah/hijau tidak perlu; jangan pakai pink. Tanpa gambar organ._

@@ -41,7 +41,7 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 48 | 障害者総合支援法（しょうがいしゃそうごうしえんほう） | ③ 地域生活支援事業（ちいきせいかつしえんじぎょう） | ★★★ | ±145–160 dtk (perkiraan) | B 同行援護（どうこうえんご）＝自立支援給付 | 179 dtk (status: disetujui Kang Adis 11 Des, naskah di Drive, `video48-chiiki-seikatsu-shien.md`) |
 | 49 | 障害者総合支援法 | ④ 障害支援区分（しょうがいしえんくぶん） | ★★★ | ±165 dtk (perkiraan, versi lama 185,8 dtk) | A 重度訪問介護（じゅうどほうもんかいご）＝区分4以上 | 160 dtk (status: disetujui Kang Adis 11 Des, naskah di Drive, `video49-shougai-shien-kubun.md`) |
 | 50 | 障害者総合支援法（しょうがいしゃそうごうしえんほう） | ⑤ 利用（りよう）の流（なが）れ・費用（ひよう） | ★★★ | ±166 dtk (perkiraan, versi lama 190,6 dtk) | B 12,000円（えん） (1割（わり） < 上限（じょうげん）) | 147 dtk (status: disetujui Kang Adis 11 Des, naskah di Drive, `video50-riyou-nagare-hiyou.md`) |
-| 51 | 障害者福祉（しょうがいしゃふくし） | ① 障害者基本法（しょうがいしゃきほんほう） | ★★★ | ±150–160 dtk (perkiraan, ±1660 karakter) | A 内閣府（ないかくふ） (障害者政策委員会) | — (status: video lolos QA 11 Des, 150 dtk, menunggu persetujuan Kang Adis, `video51-shougaisha-kihonhou.md`) |
+| 51 | 障害者福祉（しょうがいしゃふくし） | ① 障害者基本法（しょうがいしゃきほんほう） | ★★★ | ±150–160 dtk (perkiraan, ±1660 karakter) | A 内閣府（ないかくふ） (障害者政策委員会) | — (status: disetujui Kang Adis 11 Des, 150 dtk, tayang 8 Feb, naskah di Drive, `video51-shougaisha-kihonhou.md`) |
 
 Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B 39A 40B 41A 42B 43A 44B 45A 46B 47A 48B 49A 50B 51A → **video 52 jawabannya B** bila pola selang-seling dipertahankan.
 
@@ -55,7 +55,7 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 | Video 22 landscape (contoh video panjang, cara B) | 128 dtk | disetujui sebagai format video panjang |
 | Klip 1 · 誤嚥（ごえん） | 38 dtk | draf Remotion tanpa suara — `2026-11-23-klip1-goen.md` |
 | Hari 02 · Izin masuk kamar (seri HARI, percakapan kaigo, tanpa kuis) | 103,6 dtk | video disetujui Kang Adis 10 Des — `hari02-izin-masuk-kamar.md` |
-| Hari 03 · Teh atau air? (seri HARI, menawarkan minum dengan pilihan) | ±95–110 dtk (perkiraan) | lolos QA setelah revisi (11 Des), siap produksi — `hari03-teh-atau-air.md` |
+| Hari 03 · Teh atau air? (seri HARI, menawarkan minum dengan pilihan) | ±95–110 dtk (perkiraan) | disetujui Kang Adis 11 Des (116 dtk, tayang 5 Jan), naskah di Drive |
 | Dokumenter 01 · Kenapa Jepang Butuh Kita? (TikTok 9:16, tanpa kuis) | 205 dtk | video jadi, QA lolos; **mix suara v3 disetujui Kang Adis 4 Des** (SFX rekaman asli Openverse/Freesound, kredit di `dokumenter01-kredit-suara.md`, wajib dicantumkan di caption). Menunggu: pelafalan "EPA", teks tambahan adegan 12, caption — `dokumenter01-kenapa-jepang-butuh-kita.md` |
 
 ## Antrean
@@ -77,3 +77,9 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 - 15 naskah TikTok
 - Komik "Penghuni Tak Diundang"
 - Video promo 50 Kosakata dengan CTA "komen MAU" [BELUM PASTI]
+
+### Catatan tampilan untuk video berikutnya (dari QA video 51, 11 Des)
+- Fondasi/lapisan bangunan harus menempel (jangan ada celah antar lantai).
+- Furigana pada pita/label kecil minimal ±18 px (fontSize pita ≥ 38).
+- Ikon 発達障害 jangan sama dengan ikon 精神; pakai ikon netral.
+- Label balon tokoh tanpa spasi (「田中さん」, bukan 「田中 さん」) — seri HARI.

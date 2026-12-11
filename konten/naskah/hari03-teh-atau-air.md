@@ -5,7 +5,7 @@
 **Label layar:** HARI 03
 **Prioritas:** — (percakapan praktik kerja, bukan materi ujian bertanda bintang)
 **Kuis A/B:** tidak ada. Bagian latihan diakhiri jawaban sendiri dan CTA "tulis di komentar".
-**Status:** lolos QA setelah revisi (11 Des), siap produksi.
+**Status:** video disetujui Kang Adis (11 Des), naskah di Drive.
 
 ## Keputusan yang diikuti (dari Hari 02, 10 Des)
 - **Tanpa teaser.** Penutup = kartu langkah + CTA 3 poin: Simpan · Follow · Tulis di komentar (sama dengan Hari 02 yang sudah disetujui).

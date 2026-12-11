@@ -64,7 +64,7 @@ Kuis: Itou-san yakin 障害者政策委員会（しょうがいしゃせいさ�
 Tayang **Senin 8 Feb 2027** (setelah video 50, Jumat 5 Feb), sesuai `jadwal-unggah-13-50.md`. TikTok 20.30 JST (18.30 WIB), YouTube Shorts 21.00 JST (19.00 WIB). Instagram mengikuti keputusan Kang Adis untuk video materi (belum diputuskan); bila dipakai, caption TikTok bisa dipakai ulang, jam 20.45 JST.
 
 ## Catatan untuk balasan komentar
-Semua balasan berupa draf dan menunggu persetujuan Kang Adis. Jawaban kuis tidak diungkap; satu balasan netral yang sama untuk A maupun B, tanpa menilai benar/salah:
+Semua balasan berupa draf dan disetujui Kang Adis (11 Des). Jawaban kuis tidak diungkap; satu balasan netral yang sama untuk A maupun B, tanpa menilai benar/salah:
 ```
 Terima kasih sudah menjawab! Yang ragu, coba tonton lagi bagian 障害者基本計画（しょうがいしゃきほんけいかく） ya.
 ```
@@ -82,4 +82,4 @@ Pertanyaan yang **jangan dijawab dulu**, teruskan ke `pemeriksa-konten`:
 2. Tanggal tayang video 51: **Senin 8 Feb 2027** (setelah video 50, Jumat 5 Feb), sesuai jadwal di `jadwal-unggah-13-50.md`.
 
 ---
-Status: lolos QA pemeriksa-konten (11 Des) setelah revisi; menunggu persetujuan Kang Adis.
+Status: lolos QA pemeriksa-konten (11 Des) setelah revisi; disetujui Kang Adis (11 Des).

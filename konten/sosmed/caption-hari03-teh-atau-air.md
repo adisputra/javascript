@@ -197,4 +197,4 @@ Untuk lansia yang punya aturan minum atau sulit menelan, cek dan ikuti rencana p
 3. Caption ini perlu lewat `pemeriksa-konten` (kalimat Jepang, komentar pin YouTube お茶とコーヒー, dan draf balasan) sebelum tayang.
 
 ---
-Status: lolos QA pemeriksa-konten (11 Des) setelah revisi; menunggu persetujuan Kang Adis.
+Status: lolos QA pemeriksa-konten (11 Des) setelah revisi; disetujui Kang Adis (11 Des).
