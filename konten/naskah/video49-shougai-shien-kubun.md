@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** A (pola: 48B → 49A)
 **Perkiraan durasi:** ±163–167 dtk setelah dipersingkat (narasi ±1626 karakter; versi lama 1833 karakter = 185,8 dtk)
-**Status:** dipersingkat 11 Des, menunggu QA
+**Status:** dipersingkat 11 Des, lolos QA, siap produksi
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 障害者総合支援法（しょうがいしゃそうごうしえんほう）④; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). **Semua diagram dan ikon dibuat sendiri (flat, sederhana), tanpa foto orang**, tanpa foto lansia/penyandang disabilitas, fasilitas, formulir asli, atau kantor pemerintah. Tokoh = maskot. Warna: oranye #E8590C untuk bagian yang sedang dibahas, oranye tua #C2410C untuk aksen/label, sisanya abu-abu/krem. Tidak perlu merah (tidak ada tanda bahaya). Jangan pakai pink._
@@ -30,7 +30,7 @@ Ini bagian empat shougaisha sougou shieng hou, tentang shougai shieng kubung.
 
 Tingkatnya ada enam, kubung satu sampai kubung enam. Makin besar angkanya, makin berat.
 
-Pertama, permohonan diajukan ke shichousong. Lalu ning-tei chousa, survei delapan puluh item.
+Cara dapatnya: pertama, permohonan diajukan ke shichousong. Lalu ning-tei chousa, survei delapan puluh item.
 Hasilnya, ditambah sebagian isi ishi ikeng-sho, surat pendapat dokter, diolah komputer menjadi ichiji hang-tei, penilaian pertama.
 Kemudian shichousong shing-sakai melakukan niji hang-tei, penilaian kedua. Kubung ditetapkan shichousong.
 Masa berlakunya pada prinsipnya tiga tahun.
@@ -60,7 +60,7 @@ Tulis jawaban kuismu di komentar, A atau B?
 
 ### Caption (draf)
 障害支援区分（しょうがいしえんくぶん）6: paling ringan atau paling berat? Jawabannya ada di video!
-Seri 障害者総合支援法（しょうがいしゃそうごうしえんほう） bagian 4: 障害支援区分（しょうがいしえんくぶん）. 区分（くぶん）1〜6, 認定調査（にんていちょうさ） 80 item, 一次判定（いちじはんてい）・二次判定（にじはんてい）, masa berlaku, dan syarat 区分（くぶん） untuk 重度訪問介護（じゅうどほうもんかいご）・施設入所支援（しせつにゅうしょしえん）. Jangan tertukar dengan 要介護認定（ようかいごにんてい）! Materi ujian 介護福祉士（かいごふくしし）.
+Seri 障害者総合支援法（しょうがいしゃそうごうしえんほう） bagian 4: 障害支援区分（しょうがいしえんくぶん）. 区分（くぶん）1〜6, 認定調査（にんていちょうさ） 80 item, 一次判定（いちじはんてい）・二次判定（にじはんてい）, masa berlaku, dan syarat 区分（くぶん） untuk 重度訪問介護（じゅうどほうもんかいご）・施設入所支援（しせつにゅうしょしえん）. Materi ujian 介護福祉士（かいごふくしし）.
 Simpan untuk diulang sebelum ujian. Jawab kuisnya di komentar: A atau B?
 
 #介護福祉士 #kaigo #kaigofukushishi #ujiankaigo #belajarbahasajepang #kerjadijepang #tokuteiginou #障害者総合支援法 #障害支援区分 #TemanBelajar
@@ -70,7 +70,7 @@ Simpan untuk diulang sebelum ujian. Jawab kuisnya di komentar: A atau B?
 - **Hubungan dengan video 46–47:** video ini tidak menjelaskan isi layanan 介護給付/訓練等給付 (video 47); layanan hanya disebut sebagai contoh syarat 区分.
 - **Cakupan & yang dilewati:** rujukan hlm. 106–107 & 113. **Dilewati demi durasi:** 5 bidang survei; 指定一般相談支援事業者 sebagai penerima titipan 認定調査; 非該当; langkah setelah 区分 (ヒアリング, サービス等利用計画案 oleh 指定特定相談支援事業者 / セルフプラン, 支給決定, 受給者証); 暫定支給決定 untuk 訓練等給付; keberatan ke 障害者介護給付費等不服審査会; syarat 区分 layanan lain (居宅介護 区分1, 生活介護 区分3, 短期入所 区分1, 療養介護 区分6 dll.). **Usul:** alur setelah 区分 (計画案 → 支給決定 → 受給者証) cocok untuk video 50 atau bab video panjang Unit 15.
 - **区分1〜6, 6 paling berat:** sesuai rujukan. "Makin besar angkanya, makin berat" = kalimat sendiri.
-- **Pembanding 介護保険 (要支援1・2 + 要介護1〜5 = 7 tingkat; 74 項目; 介護認定審査会):** sesuai tabel rujukan hlm. 113. 74 項目 dan 介護認定審査会 hanya di layar (kecil), tidak dibacakan.
+- **Pembanding 介護保険 (要支援1・2 + 要介護1〜5 = 7 tingkat; 74 項目; 介護認定審査会):** sesuai tabel rujukan hlm. 113. 74 項目 dan 介護認定審査会 hanya di layar (kecil), tidak dibacakan. **[Dihapus 11 Des: pembanding ini tidak lagi dibacakan maupun ditampilkan.]**
 - **Alur: 申請 ke 市町村 → 認定調査 80項目 → 一次判定 komputer (+医師意見書) → 二次判定 市町村審査会 → 区分:** sesuai rujukan. Narasi "ditambah sebagian isi ishi ikeng-sho" mengikuti MHLW: 一次判定 = komputer dengan 80 item 認定調査 dan sebagian item 医師意見書 (24 item); 市町村審査会 memakai 特記事項 dan item 医師意見書 lainnya untuk 二次判定. Sumber: [MHLW 障害支援区分 資料 PDF](https://www.mhlw.go.jp/content/001242161.pdf), [MHLW 障害支援区分 認定 PDF](https://www.mhlw.go.jp/bunya/shougaihoken/other/dl/140121_02.pdf) [PERLU CEK — hanya ringkasan hasil pencarian, PDF belum dibuka langsung]. Bila ragu, ubah narasi menjadi "Hasilnya diolah komputer menjadi ichiji hang-tei, penilaian pertama, bersama ishi ikeng-sho, surat pendapat dokter." (panjang hampir sama).
 - **Masa berlaku prinsip 3 tahun:** sesuai rujukan. MHLW: pada prinsipnya 3 tahun, dapat dipersingkat (3 bulan–3 tahun) bila kondisi mudah berubah — [MHLW 障害程度区分の有効期間 (2005, sistem lama)](https://www.mhlw.go.jp/topics/2005/04/tp0428-1h/04-1-5.html); [MHLW 障害支援区分 (halaman utama)](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/kubun/index.html). [PERLU CEK ringan] pasal ketentuan yang berlaku saat ini belum dibuka langsung.
 - **訓練等給付 umumnya tanpa 区分, kecuali 共同生活援助 dengan perawatan fisik:** sesuai rujukan hlm. 106. "Guruupu hoomu" dibacakan sebagai nama populer 共同生活援助.

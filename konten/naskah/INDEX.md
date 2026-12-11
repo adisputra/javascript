@@ -39,8 +39,8 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 46 | 障害者総合支援法（しょうがいしゃそうごうしえんほう） | ① 目的（もくてき）と対象（たいしょう） | ★★★ | ±150–160 dtk (perkiraan) | B 児童福祉法（じどうふくしほう） (anak 10 th, 通所（つうしょ）) | — (status: naskah lolos QA setelah revisi 10 Des, siap produksi, `video46-sougou-shien-mokuteki.md`) |
 | 47 | 障害者総合支援法 | ② 自立支援給付（じりつしえんきゅうふ） | ★★★ | ±155–165 dtk (perkiraan) | A 行動援護（こうどうえんご） | — (status: naskah lolos QA setelah revisi 10 Des, siap produksi, `video47-jiritsu-shien-kyuufu.md`) |
 | 48 | 障害者総合支援法（しょうがいしゃそうごうしえんほう） | ③ 地域生活支援事業（ちいきせいかつしえんじぎょう） | ★★★ | ±145–160 dtk (perkiraan) | B 同行援護（どうこうえんご）＝自立支援給付 | — (status: naskah lolos QA setelah revisi 10 Des, siap produksi, `video48-chiiki-seikatsu-shien.md`) |
-| 49 | 障害者総合支援法 | ④ 障害支援区分（しょうがいしえんくぶん） | ★★★ | ±165 dtk (perkiraan, versi lama 185,8 dtk) | A 重度訪問介護（じゅうどほうもんかいご）＝区分4以上 | — (status: dipersingkat 11 Des, menunggu QA, `video49-shougai-shien-kubun.md`) |
-| 50 | 障害者総合支援法（しょうがいしゃそうごうしえんほう） | ⑤ 利用（りよう）の流（なが）れ・費用（ひよう） | ★★★ | ±166 dtk (perkiraan, versi lama 190,6 dtk) | B 12,000円（えん） (1割（わり） < 上限（じょうげん）) | — (status: dipersingkat 11 Des, menunggu QA, `video50-riyou-nagare-hiyou.md`) |
+| 49 | 障害者総合支援法 | ④ 障害支援区分（しょうがいしえんくぶん） | ★★★ | ±165 dtk (perkiraan, versi lama 185,8 dtk) | A 重度訪問介護（じゅうどほうもんかいご）＝区分4以上 | — (status: dipersingkat 11 Des, lolos QA, siap produksi, `video49-shougai-shien-kubun.md`) |
+| 50 | 障害者総合支援法（しょうがいしゃそうごうしえんほう） | ⑤ 利用（りよう）の流（なが）れ・費用（ひよう） | ★★★ | ±166 dtk (perkiraan, versi lama 190,6 dtk) | B 12,000円（えん） (1割（わり） < 上限（じょうげん）) | — (status: dipersingkat 11 Des, lolos QA, siap produksi, `video50-riyou-nagare-hiyou.md`) |
 
 Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B 39A 40B 41A 42B 43A 44B 45A 46B 47A 48B 49A 50B → **video 51 jawabannya A** bila pola selang-seling dipertahankan.
 
