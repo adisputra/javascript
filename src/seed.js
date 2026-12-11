@@ -64,7 +64,9 @@ function ensureSeed({ demo = process.env.SEED_DEMO === '1' } = {}) {
     for (const [no, name, category, description, price, stock, active] of EQUIPMENT) {
       const r = run(
         'INSERT INTO equipment (sku, name, category, description, price_per_day, stock_total, image_url, active) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-        no, name, category, description, price, stock, `/img/shichi/${no}.jpg`, active
+        // Alat yang stoknya belum ada disimpan tapi tidak ditampilkan dulu.
+        // Admin bisa menampilkannya lagi setelah stoknya diisi.
+        no, name, category, description, price, stock, `/img/shichi/${no}.jpg`, stock > 0 ? active : 0
       );
       if (stock > 0) run(
         "INSERT INTO stock_movements (equipment_id, direction, kind, qty, reason) VALUES (?, 'masuk', 'inventaris', ?, 'Stok awal')",

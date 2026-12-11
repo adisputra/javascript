@@ -36,6 +36,10 @@ test('katalog publik menampilkan stok & harga', async () => {
   assert.equal(tenda.image_url, '/img/shichi/02.jpg');
   // tali webbing belum ditampilkan
   assert.ok(!data.some((e) => e.name === 'Tali webbing'));
+  // alat yang stoknya belum ada tidak ditampilkan
+  assert.ok(data.every((e) => e.stock_total > 0));
+  assert.ok(!data.some((e) => e.name === 'Carrier'));
+  assert.equal(data.length, 24);
 });
 
 test('harga sewa lama mengikuti tabel Shichi', async () => {
