@@ -10,7 +10,9 @@ Per 11 Des 2026:
 | Bedah Soal 01 (v2 Final) | sudah tayang |
 | Animasi data lansia 2024 (portrait v2) | sudah tayang |
 | Animasi kenri yogo (portrait v2) | sudah tayang |
-| Video materi 13–50 | belum ada di folder tayang |
-| Hari 02 | belum ada di folder tayang |
+| Video materi 13–50 | belum tayang |
+| Hari 02 | belum tayang (akan diunggah juga ke Instagram Teman Belajar) |
+
+Aturan (Kang Adis, 11 Des): video yang tidak ada di folder itu = belum tayang.
 
 Perbarui tabel ini setiap Kang Adis memindahkan video ke folder tayang.
