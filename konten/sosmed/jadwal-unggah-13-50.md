@@ -141,7 +141,7 @@ Video 51 ditambahkan setelah 50 karena Hari 03 menggeser 28–50 satu hari kerja
 
 | Kelompok | Video | Kondisi | Yang perlu dibuat |
 |---|---|---|---|
-| Paket lengkap | 37, 46–50, Hari 02 | TikTok + YouTube (+ IG untuk 37 & Hari 02), baris "Materi ujian lain ada di profil." sudah ada di TikTok | 46–50: bagian IG bila IG dipakai |
+| Paket lengkap | 37, 46–50, 51, Hari 02, Hari 03 | TikTok + YouTube (+ IG untuk 37, Hari 02, Hari 03), baris "Materi ujian lain ada di profil." sudah ada di TikTok | 46–51: bagian IG bila IG dipakai. Hari 03: QA caption `pemeriksa-konten` + persetujuan video oleh Kang Adis |
 | Draf caption di naskah | 32–36, 38–45 | Hanya caption TikTok (draf). Belum ada judul/deskripsi YouTube, komentar pin, bagian IG, dan baris "Materi ujian lain ada di profil." Sebagian memakai 8–10 hashtag (perlu dirapikan ke 6–7) | Paket lengkap. **42–45 wajib** menambahkan kredit Servier Medical Art di caption TikTok dan deskripsi YouTube (`konten/naskah/kredit-gambar-organ.md`); draf caption di naskah belum memuatnya |
 | Naskah tidak ada di repo | 13–31 | Naskah ada sebagai Google Docs di Drive (`INDEX.md`); tidak bisa dicek apakah punya caption. **13 dan 14 bahkan belum tercatat di INDEX** (topik, durasi, jawaban kuis); 15 belum ada durasi | Paket lengkap dari awal. Perlu isi naskah (atau minimal topik, poin materi, dan kuis) |
 
@@ -151,17 +151,17 @@ Urutan pembuatan paket (agar selalu siap 1 minggu sebelum tayang; batas = Minggu
 | 1 | 13, 14, 15, 16 | **Minggu 13 Des** (mendesak) |
 | 2 | 17–21 | Minggu 20 Des |
 | 3 | 22–26 | Minggu 27 Des |
-| 4 | 27–31 | Minggu 3 Jan |
+| 4 | 27–31 (+ QA caption Hari 03) | Minggu 3 Jan |
 | 5 | 32–36 (dari draf naskah) | Minggu 10 Jan |
 | 6 | 38–45 (dari draf naskah + kredit organ) | Minggu 17 Jan |
-| 7 | IG untuk 46–50 (bila IG dipakai) | Minggu 24 Jan |
+| 7 | IG untuk 46–51 (bila IG dipakai) | Minggu 31 Jan |
 
 Semua paket mengikuti pola `paket-unggah-video46-50.md`: teks sampul dari frame 0, caption TikTok + "Materi ujian lain ada di profil.", judul & deskripsi YouTube, komentar pin, jawaban kuis tidak diungkap, tanpa link/produk/teaser, lalu lewat `pemeriksa-konten` sebelum tayang.
 
 ## Catatan teknis
 - **Batas YouTube Shorts 3:00:** semua durasi yang tercatat ≤ 179 dtk. Durasi 13, 14, 15 belum tercatat; cek dulu sebelum unggah. Video 48 (179 dtk) mepet, sudah dicek ffprobe 11 Des.
 - **Instagram Reels:** video sampai 3 menit tetap Reels; berlaku batas yang sama.
-- **Playlist:** setelah seri lengkap tayang, buat playlist TikTok/YouTube per seri: 認知症 (setelah 30 Des), 神経疾患 (4 Jan), 介護の基本 (14 Jan), 人体の構造と機能 (28 Jan), 障害者総合支援法 (4 Feb).
+- **Playlist:** setelah seri lengkap tayang, buat playlist TikTok/YouTube per seri: 認知症 (setelah 30 Des), 神経疾患 (4 Jan), 介護の基本 (15 Jan), 人体の構造と機能 (29 Jan), 障害者総合支援法 (5 Feb). Video HARI (02, 03, dst.) bisa dikumpulkan dalam playlist sendiri setelah ada 3 video.
 - Setiap Kang Adis memindahkan video ke folder "sudah diunggah ke sosmed", perbarui `status-tayang.md`.
 - Konten lain (Dokumenter 01, Promo Paket Contoh Gratis, Klip 1 誤嚥) **tidak** dimasukkan ke jadwal ini. Bila mau, bisa diletakkan di hari Sabtu yang tidak terpakai sebagai cadangan.
 
