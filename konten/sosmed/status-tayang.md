@@ -1,0 +1,16 @@
+# Status tayang di media sosial
+
+Sumber: folder Drive "sudah diunggah ke sosmed" milik Kang Adis (link di `konten/PRIVAT-catatan.md`). Video yang sudah diposting Kang Adis disimpan di folder itu.
+
+Per 11 Des 2026:
+
+| Konten | Status |
+|---|---|
+| Video materi 01–12 | sudah tayang |
+| Bedah Soal 01 (v2 Final) | sudah tayang |
+| Animasi data lansia 2024 (portrait v2) | sudah tayang |
+| Animasi kenri yogo (portrait v2) | sudah tayang |
+| Video materi 13–50 | belum ada di folder tayang |
+| Hari 02 | belum ada di folder tayang |
+
+Perbarui tabel ini setiap Kang Adis memindahkan video ke folder tayang.
