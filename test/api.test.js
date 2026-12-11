@@ -30,9 +30,24 @@ test('katalog publik menampilkan stok & harga', async () => {
   const { status, data } = await call('/equipment');
   assert.equal(status, 200);
   assert.ok(data.length > 0);
-  const tenda = data.find((e) => e.name === 'Tenda Dome 4 Orang');
-  assert.equal(tenda.available, 6);
-  assert.equal(tenda.price_per_day, 55000);
+  const tenda = data.find((e) => e.name === 'Tenda kapasitas 4-5');
+  assert.equal(tenda.available, 37);
+  assert.equal(tenda.price_per_day, 50000);
+  assert.equal(tenda.image_url, '/img/shichi/02.jpg');
+  // tali webbing belum ditampilkan
+  assert.ok(!data.some((e) => e.name === 'Tali webbing'));
+});
+
+test('harga sewa lama mengikuti tabel Shichi', async () => {
+  const tenda = (await call('/equipment')).data.find((e) => e.name === 'Tenda kapasitas 4-5');
+  const q = async (days) =>
+    (await call('/quote', { method: 'POST', body: { start_date: addDays(today(), 1), end_date: addDays(today(), 1 + days), items: [{ equipment_id: tenda.id, qty: 1 }] } })).data;
+  assert.equal((await q(1)).total, 50000);
+  assert.equal((await q(3)).total, 75000);
+  assert.equal((await q(4)).total, 100000);
+  assert.equal((await q(6)).total, 150000);
+  const two = await q(2);
+  assert.equal(two.price_listed, false);
 });
 
 test('daftar, login, dan validasi', async () => {
@@ -60,24 +75,24 @@ test('pelanggan tidak bisa akses admin', async () => {
 
 test('alur sewa lengkap: booking → konfirmasi → ambil → bayar → kembali', async () => {
   const start = addDays(today(), 1);
-  const end = addDays(today(), 3);
-  const tenda = (await call('/equipment')).data.find((e) => e.name === 'Tenda Family 6 Orang'); // stok 3
+  const end = addDays(today(), 4);
+  const tenda = (await call('/equipment')).data.find((e) => e.name === 'Tenda dome kapasitas 8-10'); // stok 6
 
   // stok berlebih ditolak
-  const over = await call('/bookings', { method: 'POST', token: userToken, body: { start_date: start, end_date: end, items: [{ equipment_id: tenda.id, qty: 4 }] } });
+  const over = await call('/bookings', { method: 'POST', token: userToken, body: { start_date: start, end_date: end, items: [{ equipment_id: tenda.id, qty: 7 }] } });
   assert.equal(over.status, 409);
 
   const b = await call('/bookings', { method: 'POST', token: userToken, body: { start_date: start, end_date: end, items: [{ equipment_id: tenda.id, qty: 2 }] } });
   assert.equal(b.status, 201);
-  assert.equal(b.data.days, 2);
-  assert.equal(b.data.total, 90000 * 2 * 2);
+  assert.equal(b.data.days, 3);
+  assert.equal(b.data.total, 100000 * 2 * 1.5);
   assert.equal(b.data.payment_status, 'belum');
 
   // stok untuk tanggal tsb berkurang, tanggal lain tidak
   const avail = await call(`/equipment/${tenda.id}?start=${start}&end=${end}`);
-  assert.equal(avail.data.available, 1);
+  assert.equal(avail.data.available, 4);
   const later = await call(`/equipment/${tenda.id}?start=${addDays(end, 1)}&end=${addDays(end, 2)}`);
-  assert.equal(later.data.available, 3);
+  assert.equal(later.data.available, 6);
 
   // tidak boleh loncat status
   assert.equal((await call(`/admin/bookings/${b.data.id}/status`, { method: 'POST', token: adminToken, body: { status: 'dikembalikan' } })).status, 400);
@@ -85,7 +100,7 @@ test('alur sewa lengkap: booking → konfirmasi → ambil → bayar → kembali'
   await call(`/admin/bookings/${b.data.id}/status`, { method: 'POST', token: adminToken, body: { status: 'dikonfirmasi' } });
   const dp = await call(`/admin/bookings/${b.data.id}/payments`, { method: 'POST', token: adminToken, body: { amount: 100000, method: 'transfer' } });
   assert.equal(dp.data.payment_status, 'dp');
-  assert.equal(dp.data.balance, 260000);
+  assert.equal(dp.data.balance, 200000);
 
   const outstanding = await call('/admin/outstanding', { token: adminToken });
   assert.ok(outstanding.data.bookings.some((x) => x.id === b.data.id));
@@ -96,16 +111,26 @@ test('alur sewa lengkap: booking → konfirmasi → ambil → bayar → kembali'
 
   const done = await call(`/admin/bookings/${b.data.id}/status`, { method: 'POST', token: adminToken, body: { status: 'dikembalikan', late_fee: 0 } });
   assert.equal(done.data.status, 'dikembalikan');
-  await call(`/admin/bookings/${b.data.id}/payments`, { method: 'POST', token: adminToken, body: { amount: 260000 } });
+  await call(`/admin/bookings/${b.data.id}/payments`, { method: 'POST', token: adminToken, body: { amount: 200000 } });
   const final = await call(`/bookings/${b.data.id}`, { token: userToken });
   assert.equal(final.data.payment_status, 'lunas');
 
   const dash = await call('/admin/dashboard', { token: adminToken });
-  assert.equal(dash.data.income_today, 360000);
+  assert.equal(dash.data.income_today, 300000);
+});
+
+test('sewa 2 hari ditandai dan totalnya bisa diubah admin', async () => {
+  const eq = (await call('/equipment')).data.find((e) => e.name === 'Flysheet 3×4');
+  const b = await call('/bookings', { method: 'POST', token: userToken, body: { start_date: addDays(today(), 10), end_date: addDays(today(), 12), items: [{ equipment_id: eq.id, qty: 1 }] } });
+  assert.equal(b.status, 201);
+  assert.match(b.data.notes, /perlu dicek admin/);
+  const t = await call(`/admin/bookings/${b.data.id}/total`, { method: 'POST', token: adminToken, body: { subtotal: 20000 } });
+  assert.equal(t.data.total, 20000);
+  assert.equal((await call(`/admin/bookings/${b.data.id}/total`, { method: 'POST', token: userToken, body: { subtotal: 1 } })).status, 403);
 });
 
 test('maintenance mengurangi stok tersedia', async () => {
-  const eq = (await call('/admin/equipment', { token: adminToken })).data.find((e) => e.name === 'Carrier 80L'); // stok 5
+  const eq = (await call('/admin/equipment', { token: adminToken })).data.find((e) => e.name === 'Dhaulagiri Delta 67'); // stok 5
   const m = await call('/admin/maintenance', { method: 'POST', token: adminToken, body: { equipment_id: eq.id, qty: 2, description: 'Jahit' } });
   assert.equal(m.status, 201);
   assert.equal((await call(`/equipment/${eq.id}`)).data.available, 3);
@@ -114,16 +139,16 @@ test('maintenance mengurangi stok tersedia', async () => {
 });
 
 test('barang masuk/keluar inventaris mengubah stok total', async () => {
-  const eq = (await call('/admin/equipment', { token: adminToken })).data.find((e) => e.name === 'Headlamp LED'); // 12
+  const eq = (await call('/admin/equipment', { token: adminToken })).data.find((e) => e.name === 'Flysheet 4×6'); // 5
   await call('/admin/stock-movements', { method: 'POST', token: adminToken, body: { equipment_id: eq.id, qty: 3, direction: 'masuk', reason: 'Beli' } });
   const r = await call('/admin/stock-movements', { method: 'POST', token: adminToken, body: { equipment_id: eq.id, qty: 1, direction: 'keluar', reason: 'Rusak' } });
-  assert.equal(r.data.stock_total, 14);
+  assert.equal(r.data.stock_total, 7);
   const tooMany = await call('/admin/stock-movements', { method: 'POST', token: adminToken, body: { equipment_id: eq.id, qty: 99, direction: 'keluar' } });
   assert.equal(tooMany.status, 400);
 });
 
 test('pelanggan bisa membatalkan booking yang belum diambil', async () => {
-  const eq = (await call('/equipment')).data[0];
+  const eq = (await call('/equipment')).data.find((e) => e.stock_total > 0);
   const b = await call('/bookings', { method: 'POST', token: userToken, body: { start_date: addDays(today(), 5), end_date: addDays(today(), 6), items: [{ equipment_id: eq.id, qty: 1 }] } });
   const c = await call(`/bookings/${b.data.id}/cancel`, { method: 'POST', token: userToken });
   assert.equal(c.data.status, 'dibatalkan');
@@ -139,9 +164,9 @@ test('ulasan perlu persetujuan admin', async () => {
 });
 
 test('chatbot menjawab stok & cara sewa tanpa API key', async () => {
-  const r1 = await call('/chat', { method: 'POST', body: { message: 'tenda 4 orang ada?' } });
-  assert.match(r1.data.reply, /Tenda Dome 4 Orang/);
-  assert.doesNotMatch(r1.data.reply, /Tenda Dome 2 Orang/);
+  const r1 = await call('/chat', { method: 'POST', body: { message: 'tenda kapasitas 4-5 ada?' } });
+  assert.match(r1.data.reply, /Tenda kapasitas 4-5/);
+  assert.doesNotMatch(r1.data.reply, /Tenda kapasitas 2-3/);
   const r2 = await call('/chat', { method: 'POST', body: { message: 'gimana cara sewanya?' } });
   assert.match(r2.data.reply, /Cara sewa/);
   assert.equal(r2.data.source, 'rules');

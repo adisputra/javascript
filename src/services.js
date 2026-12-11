@@ -5,21 +5,31 @@ const { all, get, run, tx } = require('./db');
 const ACTIVE_STATUSES = ['menunggu', 'dikonfirmasi', 'diambil'];
 
 const DEFAULT_SETTINGS = {
-  business_name: 'Rimba Camp Rental',
-  tagline: 'Sewa perlengkapan kamping lengkap, bersih, siap petualangan.',
+  business_name: 'Shichi Adventure',
+  tagline: 'Sewa alat camping dan hiking di Cicurug, dekat Gunung Salak dan Cidahu.',
   about:
-    'Kami menyediakan tenda, carrier, sleeping bag, alat masak, dan perlengkapan outdoor lain yang dirawat setelah setiap pemakaian.',
-  address: 'Jl. Contoh No. 1, Kota Anda',
-  phone: '0812-0000-0000',
-  whatsapp: '6281200000000',
-  email: 'halo@contoh.com',
-  instagram: 'rimbacamp',
-  hours: 'Setiap hari 08.00 – 21.00',
-  maps_query: 'Monas, Jakarta',
-  bank_info: 'BCA 1234567890 a.n. Pemilik Usaha',
+    'Kami menyewakan tenda, perlengkapan pribadi, alat masak dan perlengkapan traveling yang dicek dan dirawat setelah setiap pemakaian.',
+  address: 'Jl. Pasir Pacar, Pasawahan, Cicurug, Sukabumi',
+  phone: '0822-9899-1370',
+  whatsapp: '6282298991370',
+  email: '',
+  instagram: 'shichiadventure',
+  hours: 'Setiap hari 07.00 – 22.00',
+  maps_query: '6QRC+23 Pasawahan, Cicurug, Sukabumi',
+  bank_info: 'Info pembayaran dikirim admin lewat WhatsApp.',
   late_fee_percent: '100',
   min_days: '1',
 };
+
+/* ---------- harga sewa lama (aturan Shichi) ----------
+ * 1 hari = 1 × harga, 3 hari = 1,5 ×, 4 hari = 2 ×, 5 hari = 2,5 ×, 6 hari = 3 ×.
+ * Lama sewa lain (2 hari, lebih dari 6 hari) memakai perkiraan hari ÷ 2
+ * (minimal 1 ×) dan ditandai supaya admin mengecek totalnya.
+ */
+const RENT_TABLE = { 1: 1, 3: 1.5, 4: 2, 5: 2.5, 6: 3 };
+const rentFactor = (days) => RENT_TABLE[days] ?? Math.max(1, days / 2);
+const rentPriceListed = (days) => days in RENT_TABLE;
+const rentLine = (price, qty, days) => Math.round(price * qty * rentFactor(days));
 
 /* ---------- utilitas tanggal ---------- */
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -174,7 +184,7 @@ function createBooking({ userId, start_date, end_date, items, pickup_method, not
       const avail = availableQty(id, start_date, end_date);
       if (qty > avail)
         throw new HttpError(409, `Stok "${eq.name}" tidak cukup untuk tanggal tersebut (tersedia ${avail}).`);
-      const line = eq.price_per_day * qty * days;
+      const line = rentLine(eq.price_per_day, qty, days);
       subtotal += line;
       lines.push({ id, qty, price: eq.price_per_day, line });
     }
@@ -190,7 +200,9 @@ function createBooking({ userId, start_date, end_date, items, pickup_method, not
       subtotal,
       subtotal,
       pickup_method === 'antar' ? 'antar' : 'ambil',
-      notes ? String(notes).slice(0, 500) : null
+      [notes ? String(notes).slice(0, 500) : '', rentPriceListed(days) ? '' : `Harga sewa ${days} hari perlu dicek admin.`]
+        .filter(Boolean)
+        .join('\n') || null
     );
     const bookingId = Number(r.lastInsertRowid);
     for (const l of lines) {
@@ -314,6 +326,16 @@ function changeBookingStatus(id, status, { late_fee } = {}) {
   });
 }
 
+/** Admin mengubah total sewa (misalnya untuk lama sewa di luar tabel harga). */
+function setBookingSubtotal(id, subtotal) {
+  const b = get('SELECT * FROM bookings WHERE id = ?', id);
+  if (!b) throw new HttpError(404, 'Booking tidak ditemukan.');
+  const v = Math.floor(Number(subtotal));
+  if (!(v >= 0)) throw new HttpError(400, 'Total tidak valid.');
+  run('UPDATE bookings SET subtotal = ?, total = ? + late_fee WHERE id = ?', v, v, id);
+  return getBooking(id);
+}
+
 function addPayment(bookingId, { amount, method, note, paid_at }) {
   const b = get('SELECT * FROM bookings WHERE id = ?', bookingId);
   if (!b) throw new HttpError(404, 'Booking tidak ditemukan.');
@@ -368,5 +390,9 @@ module.exports = {
   decorateBooking,
   changeBookingStatus,
   addPayment,
+  setBookingSubtotal,
   outstandingBookings,
+  rentFactor,
+  rentLine,
+  rentPriceListed,
 };

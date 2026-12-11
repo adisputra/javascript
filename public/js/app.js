@@ -1,6 +1,6 @@
 /* Halaman pelanggan */
 (function () {
-  const { api, store, TOKEN_KEY, rupiah, esc, todayStr, addDays, daysBetween, fmtDate, toast, STATUS_LABEL, PAY_LABEL } = window.RK;
+  const { api, store, TOKEN_KEY, rupiah, esc, todayStr, addDays, daysBetween, fmtDate, toast, STATUS_LABEL, PAY_LABEL, rentFactor, rentListed, rentLine } = window.RK;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -10,12 +10,12 @@
     category: '',
     q: '',
     start: store.get('rk_start') || todayStr(1),
-    end: store.get('rk_end') || todayStr(3),
+    end: store.get('rk_end') || todayStr(2),
     cart: JSON.parse(store.get('rk_cart') || '{}'), // { equipmentId: qty }
     user: null,
     chat: [],
   };
-  if (state.start < todayStr()) { state.start = todayStr(1); state.end = todayStr(3); }
+  if (state.start < todayStr()) { state.start = todayStr(1); state.end = todayStr(2); }
 
   /* ---------- Info usaha ---------- */
   async function loadInfo() {
@@ -26,6 +26,7 @@
     $('#waLink').href = wa;
     $('#waFab').href = wa;
     $('#mailLink').href = `mailto:${info.email}`;
+    $('#mailRow').classList.toggle('hidden', !info.email);
     $('#igLink').href = `https://instagram.com/${info.instagram}`;
     $('#igLink').textContent = '@' + info.instagram;
     $('#map').src = `https://www.google.com/maps?q=${encodeURIComponent(info.maps_query || info.address)}&output=embed`;
@@ -89,9 +90,13 @@
     $('#products').innerHTML = list
       .map((i) => {
         const inCart = state.cart[i.id] || 0;
-        const stockBadge = i.available === 0
-          ? '<span class="badge bad">Habis</span>'
+        const unrecorded = !i.stock_total; // stok belum dicatat pemilik
+        const stockBadge = unrecorded
+          ? '<span class="badge">Tanya admin</span>'
+          : i.available === 0
+          ? '<span class="badge bad">Sedang habis</span>'
           : i.available <= 2 ? `<span class="badge warn">Sisa ${i.available}</span>` : `<span class="badge ok">Tersedia ${i.available}</span>`;
+        const askWa = `https://wa.me/${esc(state.info?.whatsapp || '')}?text=${encodeURIComponent('Halo, saya mau tanya stok ' + i.name)}`;
         return `<article class="card product">
           <div class="product-img"><img src="${esc(i.image_url || '/img/tenda.svg')}" alt="${esc(i.name)}" loading="lazy" />${stockBadge}</div>
           <div class="product-body">
@@ -99,12 +104,14 @@
             <h3>${esc(i.name)}</h3>
             <p class="desc">${esc(i.description || '')}</p>
             <div class="row" style="justify-content:space-between">
-              <div class="price">${rupiah(i.price_per_day)} <small>/hari</small></div>
-              <span class="small muted">${i.available}/${i.stock_total} unit</span>
+              <div class="price">${rupiah(i.price_per_day)} <small>/${/per 2 hari 1 malam/i.test(i.description || '') ? '2 hari 1 malam' : '24 jam'}</small></div>
+              <span class="small muted">${unrecorded ? 'Stok belum tercatat' : `${i.available}/${i.stock_total} unit`}</span>
             </div>
             ${inCart
               ? `<div class="row" style="justify-content:space-between"><div class="qty"><button data-dec="${i.id}">−</button><span>${inCart}</span><button data-inc="${i.id}">+</button></div><button class="btn btn-sm btn-ghost" data-open-cart>Lihat keranjang</button></div>`
-              : `<button class="btn btn-block" data-add="${i.id}" ${i.available ? '' : 'disabled'}>${i.available ? 'Sewa' : 'Stok habis'}</button>`}
+              : unrecorded
+              ? `<a class="btn btn-block btn-ghost" href="${askWa}" target="_blank" rel="noopener">Tanya admin</a>`
+              : `<button class="btn btn-block" data-add="${i.id}" ${i.available ? '' : 'disabled'}>${i.available ? 'Sewa' : 'Sedang habis'}</button>`}
           </div>
         </article>`;
       })
@@ -154,21 +161,23 @@
     let problem = false;
     $('#cartItems').innerHTML = lines
       .map(({ item, qty }) => {
-        const line = item.price_per_day * qty * days;
+        const line = rentLine(item.price_per_day, qty, days);
         total += line;
         const over = qty > item.available;
         if (over) problem = true;
         return `<div class="cart-item">
           <img src="${esc(item.image_url || '/img/tenda.svg')}" alt="" />
-          <div><b>${esc(item.name)}</b><div class="small muted">${rupiah(item.price_per_day)} × ${qty} × ${days} hari</div>
+          <div><b>${esc(item.name)}</b><div class="small muted">${rupiah(item.price_per_day)} × ${qty} × ${String(rentFactor(days)).replace('.', ',')}</div>
             ${over ? `<div class="small" style="color:var(--danger)">Hanya tersedia ${item.available}</div>` : ''}
             <div class="qty" style="margin-top:6px"><button data-dec="${item.id}">−</button><span>${qty}</span><button data-inc="${item.id}">+</button></div></div>
           <b class="tnum">${rupiah(line)}</b>
         </div>`;
       })
       .join('');
-    $('#cartSummary').innerHTML = `<div><span class="muted">Durasi</span><span>${days} hari</span></div>
-      <div class="total"><span>Total</span><span class="tnum">${rupiah(total)}</span></div>`;
+    $('#cartSummary').innerHTML = `<div><span class="muted">Durasi</span><span>${days} hari (${String(rentFactor(days)).replace('.', ',')} × harga)</span></div>
+      <div class="total"><span>${rentListed(days) ? 'Total' : 'Perkiraan total'}</span><span class="tnum">${rupiah(total)}</span></div>
+      ${rentListed(days) ? '' : `<div class="small muted">Harga untuk ${days} hari akan dicek admin.</div>`}
+      <div class="small muted">DP minimal ${rupiah(Math.ceil(total / 2))}, pelunasan saat alat diambil.</div>`;
     $('#checkoutBtn').disabled = problem;
     $('#checkoutBtn').textContent = state.user ? 'Kirim pesanan' : 'Masuk untuk memesan';
   }

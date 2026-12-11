@@ -45,6 +45,11 @@
   function daysBetween(a, b) {
     return Math.max(1, Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000));
   }
+  // Aturan harga sewa lama Shichi (sama dengan server).
+  const RENT_TABLE = { 1: 1, 3: 1.5, 4: 2, 5: 2.5, 6: 3 };
+  const rentFactor = (days) => RENT_TABLE[days] ?? Math.max(1, days / 2);
+  const rentListed = (days) => days in RENT_TABLE;
+  const rentLine = (price, qty, days) => Math.round(price * qty * rentFactor(days));
   const fmtDate = (s) => {
     if (!s) return '-';
     const d = new Date(String(s).slice(0, 10) + 'T00:00:00');
@@ -71,5 +76,5 @@
   };
   const PAY_LABEL = { lunas: 'Lunas', dp: 'DP / sebagian', belum: 'Belum bayar', batal: '-' };
 
-  window.RK = { api, store, TOKEN_KEY, rupiah, esc, todayStr, addDays, daysBetween, fmtDate, fmtDateTime, toast, STATUS_LABEL, PAY_LABEL };
+  window.RK = { api, store, TOKEN_KEY, rupiah, esc, todayStr, addDays, daysBetween, fmtDate, fmtDateTime, toast, STATUS_LABEL, PAY_LABEL, rentFactor, rentListed, rentLine };
 })();

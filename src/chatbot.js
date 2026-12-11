@@ -7,7 +7,7 @@ const { getSettings, equipmentWithAvailability, today } = require('./services');
 const rupiah = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
 
 function catalog() {
-  return all('SELECT * FROM equipment WHERE active = 1 ORDER BY category, name').map((e) =>
+  return all('SELECT * FROM equipment WHERE active = 1 ORDER BY sku IS NULL, sku, category, name').map((e) =>
     equipmentWithAvailability(e)
   );
 }
@@ -56,31 +56,32 @@ function ruleBasedReply(message) {
   if (products.length && !has(text, ['cara', 'bayar', 'lokasi', 'alamat'])) {
     const lines = products
       .slice(0, 6)
-      .map((e) => `• ${e.name} — ${rupiah(e.price_per_day)}/hari, tersedia ${e.available} dari ${e.stock_total} unit`);
+      .map((e) => `• ${e.name} — ${rupiah(e.price_per_day)}/24 jam, ${e.stock_total ? `tersedia ${e.available} dari ${e.stock_total} unit` : 'stok tanya admin'}`);
     return `Ini yang saya temukan (stok hari ini):\n${lines.join('\n')}\n\nUntuk tanggal tertentu, pilih tanggal di halaman Katalog lalu klik "Sewa".`;
   }
 
   if (has(text, ['harga', 'tarif', 'biaya', 'berapa', 'murah', 'daftar', 'katalog', 'list', 'stok', 'tersedia', 'ready', 'ada apa'])) {
     const lines = items
       .slice(0, 12)
-      .map((e) => `• ${e.name} — ${rupiah(e.price_per_day)}/hari (tersedia ${e.available})`);
-    return `Daftar alat & harga sewa per hari:\n${lines.join('\n')}${items.length > 12 ? '\n…dan lainnya di halaman Katalog.' : ''}`;
+      .map((e) => `• ${e.name} — ${rupiah(e.price_per_day)}/24 jam (${e.stock_total ? `tersedia ${e.available}` : 'stok tanya admin'})`);
+    return `Daftar alat & harga sewa per 24 jam:\n${lines.join('\n')}${items.length > 12 ? '\n…dan lainnya di halaman Katalog.' : ''}`;
   }
 
   if (has(text, ['cara', 'gimana', 'bagaimana', 'prosedur', 'booking', 'pesan', 'sewa', 'syarat'])) {
     return [
       'Cara sewa:',
-      '1. Daftar / login akun (isi nama, no. HP, dan No. KTP).',
-      '2. Pilih barang di Katalog, tentukan tanggal ambil & kembali.',
-      '3. Kirim form sewa — status awal "menunggu konfirmasi".',
-      '4. Admin mengonfirmasi, lalu lakukan pembayaran (DP / lunas).',
-      '5. Ambil barang di toko dengan membawa KTP asli sebagai jaminan.',
-      `Keterlambatan dikenakan denda ${s.late_fee_percent}% dari tarif harian per hari.`,
+      '1. Daftar atau masuk akun (nama, no. HP, dan no. KTP).',
+      '2. Pilih alat di Katalog, tentukan tanggal ambil dan kembali.',
+      '3. Kirim form sewa, lalu admin mengonfirmasi lewat WhatsApp.',
+      '4. Bayar DP minimal 50%, pelunasan saat alat diambil.',
+      '5. Ambil alat dengan menitipkan kartu identitas asli (KTP, SIM, KTM atau kartu pelajar), lalu cek kondisi alat bersama petugas.',
+      'Harga sewa lama: 1 hari 1 × harga, 3 hari 1,5 ×, 4 hari 2 ×, 5 hari 2,5 ×, 6 hari 3 ×. Lama sewa lain tanya admin.',
+      'Terlambat melewati jam toleransi tanpa konfirmasi kena denda 1 hari.',
     ].join('\n');
   }
 
   if (has(text, ['bayar', 'pembayaran', 'transfer', 'rekening', 'dp', 'lunas', 'qris'])) {
-    return `Pembayaran bisa tunai di toko atau transfer ke ${s.bank_info}. DP diperbolehkan, pelunasan paling lambat saat pengambilan barang. Kirim bukti transfer via WhatsApp: ${wa}`;
+    return `DP minimal 50%, pelunasan saat alat diambil. Jika batal atau alat tidak diambil, DP hangus. ${s.bank_info} WhatsApp: ${wa}`;
   }
 
   if (has(text, ['lokasi', 'alamat', 'dimana', 'di mana', 'maps', 'peta', 'toko'])) {
@@ -92,18 +93,18 @@ function ruleBasedReply(message) {
   }
 
   if (has(text, ['kontak', 'hubungi', 'wa', 'whatsapp', 'telp', 'telepon', 'nomor', 'admin', 'cs'])) {
-    return `Hubungi kami: WhatsApp ${wa} • Telp ${s.phone} • Email ${s.email}`;
+    return `Hubungi kami: WhatsApp ${wa} • Telp ${s.phone}${s.email ? ` • Email ${s.email}` : ''}${s.instagram ? ` • Instagram @${s.instagram}` : ''}`;
   }
 
   if (has(text, ['telat', 'terlambat', 'denda', 'rusak', 'hilang'])) {
-    return `Keterlambatan dikenakan denda ${s.late_fee_percent}% dari tarif harian per hari. Kerusakan/kehilangan diganti sesuai kesepakatan dengan admin.`;
+    return 'Terlambat melewati jam toleransi tanpa konfirmasi kena denda 1 hari. Kerusakan atau kehilangan menjadi tanggung jawab penyewa.';
   }
 
   if (has(text, ['antar', 'kirim', 'delivery', 'ongkir'])) {
     return `Bisa diantar untuk area tertentu (ongkir menyesuaikan). Pilih metode "Diantar" di form sewa, admin akan menghubungi Anda. Info: ${wa}`;
   }
 
-  return `Maaf, saya belum paham pertanyaannya. Coba tanya soal harga, stok (mis. "tenda 4 orang"), cara sewa, pembayaran, atau lokasi. Atau chat admin langsung: ${wa}`;
+  return `Maaf, saya belum paham pertanyaannya. Coba tanya soal harga, stok (mis. "tenda kapasitas 4-5"), cara sewa, pembayaran, atau lokasi. Atau chat admin langsung: ${wa}`;
 }
 
 let anthropicClient = null;
@@ -120,7 +121,7 @@ function getClient() {
 function systemPrompt() {
   const s = getSettings();
   const list = catalog()
-    .map((e) => `- ${e.name} (${e.category}): ${rupiah(e.price_per_day)}/hari, tersedia hari ini ${e.available}/${e.stock_total}`)
+    .map((e) => `- ${e.name} (${e.category}): ${rupiah(e.price_per_day)}/24 jam, ${e.stock_total ? `tersedia hari ini ${e.available}/${e.stock_total}` : 'stok tanya admin'}`)
     .join('\n');
   return `Kamu adalah asisten layanan pelanggan untuk usaha sewa peralatan kamping "${s.business_name}".
 Jawab dalam Bahasa Indonesia yang ramah, singkat (maksimal ~6 kalimat), tanpa markdown tebal/heading.
@@ -131,9 +132,10 @@ INFO USAHA
 Alamat: ${s.address}
 Jam buka: ${s.hours}
 Telepon: ${s.phone} | WhatsApp: https://wa.me/${s.whatsapp} | Email: ${s.email}
-Pembayaran: tunai di toko atau transfer ke ${s.bank_info}. DP boleh, lunas paling lambat saat pengambilan.
-Denda telat: ${s.late_fee_percent}% tarif harian per hari keterlambatan.
-Cara sewa: daftar/login → pilih barang & tanggal di Katalog → kirim form sewa → admin konfirmasi → bayar → ambil barang dengan KTP asli.
+Pembayaran: DP minimal 50%, pelunasan saat alat diambil, DP hangus jika batal. ${s.bank_info}
+Harga sewa lama: 1 hari 1 × harga, 3 hari 1,5 ×, 4 hari 2 ×, 5 hari 2,5 ×, 6 hari 3 ×. Lama sewa lain: tanya admin.
+Denda telat: melewati jam toleransi tanpa konfirmasi kena denda 1 hari.
+Cara sewa: daftar/login → pilih alat & tanggal di Katalog → kirim form sewa → admin konfirmasi → bayar DP → ambil alat dengan menitipkan identitas asli.
 
 KATALOG
 ${list}`;

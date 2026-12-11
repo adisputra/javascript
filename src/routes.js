@@ -68,7 +68,7 @@ router.get('/equipment', (req, res) => {
     sql += ' AND (name LIKE ? OR description LIKE ?)';
     p.push(`%${q}%`, `%${q}%`);
   }
-  sql += ' ORDER BY category, name';
+  sql += ' ORDER BY sku IS NULL, sku, category, name';
   res.json(all(sql, ...p).map((e) => svc.equipmentWithAvailability(e, start, end)));
 });
 
@@ -176,9 +176,15 @@ router.post('/quote', (req, res) => {
     if (!e) return { equipment_id: it.equipment_id, error: 'tidak ditemukan' };
     const qty = Math.max(1, int(it.qty, 1));
     const available = svc.availableQty(e.id, start_date, end_date);
-    return { equipment_id: e.id, name: e.name, qty, available, ok: qty <= available, line_total: e.price_per_day * qty * days };
+    return { equipment_id: e.id, name: e.name, qty, available, ok: qty <= available, line_total: svc.rentLine(e.price_per_day, qty, days) };
   });
-  res.json({ days, lines, total: lines.reduce((s, l) => s + (l.line_total || 0), 0) });
+  res.json({
+    days,
+    factor: svc.rentFactor(days),
+    price_listed: svc.rentPriceListed(days),
+    lines,
+    total: lines.reduce((s, l) => s + (l.line_total || 0), 0),
+  });
 });
 
 router.post('/bookings', auth.requireAuth, (req, res) => {
@@ -268,7 +274,7 @@ admin.get('/dashboard', (_req, res) => {
 
 /* ---- Database peralatan ---- */
 admin.get('/equipment', (_req, res) => {
-  res.json(all('SELECT * FROM equipment ORDER BY active DESC, category, name').map((e) => svc.equipmentWithAvailability(e)));
+  res.json(all('SELECT * FROM equipment ORDER BY active DESC, sku IS NULL, sku, category, name').map((e) => svc.equipmentWithAvailability(e)));
 });
 
 function equipmentFields(body, file, existing = {}) {
@@ -458,6 +464,10 @@ admin.get('/bookings/:id', (req, res) => {
 
 admin.post('/bookings/:id/status', (req, res) => {
   res.json(svc.changeBookingStatus(int(req.params.id), String(req.body.status), { late_fee: req.body.late_fee }));
+});
+
+admin.post('/bookings/:id/total', (req, res) => {
+  res.json(svc.setBookingSubtotal(int(req.params.id), req.body.subtotal));
 });
 
 admin.post('/bookings/:id/payments', (req, res) => {

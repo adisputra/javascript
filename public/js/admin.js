@@ -195,9 +195,9 @@
         ${b.returned_at ? `<div><div class="k">Dikembalikan</div>${fmtDateTime(b.returned_at)}</div>` : ''}
       </div>
       ${b.notes ? `<p class="small"><b>Catatan:</b> ${esc(b.notes)}</p>` : ''}
-      ${table(['Barang', '#Qty', '#Harga/hari', '#Subtotal'], b.items.map((i) => `<tr><td>${esc(i.name)}</td><td class="num">${i.qty}</td><td class="num">${rupiah(i.price_per_day)}</td><td class="num">${rupiah(i.line_total)}</td></tr>`))}
+      ${table(['Barang', '#Qty', '#Harga/24 jam', '#Subtotal'], b.items.map((i) => `<tr><td>${esc(i.name)}</td><td class="num">${i.qty}</td><td class="num">${rupiah(i.price_per_day)}</td><td class="num">${rupiah(i.line_total)}</td></tr>`))}
       <div class="summary" style="margin:14px 0">
-        <div><span class="muted">Subtotal</span><span>${rupiah(b.subtotal)}</span></div>
+        <div><span class="muted">Subtotal</span><span>${rupiah(b.subtotal)}${b.status !== 'dibatalkan' ? ` <button type="button" class="btn btn-sm btn-ghost" id="editTotal">Ubah</button>` : ''}</span></div>
         ${b.late_fee ? `<div><span class="muted">Denda keterlambatan</span><span>${rupiah(b.late_fee)}</span></div>` : ''}
         <div class="total"><span>Total</span><span>${rupiah(b.total)}</span></div>
         <div><span class="muted">Sudah dibayar</span><span>${rupiah(b.paid)}</span></div>
@@ -225,6 +225,17 @@
         bookingDetail(id);
       } catch (e) { $('#bAlert').innerHTML = errBox(e.message); }
     }));
+    const et = $('#editTotal', body);
+    if (et) et.onclick = async () => {
+      const v = prompt('Subtotal sewa baru (Rp), misalnya untuk lama sewa di luar tabel harga:', b.subtotal);
+      if (v === null) return;
+      try {
+        await api(`/admin/bookings/${id}/total`, { method: 'POST', body: { subtotal: Number(String(v).replace(/\D/g, '')) } });
+        toast('Total diperbarui');
+        if (current !== 'dashboard') reload(); else refreshCounts();
+        bookingDetail(id);
+      } catch (err) { $('#bAlert').innerHTML = errBox(err.message); }
+    };
     const pf = $('#payForm', body);
     if (pf) pf.onsubmit = async (e) => {
       e.preventDefault();
@@ -345,7 +356,7 @@
     $('#viewActions').innerHTML = '<button class="btn" id="addEq">+ Tambah barang</button>';
     $('#addEq').onclick = () => equipmentForm();
     const list = await loadEquipment();
-    view.innerHTML = table(['Foto', 'Nama', 'Kategori', '#Harga/hari', '#Stok total', '#Tersedia', '#Disewa/dipesan', '#Maintenance', 'Status', ''],
+    view.innerHTML = table(['Foto', 'Nama', 'Kategori', '#Harga/24 jam', '#Stok total', '#Tersedia', '#Disewa/dipesan', '#Maintenance', 'Status', ''],
       list.map((e) => `<tr>
         <td><img class="thumb" src="${esc(e.image_url || '/img/tenda.svg')}" alt="" /></td>
         <td><b>${esc(e.name)}</b>${e.sku ? `<div class="small muted">${esc(e.sku)}</div>` : ''}</td>
