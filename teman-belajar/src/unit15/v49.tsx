@@ -6,13 +6,13 @@ import { rise, useSpringAt } from "../components/materi/motion";
 import { FONT } from "../theme";
 import type { UnitSpec } from "./engine";
 import { makeMetadata } from "./engine";
-import { CREAM, GREY, Head, INK, OD, TextPair, makeUnitVideo, useCue, useCueSec } from "./Unit15";
+import { Head, INK, OD, TextPair, makeUnitVideo, useCue, useCueSec } from "./Unit15";
 
 // Video 49 · 障害者総合支援法④ · 障害支援区分 (★★★, kuis A).
 
 const mix = (a: number[], b: number[], t: number) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
 
-/** Scene 3: 区分1–6 staircase (light → deep orange, "重い" arrow) + small grey 介護保険 staircase (7 levels). */
+/** Scene 3: 区分1–6 staircase (light → deep orange, "重い" arrow) . */
 const Stairs: React.FC = () => {
   const cue = useCue();
   const cueSec = useCueSec();
@@ -21,19 +21,17 @@ const Stairs: React.FC = () => {
   const s0 = cue("kubun");
   const s1 = cue("kubun", cueSec("sampai"));
   const heavy = useSpringAt(cue("Makin") - 6, 14);
-  const kh = useSpringAt(cue("Jangan") - 6, 14);
-  const kh2 = useSpringAt(cue("total") - 6, 14);
   const L = SAFE.left + 20;
   const stepW = 120;
   const stepH = 56;
-  const base = 860;
+  const base = 920;
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <Head head={{ jp: "[区分|くぶん]1〜6", id: "6 tingkat" }} />
       {[0, 1, 2, 3, 4, 5].map((i) => {
         const at = s0 + ((s1 - s0) * i) / 5;
         const t = interpolate(frame, [at - 6, at + 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-        const h = (i + 1) * stepH;
+        const h = 104 + i * stepH;
         return (
           <div key={i} style={{ position: "absolute", left: L + i * (stepW + 6), top: base - h, width: stepW, height: h, opacity: t, translate: `0px ${(1 - t) * 40}px` }}>
             <div style={{ width: "100%", height: "100%", background: mix([255, 192, 140], [194, 65, 12], i / 5), borderRadius: "14px 14px 0 0" }} />
@@ -46,30 +44,14 @@ const Stairs: React.FC = () => {
       })}
       {/* heavy arrow */}
       <svg style={{ position: "absolute", left: 0, top: 0, opacity: heavy }} width={1080} height={1920}>
-        <path d={`M${L + 40} ${base - 120} L${L + 5 * (stepW + 6) + 40} ${base - 6 * stepH - 70}`} stroke={OD} strokeWidth={10} strokeLinecap="round" />
-        <path d={`M${L + 5 * (stepW + 6) + 40} ${base - 6 * stepH - 70} l-40 6 l22 30 Z`} fill={OD} />
+        <path d={`M${L + 40} ${base - 120} L${L + 5 * (stepW + 6) + 40} ${base - 104 - 5 * stepH - 40}`} stroke={OD} strokeWidth={10} strokeLinecap="round" />
+        <path d={`M${L + 5 * (stepW + 6) + 40} ${base - 104 - 5 * stepH - 40} l-40 6 l22 30 Z`} fill={OD} />
       </svg>
-      <div style={{ position: "absolute", left: L, top: base - 6 * stepH - 40, fontSize: 56, fontWeight: 900, color: OD, ...rise(heavy, 20), lineHeight: 1.5 }}>
+      <div style={{ position: "absolute", left: L, top: base - 330, fontSize: 56, fontWeight: 900, color: OD, ...rise(heavy, 20), lineHeight: 1.5 }}>
         <Jp text="[重|おも]い" kanaColor={INK} />
       </div>
       <div style={{ position: "absolute", left: SAFE.left, top: base + 16, width: SAFE_WIDTH, textAlign: "center", ...rise(heavy, 20) }}>
         <TextPair jp="[数字|すうじ]が[大|おお]きいほど[重|おも]い" id="makin besar angkanya, makin berat" size={44} idSize={30} align="center" />
-      </div>
-      {/* small grey 介護保険 staircase */}
-      <div style={{ position: "absolute", left: SAFE.left, top: base + 150, width: SAFE_WIDTH, display: "flex", alignItems: "flex-end", gap: 18, ...rise(kh, 30), background: CREAM, borderRadius: 26, padding: "12px 18px", boxSizing: "border-box" }}>
-        <div style={{ display: "flex", alignItems: "flex-end", gap: 3 }}>
-          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} style={{ width: 26, height: 14 + i * 10, background: i < 2 ? "#D8CEC7" : GREY, borderRadius: "5px 5px 0 0" }} />
-          ))}
-        </div>
-        <div style={{ textAlign: "left" }}>
-          <div style={{ fontSize: 30, fontWeight: 900, color: INK, lineHeight: 1.55, whiteSpace: "nowrap" }}>
-            <Jp text="[介護保険|かいごほけん]：[要支援|ようしえん]1・2＋[要介護|ようかいご]1〜5" kanaColor={INK} />
-          </div>
-          <div style={{ fontSize: 26, fontWeight: 900, color: "#7A6558", lineHeight: 1.3, ...rise(kh2, 10) }}>
-            <Jp text="＝7[段階|だんかい] · 7 tingkat (jangan tertukar)" kanaColor={INK} />
-          </div>
-        </div>
       </div>
     </AbsoluteFill>
   );
@@ -154,7 +136,7 @@ export const SPEC49: UnitSpec = {
     { id: "stairs", cue: "Tingkatnya", spec: { kind: "custom", C: Stairs } },
     {
       id: "flow",
-      cue: "Alurnya",
+      cue: "Cara",
       spec: {
         kind: "flow",
         head: { jp: "[流|なが]れ", id: "alur" },
@@ -179,7 +161,7 @@ export const SPEC49: UnitSpec = {
     },
     {
       id: "kunren",
-      cue: "Catatan",
+      cue: "kunrentou",
       enter: "slide",
       spec: {
         kind: "list",
@@ -224,6 +206,7 @@ export const SPEC49: UnitSpec = {
   },
   quiz: {
     cue: "Sekarang",
+    avatar: "adult",
     who: "[木村|きむら]さん",
     card: { jp: "55[歳|さい]・[区分|くぶん]3" },
     lines: ["[木村|きむら]さん、55[歳|さい]、[区分|くぶん]3。", "[区分|くぶん]の[条件|じょうけん]だけで[見|み]ると、"],

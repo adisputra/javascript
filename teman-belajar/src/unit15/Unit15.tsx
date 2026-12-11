@@ -93,7 +93,8 @@ export const Head: React.FC<{ head: HeadSpec; top?: number }> = ({ head, top = 1
   );
 };
 
-const headH = (h?: HeadSpec) => (h ? (h.id ? 190 : 140) : 0);
+/** Height reserved for a Head (+30 px when the Indonesian line carries furigana, +20 px breathing room). */
+const headH = (h?: HeadSpec) => (h ? (h.id ? 210 + (h.id.includes("[") ? 30 : 0) : 150) : 0);
 
 /** Jp with "{…}" parts underlined in deep orange (e.g. 同行 vs 行動). */
 export const JpU: React.FC<{ text: string; kanaColor?: string }> = ({ text, kanaColor = INK }) => (
@@ -333,12 +334,12 @@ const IconRowBlock: React.FC<{ spec: Extract<SceneSpec, { kind: "iconRow" }> }> 
   const cue = useCue();
   const top = 196 + headH(spec.head) + 30;
   const n = spec.items.length;
-  const w = (SAFE_WIDTH - (n - 1) * 30) / n;
+  const w = (SAFE_WIDTH - (n - 1) * 44) / n;
   const footT = useSpringAt(spec.foot ? cue(spec.foot.cue) - 6 : 1e9, 14);
   return (
     <AbsoluteFill>
       {spec.head && <Head head={spec.head} />}
-      <div style={{ position: "absolute", top, left: SAFE.left, width: SAFE_WIDTH, display: "flex", gap: 30, fontFamily: FONT, alignItems: "flex-start" }}>
+      <div style={{ position: "absolute", top, left: SAFE.left, width: SAFE_WIDTH, display: "flex", gap: 44, fontFamily: FONT, alignItems: "flex-start" }}>
         {spec.items.map((it, i) => (
           <IconCell key={i} it={it} at={cue(it.cue)} w={w} />
         ))}
@@ -360,7 +361,7 @@ const IconCell: React.FC<{ it: Extract<SceneSpec, { kind: "iconRow" }>["items"][
   const subT = useSpringAt(it.sub?.cue ? cue(it.sub.cue) - 4 : at + 6, 14);
   return (
     <div style={{ ...popIn(t, 0.5), width: w, display: "flex", flexDirection: "column", alignItems: "center", position: "relative" }}>
-      {it.plus && <div style={{ position: "absolute", left: -31, top: w / 2 - 44, fontSize: 52, fontWeight: 900, color: OD }}>＋</div>}
+      {it.plus && <div style={{ position: "absolute", left: -40, top: w / 2 - 38, fontSize: 40, fontWeight: 900, color: OD }}>＋</div>}
       <div style={{ width: w - 8, height: w - 8, borderRadius: (w - 8) / 2, background: it.plus ? "#FFE6D3" : "#FFFFFF", border: `6px solid ${O}`, display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>
         {it.icon && <Icon15 kind={it.icon} size={(w - 8) * 0.6} />}
       </div>
@@ -387,8 +388,8 @@ const FlowBlock: React.FC<{ spec: Extract<SceneSpec, { kind: "flow" }> }> = ({ s
   const ats = spec.steps.map((s) => cue(s.cue));
   const top = 196 + headH(spec.head);
   const n = spec.steps.length;
-  const rowH = n > 6 ? 96 : 124;
-  const arrowH = n > 6 ? 26 : 34;
+  const rowH = n > 6 ? 104 : 136;
+  const arrowH = n > 6 ? 20 : 34;
   const brAt = spec.branch ? cue(spec.branch.cue) : 1e9;
   const br = useSpringAt(brAt - 6, 14);
   const subAt = spec.branch?.sub ? cue(spec.branch.sub.cue) : 1e9;
@@ -451,7 +452,7 @@ const FlowStep: React.FC<{ s: Item; at: number; active: boolean; h: number; arro
         }}
       >
         {s.icon && <Icon15 kind={s.icon} size={h * 0.62} dim={!active} />}
-        <TextPair jp={s.jp} id={s.id} size={s.size ?? (h > 100 ? 44 : 38)} idSize={h > 100 ? 28 : 24} color={active ? O : INK} />
+        <TextPair jp={s.jp} id={s.id} size={s.size ?? (h > 120 ? 44 : 34)} idSize={h > 120 ? 28 : 24} color={active ? O : INK} />
       </div>
     </div>
   );
@@ -544,10 +545,10 @@ const Cover: React.FC = () => {
       <Box top={470} style={{ fontSize: s.cover.size ?? 74, fontWeight: 900, color: INK, lineHeight: 1.5, whiteSpace: "nowrap" }}>
         <Jp text={s.cover.jp} kanaColor={O} />
       </Box>
-      <Box top={820}>
+      <Box top={860}>
         <IconStrip icons={s.cover.icons} size={190} />
       </Box>
-      <Box top={1110} style={{ fontSize: 46, fontWeight: 900, color: O, lineHeight: 1.45 }}>
+      <Box top={1140} style={{ fontSize: 46, fontWeight: 900, color: O, lineHeight: 1.45 }}>
         <Jp text={s.cover.id} kanaColor={INK} />
       </Box>
     </AbsoluteFill>

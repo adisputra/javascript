@@ -125,7 +125,7 @@ export const SPEC50: UnitSpec = {
   terms: [
     "kaigo hoken",
     "Kaigo hoken",
-    "shougaisha sougou shien-hou",
+    "shougaisha sougou shien hou",
     "shikyuu shinsei",
     "shichouson",
     "nintei chousa",
@@ -152,7 +152,7 @@ export const SPEC50: UnitSpec = {
     "Satou-san",
   ],
   spelling: [
-    [/^([Ss])hieng-hou/, "$1hien-hou"],
+    [/^([Ss])hieng-hou/, "$1hien hou"],
     [/^shing-sei/, "shinsei"],
     [/^([Nn])ing-tei/, "$1intei"],
     [/^hang-tei/, "hantei"],
@@ -169,7 +169,7 @@ export const SPEC50: UnitSpec = {
   keep: [
     "kaigo hoken",
     "Kaigo hoken",
-    "shougaisha sougou shien-hou",
+    "shougaisha sougou shien hou",
     "shikyuu shinsei",
     "nintei chousa",
     "ichiji hantei",
@@ -195,14 +195,14 @@ export const SPEC50: UnitSpec = {
     icons: ["wallet", "question"],
   },
   hookCue: "Pakai",
-  title: { cue: "Ini", jp: "[利用|りよう]の[流|なが]れ・[費用|ひよう]", id: "Alur pemakaian & biaya", icons: ["plan", "card", "coin"], beats: ["tentang"] },
+  title: { cue: "Ini", jp: "[利用|りよう]の[流|なが]れ・[費用|ひよう]", id: "Alur pemakaian & biaya", icons: ["plan", "card", "coin"], beats: ["lima"] },
   scenes: [
     {
       id: "flow",
       cue: "Langkah",
       spec: {
         kind: "flow",
-        head: { jp: "[介護給付|かいごきゅうふ]の[流|なが]れ", id: "alur pemakaian" },
+        head: { jp: "[介護給付|かいごきゅうふ]の[流|なが]れ" },
         steps: [
           { cue: "shikyuu", icon: "envelope", jp: "[支給申請|しきゅうしんせい]", id: "permohonan → [市町村|しちょうそん]" },
           { cue: "nintei", icon: "magnifier", jp: "[認定調査|にんていちょうさ]", id: "survei kondisi" },
@@ -230,7 +230,6 @@ export const SPEC50: UnitSpec = {
           icon: "gavel",
           jp: "[都道府県知事|とどうふけんちじ]に\n[審査請求|しんさせいきゅう]",
           id: "ajukan ke gubernur prefektur",
-          sub: { cue: "Prefektur", jp: "[障害者介護給付費等|しょうがいしゃかいごきゅうふひとう]\n[不服審査会|ふふくしんさかい]", id: "boleh dibentuk prefektur" },
         },
       },
     },
@@ -283,6 +282,7 @@ export const SPEC50: UnitSpec = {
   },
   quiz: {
     cue: "Sekarang",
+    avatar: "adult",
     who: "[佐藤|さとう]さん",
     card: { jp: "[一般|いっぱん]2" },
     lines: ["[佐藤|さとう]さんは[一般|いっぱん]2。", "[今月|こんげつ]のサービス[費用|ひよう]は", "[合計|ごうけい]12[万円|まんえん]。"],

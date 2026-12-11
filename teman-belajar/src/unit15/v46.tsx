@@ -81,7 +81,7 @@ export const SPEC46: UnitSpec = {
   series: "[障害者総合支援法|しょうがいしゃそうごうしえんほう]①",
   stars: 3,
   dir: "v46",
-  musicSec: 170,
+  musicSec: 200,
   terms: [
     "nambyou",
     "shougaisha sougou shienhou",
@@ -211,7 +211,7 @@ export const SPEC46: UnitSpec = {
     cue: "Ingat",
     rows: [
       { cue: "Sasaran", jp: "[対象|たいしょう]＝[身体|しんたい]・[知的|ちてき]・[精神|せいしん]＋[難病|なんびょう]", id: "fisik, intelektual, mental + penyakit sulit", size: 42 },
-      { cue: "Delapan", jp: "18[歳以上|さいいじょう]＝[障害者|しょうがいしゃ]\n[未満|みまん]＝[障害児|しょうがいじ]", id: "18 th ke atas · di bawahnya", size: 42 },
+      { cue: "Delapan", jp: "18[歳以上|さいいじょう]＝[障害者|しょうがいしゃ]\n[未満|みまん]＝[障害児|しょうがいじ]", id: "18 th ke atas = dewasa · di bawahnya = anak", size: 42 },
       { cue: "Biaya", jp: "[応能負担|おうのうふたん]", id: "biaya sesuai penghasilan", size: 46 },
     ],
   },

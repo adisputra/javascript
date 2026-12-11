@@ -220,7 +220,7 @@ const shapes: Record<Icon15Kind, React.ReactNode> = {
       <circle cx={50} cy={50} r={38} fill={O} />
       <circle cx={50} cy={50} r={29} fill="none" stroke="#FFC38F" strokeWidth={4} />
       <text x={50} y={64} textAnchor="middle" fontSize={40} fontWeight={900} fill={W} fontFamily='"Noto Sans JP", sans-serif'>
-        円
+        ¥
       </text>
     </g>
   ),
@@ -475,7 +475,7 @@ const shapes: Record<Icon15Kind, React.ReactNode> = {
     <g>
       <circle cx={36} cy={56} r={24} fill={O} />
       <text x={36} y={67} textAnchor="middle" fontSize={28} fontWeight={900} fill={W} fontFamily='"Noto Sans JP", sans-serif'>
-        円
+        ¥
       </text>
       <path d="M70 80 Q94 56 74 28 Q60 10 40 16" stroke={OD} strokeWidth={7} fill="none" strokeLinecap="round" />
       <path d="M48 6 L36 16 L50 24" stroke={OD} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
