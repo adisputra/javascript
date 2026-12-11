@@ -19,7 +19,7 @@ Catatan durasi YouTube Shorts: batas Shorts 3:00. Sudah dicek dengan ffprobe (11
 
 ## Saran jadwal
 
-> **Diganti (11 Des):** video 13–50 belum tayang, jadi jadwal di bawah tidak dipakai. Jadwal baru (46–50 = 29 Jan, 1–4 Feb 2027) ada di `jadwal-unggah-13-50.md`. Baris "Materi ujian lain ada di profil." tetap dipakai (keputusan Kang Adis 11 Des).
+> **Diganti (11 Des):** video 13–50 belum tayang, jadi jadwal di bawah tidak dipakai. Jadwal baru (46–50 = 1–5 Feb 2027, bergeser satu hari karena Hari 03 disisipkan 5 Jan) ada di `jadwal-unggah-13-50.md`. Baris "Materi ujian lain ada di profil." tetap dipakai (keputusan Kang Adis 11 Des).
 
 | Video | Hari | TikTok | YouTube Shorts |
 |---|---|---|---|

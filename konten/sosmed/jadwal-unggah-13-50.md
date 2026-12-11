@@ -166,8 +166,9 @@ Semua paket mengikuti pola `paket-unggah-video46-50.md`: teks sampul dari frame 
 - Konten lain (Dokumenter 01, Promo Paket Contoh Gratis, Klip 1 誤嚥) **tidak** dimasukkan ke jadwal ini. Bila mau, bisa diletakkan di hari Sabtu yang tidak terpakai sebagai cadangan.
 
 ## Perlu keputusan Kang Adis
-1. **Ritme:** setuju 5 video/minggu (Sen–Jum, Sabtu–Minggu cadangan), selesai Kamis 4 Feb 2027? Atau 1 video/hari (selesai 21 Jan)?
+1. **Ritme:** setuju 5 video/minggu (Sen–Jum, Sabtu–Minggu cadangan), video 50 selesai Jumat 5 Feb 2027 (51 Senin 8 Feb)? Atau 1 video/hari (50 selesai 22 Jan)?
 2. **Instagram untuk video materi 13–50:** ikut diunggah (20.45 JST / 18.45 WIB) atau hanya Hari 02 dulu?
 3. **Libur akhir tahun:** 31 Des–1 Jan tetap unggah, atau digeser ke 2–3 Jan?
 4. **Naskah 13–31:** mohon akses/isi naskah dari Drive (atau ringkasan topik + kuis), terutama **13 dan 14 (topik belum tercatat)**, karena paket caption untuk Senin 14 Des harus siap paling lambat Minggu 13 Des. Bila tidak sempat, alternatif: mulai jadwal Rabu 16 Des dengan Hari 02, lalu 13 dst. bergeser 2 hari kerja.
 5. **Data analytics** (TikTok tab Follower & Konten, YouTube Studio, IG Insight) untuk evaluasi jam unggah sekitar 28 Des.
+6. **Hari 03:** setuju disisipkan Selasa 5 Jan (28–50 bergeser satu hari kerja, 51 Senin 8 Feb)? Alternatif tanpa menggeser: Sabtu 2 Jan (hari cadangan) atau Kamis 31 Des.
