@@ -84,8 +84,8 @@ export type UnitSpec = {
     ask: string;
     idLines: string[];
     askCue: Cue;
-    A: { jp: string; id?: string };
-    B: { jp: string; id?: string };
+    A: { jp: string; id?: string; size?: number };
+    B: { jp: string; id?: string; size?: number };
     /** last word of option B (the 1.5 s pause follows it). */
     bEnd: string;
     size?: number;

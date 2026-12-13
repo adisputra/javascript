@@ -727,8 +727,8 @@ const Quiz: React.FC = () => {
             ))}
           </div>
         </Card>
-        <Option t={ta} letter="A" jp={q.A.jp} id={q.A.id} />
-        <Option t={tb} letter="B" jp={q.B.jp} id={q.B.id} />
+        <Option t={ta} letter="A" jp={q.A.jp} id={q.A.id} size={q.A.size} />
+        <Option t={tb} letter="B" jp={q.B.jp} id={q.B.id} size={q.B.size} />
         <div style={{ ...popIn(comment, 0.5), textAlign: "center", marginTop: 4 }}>
           <Tag bg={INK} size={46}>
             Jawab di komentar! <span style={{ color: "#FFC078" }}>A</span> / <span style={{ color: "#FFC078" }}>B</span>
