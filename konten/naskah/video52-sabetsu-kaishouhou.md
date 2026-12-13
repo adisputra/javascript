@@ -3,28 +3,28 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** B (pola: 50B → 51A → 52B)
 **Perkiraan durasi:** ±155–162 dtk (narasi ±1720 karakter; video 51 dengan ±1660 karakter = 150 dtk)
-**Status:** naskah (menunggu QA `pemeriksa-konten`)
+**Status:** lolos QA (13 Des) setelah revisi; siap produksi. Keputusan QA: hook tetap "fasilitas kaigo"; ejaan TTS dipakai apa adanya, cek STT setelah suara dibuat.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 障害者福祉（しょうがいしゃふくし）②; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, flat & sederhana: ikon kalender, toko, gedung pemerintah, tanda dilarang, tangga → jalan landai, timbangan, balon percakapan dua arah; tanpa foto orang**, tanpa lansia/fasilitas/seragam, tanpa gambar dari buku. Tokoh kuis 山本さん = maskot/ikon (bukan foto, tanpa seragam). Warna: oranye #E8590C utama, #C2410C aksen, sisanya abu-abu/krem; merah hanya untuk tanda dilarang (adegan 6); jangan pakai pink. Tanpa gambar organ. Ikuti catatan QA video 51 (furigana label kecil ≥ ±18 px, fontSize pita ≥ 38; label 「山本さん」 tanpa spasi)._
-_Adegan 4: garis waktu tiga titik: 2013年 成立（せいりつ） disahkan → 2016年4月 施行（しこう） berlaku → 2024年4月 改正法（かいせいほう）施行 revisi berlaku. Titik 2024 diberi sorotan oranye tua._
+_Adegan 4: garis waktu tiga titik: 2013年（ねん） 成立（せいりつ） disahkan → 2016年（ねん）4月（がつ） 施行（しこう） berlaku → 2024年（ねん）4月（がつ） 改正法（かいせいほう）施行（しこう） revisi berlaku. Titik 2024 diberi sorotan oranye tua._
 _Adegan 5–8: dua pilar berdampingan, kiri 不当（ふとう）な差別的取扱（さべつてきとりあつか）い, kanan 合理的配慮（ごうりてきはいりょ）の提供（ていきょう). Saat narasi pilar 1 pilar kanan diredupkan, dan sebaliknya._
-_Adegan 9 (tabel inti, tampil cukup lama ±6 dtk): baris 行政機関等 / 事業者, kolom 不当な差別的取扱い / 合理的配慮. Sel 事業者×合理的配慮: 努力義務（どりょくぎむ） dicoret → 義務（ぎむ） (oranye tua) + label kecil 2024年4月〜._
+_Adegan 9 (tabel inti, tampil cukup lama ±6 dtk): baris 行政機関等（ぎょうせいきかんとう） / 事業者（じぎょうしゃ）, kolom 不当（ふとう）な差別的取扱（さべつてきとりあつか）い / 合理的配慮（ごうりてきはいりょ）. Sel 事業者×合理的配慮: 努力義務（どりょくぎむ） dicoret → 義務（ぎむ） (oranye tua) + label kecil 2024年（ねん）4月（がつ）〜._
 _Adegan 10: dua balon percakapan saling menyambung (dua arah) di antara dua ikon netral; jangan pakai ikon kursi roda di adegan ini supaya tidak memancing jawaban kuis._
 _Adegan 12–13: maskot 山本さん dengan balon kata; ikon pintu restoran sederhana; jangan menampilkan jawaban._
 1. 2024年（ねん）4月（がつ）から、事業者（じぎょうしゃ）の「義務（ぎむ）」になったのは？ — Sejak April 2024, apa yang jadi kewajiban pelaku usaha?
 2. 障害者福祉（しょうがいしゃふくし）② 障害者差別解消法（しょうがいしゃさべつかいしょうほう） — UU Penghapusan Diskriminasi Disabilitas
 3. 基本法（きほんほう）＝差別（さべつ）の禁止（きんし） → 差別解消法（さべつかいしょうほう）＝具体的（ぐたいてき）なルール — UU Dasar melarang diskriminasi → UU ini mengatur caranya
-4. 2013年（ねん） 成立（せいりつ） disahkan ／ 2016年（ねん）4月（がつ） 施行（しこう） mulai berlaku
+4. 2013年（ねん） 成立（せいりつ） disahkan ／ 2016年（ねん）4月（がつ） 施行（しこう） mulai berlaku ／ 2024年（ねん）4月（がつ） 改正法（かいせいほう）施行（しこう） revisi berlaku
 5. 2つの柱（はしら） — dua pilar
-6. ① 不当（ふとう）な差別的取扱（さべつてきとりあつか）い — perlakuan diskriminatif yang tidak adil ／ 正当（せいとう）な理由（りゆう）なく tanpa alasan sah: 拒否（きょひ） menolak・制限（せいげん） membatasi tempat/jam・条件（じょうけん）をつける memberi syarat tambahan
+6. ① 不当（ふとう）な差別的取扱（さべつてきとりあつか）い — perlakuan diskriminatif yang tidak adil ／ 正当（せいとう）な理由（りゆう）なく tanpa alasan sah: 拒否（きょひ） menolak・制限（せいげん） membatasi tempat/jam・条件（じょうけん）をつける memberi syarat yang tidak diminta dari orang lain
 7. 行政機関等（ぎょうせいきかんとう） instansi pemerintah ／ 事業者（じぎょうしゃ） pelaku usaha → どちらも禁止（きんし） keduanya dilarang
-8. ② 合理的配慮（ごうりてきはいりょ）の提供（ていきょう） — memberi penyesuaian yang wajar ／ 本人（ほんにん）からの意思（いし）の表明（ひょうめい） ada permintaan ＋ 負担（ふたん）が過重（かじゅう）でない beban tidak berlebihan
+8. ② 合理的配慮（ごうりてきはいりょ）の提供（ていきょう） — memberi penyesuaian yang wajar ／ 意思（いし）の表明（ひょうめい） ada permintaan ＋ 負担（ふたん）が過重（かじゅう）でない beban tidak berlebihan
 9. 表（ひょう）: 行政機関等（ぎょうせいきかんとう）＝禁止（きんし）・義務（ぎむ） ／ 事業者（じぎょうしゃ）＝禁止（きんし）・努力義務（どりょくぎむ）→義務（ぎむ）（2024年（ねん）4月（がつ）〜） — dulu wajib berusaha → sekarang wajib
 10. 建設的対話（けんせつてきたいわ） — dialog yang membangun, mencari jalan bersama
 11. 覚（おぼ）えよう — 不当（ふとう）な差別的取扱（さべつてきとりあつか）い＝すべて禁止（きんし） ／ 合理的配慮（ごうりてきはいりょ）＝事業者（じぎょうしゃ）も義務（ぎむ）（2024年（ねん）〜） ／ 負担（ふたん）が過重（かじゅう）でない・対話（たいわ）で — dilarang untuk semua · pelaku usaha wajib sejak 2024 · beban tidak berlebihan, lewat dialog
-12. クイズ — 山本（やまもと）さん（レストランの店員（てんいん））「付（つ）き添（そ）いの人（ひと）がいないと、車（くるま）いすの方（かた）は入（はい）れません」。正当（せいとう）な理由（りゆう）はない。どれにあたる？ — 山本（やまもと）さん, pegawai restoran: "Tanpa pendamping, tamu berkursi roda tidak boleh masuk." Tanpa alasan sah. Ini termasuk yang mana?
-13. A. 合理的配慮（ごうりてきはいりょ）をしなかった ／ B. 不当（ふとう）な差別的取扱（さべつてきとりあつか）い
+12. クイズ — 山本（やまもと）さん（レストランの店員（てんいん））「車（くるま）いすの方（かた）は、付（つ）き添（そ）いの方（かた）がいないと入店（にゅうてん）できません」。正当（せいとう）な理由（りゆう）はない。どちらにあたる？ — 山本（やまもと）さん, pegawai restoran: "Tanpa pendamping, tamu berkursi roda tidak boleh masuk." Tanpa alasan sah. Ini termasuk yang mana?
+13. A. 合理的配慮（ごうりてきはいりょ）を提供（ていきょう）しなかった ／ B. 不当（ふとう）な差別的取扱（さべつてきとりあつか）い
 14. CTA: 保存（ほぞん） Simpan · フォロー Follow · コメント A か B？
 
 ### Naskah suara — Bagian 1 (≤ ±1000 karakter)
@@ -37,7 +37,7 @@ Dibuat tahun dua ribu tiga belas, dan berlaku April dua ribu enam belas.
 
 Isinya dua pilar.
 Pilar pertama: futou na sabetsu-teki toriatsukai, perlakuan diskriminatif yang tidak adil.
-Misalnya, hanya karena disabilitas dan tanpa alasan sah: menolak layanan, membatasi tempat atau jam, atau memberi syarat tambahan.
+Misalnya, hanya karena disabilitas dan tanpa alasan sah: menolak layanan, membatasi tempat atau jam, atau memberi syarat yang tidak diminta dari orang lain.
 Ini dilarang, baik untuk gyousei kikang-tou, yaitu instansi pemerintah, maupun jigyousha, yaitu pelaku usaha.
 
 Pilar kedua: gouri-teki hairyo no teikyou, memberi penyesuaian yang wajar.
@@ -50,7 +50,7 @@ Caranya lewat keng-setsu-teki taiwa, dialog yang membangun, untuk mencari jalan 
 Ingat.
 Futou na sabetsu-teki toriatsukai: dilarang untuk semua.
 Gouri-teki hairyo: jigyousha wajib sejak dua ribu dua puluh empat.
-Syaratnya: beban tidak berlebihan, lewat dialog.
+Bebannya tidak berlebihan; caranya lewat dialog.
 
 Sekarang, kuis.
 Yamamoto-sang, pegawai restoran, berkata pada tamu berkursi roda: tanpa pendamping, tidak boleh masuk. Tak ada alasan sah. Ini termasuk yang mana?
@@ -63,7 +63,7 @@ Tulis jawaban kuismu di komentar, A atau B?
 
 ### Caption (draf)
 Sejak April 2024, 合理的配慮（ごうりてきはいりょ） bukan lagi "diusahakan" bagi pelaku usaha, tapi wajib.
-Seri 障害者福祉（しょうがいしゃふくし） bagian 2: 障害者差別解消法（しょうがいしゃさべつかいしょうほう） — disahkan 2013, berlaku 2016, dua pilar: 不当な差別的取扱い（ふとうなさべつてきとりあつかい） dilarang & 合理的配慮の提供, plus 建設的対話（けんせつてきたいわ）. Materi ujian 介護福祉士（かいごふくしし）.
+Seri 障害者福祉（しょうがいしゃふくし） bagian 2: 障害者差別解消法（しょうがいしゃさべつかいしょうほう） — disahkan 2013, berlaku 2016, dua pilar: 不当（ふとう）な差別的取扱（さべつてきとりあつか）い dilarang & 合理的配慮（ごうりてきはいりょ）の提供（ていきょう）, plus 建設的対話（けんせつてきたいわ）. Materi ujian 介護福祉士（かいごふくしし）.
 Simpan untuk diulang sebelum ujian. Jawab kuisnya di komentar: A atau B?
 
 #介護福祉士 #kaigo #kaigofukushishi #ujiankaigo #belajarbahasajepang #kerjadijepang #tokuteiginou #障害者差別解消法 #合理的配慮 #TemanBelajar
