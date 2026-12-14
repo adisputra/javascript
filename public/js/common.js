@@ -46,8 +46,8 @@
     return Math.max(1, Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000));
   }
   // Aturan harga sewa lama Shichi (sama dengan server).
-  const RENT_TABLE = { 1: 1, 3: 1.5, 4: 2, 5: 2.5, 6: 3 };
-  const rentFactor = (days) => RENT_TABLE[days] ?? Math.max(1, days / 2);
+  const RENT_TABLE = { 1: 1, 2: 1.5, 3: 2, 4: 2.5, 5: 3 };
+  const rentFactor = (days) => RENT_TABLE[days] ?? Math.max(1, (days + 1) / 2);
   const rentListed = (days) => days in RENT_TABLE;
   const rentLine = (price, qty, days) => Math.round(price * qty * rentFactor(days));
   // Lama sewa dihitung per malam: ambil hari ini, kembali besok = 2 hari 1 malam.

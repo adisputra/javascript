@@ -46,12 +46,13 @@ test('harga sewa lama mengikuti tabel Shichi', async () => {
   const tenda = (await call('/equipment')).data.find((e) => e.name === 'Tenda kapasitas 4-5');
   const q = async (days) =>
     (await call('/quote', { method: 'POST', body: { start_date: addDays(today(), 1), end_date: addDays(today(), 1 + days), items: [{ equipment_id: tenda.id, qty: 1 }] } })).data;
+  // Kunci = jumlah malam: 2 hari 1 malam = 1 ×, 3 hari 2 malam = 1,5 ×, ... 6 hari 5 malam = 3 ×.
   assert.equal((await q(1)).total, 50000);
-  assert.equal((await q(3)).total, 75000);
-  assert.equal((await q(4)).total, 100000);
-  assert.equal((await q(6)).total, 150000);
-  const two = await q(2);
-  assert.equal(two.price_listed, false);
+  assert.equal((await q(2)).total, 75000);
+  assert.equal((await q(3)).total, 100000);
+  assert.equal((await q(5)).total, 150000);
+  const six = await q(6);
+  assert.equal(six.price_listed, false);
 });
 
 test('daftar, login, dan validasi', async () => {
@@ -89,7 +90,7 @@ test('alur sewa lengkap: booking → konfirmasi → ambil → bayar → kembali'
   const b = await call('/bookings', { method: 'POST', token: userToken, body: { start_date: start, end_date: end, items: [{ equipment_id: tenda.id, qty: 2 }] } });
   assert.equal(b.status, 201);
   assert.equal(b.data.days, 3);
-  assert.equal(b.data.total, 100000 * 2 * 1.5);
+  assert.equal(b.data.total, 100000 * 2 * 2); // 4 hari 3 malam = 2 ×
   assert.equal(b.data.payment_status, 'belum');
 
   // stok untuk tanggal tsb berkurang, tanggal lain tidak
@@ -102,7 +103,7 @@ test('alur sewa lengkap: booking → konfirmasi → ambil → bayar → kembali'
   assert.equal((await call(`/admin/bookings/${b.data.id}/status`, { method: 'POST', token: adminToken, body: { status: 'dikembalikan' } })).status, 400);
 
   await call(`/admin/bookings/${b.data.id}/status`, { method: 'POST', token: adminToken, body: { status: 'dikonfirmasi' } });
-  const dp = await call(`/admin/bookings/${b.data.id}/payments`, { method: 'POST', token: adminToken, body: { amount: 100000, method: 'transfer' } });
+  const dp = await call(`/admin/bookings/${b.data.id}/payments`, { method: 'POST', token: adminToken, body: { amount: 200000, method: 'transfer' } });
   assert.equal(dp.data.payment_status, 'dp');
   assert.equal(dp.data.balance, 200000);
 
@@ -120,12 +121,12 @@ test('alur sewa lengkap: booking → konfirmasi → ambil → bayar → kembali'
   assert.equal(final.data.payment_status, 'lunas');
 
   const dash = await call('/admin/dashboard', { token: adminToken });
-  assert.equal(dash.data.income_today, 300000);
+  assert.equal(dash.data.income_today, 400000);
 });
 
-test('sewa 2 malam ditandai dan totalnya bisa diubah admin', async () => {
+test('sewa 6 malam ditandai dan totalnya bisa diubah admin', async () => {
   const eq = (await call('/equipment')).data.find((e) => e.name === 'Flysheet 3×4');
-  const b = await call('/bookings', { method: 'POST', token: userToken, body: { start_date: addDays(today(), 10), end_date: addDays(today(), 12), items: [{ equipment_id: eq.id, qty: 1 }] } });
+  const b = await call('/bookings', { method: 'POST', token: userToken, body: { start_date: addDays(today(), 10), end_date: addDays(today(), 16), items: [{ equipment_id: eq.id, qty: 1 }] } });
   assert.equal(b.status, 201);
   assert.match(b.data.notes, /perlu dicek admin/);
   const t = await call(`/admin/bookings/${b.data.id}/total`, { method: 'POST', token: adminToken, body: { subtotal: 20000 } });
