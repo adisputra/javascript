@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** B (pola: 50B → 51A → 52B)
 **Perkiraan durasi:** ±155–162 dtk (narasi ±1720 karakter; video 51 dengan ±1660 karakter = 150 dtk)
-**Status:** lolos QA (13 Des) setelah revisi; siap produksi. Keputusan QA: hook tetap "fasilitas kaigo"; ejaan TTS dipakai apa adanya, cek STT setelah suara dibuat.
+**Status:** video lolos QA (14 Des, 149 dtk), menunggu persetujuan Kang Adis.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 障害者福祉（しょうがいしゃふくし）②; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, flat & sederhana: ikon kalender, toko, gedung pemerintah, tanda dilarang, tangga → jalan landai, timbangan, balon percakapan dua arah; tanpa foto orang**, tanpa lansia/fasilitas/seragam, tanpa gambar dari buku. Tokoh kuis 山本さん = maskot/ikon (bukan foto, tanpa seragam). Warna: oranye #E8590C utama, #C2410C aksen, sisanya abu-abu/krem; merah hanya untuk tanda dilarang (adegan 6); jangan pakai pink. Tanpa gambar organ. Ikuti catatan QA video 51 (furigana label kecil ≥ ±18 px, fontSize pita ≥ 38; label 「山本さん」 tanpa spasi)._
