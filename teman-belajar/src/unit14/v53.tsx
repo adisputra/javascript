@@ -68,8 +68,8 @@ const Bridge: React.FC = () => {
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <div style={{ position: "absolute", top: 300, left: L, width: W, display: "flex", flexDirection: "column", alignItems: "stretch", gap: 36 }}>
-        {card(a, <Icon15 kind="scale" size={120} />, "[差別解消法|さべつかいしょうほう]＝[差別|さべつ]", "UU sebelumnya: soal diskriminasi", false)}
-        {card(b, <Icon15 kind="shield" size={120} />, "[虐待防止法|ぎゃくたいぼうしほう]＝[虐待|ぎゃくたい]", "UU ini: soal kekerasan", true)}
+        {card(a, <Icon15 kind="scale" size={120} />, "[差別解消法|さべつかいしょうほう]＝[差別|さべつ]", "soal diskriminasi", false)}
+        {card(b, <Icon15 kind="shield" size={120} />, "[虐待防止法|ぎゃくたいぼうしほう]＝[虐待|ぎゃくたい]", "soal kekerasan", true)}
       </div>
     </AbsoluteFill>
   );
@@ -187,7 +187,7 @@ const Types: React.FC = () => {
                   gap: 22,
                   padding: "6px 26px 8px",
                   background: eco ? `rgba(255,240,230,${focus})` : undefined,
-                  scale: String(eco ? 1 + 0.05 * focus : 1),
+                  scale: String(eco ? 1 + 0.03 * focus : 1),
                   transformOrigin: "center",
                 }}
               >
@@ -281,8 +281,8 @@ const Report: React.FC = () => {
           <span style={{ fontSize: 30, fontWeight: 900, color: INK }}>belum pasti pun, lapor</span>
         </div>
         <div style={{ ...rise(e, 20), alignSelf: "center", marginTop: 18, display: "flex", alignItems: "center", gap: 14 }}>
-          <Icon15 kind="shield" size={70} />
-          <span style={{ fontSize: 36, fontWeight: 900, color: INK }}>pelapor dilindungi hukum</span>
+          <Icon15 kind="shield" size={80} />
+          <TextPair jp="[通報者|つうほうしゃ]は[守|まも]られる" id="pelapor dilindungi hukum" size={44} idSize={30} />
         </div>
       </div>
     </AbsoluteFill>
