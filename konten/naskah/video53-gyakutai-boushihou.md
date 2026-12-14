@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** A (pola: 51A → 52B → 53A)
 **Perkiraan durasi:** ±150–158 dtk (narasi ±1710 karakter; video 51 dengan ±1660 karakter = 150 dtk)
-**Status:** lolos QA (14 Des) setelah revisi; siap produksi. Keputusan QA: 権利擁護センター tidak ditampilkan; ejaan TTS apa adanya, cek STT (bila "shing-ri-teki" salah → "shinri-teki").
+**Status:** video lolos QA (14 Des, 153 dtk), menunggu persetujuan Kang Adis.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 障害者福祉（しょうがいしゃふくし）③; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, flat & sederhana: ikon perisai, kalender, tiga ikon pelaku netral (rumah, gedung layanan sederhana, tas kerja), lima ikon jenis yang abstrak (siluet tubuh polos, tanda larangan kecil, balon kata, piring kosong/jam pasir, dompet/koin), telepon/megafon untuk lapor, gedung pemerintah; tanpa foto orang**, tanpa lansia/fasilitas/seragam, tanpa gambar dari buku. **Materi kekerasan netral, tidak grafis:** jangan ada adegan memukul, luka, tali/ikatan, atau wajah menangis; cukup ikon & teks. Tokoh kuis 中村さん = maskot/ikon (bukan foto, tanpa seragam). Warna: oranye #E8590C utama, #C2410C aksen, sisanya abu-abu/krem; merah/hijau tidak perlu; jangan pakai pink. Tanpa gambar organ. Ikuti catatan QA video 51 (furigana label kecil ≥ ±18 px, fontSize pita ≥ 38; label 「中村さん」 tanpa spasi)._
