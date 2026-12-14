@@ -71,6 +71,8 @@ export type UnitSpec = {
   /** TTS spelling → screen spelling, applied per word. */
   spelling: [RegExp, string][];
   keep: string[];
+  /** spoken numbers → digits in the subtitle, e.g. ["dua ribu sebelas", "2011"] (words merged into one). */
+  merge?: [string, string][];
   cover: { jp: string; id: string; icons: Icon15Kind[]; size?: number };
   hookCue: Cue;
   title: { cue: Cue; jp: string; id: string; icons: Icon15Kind[]; size?: number; beats?: Cue[] };
@@ -154,6 +156,28 @@ const applySpelling = (caps: WordCaption[], spelling: [RegExp, string][]): WordC
     });
   });
 
+const bare = (t: string) => t.trim().replace(/[.,:;?!]+$/, "").toLowerCase();
+/** Consecutive words matching `from` become one caption `to` (trailing punctuation of the last word kept). */
+const mergeWords = (caps: WordCaption[], merge: [string, string][] = []): WordCaption[] => {
+  const out: WordCaption[] = [];
+  for (let i = 0; i < caps.length; i++) {
+    const hit = merge.find(([from]) => {
+      const ws = from.split(" ");
+      return ws.every((w, k) => caps[i + k] && caps[i + k].segment === caps[i].segment && bare(caps[i + k].text) === w);
+    });
+    if (!hit) {
+      out.push(caps[i]);
+      continue;
+    }
+    const n = hit[0].split(" ").length;
+    const last = caps[i + n - 1];
+    const punct = last.text.trim().match(/[.,:;?!]+$/)?.[0] ?? "";
+    out.push({ ...caps[i], text: " " + hit[1] + punct, endMs: last.endMs, timestampMs: Math.round((caps[i].startMs + last.endMs) / 2) });
+    i += n - 1;
+  }
+  return out;
+};
+
 /** "A." → "A)" so the letter stays with its option on one subtitle page. */
 const joinOptionLetters = (caps: WordCaption[]): WordCaption[] =>
   caps.map((c, i) => (/^ [AB]\.$/.test(c.text) && caps[i + 1]?.segment === c.segment ? { ...c, text: c.text.replace(".", ")") } : c));
@@ -174,7 +198,7 @@ export const makeMetadata =
     const vo = (await res.json()) as VoJson;
     await loadFonts();
     const captions = paginate(
-      joinOptionLetters(applySpelling(toWordCaptions(vo, VO_OFFSET), spec.spelling)),
+      joinOptionLetters(mergeWords(applySpelling(toWordCaptions(vo, VO_OFFSET), spec.spelling), spec.merge)),
       { fontFamily: FONT, fontSize: SUBTITLE_FONT_SIZE, fontWeight: SUBTITLE_FONT_WEIGHT, maxWidth: SUBTITLE_TEXT_WIDTH },
       30,
       [...KEEP_TOGETHER, "Teman Belajar", "video ini", "sebelum ujian", "video berikutnya", ...spec.keep],

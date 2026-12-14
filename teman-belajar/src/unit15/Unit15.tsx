@@ -668,7 +668,11 @@ const Option: React.FC<{ t: number; letter: string; jp: string; id?: string; siz
       <div style={{ fontSize: size, fontWeight: 900, color: INK, lineHeight: 1.5, whiteSpace: "nowrap" }}>
         <JpU text={jp} />
       </div>
-      {id && <div style={{ fontSize: 32, fontWeight: 900, color: OD, lineHeight: 1.15 }}>{id}</div>}
+      {id && (
+        <div style={{ fontSize: 32, fontWeight: 900, color: OD, lineHeight: id.includes("[") ? 1.5 : 1.15 }}>
+          <Jp text={id} kanaColor={INK} />
+        </div>
+      )}
     </div>
   </Card>
 );
