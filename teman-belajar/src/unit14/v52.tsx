@@ -224,7 +224,7 @@ const BanBoth: React.FC = () => {
       {icon}
       <TextPair jp={jp} id={id} size={46} idSize={30} align="center" />
       <div style={{ position: "absolute", right: 10, top: 10 }}>
-        <NoSign size={72} red={t > 0.99 && live} />
+        <NoSign size={72} red={t >= 0.5 && live} />
       </div>
     </Card>
   );
@@ -281,6 +281,7 @@ const Table: React.FC = () => {
   const frame = useCurrentFrame();
   const t = useSpringAt(cue() - 4, 14);
   const r2 = useSpringAt(cue("Jigyousha") - 4, 14);
+  const rowO = 0.4 + 0.8 * Math.min(r2, 0.75);
   const strikeAt = cue(["Jigyousha", "sejak"]);
   const strike = interpolate(frame, [strikeAt - 4, strikeAt + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const now = useSpringAt(strikeAt + 8, 14);
@@ -309,11 +310,11 @@ const Table: React.FC = () => {
             <div style={{ ...cell, background: CREAM }}>{jp("[不当|ふとう]な\n[差別的取扱|さべつてきとりあつか]い", 38, OD)}</div>
             <div style={{ ...cell, background: CREAM, borderRight: "none" }}>{jp("[合理的配慮|ごうりてきはいりょ]", 42, OD)}</div>
             <div style={{ ...cell, height: 180, background: CREAM }}>{jp("[行政機関等|ぎょうせいきかんとう]", 40)}</div>
-            <div style={cell}>{ban(t > 0.99)}</div>
+            <div style={cell}>{ban(t >= 0.63)}</div>
             <div style={{ ...cell, borderRight: "none" }}>{jp("[義務|ぎむ]", 56, OD)}</div>
-            <div style={{ ...cell, height: 250, background: CREAM, borderBottom: "none", opacity: 0.4 + 0.6 * r2 }}>{jp("[事業者|じぎょうしゃ]", 46)}</div>
-            <div style={{ ...cell, borderBottom: "none", opacity: 0.4 + 0.6 * r2 }}>{ban(r2 > 0.99)}</div>
-            <div style={{ ...cell, borderRight: "none", borderBottom: "none", opacity: 0.4 + 0.6 * r2, gap: 4, background: now > 0.5 ? "#FFF0E6" : undefined }}>
+            <div style={{ ...cell, height: 250, background: CREAM, borderBottom: "none", opacity: rowO }}>{jp("[事業者|じぎょうしゃ]", 46)}</div>
+            <div style={{ ...cell, borderBottom: "none", opacity: rowO }}>{ban(r2 >= 0.75)}</div>
+            <div style={{ ...cell, borderRight: "none", borderBottom: "none", opacity: rowO, gap: 4, background: now > 0.5 ? "#FFF0E6" : undefined }}>
               <div style={{ position: "relative", color: "#8A7D74" }}>
                 {jp("[努力義務|どりょくぎむ]", 40, "#8A7D74")}
                 <div style={{ position: "absolute", left: -6, right: -6, top: "62%", height: 7, borderRadius: 4, background: OD, transformOrigin: "left", scale: `${strike} 1` }} />
