@@ -50,6 +50,9 @@
   const rentFactor = (days) => RENT_TABLE[days] ?? Math.max(1, days / 2);
   const rentListed = (days) => days in RENT_TABLE;
   const rentLine = (price, qty, days) => Math.round(price * qty * rentFactor(days));
+  // Lama sewa dihitung per malam: ambil hari ini, kembali besok = 2 hari 1 malam.
+  const durLabel = (nights) => `${nights + 1} hari ${nights} malam`;
+  const UNIT = '2 hari 1 malam';
   const fmtDate = (s) => {
     if (!s) return '-';
     const d = new Date(String(s).slice(0, 10) + 'T00:00:00');
@@ -76,5 +79,5 @@
   };
   const PAY_LABEL = { lunas: 'Lunas', dp: 'DP / sebagian', belum: 'Belum bayar', batal: '-' };
 
-  window.RK = { api, store, TOKEN_KEY, rupiah, esc, todayStr, addDays, daysBetween, fmtDate, fmtDateTime, toast, STATUS_LABEL, PAY_LABEL, rentFactor, rentListed, rentLine };
+  window.RK = { api, store, TOKEN_KEY, rupiah, esc, todayStr, addDays, daysBetween, fmtDate, fmtDateTime, toast, STATUS_LABEL, PAY_LABEL, rentFactor, rentListed, rentLine, durLabel, UNIT };
 })();

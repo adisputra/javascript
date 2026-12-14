@@ -1,6 +1,6 @@
 /* Halaman pelanggan */
 (function () {
-  const { api, store, TOKEN_KEY, rupiah, esc, todayStr, addDays, daysBetween, fmtDate, toast, STATUS_LABEL, PAY_LABEL, rentFactor, rentListed, rentLine } = window.RK;
+  const { api, store, TOKEN_KEY, rupiah, esc, todayStr, addDays, daysBetween, fmtDate, toast, STATUS_LABEL, PAY_LABEL, rentFactor, rentListed, rentLine, durLabel, UNIT } = window.RK;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -45,7 +45,7 @@
       $(e).value = state.end; $(e).min = addDays(state.start, 1);
     }
     const days = daysBetween(state.start, state.end);
-    $('#dateNote').innerHTML = `📅 Stok untuk <b>${fmtDate(state.start)}</b> – <b>${fmtDate(state.end)}</b> (${days} hari)
+    $('#dateNote').innerHTML = `📅 Stok untuk <b>${fmtDate(state.start)}</b> – <b>${fmtDate(state.end)}</b> (${durLabel(days)})
       <button class="btn btn-sm btn-ghost" id="changeDate" style="margin-left:auto">Ubah tanggal</button>`;
     $('#changeDate').onclick = () => { $('#heroStart').focus(); window.scrollTo({ top: 0 }); };
   }
@@ -104,7 +104,7 @@
             <h3>${esc(i.name)}</h3>
             <p class="desc">${esc(i.description || '')}</p>
             <div class="row" style="justify-content:space-between">
-              <div class="price">${rupiah(i.price_per_day)} <small>/${/per 2 hari 1 malam/i.test(i.description || '') ? '2 hari 1 malam' : '24 jam'}</small></div>
+              <div class="price">${rupiah(i.price_per_day)} <small>/${UNIT}</small></div>
               <span class="small muted">${unrecorded ? 'Stok belum tercatat' : `${i.available}/${i.stock_total} unit`}</span>
             </div>
             ${inCart
@@ -174,9 +174,9 @@
         </div>`;
       })
       .join('');
-    $('#cartSummary').innerHTML = `<div><span class="muted">Durasi</span><span>${days} hari (${String(rentFactor(days)).replace('.', ',')} × harga)</span></div>
+    $('#cartSummary').innerHTML = `<div><span class="muted">Durasi</span><span>${durLabel(days)} (${String(rentFactor(days)).replace('.', ',')} × harga)</span></div>
       <div class="total"><span>${rentListed(days) ? 'Total' : 'Perkiraan total'}</span><span class="tnum">${rupiah(total)}</span></div>
-      ${rentListed(days) ? '' : `<div class="small muted">Harga untuk ${days} hari akan dicek admin.</div>`}
+      ${rentListed(days) ? '' : `<div class="small muted">Harga untuk ${durLabel(days)} akan dicek admin.</div>`}
       <div class="small muted">DP minimal ${rupiah(Math.ceil(total / 2))}, pelunasan saat alat diambil.</div>`;
     $('#checkoutBtn').disabled = problem;
     $('#checkoutBtn').textContent = state.user ? 'Kirim pesanan' : 'Masuk untuk memesan';
@@ -300,7 +300,7 @@
   function bookingCard(b) {
     return `<div class="card booking-card">
       <div class="row"><b>${esc(b.code)}</b><span class="badge ${b.status}">${STATUS_LABEL[b.status]}</span></div>
-      <div class="small muted">${fmtDate(b.start_date)} – ${fmtDate(b.end_date)} • ${b.days} hari • ${b.pickup_method === 'antar' ? 'Diantar' : 'Ambil di toko'}</div>
+      <div class="small muted">${fmtDate(b.start_date)} – ${fmtDate(b.end_date)} • ${durLabel(b.days)} • ${b.pickup_method === 'antar' ? 'Diantar' : 'Ambil di toko'}</div>
       <ul>${b.items.map((i) => `<li>${esc(i.name)} × ${i.qty}</li>`).join('')}</ul>
       <div class="row">
         <span>Total <b>${rupiah(b.total)}</b>${b.late_fee ? ` <span class="small muted">(termasuk denda ${rupiah(b.late_fee)})</span>` : ''}</span>

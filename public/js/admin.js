@@ -1,6 +1,6 @@
 /* Panel admin */
 (function () {
-  const { api, store, TOKEN_KEY, rupiah, esc, todayStr, addDays, fmtDate, fmtDateTime, toast, STATUS_LABEL, PAY_LABEL } = window.RK;
+  const { api, store, TOKEN_KEY, rupiah, esc, todayStr, addDays, fmtDate, fmtDateTime, toast, STATUS_LABEL, PAY_LABEL, durLabel, UNIT } = window.RK;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const view = $('#view');
@@ -164,7 +164,7 @@
         list.map((b) => `<tr>
           <td><b>${esc(b.code)}</b><div class="small muted">${fmtDateTime(b.created_at)}</div></td>
           <td>${esc(b.customer_name)}<div class="small muted">${esc(b.customer_phone || '')}</div></td>
-          <td>${fmtDate(b.start_date)} – ${fmtDate(b.end_date)}<div class="small muted">${b.days} hari${b.is_late_return ? ` • <span style="color:var(--danger)">telat ${b.late_days} hari</span>` : ''}</div></td>
+          <td>${fmtDate(b.start_date)} – ${fmtDate(b.end_date)}<div class="small muted">${durLabel(b.days)}${b.is_late_return ? ` • <span style="color:var(--danger)">telat ${b.late_days} hari</span>` : ''}</div></td>
           <td class="small">${b.items.map((i) => `${esc(i.name)} ×${i.qty}`).join('<br>')}</td>
           <td><span class="badge ${b.status}">${STATUS_LABEL[b.status]}</span></td>
           <td class="num">${rupiah(b.total)}</td>
@@ -188,14 +188,14 @@
       <div id="bAlert"></div>
       <div class="detail-grid">
         <div><div class="k">Pelanggan</div>${esc(b.customer_name)}<div class="small"><a target="_blank" rel="noopener" href="${waLink(b.customer_phone, `Halo ${b.customer_name}, terkait booking ${b.code}…`)}">${esc(b.customer_phone || '')}</a></div></div>
-        <div><div class="k">Tanggal</div>${fmtDate(b.start_date)} – ${fmtDate(b.end_date)} (${b.days} hari)</div>
+        <div><div class="k">Tanggal</div>${fmtDate(b.start_date)} – ${fmtDate(b.end_date)} (${durLabel(b.days)})</div>
         <div><div class="k">Status</div><span class="badge ${b.status}">${STATUS_LABEL[b.status]}</span>${b.is_late_return ? `<div class="small" style="color:var(--danger)">Telat ${b.late_days} hari</div>` : ''}</div>
         <div><div class="k">Pengambilan</div>${b.pickup_method === 'antar' ? 'Diantar' : 'Ambil di toko'}</div>
         ${b.picked_up_at ? `<div><div class="k">Diambil</div>${fmtDateTime(b.picked_up_at)}</div>` : ''}
         ${b.returned_at ? `<div><div class="k">Dikembalikan</div>${fmtDateTime(b.returned_at)}</div>` : ''}
       </div>
       ${b.notes ? `<p class="small"><b>Catatan:</b> ${esc(b.notes)}</p>` : ''}
-      ${table(['Barang', '#Qty', '#Harga/24 jam', '#Subtotal'], b.items.map((i) => `<tr><td>${esc(i.name)}</td><td class="num">${i.qty}</td><td class="num">${rupiah(i.price_per_day)}</td><td class="num">${rupiah(i.line_total)}</td></tr>`))}
+      ${table(['Barang', '#Qty', `#Harga/${UNIT}`, '#Subtotal'], b.items.map((i) => `<tr><td>${esc(i.name)}</td><td class="num">${i.qty}</td><td class="num">${rupiah(i.price_per_day)}</td><td class="num">${rupiah(i.line_total)}</td></tr>`))}
       <div class="summary" style="margin:14px 0">
         <div><span class="muted">Subtotal</span><span>${rupiah(b.subtotal)}${b.status !== 'dibatalkan' ? ` <button type="button" class="btn btn-sm btn-ghost" id="editTotal">Ubah</button>` : ''}</span></div>
         ${b.late_fee ? `<div><span class="muted">Denda keterlambatan</span><span>${rupiah(b.late_fee)}</span></div>` : ''}
@@ -356,7 +356,7 @@
     $('#viewActions').innerHTML = '<button class="btn" id="addEq">+ Tambah barang</button>';
     $('#addEq').onclick = () => equipmentForm();
     const list = await loadEquipment();
-    view.innerHTML = table(['Foto', 'Nama', 'Kategori', '#Harga/24 jam', '#Stok total', '#Tersedia', '#Disewa/dipesan', '#Maintenance', 'Status', ''],
+    view.innerHTML = table(['Foto', 'Nama', 'Kategori', `#Harga/${UNIT}`, '#Stok total', '#Tersedia', '#Disewa/dipesan', '#Maintenance', 'Status', ''],
       list.map((e) => `<tr>
         <td><img class="thumb" src="${esc(e.image_url || '/img/tenda.svg')}" alt="" /></td>
         <td><b>${esc(e.name)}</b>${e.sku ? `<div class="small muted">${esc(e.sku)}</div>` : ''}</td>
@@ -389,7 +389,7 @@
           <div class="field"><label>Kategori</label><input name="category" list="catList" value="${esc(e?.category || '')}" placeholder="Tenda, Masak, …" /><datalist id="catList">${cats.map((c) => `<option value="${esc(c)}">`).join('')}</datalist></div>
         </div>
         <div class="grid-2">
-          <div class="field"><label>Harga sewa / hari (Rp) *</label><input name="price_per_day" type="number" min="0" required value="${e?.price_per_day ?? ''}" /></div>
+          <div class="field"><label>Harga sewa / 2 hari 1 malam (Rp) *</label><input name="price_per_day" type="number" min="0" required value="${e?.price_per_day ?? ''}" /></div>
           ${e ? `<div class="field"><label>Stok total</label><input disabled value="${e.stock_total}" /><div class="small muted">Ubah lewat tombol "Stok" (tercatat di keluar/masuk).</div></div>`
               : '<div class="field"><label>Stok awal</label><input name="stock_total" type="number" min="0" value="1" /></div>'}
         </div>
@@ -608,7 +608,7 @@
       <div class="grid-2">${f('email', 'Email', 'email')}${f('hours', 'Jam operasional')}</div>
       <h3 style="margin-top:10px">Aturan sewa</h3>
       ${f('bank_info', 'Info rekening pembayaran')}
-      <div class="grid-2">${f('late_fee_percent', 'Denda telat (% tarif harian per hari)', 'number')}${f('min_days', 'Minimal hari sewa', 'number')}</div>
+      <div class="grid-2">${f('late_fee_percent', 'Denda telat (% harga sewa per hari telat)', 'number')}${f('min_days', 'Minimal lama sewa (malam)', 'number')}</div>
       <button class="btn">Simpan pengaturan</button>
     </form>`;
     $('#setForm').onsubmit = async (e) => {

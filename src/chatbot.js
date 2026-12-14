@@ -2,7 +2,7 @@
 // - Tanpa API key: menjawab dengan aturan (FAQ + data stok & harga langsung dari database).
 // - Dengan ANTHROPIC_API_KEY: memakai Claude, diberi konteks katalog & info usaha terbaru.
 const { all } = require('./db');
-const { getSettings, equipmentWithAvailability, today } = require('./services');
+const { getSettings, equipmentWithAvailability, today, RENT_UNIT, RENT_TABLE_TEXT } = require('./services');
 
 const rupiah = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
 
@@ -56,15 +56,15 @@ function ruleBasedReply(message) {
   if (products.length && !has(text, ['cara', 'bayar', 'lokasi', 'alamat'])) {
     const lines = products
       .slice(0, 6)
-      .map((e) => `• ${e.name} — ${rupiah(e.price_per_day)}/24 jam, ${e.stock_total ? `tersedia ${e.available} dari ${e.stock_total} unit` : 'stok tanya admin'}`);
+      .map((e) => `• ${e.name} — ${rupiah(e.price_per_day)}/${RENT_UNIT}, ${e.stock_total ? `tersedia ${e.available} dari ${e.stock_total} unit` : 'stok tanya admin'}`);
     return `Ini yang saya temukan (stok hari ini):\n${lines.join('\n')}\n\nUntuk tanggal tertentu, pilih tanggal di halaman Katalog lalu klik "Sewa".`;
   }
 
   if (has(text, ['harga', 'tarif', 'biaya', 'berapa', 'murah', 'daftar', 'katalog', 'list', 'stok', 'tersedia', 'ready', 'ada apa'])) {
     const lines = items
       .slice(0, 12)
-      .map((e) => `• ${e.name} — ${rupiah(e.price_per_day)}/24 jam (${e.stock_total ? `tersedia ${e.available}` : 'stok tanya admin'})`);
-    return `Daftar alat & harga sewa per 24 jam:\n${lines.join('\n')}${items.length > 12 ? '\n…dan lainnya di halaman Katalog.' : ''}`;
+      .map((e) => `• ${e.name} — ${rupiah(e.price_per_day)}/${RENT_UNIT} (${e.stock_total ? `tersedia ${e.available}` : 'stok tanya admin'})`);
+    return `Daftar alat & harga sewa per ${RENT_UNIT}:\n${lines.join('\n')}${items.length > 12 ? '\n…dan lainnya di halaman Katalog.' : ''}`;
   }
 
   if (has(text, ['cara', 'gimana', 'bagaimana', 'prosedur', 'booking', 'pesan', 'sewa', 'syarat'])) {
@@ -75,7 +75,7 @@ function ruleBasedReply(message) {
       '3. Kirim form sewa, lalu admin mengonfirmasi lewat WhatsApp.',
       '4. Bayar DP minimal 50%, pelunasan saat alat diambil.',
       '5. Ambil alat dengan menitipkan kartu identitas asli (KTP, SIM, KTM atau kartu pelajar), lalu cek kondisi alat bersama petugas.',
-      'Harga sewa lama: 1 hari 1 × harga, 3 hari 1,5 ×, 4 hari 2 ×, 5 hari 2,5 ×, 6 hari 3 ×. Lama sewa lain tanya admin.',
+      `Harga dasar untuk ${RENT_UNIT}. Sewa lebih lama: ${RENT_TABLE_TEXT}. Lama sewa lain tanya admin.`,
       'Terlambat melewati jam toleransi tanpa konfirmasi kena denda 1 hari.',
     ].join('\n');
   }
@@ -121,7 +121,7 @@ function getClient() {
 function systemPrompt() {
   const s = getSettings();
   const list = catalog()
-    .map((e) => `- ${e.name} (${e.category}): ${rupiah(e.price_per_day)}/24 jam, ${e.stock_total ? `tersedia hari ini ${e.available}/${e.stock_total}` : 'stok tanya admin'}`)
+    .map((e) => `- ${e.name} (${e.category}): ${rupiah(e.price_per_day)}/${RENT_UNIT}, ${e.stock_total ? `tersedia hari ini ${e.available}/${e.stock_total}` : 'stok tanya admin'}`)
     .join('\n');
   return `Kamu adalah asisten layanan pelanggan untuk usaha sewa peralatan kamping "${s.business_name}".
 Jawab dalam Bahasa Indonesia yang ramah, singkat (maksimal ~6 kalimat), tanpa markdown tebal/heading.
@@ -133,7 +133,7 @@ Alamat: ${s.address}
 Jam buka: ${s.hours}
 Telepon: ${s.phone} | WhatsApp: https://wa.me/${s.whatsapp} | Email: ${s.email}
 Pembayaran: DP minimal 50%, pelunasan saat alat diambil, DP hangus jika batal. ${s.bank_info}
-Harga sewa lama: 1 hari 1 × harga, 3 hari 1,5 ×, 4 hari 2 ×, 5 hari 2,5 ×, 6 hari 3 ×. Lama sewa lain: tanya admin.
+Harga dasar untuk ${RENT_UNIT}. Sewa lebih lama: ${RENT_TABLE_TEXT}. Lama sewa lain: tanya admin.
 Denda telat: melewati jam toleransi tanpa konfirmasi kena denda 1 hari.
 Cara sewa: daftar/login → pilih alat & tanggal di Katalog → kirim form sewa → admin konfirmasi → bayar DP → ambil alat dengan menitipkan identitas asli.
 

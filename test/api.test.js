@@ -123,7 +123,7 @@ test('alur sewa lengkap: booking → konfirmasi → ambil → bayar → kembali'
   assert.equal(dash.data.income_today, 300000);
 });
 
-test('sewa 2 hari ditandai dan totalnya bisa diubah admin', async () => {
+test('sewa 2 malam ditandai dan totalnya bisa diubah admin', async () => {
   const eq = (await call('/equipment')).data.find((e) => e.name === 'Flysheet 3×4');
   const b = await call('/bookings', { method: 'POST', token: userToken, body: { start_date: addDays(today(), 10), end_date: addDays(today(), 12), items: [{ equipment_id: eq.id, qty: 1 }] } });
   assert.equal(b.status, 201);

@@ -9,8 +9,8 @@ const { today, addDays, rentLine } = require('./services');
 const EQUIPMENT = [
   ["01", "Tenda kapasitas 2-3", "Tenda & flysheet", "Great Outdoor Java, double layer, 210×140×110 cm", 40000, 0, 1],
   ["02", "Tenda kapasitas 4-5", "Tenda & flysheet", "Tendaki Norner, HY BC 4 atau Tendaki Borneo 4", 50000, 37, 1],
-  ["03", "Wildshell Mandala 6 Pro", "Tenda & flysheet", "Tenda kapasitas 6. Harga per 2 hari 1 malam.", 85000, 11, 1],
-  ["04", "Dhaulagiri Delta 67", "Tenda & flysheet", "Tenda besar. Harga per 2 hari 1 malam.", 100000, 5, 1],
+  ["03", "Wildshell Mandala 6 Pro", "Tenda & flysheet", "Tenda kapasitas 6.", 85000, 11, 1],
+  ["04", "Dhaulagiri Delta 67", "Tenda & flysheet", "Tenda besar.", 100000, 5, 1],
   ["05", "Tenda Pavillo kapasitas 5-6", "Tenda & flysheet", "", 50000, 9, 1],
   ["06", "Tenda dome kapasitas 8-10", "Tenda & flysheet", "Double layer, 250×400×180 cm", 100000, 6, 1],
   ["07", "Flysheet 3×4", "Tenda & flysheet", "", 15000, 15, 1],

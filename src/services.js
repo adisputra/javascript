@@ -22,14 +22,21 @@ const DEFAULT_SETTINGS = {
 };
 
 /* ---------- harga sewa lama (aturan Shichi) ----------
- * 1 hari = 1 × harga, 3 hari = 1,5 ×, 4 hari = 2 ×, 5 hari = 2,5 ×, 6 hari = 3 ×.
- * Lama sewa lain (2 hari, lebih dari 6 hari) memakai perkiraan hari ÷ 2
+ * Harga dasar berlaku untuk 2 hari 1 malam (ambil hari ini, kembali besok).
+ * Lama sewa dihitung per malam (selisih tanggal ambil dan kembali):
+ * 1 malam = 1 × harga, 3 malam = 1,5 ×, 4 malam = 2 ×, 5 malam = 2,5 ×, 6 malam = 3 ×.
+ * Lama sewa lain (2 malam, lebih dari 6 malam) memakai perkiraan malam ÷ 2
  * (minimal 1 ×) dan ditandai supaya admin mengecek totalnya.
  */
 const RENT_TABLE = { 1: 1, 3: 1.5, 4: 2, 5: 2.5, 6: 3 };
 const rentFactor = (days) => RENT_TABLE[days] ?? Math.max(1, days / 2);
 const rentPriceListed = (days) => days in RENT_TABLE;
 const rentLine = (price, qty, days) => Math.round(price * qty * rentFactor(days));
+const RENT_UNIT = '2 hari 1 malam';
+const durLabel = (nights) => `${nights + 1} hari ${nights} malam`;
+const RENT_TABLE_TEXT = Object.entries(RENT_TABLE)
+  .map(([n, f]) => `${durLabel(Number(n))} ${String(f).replace('.', ',')} ×`)
+  .join(', ');
 
 /* ---------- utilitas tanggal ---------- */
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -164,7 +171,7 @@ function createBooking({ userId, start_date, end_date, items, pickup_method, not
   const settings = getSettings();
   const days = rentalDays(start_date, end_date);
   if (days < Number(settings.min_days || 1))
-    throw new HttpError(400, `Minimal sewa ${settings.min_days} hari.`);
+    throw new HttpError(400, `Minimal sewa ${durLabel(Number(settings.min_days))}.`);
 
   // gabungkan item duplikat
   const merged = new Map();
@@ -200,7 +207,7 @@ function createBooking({ userId, start_date, end_date, items, pickup_method, not
       subtotal,
       subtotal,
       pickup_method === 'antar' ? 'antar' : 'ambil',
-      [notes ? String(notes).slice(0, 500) : '', rentPriceListed(days) ? '' : `Harga sewa ${days} hari perlu dicek admin.`]
+      [notes ? String(notes).slice(0, 500) : '', rentPriceListed(days) ? '' : `Harga sewa ${durLabel(days)} perlu dicek admin.`]
         .filter(Boolean)
         .join('\n') || null
     );
@@ -393,6 +400,9 @@ module.exports = {
   setBookingSubtotal,
   outstandingBookings,
   rentFactor,
+  RENT_UNIT,
+  RENT_TABLE_TEXT,
+  durLabel,
   rentLine,
   rentPriceListed,
 };
