@@ -96,8 +96,8 @@ const Timeline: React.FC = () => {
   const frame = useCurrentFrame();
   const p1 = useSpringAt(cue() - 2, 14);
   const p2 = useSpringAt(cue("berlaku") - 4, 14);
-  const p3 = useSpringAt(cue("berlaku") + 40, 14);
-  const line = interpolate(frame, [cue() - 6, cue("berlaku") + 50], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const p3 = useSpringAt(cue("berlaku") + 14, 14);
+  const line = interpolate(frame, [cue() - 6, cue("berlaku") + 24], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const x = L + 70;
   const ys = [430, 700, 970];
   const pts: { t: number; year: string; jp: string; id: string; hl?: boolean }[] = [
