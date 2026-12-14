@@ -6,8 +6,8 @@ import { popIn, rise, useSpringAt } from "../components/materi/motion";
 import { BRAND, FONT } from "../theme";
 import { Icon15 } from "../unit15/Icons15";
 import type { UnitSpec } from "../unit15/engine";
-import { makeMetadata } from "../unit15/engine";
-import { CREAM, GREY, Head, INK, O, OD, TextPair, makeUnitVideo, useCue } from "../unit15/Unit15";
+import { T_FRAMES, makeMetadata } from "../unit15/engine";
+import { Box, CREAM, GREY, Head, INK, O, OD, TextPair, makeUnitVideo, useCue } from "../unit15/Unit15";
 
 // Video 52 · 障害者福祉② · 障害者差別解消法・合理的配慮 (★★★, kuis B). Unit 14, Unit 15 engine.
 // Red only for the "prohibited" sign. Small labels with furigana use fontSize ≥ 38 (QA 51).
@@ -15,12 +15,14 @@ import { CREAM, GREY, Head, INK, O, OD, TextPair, makeUnitVideo, useCue } from "
 const L = SAFE.left;
 const W = SAFE_WIDTH;
 const RED = BRAND.red;
+const NO_GREY = "#8A7D74";
 
 /** Prohibited sign (red circle + slash) — the only red in this video. */
-const NoSign: React.FC<{ size?: number }> = ({ size = 70 }) => (
+/** `red` only while the sign is fully visible: red faded by opacity turns pink, so it is grey otherwise. */
+const NoSign: React.FC<{ size?: number; red: boolean }> = ({ size = 70, red }) => (
   <svg viewBox="0 0 100 100" width={size} height={size} style={{ flexShrink: 0 }}>
-    <circle cx={50} cy={50} r={40} fill="#FFFFFF" stroke={RED} strokeWidth={12} />
-    <path d="M22 78 L78 22" stroke={RED} strokeWidth={12} strokeLinecap="round" />
+    <circle cx={50} cy={50} r={40} fill="#FFFFFF" stroke={red ? RED : NO_GREY} strokeWidth={12} />
+    <path d="M22 78 L78 22" stroke={red ? RED : NO_GREY} strokeWidth={12} strokeLinecap="round" />
   </svg>
 );
 
@@ -152,7 +154,7 @@ const Pillars: React.FC<{ active: 0 | 1 | 2; t1: number; t2: number }> = ({ acti
             <span style={{ color: n === 1 ? O : OD }}>{n === 1 ? "①" : "②"}</span>
             <Jp text={jp} kanaColor={INK} />
           </div>
-          <div style={{ fontSize: 25, fontWeight: 900, color: OD, lineHeight: 1.2 }}>{id}</div>
+          <div style={{ fontSize: 28, fontWeight: 900, color: OD, lineHeight: 1.2 }}>{id}</div>
         </div>
       </div>
     );
@@ -165,6 +167,15 @@ const Pillars: React.FC<{ active: 0 | 1 | 2; t1: number; t2: number }> = ({ acti
   );
 };
 const PillarHead: React.FC = () => <Head head={{ jp: "2つの[柱|はしら]", id: "dua pilar" }} />;
+/** Same heading without the entry animation (scenes 7–8 continue scene 5–6). */
+const PillarHeadStatic: React.FC = () => (
+  <Box top={196}>
+    <div style={{ fontSize: 84, fontWeight: 900, color: O, lineHeight: 1.42, whiteSpace: "nowrap" }}>
+      <Jp text="2つの[柱|はしら]" kanaColor={INK} />
+    </div>
+    <div style={{ fontSize: 40, fontWeight: 900, color: INK, lineHeight: 1.2, marginTop: -2 }}>dua pilar</div>
+  </Box>
+);
 
 const Row3: React.FC<{ t: number; icon: React.ReactNode; jp: string; id: string }> = ({ t, icon, jp, id }) => (
   <Card accent={O} style={{ ...rise(t, 0, 50), display: "flex", alignItems: "center", gap: 20, padding: "8px 24px 12px" }}>
@@ -206,18 +217,20 @@ const BanBoth: React.FC = () => {
   const a = useSpringAt(cue("gyousei") - 4, 14);
   const b = useSpringAt(cue("jigyousha") - 4, 14);
   const both = useSpringAt(cue("jigyousha") + 30, 14);
+  const frame = useCurrentFrame();
+  const live = frame < cue("Pilar") - T_FRAMES - 1;
   const box = (t: number, icon: React.ReactNode, jp: string, id: string) => (
     <Card accent={O} style={{ ...popIn(t, 0.6), width: (W - 30) / 2, boxSizing: "border-box", padding: "14px 10px 18px", display: "flex", flexDirection: "column", alignItems: "center", gap: 6, position: "relative" }}>
       {icon}
       <TextPair jp={jp} id={id} size={46} idSize={30} align="center" />
       <div style={{ position: "absolute", right: 10, top: 10 }}>
-        <NoSign size={72} />
+        <NoSign size={72} red={t > 0.99 && live} />
       </div>
     </Card>
   );
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
-      <PillarHead />
+      <PillarHeadStatic />
       <Pillars active={1} t1={1} t2={1} />
       <div style={{ position: "absolute", top: 710, left: L, width: W, display: "flex", justifyContent: "space-between" }}>
         {box(a, <Icon15 kind="cityHall" size={120} />, "[行政機関等|ぎょうせいきかんとう]", "instansi pemerintah")}
@@ -248,7 +261,7 @@ const PillarTwo: React.FC = () => {
   );
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
-      <PillarHead />
+      <PillarHeadStatic />
       <Pillars active={2} t1={1} t2={1} />
       <div style={{ position: "absolute", top: 710, left: L, width: W, textAlign: "center", ...popIn(a, 0.6) }}>
         <span style={{ fontSize: 40, fontWeight: 900, color: OD }}>Syaratnya</span>
@@ -279,9 +292,10 @@ const Table: React.FC = () => {
       <Jp text={txt} kanaColor={INK} />
     </div>
   );
-  const ban = (
+  const live = frame < cue("Caranya") - T_FRAMES - 1;
+  const ban = (red: boolean) => (
     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-      <NoSign size={52} />
+      <NoSign size={52} red={red && live} />
       {jp("[禁止|きんし]", 50)}
     </div>
   );
@@ -295,10 +309,10 @@ const Table: React.FC = () => {
             <div style={{ ...cell, background: CREAM }}>{jp("[不当|ふとう]な\n[差別的取扱|さべつてきとりあつか]い", 38, OD)}</div>
             <div style={{ ...cell, background: CREAM, borderRight: "none" }}>{jp("[合理的配慮|ごうりてきはいりょ]", 42, OD)}</div>
             <div style={{ ...cell, height: 180, background: CREAM }}>{jp("[行政機関等|ぎょうせいきかんとう]", 40)}</div>
-            <div style={cell}>{ban}</div>
+            <div style={cell}>{ban(t > 0.99)}</div>
             <div style={{ ...cell, borderRight: "none" }}>{jp("[義務|ぎむ]", 56, OD)}</div>
             <div style={{ ...cell, height: 250, background: CREAM, borderBottom: "none", opacity: 0.4 + 0.6 * r2 }}>{jp("[事業者|じぎょうしゃ]", 46)}</div>
-            <div style={{ ...cell, borderBottom: "none", opacity: 0.4 + 0.6 * r2 }}>{ban}</div>
+            <div style={{ ...cell, borderBottom: "none", opacity: 0.4 + 0.6 * r2 }}>{ban(r2 > 0.99)}</div>
             <div style={{ ...cell, borderRight: "none", borderBottom: "none", opacity: 0.4 + 0.6 * r2, gap: 4, background: now > 0.5 ? "#FFF0E6" : undefined }}>
               <div style={{ position: "relative", color: "#8A7D74" }}>
                 {jp("[努力義務|どりょくぎむ]", 40, "#8A7D74")}
@@ -417,8 +431,8 @@ export const SPEC52: UnitSpec = {
     { id: "bridge", cue: "Kihonhou", spec: { kind: "custom", C: Bridge } },
     { id: "timeline", cue: "Dibuat", spec: { kind: "custom", C: Timeline }, enter: "slide" },
     { id: "pillar1", cue: "Isinya", spec: { kind: "custom", C: PillarOne } },
-    { id: "ban", cue: "Ini", spec: { kind: "custom", C: BanBoth } },
-    { id: "pillar2", cue: "Pilar", spec: { kind: "custom", C: PillarTwo } },
+    { id: "ban", cue: "Ini", spec: { kind: "custom", C: BanBoth }, enter: "fade" },
+    { id: "pillar2", cue: "Pilar", spec: { kind: "custom", C: PillarTwo }, enter: "fade" },
     { id: "table", cue: "Gyousei", spec: { kind: "custom", C: Table }, enter: "slide" },
     { id: "dialog", cue: "Caranya", spec: { kind: "custom", C: Dialog } },
   ],
@@ -426,7 +440,7 @@ export const SPEC52: UnitSpec = {
     cue: "Ingat",
     rows: [
       { cue: "Futou", jp: "[不当|ふとう]な[差別的取扱|さべつてきとりあつか]い＝すべて[禁止|きんし]", id: "dilarang untuk semua", size: 38 },
-      { cue: "Gouriteki", jp: "[合理的配慮|ごうりてきはいりょ]＝[事業者|じぎょうしゃ]も[義務|ぎむ]", id: "pelaku usaha wajib sejak 2024", size: 42 },
+      { cue: "Gouriteki", jp: "[合理的配慮|ごうりてきはいりょ]＝[事業者|じぎょうしゃ]も[義務|ぎむ]（2024[年|ねん]〜）", id: "pelaku usaha wajib sejak 2024", size: 38 },
       { cue: "Bebannya", jp: "[負担|ふたん]が[過重|かじゅう]でない・[対話|たいわ]で", id: "beban tidak berlebihan, lewat dialog", size: 42 },
     ],
   },
@@ -441,7 +455,7 @@ export const SPEC52: UnitSpec = {
     A: { jp: "[合理的配慮|ごうりてきはいりょ]を[提供|ていきょう]しなかった", id: "tidak memberi penyesuaian yang wajar", size: 46 },
     B: { jp: "[不当|ふとう]な[差別的取扱|さべつてきとりあつか]い", id: "perlakuan diskriminatif yang tidak adil", size: 50 },
     bEnd: "toriatsukai",
-    size: 36,
+    size: 40,
   },
   ctaCue: "Simpan",
 };

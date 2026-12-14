@@ -74,6 +74,11 @@ const RiseFade: React.FC<TransitionPresentationComponentProps<Record<string, nev
   </AbsoluteFill>
 );
 const riseFade = (): TransitionPresentation<Record<string, never>> => ({ component: RiseFade, props: {} });
+/** Plain crossfade without motion (scenes sharing the same heading/layout). */
+const PlainFade: React.FC<TransitionPresentationComponentProps<Record<string, never>>> = ({ children, presentationDirection, presentationProgress: p }) => (
+  <AbsoluteFill style={{ opacity: presentationDirection === "entering" ? p : 1 - p }}>{children}</AbsoluteFill>
+);
+const plainFade = (): TransitionPresentation<Record<string, never>> => ({ component: PlainFade, props: {} });
 
 /** Scene heading: big JP + Indonesian under it. */
 export const Head: React.FC<{ head: HeadSpec; top?: number }> = ({ head, top = 196 }) => {
@@ -831,7 +836,7 @@ const Header: React.FC<{ outroAt: number; series: string; stars: number }> = ({ 
 const STD: Record<string, React.FC> = { cover: Cover, hook: Hook, title: Title, recap: Recap, quiz: Quiz, cta: Cta, outro: Outro };
 
 export const makeUnitVideo = (spec: UnitSpec): React.FC<UnitProps> => {
-  const content: Record<string, { spec: SceneSpec; enter?: "slide" }> = {};
+  const content: Record<string, { spec: SceneSpec; enter?: "slide" | "fade" }> = {};
   spec.scenes.forEach((s) => (content[s.id] = { spec: s.spec, enter: s.enter }));
   const Comp: React.FC<UnitProps> = ({ captions, pages }) => {
     const { fps } = useVideoConfig();
@@ -851,6 +856,8 @@ export const makeUnitVideo = (spec: UnitSpec): React.FC<UnitProps> => {
               items.push(
                 slideIn ? (
                   <TransitionSeries.Transition key={`t-${seq.id}`} presentation={slide({ direction: "from-right" })} timing={TRANSITION} />
+                ) : content[seq.id]?.enter === "fade" ? (
+                  <TransitionSeries.Transition key={`t-${seq.id}`} presentation={plainFade()} timing={TRANSITION} />
                 ) : (
                   <TransitionSeries.Transition key={`t-${seq.id}`} presentation={riseFade()} timing={TRANSITION} />
                 ),

@@ -54,7 +54,7 @@ export type SceneSpec =
     }
   | { kind: "custom"; C: React.FC };
 
-export type Scene = { id: string; cue: Cue; spec: SceneSpec; enter?: "slide" };
+export type Scene = { id: string; cue: Cue; spec: SceneSpec; enter?: "slide" | "fade" };
 
 export type UnitSpec = {
   num: number;
