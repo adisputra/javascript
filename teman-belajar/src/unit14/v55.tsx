@@ -33,9 +33,13 @@ const Cross: React.FC<{ red: boolean; size?: number }> = ({ red, size = 60 }) =>
 type PipeMode = "neutral" | "up" | "down";
 /** Profile head (faces left) over a neck with two pipes: front = 気道, back = 食道. viewBox 300×340. */
 const HeadPipes: React.FC<{ mode: PipeMode; food: number; width?: number }> = ({ mode, food, width = 300 }) => {
-  const tilt = mode === "up" ? -20 : mode === "down" ? 16 : 0;
+  const tilt = mode === "up" ? 20 : mode === "down" ? -16 : 0;
+  // mouth point (118, 114) follows the head rotation about (176, 150)
+  const rad = (tilt * Math.PI) / 180;
+  const mx = 176 + (118 - 176) * Math.cos(rad) - (114 - 150) * Math.sin(rad);
+  const my = 150 + (118 - 176) * Math.sin(rad) + (114 - 150) * Math.cos(rad);
   const toAir = mode !== "down";
-  const path = toAir ? "M120 116 Q150 132 154 162 L154 318" : "M120 116 Q170 130 194 162 L194 318";
+  const path = toAir ? `M${mx} ${my} Q150 ${Math.max(my + 14, 132)} 154 162 L154 318` : `M${mx} ${my} Q176 ${my + 8} 194 162 L194 318`;
   return (
     <svg viewBox="0 0 300 340" width={width} height={(width * 340) / 300} style={{ overflow: "visible", flexShrink: 0 }}>
       {/* neck */}
@@ -50,14 +54,14 @@ const HeadPipes: React.FC<{ mode: PipeMode; food: number; width?: number }> = ({
         <path d="M112 112 Q150 122 176 152" stroke={CREAM} strokeWidth={16} fill="none" strokeLinecap="round" />
       </g>
       {/* entrance of the airway: narrowed when the chin is tucked */}
-      {mode === "down" && <path d="M134 150 L172 166" stroke={OD} strokeWidth={10} strokeLinecap="round" />}
+      {mode === "down" && <path d="M138 166 L170 158" stroke={OD} strokeWidth={9} strokeLinecap="round" />}
       {mode === "up" && <path d="M140 158 V150 M168 158 V146" stroke={OD} strokeWidth={5} strokeLinecap="round" />}
       {/* food path */}
       <path d={path} stroke={INK} strokeWidth={7} fill="none" strokeDasharray="12 10" opacity={food > 0.02 ? 1 : 0} style={{ clipPath: `inset(0 0 ${(1 - clamp01(food)) * 100}% 0)` }} />
       {food > 0.95 && (
         <path d={toAir ? "M142 306 L154 326 L166 306" : "M182 306 L194 326 L206 306"} stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       )}
-      <circle cx={118} cy={114} r={9} fill="#8C5A2B" opacity={food > 0.02 ? 1 : 0} />
+      <circle cx={mx} cy={my} r={9} fill="#8C5A2B" opacity={food > 0.02 ? 1 : 0} />
     </svg>
   );
 };
@@ -161,7 +165,7 @@ const Chin: React.FC = () => {
           <Mark ok size={64} />
         </div>
       </div>
-      <div style={{ position: "absolute", top: 196 + 118, left: L, width: W, textAlign: "center", ...rise(ans, 10), fontSize: 32, fontWeight: 900, color: OD }}>
+      <div style={{ position: "absolute", top: 196 + 132, left: L, width: W, textAlign: "center", ...rise(ans, 10), fontSize: 32, fontWeight: 900, color: OD }}>
         dagu sedikit ditekuk
       </div>
       <div style={{ position: "absolute", top: 420, left: L, width: W, display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
@@ -227,7 +231,7 @@ const Sit: React.FC = () => {
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <Head head={{ jp: "[座|すわ]る[姿勢|しせい]", id: "posisi duduk" }} />
-      <div style={{ position: "absolute", top: 470, left: L - 14, ...popIn(fig, 0.8) }}>
+      <div style={{ position: "absolute", top: 470, left: L + 21, ...popIn(fig, 0.8) }}>
         <Seated lit={ts} />
       </div>
       <div style={{ position: "absolute", top: 470, left: L + 326, width: W - 326, display: "flex", flexDirection: "column", gap: 14 }}>
@@ -270,9 +274,10 @@ const Bed: React.FC = () => {
             <ellipse cx={74} cy={220} rx={40} ry={26} fill="#FFFFFF" stroke={GREY} strokeWidth={5} opacity={r2 > 0.05 ? 1 : 0} />
             <g transform={`rotate(${r2 > 0.05 ? 24 * clamp01(r2) : 0} 92 210)`}>
               <circle cx={74} cy={186} r={42} fill={O} />
+              <path d="M56 152 L66 124 L88 148 Z" fill={O} />
             </g>
           </g>
-          {raise > 0.05 && <path d="M10 300 V110 M-22 146 L10 106 L42 146" stroke={OD} strokeWidth={14} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={raise} />}
+          {raise > 0.05 && <path d="M40 300 V150 M8 186 L40 146 L72 186" stroke={OD} strokeWidth={14} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={raise} />}
         </svg>
       </div>
       <div style={{ position: "absolute", top: 870, left: L, width: W, display: "flex", flexDirection: "column", gap: 18 }}>
@@ -288,8 +293,8 @@ const Bed: React.FC = () => {
 };
 
 /** Faceless pictogram person: head + body; standing or seated. */
-const Person: React.FC<{ x: number; floor: number; seated: boolean; color: string; lookUp?: boolean }> = ({ x, floor, seated, color, lookUp }) => {
-  const h = seated ? 150 : 240;
+const Person: React.FC<{ x: number; floor: number; seated: boolean; color: string; lookUp?: boolean; face: 1 | -1 }> = ({ x, floor, seated, color, lookUp, face }) => {
+  const h = seated ? 176 : 240;
   const top = floor - h;
   return (
     <g>
@@ -304,6 +309,7 @@ const Person: React.FC<{ x: number; floor: number; seated: boolean; color: strin
       )}
       <g transform={lookUp ? `rotate(-22 ${x} ${top + 40})` : undefined}>
         <circle cx={x} cy={top + 18} r={32} fill={color} />
+        <path d={`M${x + 24 * face} ${top + 4} L${x + 48 * face} ${top + 26} L${x + 24 * face} ${top + 34} Z`} fill={color} />
       </g>
     </g>
   );
@@ -325,8 +331,8 @@ const Staff: React.FC = () => {
         {/* table + bowl */}
         <rect x={160} y={230} width={90} height={12} rx={5} fill={GREY} />
         <path d="M184 216 Q205 236 226 216 Z" fill={OD} />
-        <Person x={110} floor={320} seated color={O} lookUp={!good} />
-        <Person x={300} floor={320} seated={good} color={OD} />
+        <Person x={110} floor={320} seated color={O} lookUp={!good} face={1} />
+        <Person x={300} floor={320} seated={good} color={OD} face={-1} />
         {good ? (
           <path d="M140 192 H270" stroke={INK} strokeWidth={5} strokeDasharray="10 8" />
         ) : (
@@ -473,7 +479,7 @@ export const SPEC55: UnitSpec = {
   recap: {
     cue: "Ingat",
     rows: [
-      { cue: "Duduk", jp: "[深|ふか]く[座|すわ]る・[足|あし]は[床|ゆか]・\n[前|まえ]かがみ・[顎|あご]を[引|ひ]く", id: "duduk dalam, kaki menapak, condong, dagu ditekuk", size: 40 },
+      { cue: "Duduk", jp: "[深|ふか]く[座|すわ]る・[足|あし]は[床|ゆか]・\n[前|まえ]かがみ・[顎|あご]を[引|ひ]く", id: "duduk dalam, kaki menapak,\ncondong, dagu ditekuk", size: 40 },
       { cue: "Di", jp: "ベッド：[上体|じょうたい]を[起|お]こす＋[顎|あご]を[引|ひ]く", id: "tempat tidur: badan atas tegak + dagu ditekuk", size: 40 },
       { cue: "Petugas", jp: "[介護職|かいごしょく]は[座|すわ]って[同|おな]じ[目線|めせん]", id: "petugas duduk, sejajar mata", size: 42 },
     ],
