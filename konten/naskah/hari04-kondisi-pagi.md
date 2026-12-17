@@ -5,7 +5,7 @@
 **Label layar:** HARI 04
 **Prioritas:** — (percakapan praktik kerja, bukan materi ujian bertanda bintang)
 **Kuis A/B:** tidak ada. Bagian latihan diakhiri jawaban sendiri dan CTA "Tulis di komentar". Urutan jawaban kuis di `INDEX.md` tidak terpengaruh.
-**Status:** naskah, menunggu QA (`pemeriksa-konten`).
+**Status:** naskah lolos QA (17 Des), siap ke editor-video.
 
 ## Alasan tema
 - Belum dipakai: Hari 02 = izin masuk kamar, Hari 03 = teh atau air.
@@ -39,7 +39,7 @@ Tata letak: kamar polos, jendela dengan cahaya pagi (tanpa nama fasilitas). 田�
 | 00:17–00:30 | Tanya tidur | Balon よく眠（ねむ）れましたか。 (arti: Apakah tidurnya nyenyak?). Ikon bulan kecil. Titik-titik "…" sebentar, lalu balon 田中（たなか）さん: はい、よく眠（ねむ）れました。 (arti: Ya, saya tidur nyenyak.) |
 | 00:30–00:44 | Tanya sakit, lalu tunggu | Balon どこか痛（いた）いところはありませんか。 (arti: Apakah ada bagian yang sakit?). Ikon jam pasir / "…" di atas 田中（たなか）さん, petugas diam. Lalu balon 少（すこ）し、膝（ひざ）が痛（いた）いです。 (arti: Lutut saya sedikit sakit.) Lutut pada ilustrasi diberi lingkaran oranye tipis (tanpa warna merah, tanpa gambar medis). |
 | 00:44–00:54 | Ulangi + akan melapor | Balon petugas 膝（ひざ）が痛（いた）いんですね。看護師（かんごし）に伝（つた）えますね。 (arti: Lututnya sakit, ya. Akan saya sampaikan ke perawat.) Tanda centang hijau. |
-| 00:54–01:14 | Yang boleh dan tidak | Kartu merah kecil dengan tanda silang: "Menebak penyebab ✕ · Mengobati sendiri ✕". Kartu hijau: "Dengarkan → Laporkan ke perawat/atasan". Lalu kartu oranye いつもと違（ちが）う · Beda dari biasanya, dengan ikon wajah dan gelombang suara. Kartu kecil (teks Indonesia saja): "Sakit hebat atau tiba-tiba? Segera laporkan." |
+| 00:54–01:14 | Yang boleh dan tidak | Kartu merah kecil dengan tanda silang: "Menebak penyebab ✕ · Mengobati atas keputusan sendiri ✕". Kartu hijau: "Dengarkan → Laporkan ke perawat/atasan". Lalu kartu oranye いつもと違（ちが）う · Beda dari biasanya, dengan ikon wajah dan gelombang suara. Kartu kecil (teks Indonesia saja): "Sakit hebat atau tiba-tiba? Segera laporkan." |
 | 01:14–01:32 | Latihan | Adegan diulang: petugas di depan 田中（たなか）さん. Jeda 4 dtk (hitung mundur 4-3-2-1) sebelum どこか痛（いた）いところはありませんか。 muncul. Diulang sekali lagi dengan tempo pelan. |
 | 01:32–01:45 | Penutup | Empat kartu langkah muncul berurutan (lihat di bawah). Disusul CTA 3 poin, lalu logo TB + teks 'Teman Belajar'. |
 
@@ -92,7 +92,7 @@ Seperti Hari 02–03, narasi memakai "Pak Tanaka" (tidak perlu ejaan "-sang"). B
 [N] Artinya, lututnya sakit, ya. Akan saya sampaikan ke perawat.
 
 ### Bagian 2
-[N] Jangan menebak penyebabnya, dan jangan mengobati sendiri. Dengarkan, lalu laporkan ke perawat atau atasan. Perhatikan juga wajah dan suaranya. Kalau ada yang beda dari biasanya, dalam bahasa Jepang itsumo to chigau, laporkan juga, walaupun beliau bilang tidak apa-apa.
+[N] Jangan menebak penyebabnya, dan jangan mengobati atas keputusan sendiri. Dengarkan, lalu laporkan ke perawat atau atasan. Perhatikan juga wajah dan suaranya. Kalau ada yang beda dari biasanya, dalam bahasa Jepang itsumo to chigau, laporkan juga, walaupun beliau bilang tidak apa-apa.
 [N] Sekarang giliranmu. Kamu ingin tahu apakah ada bagian yang sakit. Bagaimana cara bertanyanya? Jawab dulu.
 (jeda 4 detik)
 [S] どこか痛いところはありませんか。
@@ -101,7 +101,7 @@ Seperti Hari 02–03, narasi memakai "Pak Tanaka" (tidak perlu ejaan "-sang"). B
 [N] Ingat urutannya: sapa, tanyakan kondisi, dengarkan, lalu laporkan.
 [N] Simpan video ini supaya bisa latihan lagi. Follow Teman Belajar. Tulis di komentar kalimat Jepang untuk menanyakan apakah ada bagian yang sakit!
 
-Perkiraan panjang: Bagian 1 ±720 karakter (narasi Indonesia ±600), Bagian 2 ±760 karakter (narasi Indonesia ±720); keduanya < 1000. Narasi Indonesia ±175 kata. Dialog Jepang lebih banyak daripada Hari 03 (6 baris + 2 latihan). Perkiraan durasi ±100–115 dtk termasuk jeda tunggu dan jeda latihan 4 dtk (Hari 03 dengan ±195 kata narasi menjadi 116 dtk). Bila hasil > 115 dtk, kalimat "Perhatikan juga wajah dan suaranya." bisa dipotong tanpa mengubah pesan inti.
+Panjang terukur: Bagian 1 ±686 karakter, Bagian 2 ±730 karakter (catatan tidak dihitung); keduanya < 1000. Narasi Indonesia ±175 kata. Dialog Jepang lebih banyak daripada Hari 03 (6 baris + 2 latihan). Perkiraan durasi ±100–115 dtk termasuk jeda tunggu dan jeda latihan 4 dtk (Hari 03 dengan ±195 kata narasi menjadi 116 dtk). Bila hasil > 115 dtk, kalimat "Perhatikan juga wajah dan suaranya." bisa dipotong tanpa mengubah pesan inti.
 
 ## Subtitle
 
@@ -121,9 +121,9 @@ Subtitle mengikuti suara. Narasi: teks Indonesia apa adanya. Dialog Jepang: roma
 ## Catatan & sumber
 - **Mengamati kondisi saat sapaan pagi dan melapor:** sejalan dengan prinsip dasar kerja kaigo — 観察 (pengamatan) dan 報告・連絡・相談 (laporan ke perawat/atasan), juga materi 介護の基本 tentang kerja sama dengan profesi lain (多職種連携). Narasi sengaja umum, tanpa klaim ujian.
 - **Tanpa nasihat medis:** narasi hanya "jangan menebak penyebab, jangan mengobati sendiri, laporkan ke perawat atau atasan". Tidak menyebut kompres, obat, gerakan, atau diagnosis. Kartu "Sakit hebat atau tiba-tiba? Segera laporkan." tetap umum.
-- **Keigo:** 「よく眠れましたか」「どこか痛いところはありませんか」 adalah bentuk です/ます yang lazim dipakai petugas kepada pengguna layanan. Kalimat sejenis muncul di materi belajar bahasa Jepang kaigo untuk pekerja asing [PERLU CEK: cocokkan dengan にほんごをまなぼう (aft.kaigo-nihongo.jp) dan 日本語でケアナビ (nihongodecarenavi.jp)].
-- **「看護師に伝えますね」** (tanpa さん): ketika berbicara kepada pengguna layanan, rekan kerja sendiri termasuk pihak "dalam" (uchi), jadi tanpa さん lebih tepat menurut aturan keigo. Di lapangan 「看護師さんに伝えておきますね」 juga sering terdengar. [PERLU CEK: pemeriksa-konten memilih 看護師に伝えますね atau 看護師さんに伝えておきますね; kalau diganti, ubah juga layar, subtitle, dan baris [S].]
-- **「膝が痛いんですね」**: bentuk ～んですね untuk menunjukkan empati sambil mengulang keluhan; wajar dan sopan. [PERLU CEK ringan]
+- **Keigo:** 「よく眠れましたか」「どこか痛いところはありませんか」 adalah bentuk です/ます yang lazim dipakai petugas kepada pengguna layanan; dinilai wajar oleh QA (17 Des). Pencocokan langsung dengan にほんごをまなぼう (aft.kaigo-nihongo.jp) dan 日本語でケアナビ (nihongodecarenavi.jp) belum dilakukan karena situs tidak bisa diakses dari sesi kerja.
+- **「看護師に伝えますね」** (tanpa さん): ketika berbicara kepada pengguna layanan, rekan kerja sendiri termasuk pihak "dalam" (uchi), jadi tanpa さん adalah bentuk keigo yang tepat; ～ます + ね tetap sopan dan lembut. Keputusan QA (17 Des): tetap 「看護師に伝えますね」.
+- **「膝が痛いんですね」**: bentuk ～んですね untuk menunjukkan empati sambil mengulang keluhan; wajar dan sopan (lolos QA 17 Des).
 - **いつもと違う:** ungkapan umum di tempat kerja kaigo untuk perubahan kondisi; ditampilkan sebagai kosakata, bukan istilah ujian.
 - **Arti 「よく眠れましたか」:** diterjemahkan "Apakah tidurnya nyenyak?" (bukan "Bapak") supaya netral untuk semua pengguna layanan.
 - Kalimat dan dialog disusun sendiri; tidak menyalin buku teks atau soal ujian.
