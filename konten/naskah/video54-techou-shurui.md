@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** B (pola: 51A → 52B → 53A → 54B)
 **Perkiraan durasi:** ±150–157 dtk (narasi ±1720 karakter; video 52 ±1720 → 149 dtk, video 53 ±1710 → 153 dtk)
-**Status:** naskah, menunggu QA
+**Status:** naskah lolos QA (17 Des), siap produksi. Keputusan QA: contoh 愛の手帳 dipertahankan; label 判定 tidak ditampilkan.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 障害者福祉（しょうがいしゃふくし）④; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, flat & sederhana: tiga buku kecil berwarna oranye/krem/abu-abu dengan nomor ①②③ (jangan meniru desain buku asli daerah mana pun, jangan ada nama/foto/nomor di sampul), ikon timbangan/palu untuk "undang-undang", ikon surat/amplop untuk 通知, kalender untuk 2 tahun, gedung pemerintah sederhana untuk 窓口; tanpa foto orang**, tanpa lansia/fasilitas/seragam, tanpa gambar dari buku. Tokoh kuis 高橋さん = maskot/ikon (bukan foto, tanpa seragam). Warna: oranye #E8590C utama, #C2410C aksen, sisanya abu-abu/krem; merah hanya untuk tanda ✕ (adegan 5–6), tidak perlu hijau. Jangan pakai pink. Tanpa gambar organ._
@@ -11,18 +11,18 @@ _Catatan tampilan dari QA video 51 (INDEX.md): furigana label/pita kecil ≥ ±1
 _Adegan 4–9: tiga buku berjajar di atas (①身体 ②療育 ③精神); buku yang sedang dibahas membesar, dua lainnya diredupkan. Di bawah buku, tiga baris tetap: 根拠（こんきょ） dasar / 等級（とうきゅう） tingkat / 更新（こうしん） pembaruan, diisi saat narasi sampai di sana._
 _Adegan 6: kotak 「法律（ほうりつ）」 dicoret ✕ merah, lalu muncul kotak oranye 「国（くに）の通知（つうち）」 (ikon amplop). Ini momen jawaban hook — beri sorotan._
 _Adegan 12–13: maskot 高橋さん dengan balon pikiran berisi tanda tanya dan dua buku (A/B); jangan menampilkan jawaban._
-1. 障害者手帳（しょうがいしゃてちょう）は3種類（しゅるい）。法律（ほうりつ）がないのはどれ？ — Ada 3 jenis buku disabilitas. Mana yang tidak berdasar undang-undang?
+1. 障害者手帳（しょうがいしゃてちょう）は3種類（しゅるい）。法律（ほうりつ）に基（もと）づかないのはどれ？ — Ada 3 jenis buku disabilitas. Mana yang tidak berdasar undang-undang?
 2. 障害者福祉（しょうがいしゃふくし）④ 障害者手帳（しょうがいしゃてちょう）の種類（しゅるい） — Jenis Buku Disabilitas
 3. 法律（ほうりつ） → 手帳（てちょう） — dari undang-undang ke bukunya
 4. ① 身体障害者手帳（しんたいしょうがいしゃてちょう） disabilitas fisik — 根拠（こんきょ）：身体障害者福祉法（しんたいしょうがいしゃふくしほう） ／ 1〜6級（きゅう） ／ 原則（げんそく）更新（こうしん）なし pada prinsipnya tidak diperbarui
 5. 7級（ななきゅう）だけ → 手帳（てちょう）✕ — tingkat 7 saja: tidak mendapat buku
 6. ② 療育手帳（りょういくてちょう） disabilitas intelektual — 根拠（こんきょ）：法律（ほうりつ）✕ → 国（くに）の通知（つうち） bukan undang-undang, surat pedoman kementerian
-7. 都道府県（とどうふけん）・政令市（せいれいし）ごとにルール aturan tiap daerah ／ 名前（なまえ）もちがう nama bisa beda（例（れい）：東京都（とうきょうと）「愛（あい）の手帳（てちょう）」） ／ A＝重度（じゅうど） berat ・ B＝それ以外（いがい） lainnya
+7. 都道府県（とどうふけん）・政令市（せいれいし）ごとにルール aturan tiap daerah ／ 名前（なまえ）もちがう nama bisa beda（例（れい）：東京都（とうきょうと）「愛（あい）の手帳（てちょう）」） ／ 基本（きほん）：A＝重度（じゅうど） berat ・ B＝それ以外（いがい） lainnya（細（こま）かく分（わ）ける地域（ちいき）も ada yang lebih rinci）
 8. ③ 精神障害者保健福祉手帳（せいしんしょうがいしゃほけんふくしてちょう） disabilitas mental — 根拠（こんきょ）：精神保健福祉法（せいしんほけんふくしほう） ／ 1〜3級（きゅう） ／ 発達障害（はったつしょうがい）も対象（たいしょう） gangguan perkembangan juga termasuk
 9. 有効期限（ゆうこうきげん）2年（ねん） → 2年（ねん）ごとに更新（こうしん） — berlaku 2 tahun, diperbarui tiap 2 tahun
-10. 申請（しんせい）は市区町村（しくちょうそん）の窓口（まどぐち）へ — pengajuan lewat loket kantor kota/kecamatan tempat tinggal
+10. 申請（しんせい）は市町村（しちょうそん）の窓口（まどぐち）へ — pengajuan lewat loket kantor kota/kecamatan tempat tinggal
 11. 覚（おぼ）えよう — 身体（しんたい）：1〜6級（きゅう） ／ 療育（りょういく）：根拠（こんきょ）は通知（つうち）（法律（ほうりつ）ではない） ／ 精神（せいしん）：1〜3級（きゅう）・2年（ねん）で更新（こうしん） — Fisik: tingkat 1–6 · Intelektual: dasarnya surat pedoman, bukan UU · Mental: tingkat 1–3, diperbarui tiap 2 tahun
-12. クイズ — 高橋（たかはし）さん（25歳（さい））：発達障害（はったつしょうがい）と診断（しんだん）された。知能（ちのう）は正常（せいじょう）。申請（しんせい）できる手帳（てちょう）は？ — 高橋（たかはし）さん, 25 tahun, didiagnosis gangguan perkembangan. Kecerdasannya normal. Buku mana yang bisa ia ajukan?
+12. クイズ — 高橋（たかはし）さん（25歳（さい））：発達障害（はったつしょうがい）と診断（しんだん）された。知的障害（ちてきしょうがい）はない。申請（しんせい）できる手帳（てちょう）は？ — 高橋（たかはし）さん, 25 tahun, didiagnosis gangguan perkembangan. Tidak ada disabilitas intelektual. Buku mana yang bisa ia ajukan?
 13. A. 療育手帳（りょういくてちょう） ／ B. 精神障害者保健福祉手帳（せいしんしょうがいしゃほけんふくしてちょう）
 14. CTA: 保存（ほぞん） Simpan · フォロー Follow · コメント A か B？
 
@@ -43,7 +43,7 @@ Kedua, ryouiku techou, untuk disabilitas intelektual.
 Inilah jawabannya: dasarnya bukan undang-undang, melainkan tsuuchi, surat pedoman dari kementerian.
 Jadi tiap todoufukeng dan kota besar membuat aturan sendiri.
 Namanya pun bisa berbeda, misalnya ai no techou di Tokyo.
-Tingkatnya umumnya dibagi A untuk berat, dan B untuk lainnya.
+Dasarnya, tingkatnya dibagi A untuk berat dan B untuk lainnya, tapi ada daerah yang membaginya lebih rinci.
 
 ### Naskah suara — Bagian 2 (≤ ±950 karakter)
 Ketiga, seishing shougaisha hoken fukushi techou, untuk disabilitas mental.
@@ -52,7 +52,7 @@ Tingkatnya satu sampai tiga.
 Gangguan perkembangan, hattatsu shougai, juga termasuk.
 Masa berlakunya dua tahun, jadi perlu koushing, diperbarui, setiap dua tahun.
 
-Pengajuannya lewat madoguchi, loket di shikuchousong tempat tinggal.
+Pengajuannya lewat madoguchi, loket di shichousong tempat tinggal.
 
 Ingat.
 Shing-tai shougaisha techou: tingkat satu sampai enam.
@@ -78,7 +78,7 @@ Tulis jawaban kuismu di komentar, A atau B?
 | seishing hoken fukushi-hou | seishin hoken fukushihou |
 | Seishing (Ingat) | Seishin |
 | koushing | koushin |
-| shikuchousong | shikuchouson |
+| shichousong | shichouson |
 | todoufukeng | todoufuken |
 | Takahashi-sang | Takahashi-san |
 | dua puluh lima tahun | 25 tahun |
