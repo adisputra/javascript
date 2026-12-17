@@ -36,6 +36,8 @@ import { Hari02 } from "./hari02/Hari02";
 import { FPS as HARI02_FPS, calculateHari02Metadata } from "./hari02/timeline";
 import { Hari03 } from "./hari03/Hari03";
 import { FPS as HARI03_FPS, calculateHari03Metadata } from "./hari03/timeline";
+import { Hari04 } from "./hari04/Hari04";
+import { FPS as HARI04_FPS, calculateHari04Metadata } from "./hari04/timeline";
 import { Sampul } from "./sampul/Sampul";
 import { Dok01Sample } from "./dokumenter01/Dok01Sample";
 import { FPS as DOK01_FPS, calculateDok01Metadata } from "./dokumenter01/timeline";
@@ -238,6 +240,17 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{ captions: [], pages: [], marks: { wait: 0, count: 0 } }}
       calculateMetadata={calculateHari03Metadata}
+    />
+    <Composition
+      id="Hari04-KondisiPagi"
+      component={Hari04}
+      // Real duration comes from public/h04/vo.json (see calculateHari04Metadata).
+      durationInFrames={HARI04_FPS * 115}
+      fps={HARI04_FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ captions: [], pages: [], marks: { wait: 0, wait2: 0, count: 0 } }}
+      calculateMetadata={calculateHari04Metadata}
     />
     <Composition
       id="Dok01-Sample"
