@@ -114,25 +114,25 @@ const Rows: React.FC<{ cells: { t: number; node: React.ReactNode }[] }> = ({ cel
   <div style={{ position: "absolute", top: 530, left: L, width: W }}>
     <Card style={{ padding: 0, overflow: "hidden" }}>
       {ROW_LABELS.map((r, i) => (
-        <div key={i} style={{ display: "flex", alignItems: "stretch", borderBottom: i < 2 ? "4px solid #F3DFD0" : "none", minHeight: 128 }}>
+        <div key={i} style={{ display: "flex", alignItems: "stretch", borderBottom: i < 2 ? "4px solid #F3DFD0" : "none", minHeight: 118 }}>
           <div style={{ width: 190, flexShrink: 0, background: CREAM, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
             <div style={{ fontSize: 42, fontWeight: 900, color: OD, lineHeight: 1.5 }}>
               <Jp text={r.jp} kanaColor={INK} />
             </div>
             <div style={{ fontSize: 28, fontWeight: 900, color: INK, lineHeight: 1 }}>{r.id}</div>
           </div>
-          <div style={{ flex: 1, display: "flex", alignItems: "center", padding: "6px 22px", ...rise(cells[i].t, 0, 30) }}>{cells[i].node}</div>
+          <div style={{ flex: 1, display: "flex", alignItems: "center", padding: "2px 22px", ...rise(cells[i].t, 0, 30) }}>{cells[i].node}</div>
         </div>
       ))}
     </Card>
   </div>
 );
-const Cell: React.FC<{ jp: string; id?: string; size?: number; color?: string }> = ({ jp, id, size = 44, color = INK }) => (
+const Cell: React.FC<{ jp: string; id?: string; size?: number; color?: string; idSize?: number }> = ({ jp, id, size = 44, color = INK, idSize = 30 }) => (
   <div>
     <div style={{ fontSize: size, fontWeight: 900, color, lineHeight: 1.55, whiteSpace: "nowrap" }}>
       <Jp text={jp} kanaColor={INK} />
     </div>
-    {id && <div style={{ fontSize: 30, fontWeight: 900, color: OD, lineHeight: 1.15 }}>{id}</div>}
+    {id && <div style={{ fontSize: idSize, fontWeight: 900, color: OD, lineHeight: 1.15, whiteSpace: "nowrap" }}>{id}</div>}
   </div>
 );
 
@@ -188,7 +188,7 @@ const Book1: React.FC = () => {
       <div style={{ position: "absolute", top: 1000, left: L, width: W, display: "flex", justifyContent: "center", ...rise(seven, 30) }}>
         <div style={{ display: "flex", alignItems: "center", gap: 16, background: "#FFFFFF", border: `5px solid ${GREY}`, borderRadius: 28, padding: "6px 28px 12px" }}>
           <span style={{ fontSize: 46, fontWeight: 900, color: INK, lineHeight: 1.55, whiteSpace: "nowrap" }}>
-            <Jp text="7[級|ななきゅう]だけ → [手帳|てちょう]" kanaColor={INK} />
+            <Jp text="7[級|きゅう]だけ → [手帳|てちょう]" kanaColor={INK} />
           </span>
           <Cross red={live && seven >= 0.63} size={60} />
           <span style={{ fontSize: 30, fontWeight: 900, color: OD, maxWidth: 230, lineHeight: 1.15 }}>tingkat 7 saja: tidak dapat buku</span>
@@ -251,11 +251,11 @@ const Book2: React.FC = () => {
               </div>
             ),
           },
-          { t: law, node: <span style={{ fontSize: 44, fontWeight: 900, color: GREY }}>—</span> },
+          { t: law, node: <Cell jp="[再判定|さいはんてい]あり（[地域|ちいき]ごと）" id="ada pemeriksaan ulang, jadwal tiap daerah" size={42} idSize={28} /> },
         ]}
       />
-      <div style={{ position: "absolute", top: 960, left: L, width: W, display: "flex", flexDirection: "column", gap: 16 }}>
-        <Card accent={O} style={{ ...rise(ntc, 0, 40), padding: "4px 24px 8px", textAlign: "center", fontSize: 30, fontWeight: 900, color: OD }}>
+      <div style={{ position: "absolute", top: 965, left: L, width: W, display: "flex", flexDirection: "column", gap: 12 }}>
+        <Card accent={O} style={{ ...rise(ntc, 0, 40), padding: "4px 20px 8px", textAlign: "center", fontSize: 28, fontWeight: 900, color: OD, whiteSpace: "nowrap" }}>
           bukan undang-undang, tapi surat pedoman kementerian
         </Card>
         <Card style={{ ...rise(area, 0, 40), display: "flex", alignItems: "center", gap: 18, padding: "6px 24px 10px" }}>
@@ -333,7 +333,7 @@ const Apply: React.FC = () => {
           <div style={{ fontSize: 60, fontWeight: 900, color: INK, lineHeight: 1.55, whiteSpace: "nowrap" }}>
             <Jp text="[申請|しんせい]は[市町村|しちょうそん]の[窓口|まどぐち]へ" kanaColor={INK} />
           </div>
-          <div style={{ fontSize: 34, fontWeight: 900, color: OD, lineHeight: 1.25 }}>pengajuan lewat loket kantor kota tempat tinggal</div>
+          <div style={{ fontSize: 32, fontWeight: 900, color: OD, lineHeight: 1.25, whiteSpace: "nowrap" }}>lewat loket pemda (kota/desa) tempat tinggal</div>
         </Card>
       </div>
     </AbsoluteFill>
