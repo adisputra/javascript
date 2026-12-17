@@ -3,10 +3,12 @@ import { Video51, calculateVideo51Metadata } from "./v51";
 import { Video52, calculateVideo52Metadata } from "./v52";
 import { Video53, calculateVideo53Metadata } from "./v53";
 import { Video54, calculateVideo54Metadata } from "./v54";
+import { Video55, calculateVideo55Metadata } from "./v55";
 
 export const UNIT14 = [
   { id: "Video51-ShougaishaKihonHou", component: Video51, calculateMetadata: calculateVideo51Metadata },
   { id: "Video52-SabetsuKaishouhou", component: Video52, calculateMetadata: calculateVideo52Metadata },
   { id: "Video53-GyakutaiBoushihou", component: Video53, calculateMetadata: calculateVideo53Metadata },
   { id: "Video54-TechouShurui", component: Video54, calculateMetadata: calculateVideo54Metadata },
+  { id: "Video55-ShokujiShisei", component: Video55, calculateMetadata: calculateVideo55Metadata },
 ];
