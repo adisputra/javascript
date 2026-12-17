@@ -5,7 +5,7 @@
 **Label layar:** HARI 04
 **Prioritas:** — (percakapan praktik kerja, bukan materi ujian bertanda bintang)
 **Kuis A/B:** tidak ada. Bagian latihan diakhiri jawaban sendiri dan CTA "Tulis di komentar". Urutan jawaban kuis di `INDEX.md` tidak terpengaruh.
-**Status:** naskah lolos QA (17 Des), siap ke editor-video.
+**Status:** video lolos QA (17 Des, 115 dtk), menunggu persetujuan Kang Adis.
 
 ## Alasan tema
 - Belum dipakai: Hari 02 = izin masuk kamar, Hari 03 = teh atau air.

@@ -59,7 +59,7 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 | Klip 1 · 誤嚥（ごえん） | 38 dtk | draf Remotion tanpa suara — `2026-11-23-klip1-goen.md` |
 | Hari 02 · Izin masuk kamar (seri HARI, percakapan kaigo, tanpa kuis) | 103,6 dtk | video disetujui Kang Adis 10 Des — `hari02-izin-masuk-kamar.md` |
 | Hari 03 · Teh atau air? (seri HARI, menawarkan minum dengan pilihan) | ±95–110 dtk (perkiraan) | disetujui Kang Adis 11 Des (116 dtk, tayang 5 Jan), naskah di Drive |
-| Hari 04 · Sapaan pagi: tanya kondisi, lalu laporkan (seri HARI, よく眠れましたか / どこか痛いところはありませんか) | ±100–115 dtk (perkiraan) | naskah lolos QA 17 Des — `hari04-kondisi-pagi.md` |
+| Hari 04 · Sapaan pagi: tanya kondisi, lalu laporkan (seri HARI, よく眠れましたか / どこか痛いところはありませんか) | 115 dtk | video lolos QA 17 Des, menunggu persetujuan Kang Adis — `hari04-kondisi-pagi.md` |
 | Dokumenter 01 · Kenapa Jepang Butuh Kita? (TikTok 9:16, tanpa kuis) | 205 dtk | video jadi, QA lolos; **mix suara v3 disetujui Kang Adis 4 Des** (SFX rekaman asli Openverse/Freesound, kredit di `dokumenter01-kredit-suara.md`, wajib dicantumkan di caption). Menunggu: pelafalan "EPA", teks tambahan adegan 12, caption — `dokumenter01-kenapa-jepang-butuh-kita.md` |
 
 ## Antrean
@@ -87,3 +87,4 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 - Furigana pada pita/label kecil minimal ±18 px (fontSize pita ≥ 38).
 - Ikon 発達障害 jangan sama dengan ikon 精神; pakai ikon netral.
 - Label balon tokoh tanpa spasi (「田中さん」, bukan 「田中 さん」) — seri HARI.
+- Seri HARI (dari QA Hari 04): balon jangan sampai teks menempel tepi (font ±44 atau balon ±540); pecah arti panjang secara manual; label latihan pertimbangkan "Kamu (petugas)".
