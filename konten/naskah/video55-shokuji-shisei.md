@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** A (pola: 52B → 53A → 54B → 55A)
 **Perkiraan durasi:** ±155–160 dtk (narasi ±1780 karakter setelah revisi QA; video 52 ±1720 → 149 dtk, video 53 ±1710 → 153 dtk, video 54 ±1720 → 156 dtk)
-**Status:** naskah lolos QA (17 Des) setelah revisi, siap produksi.
+**Status:** video lolos QA (17 Des, 148 dtk), menunggu persetujuan Kang Adis.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 食事（しょくじ）の介護（かいご）①; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, flat & sederhana, berupa piktogram tanpa wajah/tanpa seragam: figur bulat oranye (kepala lingkaran + badan) di kursi, garis tempat tidur dengan busur sudut, meja kecil, cangkir, mangkuk/sendok, ikon mata + garis putus-putus untuk "sejajar mata", ikon gelombang suara untuk 声; tanpa foto orang**, tanpa lansia nyata, tanpa interior/fasilitas, tanpa seragam, tanpa gambar dari buku. Tokoh kuis 小林さん = maskot/ikon (bukan foto, tanpa seragam). Warna: oranye #E8590C utama, #C2410C aksen, sisanya abu-abu/krem; merah hanya untuk ✕ (adegan 5, 9), hijau hanya untuk ✓ (adegan 4, 6, 7, 9); adegan 13–14 tanpa ✓/✕. Jangan pakai pink._
