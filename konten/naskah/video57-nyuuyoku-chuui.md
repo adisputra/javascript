@@ -2,7 +2,7 @@
 **Judul layar:** 入浴（にゅうよく）・清潔保持（せいけつほじ）の介護（かいご）① 入浴（にゅうよく）の注意（ちゅうい） Hal Penting saat Mandi
 **Prioritas:** ★★★
 **Jawaban kuis:** A (pola: 54B → 55A → 56B → 57A)
-**Perkiraan durasi:** ±150–158 dtk (narasi ±1858 karakter; video 55 ±1776 → 148 dtk, video 56 ±1868 → perkiraan ±156 dtk)
+**Perkiraan durasi:** ±153–162 dtk (narasi ±1897 karakter; video 55 ±1776 → 148 dtk, video 56 ±1868 → perkiraan ±156 dtk)
 **Status:** draf, menunggu QA `pemeriksa-konten`.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
@@ -13,7 +13,7 @@ _Adegan 5: dua kotak berdampingan (脱衣室 biru-abu dingin ❄ → 浴室 oran
 _Adegan 7: dua siluet piktogram berjalan (pengguna + petugas). Sisi tubuh pengguna yang lumpuh diberi warna abu-abu; **petugas berada di sisi yang lumpuh itu, di samping atau agak di belakang**, bukan di depan. Kepala keduanya menghadap arah jalan (hidung/dagu ke depan)._
 _Adegan 9: hanya ikon lengan + tangan (bukan tubuh utuh). Panah oranye dari ujung jari ke arah bahu/tengah. Baris kedua: dua tangan, kiri oranye (健側) dan kanan abu-abu (患側), panah mulai dari tangan oranye._
 _Adegan 10: ikon handuk terlipat + ikon tirai/gembok kecil; tanpa sosok tubuh._
-_Adegan 14–15: maskot 鈴木さん memegang ikon shower, balon pikiran 「右手（みぎて）から温（あたた）めよう！」; ikon dua tangan netral (keduanya abu-abu, tanpa sorotan, tanpa ✓/✕); jangan menampilkan jawaban dan jangan menampilkan kata 健側/患側 di adegan kuis._
+_Adegan 14–15: maskot 鈴木さん di samping **ikon bak mandi saja** (tanpa sosok/tubuh di dalam bak); balon ucapan dari arah bak 「もう出（で）たい」, balon pikiran 鈴木さん 「早（はや）く立（た）ってもらおう」. Kepala maskot wajib punya hidung/dagu, menghadap ke bak (cek rotasi). Pilihan A/B netral (tanpa sorotan, tanpa ✓/✕); jangan menampilkan jawaban dan jangan menampilkan kata 起立性低血圧 atau ikon tensi turun di adegan kuis. Setelah pilihan B: teks 「コメントで答（こた）えてね！」 Jawab di komentar! lalu jeda 1,5 dtk sebelum CTA._
 1. 脱衣室（だついしつ）は寒（さむ）い、浴室（よくしつ）は暖（あたた）かい — なぜ危（あぶ）ない？ — Kamar mandi hangat, ruang ganti dingin. Kenapa berbahaya?
 2. 入浴（にゅうよく）・清潔保持（せいけつほじ）の介護（かいご）① 入浴（にゅうよく）の注意（ちゅうい） — Hal Penting saat Mandi
 3. 入浴前（にゅうよくまえ） sebelum mandi — 体調（たいちょう）を確認（かくにん） cek kondisi: 体温（たいおん） suhu tubuh ・ 血圧（けつあつ） tekanan darah ・ 表情（ひょうじょう） raut wajah ／ 排泄（はいせつ）を済（す）ませる buang air dulu
@@ -22,13 +22,13 @@ _Adegan 14–15: maskot 鈴木さん memegang ikon shower, balon pikiran 「右�
 6. ⚠ 床（ゆか）が滑（すべ）りやすい lantai licin — 転倒（てんとう）に注意（ちゅうい） waspada jatuh
 7. 移動（いどう）は付（つ）き添（そ）う dampingi saat berjalan ／ 麻痺（まひ）がある → 介護職（かいごしょく）は患側（かんそく）に bila lumpuh: petugas di sisi yang lumpuh
 8. 湯（ゆ）の温度（おんど） suhu air — ① 介護職（かいごしょく）の手（て）で確認（かくにん） ✓ tangan petugas dulu ／ ② 利用者（りようしゃ）も確認（かくにん） lalu pengguna juga mengecek
-9. 指先（ゆびさき）から → からだの中心（ちゅうしん）へ ✓ dari ujung jari ke tengah tubuh ／ 麻痺（まひ）がある → 健側（けんそく）から bila lumpuh: mulai dari sisi sehat ／ 患側（かんそく）は熱（あつ）さを感（かん）じにくい sisi lumpuh bisa kurang merasakan panas
+9. 指先（ゆびさき）から → からだの中心（ちゅうしん）へ ✓ dari ujung jari ke tengah tubuh ／ 麻痺（まひ）がある → 健側（けんそく）から bila lumpuh: mulai dari sisi sehat ／ 患側（かんそく）は熱（あつ）さを感（かん）じにくいことがある sisi lumpuh bisa kurang merasakan panas
 10. タオルを掛（か）けて、プライバシーを守（まも）る tutup dengan handuk, jaga privasi
 11. ⚠ 浴槽（よくそう）から急（きゅう）に立（た）たない jangan berdiri tiba-tiba dari bak ／ 起立性低血圧（きりつせいていけつあつ） tekanan darah turun mendadak
 12. 入浴後（にゅうよくご） setelah mandi — 乾（かわ）いたタオルで拭（ふ）く keringkan dengan handuk kering ／ 水分補給（すいぶんほきゅう）・休養（きゅうよう） minum & istirahat
-13. 覚（おぼ）えよう — 入浴前（にゅうよくまえ）：体調確認（たいちょうかくにん）・食事直後（しょくじちょくご）と空腹時（くうふくじ）は避（さ）ける ／ 脱衣室（だついしつ）・浴室（よくしつ）を暖（あたた）め、ヒートショック予防（よぼう） ／ 湯（ゆ）の温度（おんど）：介護職（かいごしょく）の手（て）で先（さき）に ／ 末端（まったん）から中心（ちゅうしん）へ ／ 入浴後（にゅうよくご）：拭（ふ）く・水分（すいぶん）・休養（きゅうよう） — sebelum mandi: cek kondisi, hindari tepat setelah makan & saat lapar · hangatkan ruang ganti & kamar mandi, cegah heat shock · suhu air: tangan petugas dulu · dari ujung tubuh ke tengah · setelah mandi: keringkan, minum, istirahat
-14. クイズ — 鈴木（すずき）さんが入浴（にゅうよく）を介助中（かいじょちゅう）。利用者（りようしゃ）は右半身（みぎはんしん）に麻痺（まひ）がある。「右手（みぎて）から先（さき）にかけて、早（はや）く温（あたた）めよう」。どこからかける？ — 鈴木（すずき）さん membantu mandi. Pengguna lumpuh di sisi kanan. Ia ingin menyiram tangan kanan dulu supaya cepat hangat. Siram mulai dari mana?
-15. A. 左手（ひだりて）の指先（ゆびさき）から dari ujung jari tangan kiri ／ B. 右手（みぎて）の指先（ゆびさき）から dari ujung jari tangan kanan
+13. 覚（おぼ）えよう — 入浴前（にゅうよくまえ）：体調確認（たいちょうかくにん）・食事直後（しょくじちょくご）と空腹時（くうふくじ）は避（さ）ける ／ 脱衣室（だついしつ）・浴室（よくしつ）を暖（あたた）め、ヒートショック予防（よぼう） ／ 湯（ゆ）の温度（おんど）：介護職（かいごしょく）の手（て）で先（さき）に ／ 指先（ゆびさき）から中心（ちゅうしん）へ ／ 入浴後（にゅうよくご）：拭（ふ）く・水分（すいぶん）・休養（きゅうよう） — sebelum mandi: cek kondisi, hindari tepat setelah makan & saat lapar · hangatkan ruang ganti & kamar mandi, cegah heat shock · suhu air: tangan petugas dulu · dari ujung tubuh ke tengah · setelah mandi: keringkan, minum, istirahat
+14. クイズ — 鈴木（すずき）さんが入浴（にゅうよく）を介助中（かいじょちゅう）。利用者（りようしゃ）が「もう出（で）たい」と言（い）った。「早（はや）く立（た）ってもらおう」。どうする？ — 鈴木（すずき）さん membantu mandi. Pengguna berkata, "Sudah ingin keluar." 鈴木（すずき）さん berpikir, "Supaya cepat, minta ia segera berdiri." Apa yang tepat?
+15. A. ゆっくり立（た）ってもらう minta berdiri pelan-pelan ／ B. すぐに立（た）ってもらう minta segera berdiri
 16. CTA: 保存（ほぞん） Simpan · フォロー Follow · コメント A か B？
 
 ### Naskah suara — Bagian 1 (≤ ±1000 karakter)
@@ -72,11 +72,12 @@ Siram dari ujung tubuh ke tengah.
 Setelah mandi: keringkan, minum, istirahat.
 
 Sekarang, kuis.
-Suzuki-sang memandikan pengguna yang lumpuh di sisi kanan.
-Ia ingin menyiram tangan kanan dulu, supaya cepat hangat.
-Siram mulai dari mana?
-A. Ujung jari tangan kiri.
-B. Ujung jari tangan kanan.
+Suzuki-sang membantu pengguna mandi di bak.
+Pengguna berkata, sudah ingin keluar.
+Suzuki-sang berpikir, supaya cepat, minta ia segera berdiri.
+Apa yang tepat?
+A. Minta berdiri pelan-pelan.
+B. Minta segera berdiri.
 
 Simpan video ini, supaya bisa diulang sebelum ujian.
 Follow Teman Belajar, supaya tidak ketinggalan video berikutnya.
@@ -115,10 +116,10 @@ Simpan untuk diulang sebelum ujian. Jawab kuisnya di komentar: A atau B?
   - **[PERLU CEK]** alasan "sisi yang lumpuh bisa kurang merasakan panas" (Bagian 2 baris 1, adegan 9): teks MHLW hanya menulis 健側からかけます tanpa alasan. Alasan ini (感覚障害 pada 患側 → sulit merasakan suhu, risiko luka bakar) adalah penjelasan umum di buku teks kaigo; narasi memakai "bisa" karena tidak semua 片麻痺 disertai gangguan sensorik. Mohon dicek.
   - Catatan posisi berjalan: MHLW menulis 介護職は患側に位置. Arahan visual adegan 7 (di samping atau agak di belakang, sisi lumpuh) mengikuti arahan koordinator dan praktik umum 歩行介助. **[PERLU CEK]** apakah "agak di belakang" perlu disebut di layar; saat ini hanya di catatan visual, tidak di narasi.
 - **ヒートショック, sumber tambahan:** 消費者庁 (注意喚起: 冬季に多発する高齢者の入浴中の事故 — 入浴前に脱衣所や浴室を暖める; juga menyarankan tidak mandi setelah makan/minum alkohol). Hanya dibaca dari ringkasan hasil pencarian 18 Des; rincian angka di halaman itu tidak dipakai.
-- **Kuis (jebakan):** skenario fiktif. 鈴木さん memandikan pengguna dengan lumpuh sisi kanan dan ingin menyiram tangan kanan dulu "supaya cepat hangat". Jebakan: aturan "mulai dari ujung jari" benar, dan alasan "menghangatkan sisi yang lumpuh" terdengar baik, tetapi bila ada lumpuh, siraman dimulai dari sisi sehat (健側) → **A. ujung jari tangan kiri**. Bagian Ingat sengaja **tidak** menyebut lumpuh/健側 (hanya "dari ujung tubuh ke tengah"), dan materi juga menyebut petugas berdiri di 患側 saat berjalan, sehingga penonton harus membedakan dua aturan "sisi" yang berlawanan. Kuis tidak menyalin rangkuman. Tokoh: 鈴木さん (ditetapkan koordinator; nama ini sudah pernah dipakai di video sebelumnya). Pola: 55A → 56B → **57A**.
+- **Kuis (skenario, revisi QA 18 Des):** kuis lama (siram dari 健側) diganti karena terlalu mirip kuis video 61 yang sudah disuarakan. Kuis baru: 鈴木さん membantu mandi di bak; pengguna bilang sudah ingin keluar; 鈴木さん berpikir "supaya cepat, minta segera berdiri". Jebakan: keinginan pengguna dan alasan "supaya cepat" terdengar wajar, tetapi berdiri tiba-tiba dari bak bisa memicu 起立性低血圧 (MHLW hlm. 192: 浴槽から急に立ち上がることで起きる起立性低血圧に注意) → **A. minta berdiri pelan-pelan**. Materinya ada di Bagian 2 ("Saat keluar dari bak mandi, jangan berdiri tiba-tiba… kiritsusei teiketsuatsu") dan layar adegan 11. Bagian Ingat sengaja **tidak** menyebut 起立性低血圧, dan kalimat kuis tidak memakai kata "tiba-tiba" atau "tekanan darah", jadi kuis tidak menyalin rangkuman. Narasi kuis diakhiri "Jawab di komentar!" (layar: 「コメントで答（こた）えてね！」), lalu jeda 1,5 dtk sebelum CTA. Tokoh: 鈴木さん (ditetapkan koordinator). Pola: 55A → 56B → **57A**.
 - **Bacaan romaji untuk TTS (ン → "ng", tanda hubung di tengah kata):** nyuuyoku no kaigo (入浴の介護), hiito shokku (ヒートショック), kang-soku (患側), keng-soku (健側), kiritsusei teiketsuatsu (起立性低血圧), Suzuki-sang (鈴木). Seri disebut "nyuuyoku no kaigo" di narasi (tanpa 清潔保持 demi singkat); judul lengkap tetap di layar. **[PERLU CEK pelafalan Gemini TTS]** "kang-soku" / "keng-soku" (jangan terbaca "kangsoku" bahasa Indonesia dengan "ngs" menyatu aneh, dan keduanya harus terdengar berbeda), "hiito shokku" (huruf "kk" ditahan, "ii" panjang), "kiritsusei teiketsuatsu". Cek dengan STT setelah suara dibuat.
-- **Jumlah karakter (dihitung manual per kata dan per baris, spasi & baris baru ikut, tanpa baris judul; sesi ini tanpa Bash/python, mohon verifikasi dengan len()):** Bagian 1 = 926; Bagian 2 = 932; total ≈ 1858. Keduanya ≤ 950. Bila len() > 950: Bagian 1 → hapus "pelan-pelan "; Bagian 2 → hapus "supaya tidak kedinginan" atau ganti baris pertama menjadi "Sisi lumpuh kurang merasakan panas."
-- **Durasi:** ±1858 karakter; rasio video 55 (1776 → 148 dtk) ≈ 0,083 dtk/karakter → ±154 dtk; rentang ±150–158 dtk, di bawah 3 menit.
+- **Jumlah karakter (dihitung manual per kata dan per baris, spasi & baris baru ikut, tanpa baris judul; sesi ini tanpa Bash/python, mohon verifikasi dengan len()):** Bagian 1 = 926; Bagian 2 = 971 (setelah kuis diganti, +39); total ≈ 1897. Keduanya ≤ 1000. Bila len() Bagian 2 > 1000: hapus "supaya tidak kedinginan" atau ganti baris pertama menjadi "Sisi lumpuh kurang merasakan panas."
+- **Durasi:** ±1897 karakter; rasio video 55 (1776 → 148 dtk) ≈ 0,083 dtk/karakter → ±157 dtk; rentang ±153–162 dtk, di bawah 3 menit.
 - **Sumber cek (18 Des 2026):**
   - MHLW, 介護技能評価試験 テキスト 改訂2版 (teks diekstrak dari PDF, bab 入浴・清潔保持の介護): https://www.mhlw.go.jp/content/12000000/001471473.pdf
   - 消費者庁, 注意喚起 (入浴中の事故, 脱衣所・浴室を暖める): https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_067/
