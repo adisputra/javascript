@@ -5,7 +5,7 @@
 **Label layar:** HARI 05
 **Prioritas:** — (percakapan praktik kerja, bukan materi ujian bertanda bintang)
 **Kuis A/B:** tidak ada. Bagian latihan diakhiri jawaban sendiri dan CTA "Tulis di komentar". Urutan jawaban kuis di `INDEX.md` tidak terpengaruh.
-**Status:** naskah selesai, menunggu QA.
+**Status:** naskah lolos QA (18 Des) setelah revisi, siap produksi.
 
 ## Alasan tema
 - Belum dipakai: Hari 02 = izin masuk kamar, Hari 03 = teh atau air, Hari 04 = sapaan pagi + tanya kondisi + laporan.
@@ -30,7 +30,7 @@
 1. Mengajak ke toilet adalah hal pribadi: **mendekat dan bicara pelan**, supaya orang lain tidak mendengar.
 2. Pakai bentuk **ajakan** (～ませんか), bukan perintah. Yang memutuskan tetap beliau.
 3. お手洗（てあら）い terdengar lebih halus daripada トイレ.
-4. **Tunggu jawaban.** Kalau menolak, jangan dipaksa; tawarkan lagi nanti.
+4. **Tunggu jawaban.** Kalau menolak, jangan dipaksa; tawarkan lagi nanti. Kalau terus menolak, laporkan ke perawat atau atasan.
 5. **Tanya dulu sebelum membantu** (立てますか). Jangan langsung menarik tangan.
 6. Jangan bicara seperti kepada anak kecil.
 7. Cara membantu berdiri dan berjalan mengikuti rencana perawatan; yang beda dari biasanya dilaporkan ke perawat atau atasan (tanpa nasihat medis).
@@ -43,10 +43,10 @@ Tata letak: ruangan polos (tanpa nama fasilitas, tanpa ciri bangunan). 田中（
 |---|---|---|
 | 00:00–00:10 | Pembuka | Petugas berdiri jauh dari 田中（たなか）さん, ikon gelombang suara besar dari mulutnya, dua siluet abu-abu di latar menoleh. Teks 「トイレ、行（い）く？」で大丈夫（だいじょうぶ）？ + 'Cukup tanya keras-keras / "mau ke toilet?"' + label HARI 05 sudah tampil penuh di frame 0, tanpa fade-in (= sampul). |
 | 00:10–00:24 | Mendekat dan bicara pelan | Petugas berjalan mendekat, menunduk sejajar mata 田中（たなか）さん. Gelombang suara mengecil. Kartu kecil: 小（ちい）さな声（こえ）で · Suara pelan. Balon 田中（たなか）さん、お手洗（てあら）いに行（い）きませんか。 (arti: Tanaka-san, / bagaimana kalau ke toilet?). Kartu kecil perbandingan: トイレ → お手洗（てあら）い · lebih halus. |
-| 00:24–00:34 | Tunggu jawaban | Ikon jam pasir / "…" di atas 田中（たなか）さん, petugas diam. Lalu balon 田中（たなか）さん: そうですね。行（い）きます。 (arti: Iya. / Saya mau ke sana.) |
+| 00:24–00:34 | Tunggu jawaban | Ikon jam pasir / "…" di atas 田中（たなか）さん, petugas diam. Lalu balon 田中（たなか）さん: そうですね。行（い）きます。 (arti: Iya, saya mau.) |
 | 00:34–00:46 | Tanya dulu sebelum membantu | Balon petugas 立（た）てますか。 (arti: Bisa berdiri?). Tangan petugas tetap di sisi badan (tidak meraih). Kartu merah kecil dengan tanda silang: "Langsung menarik tangan ✕". Lalu balon 田中（たなか）さん: はい、立（た）てます。 (arti: Ya, bisa.) |
 | 00:46–00:56 | Pergi bersama | Balon petugas では、一緒（いっしょ）に行（い）きましょう。 (arti: Kalau begitu, / mari kita pergi bersama.) 田中（たなか）さん berdiri sendiri, keduanya berjalan pelan ke arah ikon pintu. Tanda centang hijau. Adegan berhenti di depan pintu (pintu tidak dibuka). |
-| 00:56–01:16 | Menjaga martabat | Kartu oranye 尊厳（そんげん） · Martabat. Kartu ～ませんか · Ajakan, bukan perintah. Kartu merah dengan tanda silang: "Memaksa ✕ · Bicara seperti ke anak kecil ✕". Kartu hijau: "Menolak? / Tawarkan lagi nanti." Kartu kecil (teks Indonesia saja) dengan ikon catatan: "Cara membantu berdiri & berjalan: / ikuti rencana perawatan." dan "Beda dari biasanya? / Laporkan ke perawat/atasan." |
+| 00:56–01:16 | Menjaga martabat | Kartu oranye 尊厳（そんげん） · Martabat. Kartu ～ませんか · Ajakan, bukan perintah. Kartu merah dengan tanda silang: "Memaksa ✕ · Bicara seperti ke anak kecil ✕". Kartu hijau: "Menolak? / Tawarkan lagi nanti." Kartu kecil (teks Indonesia saja) dengan ikon catatan: "Cara membantu berdiri & berjalan: / ikuti rencana perawatan." dan "Terus menolak? Beda dari biasanya? / Laporkan ke perawat/atasan." |
 | 01:16–01:34 | Latihan | Adegan diulang: petugas di depan 田中（たなか）さん, label "Kamu (petugas)" di atas petugas. Jeda 4 dtk (hitung mundur 4-3-2-1) sebelum お手洗（てあら）いに行（い）きませんか。 muncul. Diulang sekali lagi dengan tempo pelan. |
 | 01:34–01:48 | Penutup | Empat kartu langkah muncul berurutan (lihat di bawah). Disusul CTA 3 poin, lalu logo TB + teks 'Teman Belajar'. |
 
@@ -67,7 +67,7 @@ Tata letak: ruangan polos (tanpa nama fasilitas, tanpa ciri bangunan). 田中（
 - 小（ちい）さな声（こえ）で Suara pelan
 - トイレ → お手洗（てあら）い lebih halus
 - 田中（たなか）さん、お手洗（てあら）いに行（い）きませんか。 Tanaka-san, / bagaimana kalau ke toilet?
-- そうですね。行（い）きます。 Iya. / Saya mau ke sana.
+- そうですね。行（い）きます。 Iya, saya mau.
 - 立（た）てますか。 Bisa berdiri?
 - はい、立（た）てます。 Ya, bisa.
 - では、一緒（いっしょ）に行（い）きましょう。 Kalau begitu, / mari kita pergi bersama.
@@ -93,7 +93,7 @@ Seperti Hari 02–04, narasi memakai "Pak Tanaka" (tidak perlu ejaan "-sang"). B
 [S] 田中さん、お手洗いに行きませんか。
 [N] Artinya, bagaimana kalau ke toilet? Kata otearai lebih halus daripada toire. Setelah bertanya, tunggu jawabannya.
 [T] そうですね。行きます。
-[N] Ya, saya mau. Sebelum membantu berdiri, tanyakan dulu.
+[N] Iya, saya mau. Sebelum membantu berdiri, tanyakan dulu.
 [S] 立てますか。
 [N] Artinya, bisa berdiri? Jangan langsung menarik tangannya.
 [T] はい、立てます。
@@ -102,7 +102,7 @@ Seperti Hari 02–04, narasi memakai "Pak Tanaka" (tidak perlu ejaan "-sang"). B
 [N] Artinya, kalau begitu, mari kita pergi bersama.
 
 ### Bagian 2
-[N] Kalimat ajakan seperti ini menawarkan, bukan memerintah. Yang memutuskan tetap Pak Tanaka. Kalau beliau menolak, jangan dipaksa. Tawarkan lagi nanti. Jangan bicara seperti kepada anak kecil. Untuk membantu berdiri dan berjalan, ikuti rencana perawatannya. Kalau ada yang beda dari biasanya, laporkan ke perawat atau atasan.
+[N] Kalimat ajakan seperti ini menawarkan, bukan memerintah. Kalau beliau menolak, jangan dipaksa. Tawarkan lagi nanti. Kalau terus menolak, laporkan ke perawat atau atasan. Jangan bicara seperti kepada anak kecil. Untuk membantu berdiri dan berjalan, ikuti rencana perawatannya. Kalau ada yang beda dari biasanya, laporkan juga.
 [N] Sekarang giliranmu. Kamu ingin mengajak Pak Tanaka ke toilet dengan sopan. Bagaimana cara mengajaknya? Jawab dulu.
 (jeda 4 detik)
 [S] お手洗いに行きませんか。
@@ -111,7 +111,7 @@ Seperti Hari 02–04, narasi memakai "Pak Tanaka" (tidak perlu ejaan "-sang"). B
 [N] Ingat urutannya: ajak dengan suara pelan, tunggu jawaban, tanyakan bisa berdiri, lalu pergi bersama.
 [N] Simpan video ini supaya bisa latihan lagi. Follow Teman Belajar. Tulis di komentar kalimat Jepang untuk mengajak ke toilet dengan sopan!
 
-Panjang (hitung manual, termasuk tag dan baris jeda): Bagian 1 ±650 karakter, Bagian 2 ±800 karakter; keduanya < 1000. Narasi Indonesia ±180 kata. Dialog Jepang 5 baris + 2 latihan (pendek-pendek). Perkiraan durasi ±105–115 dtk termasuk jeda tunggu dan jeda latihan 4 dtk (Hari 04: ±175 kata narasi → 115 dtk). Bila hasil > 115 dtk, kalimat "Yang memutuskan tetap Pak Tanaka." bisa dipotong tanpa mengubah pesan inti (kartu ～ませんか tetap menyampaikannya).
+Panjang terukur (python len): Bagian 1 = 652, Bagian 2 = 801; keduanya < 1000. Narasi 179 kata. Perkiraan ±112–121 dtk; bila render > 117 dtk, pakai versi latihan lebih pendek: "Sekarang giliranmu. Kamu ingin mengajak Pak Tanaka ke toilet. Bagaimana cara mengajaknya? Jawab dulu."
 
 ## Subtitle
 
@@ -121,7 +121,7 @@ Subtitle mengikuti suara. Narasi: teks Indonesia apa adanya. Dialog Jepang: roma
 |---|---|---|
 | [S] 田中さん、お手洗いに行きませんか。 | Tanaka-san, otearai ni ikimasen ka. | Tanaka-san, bagaimana kalau ke toilet? |
 | [N] …otearai… toire… | otearai / toire | (toilet; otearai lebih halus) |
-| [T] そうですね。行きます。 | Sou desu ne. Ikimasu. | Iya. Saya mau ke sana. |
+| [T] そうですね。行きます。 | Sou desu ne. Ikimasu. | Iya, saya mau. |
 | [S] 立てますか。 | Tatemasu ka. | Bisa berdiri? |
 | [T] はい、立てます。 | Hai, tatemasu. | Ya, bisa. |
 | [S] では、一緒に行きましょう。 | Dewa, issho ni ikimashou. | Kalau begitu, mari kita pergi bersama. |
@@ -132,19 +132,21 @@ Subtitle mengikuti suara. Narasi: teks Indonesia apa adanya. Dialog Jepang: roma
   - Pusat Riset dan Pelatihan Perawatan Demensia (認知症介護研究・研修センター, dcnet.gr.jp), kumpulan kasus: saat mengajak ke toilet, petugas memastikan **orang di sekitar tidak mendengar** (https://www.dcnet.gr.jp/pdf/download/support/research/center3/35/35_12.pdf); dan **memberi tahu/menyapa dulu sebelum membantu** (https://www.dcnet.gr.jp/pdf/download/support/research/center3/35/35_6.pdf).
   - Artikel LIFULL介護 tentang bantuan toilet yang tidak melukai harga diri dan menjaga kemandirian (https://kaigo.homes.co.jp/qa_article/98/).
   Narasi sengaja umum, tanpa klaim ujian.
-- **「お手洗いに行きませんか」:** ～ませんか = bentuk ajakan sopan (menawarkan, bukan memerintah). Kalimat persis ini tidak ditemukan di sumber yang dicek; dinilai wajar berdasarkan tata bahasa umum. [PERLU CEK] kewajaran di lapangan.
-- **"Otearai lebih halus daripada toire":** お手洗い umum dipakai sebagai kata yang lebih halus/sopan; トイレ juga wajar dan banyak dipakai di tempat kerja kaigo. Narasi hanya bilang "lebih halus", tidak bilang トイレ salah. [PERLU CEK]
-- **「立てますか」:** bentuk potensial sopan untuk menanyakan kemampuan berdiri sebelum membantu. Alternatif yang juga lazim: 「立ち上がれますか」. Dipilih 「立てますか」 karena pendek untuk pemula. [PERLU CEK] apakah terdengar terlalu langsung bagi lansia; bila perlu dilunakkan menjadi 「ゆっくり立てますか」.
-- **「では、一緒に行きましょう」:** dipakai setelah beliau setuju, jadi ～ましょう (ajakan bersama) wajar. Alternatif lebih lembut: 「一緒に行きましょうか」. [PERLU CEK] pilihan akhir.
-- **「そうですね。行きます。」** sebagai jawaban lansia: wajar dan sederhana. Arti di layar "Iya. / Saya mau ke sana."
+- **「お手洗いに行きませんか」:** ～ませんか = bentuk ajakan sopan (menawarkan, bukan memerintah). Keputusan QA (18 Des): lolos.
+- **"Otearai lebih halus daripada toire":** お手洗い umum dipakai sebagai kata yang lebih halus/sopan. Keputusan QA (18 Des): lolos; トイレ tidak salah (narasi hanya bilang "lebih halus").
+- **「立てますか」:** bentuk potensial sopan untuk menanyakan kemampuan berdiri sebelum membantu. Keputusan QA (18 Des): tetap 「立てますか」.
+- **「では、一緒に行きましょう」:** keputusan QA (18 Des): tetap ～ましょう, karena beliau sudah setuju.
+- **「そうですね。行きます。」** sebagai jawaban lansia: wajar dan sederhana. Arti di narasi, layar, dan subtitle disamakan: "Iya, saya mau." (saran QA 18 Des).
 - **Tanpa nasihat medis / teknik transfer:** naskah tidak menjelaskan cara memegang, cara transfer, alat bantu jalan, popok, atau frekuensi buang air. Hanya "tanya dulu sebelum membantu", "ikuti rencana perawatan", dan "laporkan yang beda dari biasanya".
-- **Menolak:** "jangan dipaksa, tawarkan lagi nanti" (sejalan dengan keputusan Hari 03: jangan dipaksa). Bila koordinator/QA ingin menambah "tanyakan alasannya" seperti Hari 03, kalimat bisa disesuaikan.
+- **Menolak:** keputusan QA (18 Des): bila menolak, tawarkan lagi nanti; bila terus menolak, laporkan ke perawat atau atasan. "Tanyakan alasannya" (Hari 03) sengaja tidak dipakai, untuk menjaga rasa malu.
 - Pencocokan langsung dengan にほんごをまなぼう (aft.kaigo-nihongo.jp) dan 日本語でケアナビ (nihongodecarenavi.jp) belum dilakukan dari sesi ini; disarankan saat QA.
 - Kalimat dan dialog disusun sendiri; tidak menyalin buku teks atau soal ujian.
 
 ## Catatan produksi
 - Tokoh berupa ilustrasi kartun flat: petugas (tanpa seragam atau logo fasilitas) dan lansia (田中（たなか）さん). Tidak ada foto. Latar ruangan polos tanpa nama fasilitas.
 - **Toilet = ikon pintu flat + piktogram toilet umum** saja. Tidak ada adegan di dalam toilet, kloset, popok, atau bantuan buang air. Adegan berhenti di depan pintu yang tertutup.
+- Piktogram toilet satu warna (oranye tua #C2410C atau abu-abu tua), tanpa biru/merah/pink, tanpa tulisan.
+- トイレ ditulis abu-abu, tanpa merah dan tanpa ✕; お手洗い oranye #E8590C.
 - Siluet "orang lain" di pembuka: bentuk geometris abu-abu muda, tanpa wajah, bukan tokoh lansia/rekan kerja.
 - Gelombang suara: besar di pembuka (salah), kecil saat petugas mendekat (benar).
 - Warna: oranye merek (`#E8590C`, aksen `#C2410C`). Merah hanya untuk tanda silang di kartu "jangan"; hijau untuk centang dan kartu "tawarkan lagi nanti". Tidak memakai pink.
