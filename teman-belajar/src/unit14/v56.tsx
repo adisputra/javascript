@@ -479,7 +479,7 @@ const Swallow: React.FC = () => {
       <Head head={{ jp: "④[嚥下障害|えんげしょうがい]", id: "sulit menelan" }} />
       <div style={{ position: "absolute", top: 470, left: L, width: W, display: "flex", flexDirection: "column", gap: 28 }}>
         <ItemCard t={a} icons={["softBowl"]} jp={"やわらかく、\nまとまりやすく"} id="lunak & mudah menyatu di mulut" size={48} />
-        <ItemCard t={b} icons={["cupSpoon"]} jp={"さらさらした[飲|の]み[物|もの]\nには とろみ"} id="cairan encer → diberi kekentalan" size={46} />
+        <ItemCard t={b} icons={["cupSpoon"]} jp={"さらさらした[飲|の]み[物|もの]\nには、とろみ"} id="cairan encer → diberi kekentalan" size={46} />
       </div>
     </AbsoluteFill>
   );
@@ -634,8 +634,8 @@ export const SPEC56: UnitSpec = {
     rows: [
       { cue: "Diabetes", jp: "[糖尿病|とうにょうびょう]：[規則正|きそくただ]しく・[低血糖|ていけっとう]に[注意|ちゅうい]", id: "diabetes: teratur, waspada gula darah rendah", size: 38 },
       { cue: "Darah", jp: "[高血圧|こうけつあつ]・[心臓病|しんぞうびょう]：[減塩|げんえん]", id: "darah tinggi & jantung: kurangi garam", size: 38 },
-      { cue: "Ginjal", jp: "[腎臓病|じんぞうびょう]：[塩分|えんぶん]・たんぱく[質|しつ]・カリウム", id: "ginjal: garam, protein, kalium (sesuai dokter)", size: 38 },
-      { cue: "Sulit", jp: "[嚥下障害|えんげしょうがい]：とろみ・\nくっつく[物|もの]に[注意|ちゅうい]", id: "sulit menelan: kental, hati-hati yang lengket", size: 38 },
+      { cue: "Ginjal", jp: "[腎臓病|じんぞうびょう]：[塩分|えんぶん]・たんぱく[質|しつ]・カリウム\n（[医師|いし]の[指示|しじ]どおり）", id: "ginjal: garam, protein, kalium (sesuai dokter)", size: 38 },
+      { cue: "Sulit", jp: "[嚥下障害|えんげしょうがい]：とろみ・くっつく[物|もの]に[注意|ちゅうい]", id: "sulit menelan: kekentalan,\nhati-hati yang lengket/menempel", size: 38 },
       { cue: "Osteoporosis", jp: "[骨粗鬆症|こつそしょうしょう]：カルシウム・ビタミンD", id: "osteoporosis: kalsium & vitamin D", size: 38 },
     ],
   },
@@ -645,7 +645,7 @@ export const SPEC56: UnitSpec = {
     who: "[渡辺|わたなべ]さん",
     lines: ["[渡辺|わたなべ]さん（[食事|しょくじ]の[準備中|じゅんびちゅう]）", "[利用者|りようしゃ]は[骨粗鬆症|こつそしょうしょう]で、", "ワルファリンを[飲|の]んでいる。"],
     ask: "「[納豆|なっとう]は[骨|ほね]にいい！」どうする？",
-    idLines: ["[渡辺|わたなべ]さん menyiapkan makanan. Pengguna punya osteoporosis dan minum warfarin. Ia berpikir: natto kaya vitamin K, bagus untuk tulang.", "Apa yang tepat?"],
+    idLines: ["Ia menyiapkan makanan. Pengguna punya osteoporosis dan minum warfarin. Ia berpikir: natto kaya vitamin K, bagus untuk tulang.", "Apa yang tepat?"],
     askCue: "Apa",
     A: { jp: "[骨|ほね]のために[納豆|なっとう]を[出|だ]す", id: "beri natto supaya tulang kuat", size: 44 },
     B: { jp: "[納豆|なっとう]は[出|だ]さず、[看護職|かんごしょく]に[確認|かくにん]", id: "jangan beri natto, tanyakan ke perawat", size: 42 },
