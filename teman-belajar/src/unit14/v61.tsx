@@ -448,7 +448,7 @@ export const SPEC61: UnitSpec = {
     icons: ["thought", "question"],
   },
   hookCue: "Pengguna",
-  title: { cue: "Ini", jp: "おむつ・ポータブルトイレ", id: "Popok & Toilet Portabel", icons: ["portable", "toilet"], size: 62, beats: ["omutsu"] },
+  title: { cue: "Ini", jp: "おむつ・ポータブルトイレ", id: "Popok & Toilet Portabel", icons: ["choose", "dignity"], size: 62, beats: ["omutsu"] },
   scenes: [
     { id: "order", cue: "Pilih", spec: { kind: "custom", C: Order } },
     { id: "answer", cue: "Kenapa", spec: { kind: "custom", C: Answer }, enter: "slide" },
