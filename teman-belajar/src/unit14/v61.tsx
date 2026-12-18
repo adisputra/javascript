@@ -294,20 +294,20 @@ const Answer: React.FC = () => {
   );
 };
 
-/** Bed seen from above with the portable toilet beside it; label 健側 only (no side named). */
+/** Bed seen from above (head at top), portable toilet on the viewer's LEFT = user's right side (健側 for 左片麻痺); label 健側 only (no side named). */
 const BedPortable: React.FC<{ t: number; tag: number }> = ({ t, tag }) => (
   <div style={{ position: "relative", width: 560, height: 300, ...popIn(t, 0.8) }}>
     <svg viewBox="0 0 560 300" width={560} height={300} style={{ overflow: "visible" }}>
-      <rect x={40} y={10} width={240} height={280} rx={18} fill="#fff" stroke={OD} strokeWidth={6} />
-      <rect x={80} y={26} width={160} height={52} rx={22} fill={LIGHT} stroke={OD} strokeWidth={5} />
-      <rect x={52} y={96} width={216} height={180} rx={12} fill={O} opacity={0.85} />
-      <path d="M52 130 H268" stroke={CREAM} strokeWidth={6} />
+      <rect x={300} y={10} width={240} height={280} rx={18} fill="#fff" stroke={OD} strokeWidth={6} />
+      <rect x={340} y={26} width={160} height={52} rx={22} fill={LIGHT} stroke={OD} strokeWidth={5} />
+      <rect x={312} y={96} width={216} height={180} rx={12} fill={O} opacity={0.85} />
+      <path d="M312 130 H528" stroke={CREAM} strokeWidth={6} />
     </svg>
-    <div style={{ position: "absolute", left: 312, top: 70 }}>
+    <div style={{ position: "absolute", left: 40, top: 70 }}>
       <Ico k="portable" size={150} />
     </div>
-    <div style={{ position: "absolute", left: 300, top: 226, ...popIn(tag, 0.6) }}>
-      <span style={{ background: OD, color: "#fff", borderRadius: 999, padding: "0 22px 6px", fontSize: 44, fontWeight: 900, lineHeight: 1.55, whiteSpace: "nowrap" }}>
+    <div style={{ position: "absolute", left: 10, top: 214, ...popIn(tag, 0.6) }}>
+      <span style={{ background: OD, color: "#fff", borderRadius: 999, padding: "16px 22px 8px", fontSize: 44, fontWeight: 900, lineHeight: 1.7, display: "inline-block", whiteSpace: "nowrap" }}>
         <Jp text="[健側|けんそく]" kanaColor="#fff" />
       </span>
     </div>
@@ -448,7 +448,7 @@ export const SPEC61: UnitSpec = {
     icons: ["thought", "question"],
   },
   hookCue: "Pengguna",
-  title: { cue: "Ini", jp: "おむつ・ポータブルトイレ", id: "Popok & Toilet Portabel", icons: ["house", "shield", "check"], size: 62, beats: ["omutsu"] },
+  title: { cue: "Ini", jp: "おむつ・ポータブルトイレ", id: "Popok & Toilet Portabel", icons: ["portable", "toilet"], size: 62, beats: ["omutsu"] },
   scenes: [
     { id: "order", cue: "Pilih", spec: { kind: "custom", C: Order } },
     { id: "answer", cue: "Kenapa", spec: { kind: "custom", C: Answer }, enter: "slide" },

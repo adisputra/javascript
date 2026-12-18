@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** A (sesuai arahan koordinator untuk batch 57–61; urutan akhir dicatat koordinator di `INDEX.md`)
 **Perkiraan durasi:** ±144–156 dtk (narasi ±1768 karakter; video 55 ±1776 → 148 dtk, video 56 ±1868 → ±156 dtk)
-**Status:** naskah lolos QA (18 Des) setelah revisi, siap produksi.
+**Status:** video lolos QA (18 Des) setelah revisi (posisi toilet portabel di sisi kanan pengguna, furigana 健側), menunggu persetujuan Kang Adis.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 排泄（はいせつ）の介護（かいご）②; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, flat & sederhana, berupa ikon benda saja, satu warna oranye (#E8590C / #C2410C) atau abu-abu**: kloset/toilet, toilet portabel (kursi dengan tutup), 尿器 (botol bertangkai), 便器 (pispot datar), popok (bentuk segi empat dengan perekat), tempat tidur tampak atas dengan bantal, tirai, handuk terlipat, botol semprot air (シャワーボトル), termometer kecil, kaca pembesar, jam/bulan untuk malam hari. **Tanpa biru** (termasuk air: pakai abu-abu/oranye muda, bukan biru). Merah hanya untuk ✕ dan hijau hanya untuk ✓ bila tanda benar/salah dipakai (sesuai CLAUDE.md, sama seperti video 60); jangan ada ✓/✕ di adegan 10–11. Bercak kemerahan kulit (adegan 8) tetap oranye tua, bukan merah. **Tanpa tubuh telanjang, tanpa gambar area kemaluan, tanpa orang nyata, tanpa lansia, tanpa interior/fasilitas nyata, tanpa seragam, tanpa merek produk, tanpa gambar dari buku.** Tokoh kuis 松本さん = maskot/ikon (bukan foto, tanpa seragam). Jangan pakai pink._
