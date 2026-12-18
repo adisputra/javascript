@@ -295,13 +295,13 @@ const RulesPart: React.FC<{ from: number; to: number }> = ({ from, to }) => {
   const xRow = (t: number, text: string) => (
     <div style={{ display: "flex", alignItems: "center", gap: 18, ...rise(t, 16) }}>
       <Cross red={live && t >= 0.63} size={60} />
-      <span style={{ fontSize: 40, fontWeight: 900, color: INK, lineHeight: 1.3 }}>{text}</span>
+      <span style={{ fontSize: 44, fontWeight: 900, color: INK, lineHeight: 1.3 }}>{text}</span>
     </div>
   );
   const note = (t: number, l1: string, l2: string) => (
     <Card style={{ ...rise(t, 0, 50), padding: "10px 24px 12px", display: "flex", alignItems: "center", gap: 18, border: `4px solid ${OD}` }}>
       <Note />
-      <div style={{ fontSize: 34, fontWeight: 900, color: INK, lineHeight: 1.3 }}>
+      <div style={{ fontSize: 40, fontWeight: 900, color: INK, lineHeight: 1.3, whiteSpace: "pre-line" }}>
         {l1}
         <br />
         <span style={{ color: OD }}>{l2}</span>
@@ -329,13 +329,13 @@ const RulesPart: React.FC<{ from: number; to: number }> = ({ from, to }) => {
         </Card>
         <Card accent={BRAND.green} style={{ ...rise(tawar, 0, 50), padding: "12px 26px 14px", display: "flex", alignItems: "center", gap: 18 }}>
           <Mark ok size={62} />
-          <div style={{ fontSize: 38, fontWeight: 900, color: INK, lineHeight: 1.3 }}>
+          <div style={{ fontSize: 42, fontWeight: 900, color: INK, lineHeight: 1.3 }}>
             Menolak?
             <br />
             <span style={{ color: BRAND.green }}>Tawarkan lagi nanti.</span>
           </div>
         </Card>
-        {note(terus, "Terus menolak? Beda dari biasanya?", "Laporkan ke perawat/atasan.")}
+        {note(terus, "Terus menolak?\nBeda dari biasanya?", "Laporkan ke perawat/atasan.")}
         {note(rencana, "Cara membantu berdiri & berjalan:", "ikuti rencana perawatan.")}
       </div>
     </AbsoluteFill>
@@ -350,7 +350,7 @@ const PracticePart: React.FC = () => {
   const jw = useSpringAt(b("practice") + 20, 14);
   const ask = useSpringAt(b("jawab") - 2, 14);
   const ans = useSpringAt(b("ps") - 4, 14);
-  const slow = useSpringAt(b("slowN") - 4, 14);
+  const slow = useSpringAt(b("yukkuri") - 4, 14);
   const again = useSpringAt(b("psSlow") - 4, 12);
   const c0 = b("count");
   const inCount = frame >= c0 && frame < b("ps") - 2;
@@ -388,7 +388,7 @@ const PracticePart: React.FC = () => {
           </div>
         )}
       </Balloon>
-      {frame >= b("slowN") - 4 && (
+      {frame >= b("yukkuri") - 4 && (
         <div style={{ position: "absolute", top: 436, right: SAFE.right + 16, ...popIn(slow, 0.6) }}>
           <div style={{ background: OD, color: "#FFFFFF", borderRadius: 999, padding: "2px 22px 6px", fontSize: 38, fontWeight: 900, whiteSpace: "nowrap", rotate: "3deg" }}>
             ゆっくり <span style={{ fontSize: 28 }}>· lebih pelan</span>

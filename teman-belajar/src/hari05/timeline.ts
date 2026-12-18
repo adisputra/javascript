@@ -89,6 +89,7 @@ export const buildTimeline = (captions: WordCaption[], marks: Marks): Timeline =
     count: marks.count + VO_OFFSET,
     ps,
     slowN,
+    yukkuri: at("pelan", slowN),
     psSlow,
     steps,
     st1: at("ajak", steps),

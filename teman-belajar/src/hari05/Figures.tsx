@@ -171,8 +171,10 @@ export const Stage: React.FC<{
   walk?: number;
 }> = ({ near = 1, lean = 0, dots = -1, nod = 0, crowd = 0, waveBig = 0, waveSmall = 0, stand = 0, walk = 0 }) => {
   const walking = walk > 0.001;
-  const wx = walking ? 145 - 126 * walk : 30 + 115 * near; // worker offset
   const tx = -220 * walk; // Tanaka-san offset
+  // walking: Tanaka-san goes first, the worker follows at his side, slightly behind (drawn behind him), facing the door
+  const k = clamp01(walk * 3);
+  const wx = walking ? (1 - k) * 195 + k * (513 + tx + 30) : 30 + 165 * near; // worker offset
   // mouth (worker facing right), following the lean rotation about (241, 520)
   const a = (lean * 12 * Math.PI) / 180;
   const mx = 241 + 52 * Math.cos(a) + 270 * Math.sin(a) + wx;
@@ -186,16 +188,29 @@ export const Stage: React.FC<{
         <ToiletDoor />
         {crowd > 0.01 && (
           <g opacity={clamp01(crowd)}>
-            <Bystander x={420} s={0.62} />
-            <Bystander x={500} s={0.56} />
+            <Bystander x={420} s={0.82} />
+            <Bystander x={505} s={0.78} />
           </g>
         )}
         {stand <= 0.5 && <Chair />}
         {stand > 0.5 && walk < 0.3 && <Chair />}
+        {walking && (
+          <g transform={`translate(${241 + wx} 0) scale(-1 1) translate(-241 0)`}>
+            <Worker lean={0} />
+          </g>
+        )}
         <g transform={`translate(${tx} 0)`}>{stand > 0.5 ? <TanakaStand nod={nod} /> : <TanakaSit nod={nod} />}</g>
-        <g transform={walking ? `translate(${241 + wx} 0) scale(-1 1) translate(-241 0)` : `translate(${wx} 0)`}>
-          <Worker lean={walking ? 0 : lean} />
-        </g>
+        {!walking && (
+          <g transform={`translate(${wx} 0)`}>
+            <Worker lean={lean} />
+          </g>
+        )}
+        {crowd > 0.01 && near < 0.1 && (
+          <g opacity={clamp01(crowd)} stroke="#9C918A" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" fill="none">
+            <path d="M332 690 H546" strokeDasharray="16 12" />
+            <path d="M350 676 L330 690 L350 704 M528 676 L548 690 L528 704" />
+          </g>
+        )}
         {!walking && <Waves x={mx} y={my} big={waveBig} small={waveSmall} />}
         {dots >= 0 && (
           <g>
