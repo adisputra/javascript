@@ -48,7 +48,7 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 55 | 食事（しょくじ）の介護（かいご） | ① 食事（しょくじ）の姿勢（しせい）・誤嚥予防（ごえんよぼう） | ★★★ | 148 dtk | A いったん止（と）めて報告（ほうこく） (suara basah tanpa むせ) | — (status: disetujui Kang Adis 18 Des, naskah di Drive, `video55-shokuji-shisei.md`) |
 | 56 | 食事の介護 | ② 疾患別（しっかんべつ）の食事（しょくじ） | ★★★ | 152 dtk | B 納豆（なっとう）は出（だ）さず確認（かくにん） (骨粗鬆症（こつそしょうしょう）＋ワルファリン) | — (status: disetujui Kang Adis 18 Des, naskah di Drive, `video56-shikkanbetsu-shokuji.md`) |
 | 57 | 入浴（にゅうよく）・清潔保持（せいけつほじ）の介護（かいご） | ① 入浴（にゅうよく）の注意（ちゅうい） | ★★★ | 171 dtk | A ゆっくり立（た）ってもらう (起立性低血圧（きりつせいていけつあつ）, 鈴木さん) | — (status: video lolos QA 18 Des, menunggu persetujuan Kang Adis, `video57-nyuuyoku-chuui.md`) |
-| 58 | 入浴・清潔保持の介護 | ② 部分浴（ぶぶんよく）・清拭（せいしき） | ★★★ | — | B 清拭の湯は入浴より熱め (加藤さん) | — (status: naskah lolos QA 18 Des, video dalam antrean, `video58-bubunyoku-seishiki.md`) |
+| 58 | 入浴・清潔保持の介護 | ② 部分浴（ぶぶんよく）・清拭（せいしき） | ★★★ | 169 dtk | B 清拭の湯は入浴より熱め (加藤さん) | — (status: video lolos QA 18 Des, menunggu persetujuan Kang Adis, `video58-bubunyoku-seishiki.md`) |
 | 59 | 入浴・清潔保持の介護 | ③ 特殊浴槽（とくしゅよくそう）・機械浴（きかいよく） | ★★★ | — | A 画面の数字が正常でも手で湯温を確認 (吉田さん) | — (status: naskah lolos QA 18 Des, video dalam antrean, `video59-tokushu-yokusou.md`) |
 | 60 | 排泄（はいせつ）の介護（かいご） | ① 失禁（しっきん）の種類（しゅるい） | ★★★ | 164 dtk | B 機能性尿失禁 (佐々木さん) | — (status: video lolos QA 18 Des setelah revisi, menunggu persetujuan Kang Adis, `video60-shikkin-shurui.md`) |
 | 61 | 排泄の介護 | ② おむつ・ポータブルトイレ | ★★★ | 155 dtk | A 右側（みぎがわ）＝健側（けんそく） (左片麻痺, 松本さん) | — (status: video lolos QA 18 Des setelah revisi, menunggu persetujuan Kang Adis, `video61-omutsu-portable.md`) |
