@@ -44,9 +44,9 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 51 | 障害者福祉（しょうがいしゃふくし） | ① 障害者基本法（しょうがいしゃきほんほう） | ★★★ | ±150–160 dtk (perkiraan, ±1660 karakter) | A 内閣府（ないかくふ） (障害者政策委員会) | — (status: disetujui Kang Adis 11 Des, 150 dtk, tayang 8 Feb, naskah di Drive, `video51-shougaisha-kihonhou.md`) |
 | 52 | 障害者福祉 | ② 障害者差別解消法（しょうがいしゃさべつかいしょうほう）・合理的配慮（ごうりてきはいりょ） | ★★★ | ±155–162 dtk (perkiraan, ±1720 karakter) | B 不当（ふとう）な差別的取扱（さべつてきとりあつか）い (tolak tamu kursi roda tanpa pendamping) | — (status: disetujui Kang Adis 17 Des, 149 dtk, naskah di Drive; cek dengar "gouriteki hairyo" di 64/104/128 dtk, `video52-sabetsu-kaishouhou.md`) |
 | 53 | 障害者福祉 | ③ 障害者虐待防止法（しょうがいしゃぎゃくたいぼうしほう） | ★★★ | ±150–158 dtk (perkiraan, ±1710 karakter) | A 市町村（しちょうそん）に今（いま）すぐ通報（つうほう） (経済的虐待（けいざいてきぎゃくたい）, tanpa luka) | — (status: disetujui Kang Adis 17 Des, 153 dtk, naskah di Drive, `video53-gyakutai-boushihou.md`) |
-| 54 | 障害者福祉 | ④ 障害者手帳（しょうがいしゃてちょう）の種類（しゅるい） | ★★★ | 156 dtk | B 精神障害者保健福祉手帳（せいしんしょうがいしゃほけんふくしてちょう） (発達障害（はったつしょうがい）, kecerdasan normal) | — (status: video lolos QA 17 Des (setelah revisi sel 更新 療育), menunggu persetujuan Kang Adis, `video54-techou-shurui.md`) |
-| 55 | 食事（しょくじ）の介護（かいご） | ① 食事（しょくじ）の姿勢（しせい）・誤嚥予防（ごえんよぼう） | ★★★ | 148 dtk | A いったん止（と）めて報告（ほうこく） (suara basah tanpa むせ) | — (status: video lolos QA 17 Des (setelah revisi arah kepala), menunggu persetujuan Kang Adis, `video55-shokuji-shisei.md`) |
-| 56 | 食事の介護 | ② 疾患別（しっかんべつ）の食事（しょくじ） | ★★★ | 152 dtk | B 納豆（なっとう）は出（だ）さず確認（かくにん） (骨粗鬆症（こつそしょうしょう）＋ワルファリン) | — (status: video lolos QA 18 Des, menunggu persetujuan Kang Adis, `video56-shikkanbetsu-shokuji.md`) |
+| 54 | 障害者福祉 | ④ 障害者手帳（しょうがいしゃてちょう）の種類（しゅるい） | ★★★ | 156 dtk | B 精神障害者保健福祉手帳（せいしんしょうがいしゃほけんふくしてちょう） (発達障害（はったつしょうがい）, kecerdasan normal) | — (status: disetujui Kang Adis 18 Des, naskah di Drive, `video54-techou-shurui.md`) |
+| 55 | 食事（しょくじ）の介護（かいご） | ① 食事（しょくじ）の姿勢（しせい）・誤嚥予防（ごえんよぼう） | ★★★ | 148 dtk | A いったん止（と）めて報告（ほうこく） (suara basah tanpa むせ) | — (status: disetujui Kang Adis 18 Des, naskah di Drive, `video55-shokuji-shisei.md`) |
+| 56 | 食事の介護 | ② 疾患別（しっかんべつ）の食事（しょくじ） | ★★★ | 152 dtk | B 納豆（なっとう）は出（だ）さず確認（かくにん） (骨粗鬆症（こつそしょうしょう）＋ワルファリン) | — (status: disetujui Kang Adis 18 Des, naskah di Drive, `video56-shikkanbetsu-shokuji.md`) |
 
 Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B 39A 40B 41A 42B 43A 44B 45A 46B 47A 48B 49A 50B 51A 52B 53A 54B 55A 56B → **video 57 jawabannya A** bila pola selang-seling dipertahankan.
 
@@ -61,7 +61,7 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 | Klip 1 · 誤嚥（ごえん） | 38 dtk | draf Remotion tanpa suara — `2026-11-23-klip1-goen.md` |
 | Hari 02 · Izin masuk kamar (seri HARI, percakapan kaigo, tanpa kuis) | 103,6 dtk | video disetujui Kang Adis 10 Des — `hari02-izin-masuk-kamar.md` |
 | Hari 03 · Teh atau air? (seri HARI, menawarkan minum dengan pilihan) | ±95–110 dtk (perkiraan) | disetujui Kang Adis 11 Des (116 dtk, tayang 5 Jan), naskah di Drive |
-| Hari 04 · Sapaan pagi: tanya kondisi, lalu laporkan (seri HARI, よく眠れましたか / どこか痛いところはありませんか) | 115 dtk | video lolos QA 17 Des, menunggu persetujuan Kang Adis — `hari04-kondisi-pagi.md` |
+| Hari 04 · Sapaan pagi: tanya kondisi, lalu laporkan (seri HARI, よく眠れましたか / どこか痛いところはありませんか) | 115 dtk | disetujui Kang Adis 18 Des, naskah di Drive — `hari04-kondisi-pagi.md` |
 | Dokumenter 01 · Kenapa Jepang Butuh Kita? (TikTok 9:16, tanpa kuis) | 205 dtk | video jadi, QA lolos; **mix suara v3 disetujui Kang Adis 4 Des** (SFX rekaman asli Openverse/Freesound, kredit di `dokumenter01-kredit-suara.md`, wajib dicantumkan di caption). Menunggu: pelafalan "EPA", teks tambahan adegan 12, caption — `dokumenter01-kenapa-jepang-butuh-kita.md` |
 
 ## Antrean

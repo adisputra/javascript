@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** B (pola: 53A → 54B → 55A → 56B)
 **Perkiraan durasi:** ±152–160 dtk (narasi ±1868 karakter; video 55 ±1776 → 148 dtk, video 54 ±1720 → 156 dtk)
-**Status:** video lolos QA (18 Des, 152 dtk), menunggu persetujuan Kang Adis. Untuk didengar: 納豆 di kuis (±131–136 dtk), 嚥下障害 (±60 dtk).
+**Status:** video disetujui Kang Adis (18 Des), naskah di Drive.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 食事（しょくじ）の介護（かいご）②; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, flat & sederhana, berupa ikon makanan/benda tanpa foto orang**: buah (apel/pisang), sayur (daun), botol/kocokan garam dengan tanda minus, mangkuk nasi + jam, gelas teh + sendok kental (とろみ), mochi, lembar nori, wakame, roti kering yang remah, susu/ikan kecil/jamur, kemasan 納豆, pil obat. Tanpa lansia nyata, tanpa interior/fasilitas, tanpa seragam, tanpa gambar dari buku. Tokoh kuis 渡辺さん = maskot/ikon (bukan foto, tanpa seragam). Warna: oranye #E8590C utama, #C2410C aksen, sisanya abu-abu/krem; merah hanya untuk ✕ (adegan 11), hijau hanya untuk ✓ (adegan 3, 5, 10); tanda "hati-hati" adegan 4 dan 9 memakai ikon ⚠ oranye tua, bukan merah; adegan 13–14 tanpa ✓/✕. Jangan pakai pink._

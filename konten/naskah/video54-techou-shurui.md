@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** B (pola: 51A → 52B → 53A → 54B)
 **Perkiraan durasi:** ±150–157 dtk (narasi ±1720 karakter; video 52 ±1720 → 149 dtk, video 53 ±1710 → 153 dtk)
-**Status:** video lolos QA (17 Des, 156 dtk), menunggu persetujuan Kang Adis. Catatan: "todoufukeng" (±57,6 dtk) agak terdengar "todo-fukengen"; dibiarkan untuk didengar Kang Adis. Keputusan QA: contoh 愛の手帳 dipertahankan; label 判定 tidak ditampilkan.
+**Status:** video disetujui Kang Adis (18 Des), naskah di Drive.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 障害者福祉（しょうがいしゃふくし）④; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, flat & sederhana: tiga buku kecil berwarna oranye/krem/abu-abu dengan nomor ①②③ (jangan meniru desain buku asli daerah mana pun, jangan ada nama/foto/nomor di sampul), ikon timbangan/palu untuk "undang-undang", ikon surat/amplop untuk 通知, kalender untuk 2 tahun, gedung pemerintah sederhana untuk 窓口; tanpa foto orang**, tanpa lansia/fasilitas/seragam, tanpa gambar dari buku. Tokoh kuis 高橋さん = maskot/ikon (bukan foto, tanpa seragam). Warna: oranye #E8590C utama, #C2410C aksen, sisanya abu-abu/krem; merah hanya untuk tanda ✕ (adegan 5–6), tidak perlu hijau. Jangan pakai pink. Tanpa gambar organ._
