@@ -558,7 +558,10 @@ const Care: React.FC = () => {
           icons={
             <>
               <Ico k="notebook" size={88} />
-              <Ico k="clock" size={70} />
+              <svg viewBox="0 0 120 120" width={70} height={70} style={{ flexShrink: 0, overflow: "visible" }}>
+                {shapes.clock}
+                <path d="M60 62 V34 M60 62 H82" stroke={OD} strokeWidth={8} strokeLinecap="round" />
+              </svg>
             </>
           }
           jp={"[排泄|はいせつ]のパターンを[記録|きろく]\n→ [早|はや]めにトイレへ[誘|さそ]う"}
@@ -568,7 +571,20 @@ const Care: React.FC = () => {
         <Card accent={O} style={{ ...rise(dig, 0, 40), padding: "12px 26px 18px", background: "#FFF0E6" }}>
           <TextPair jp="[自尊心|じそんしん]を[守|まも]る" id="jaga harga diri" size={52} idSize={30} />
           <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 12 }}>
-            <Row3 t={x} icon={<Ico k="scold" size={76} />} jp="[叱|しか]らない" id="jangan menegur" mark={<OkNg ok={false} on={x >= 0.5 && live} />} />
+            <Row3
+              t={x}
+              icon={
+                <div style={{ position: "relative", flexShrink: 0 }}>
+                  <Ico k="scold" size={76} />
+                  <div style={{ position: "absolute", right: -16, top: -14 }}>
+                    <OkNg ok={false} on={x >= 0.5 && live} size={40} />
+                  </div>
+                </div>
+              }
+              jp="[叱|しか]らない"
+              id="jangan menegur"
+              mark={<OkNg ok on={x >= 0.5 && live} />}
+            />
             <Row3 t={ok} icon={<Ico k="quiet" size={76} />} jp="[小|ちい]さな[声|こえ]で" id="bicara pelan" mark={<OkNg ok on={ok >= 0.5 && live} />} />
             <Row3
               t={door}

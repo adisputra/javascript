@@ -50,7 +50,7 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 57 | 入浴（にゅうよく）・清潔保持（せいけつほじ）の介護（かいご） | ① 入浴（にゅうよく）の注意（ちゅうい） | ★★★ | — | A ゆっくり立（た）ってもらう (起立性低血圧（きりつせいていけつあつ）, 鈴木さん) | — (status: naskah lolos QA 18 Des, video dalam antrean, `video57-nyuuyoku-chuui.md`) |
 | 58 | 入浴・清潔保持の介護 | ② 部分浴（ぶぶんよく）・清拭（せいしき） | ★★★ | — | B 清拭の湯は入浴より熱め (加藤さん) | — (status: naskah lolos QA 18 Des, video dalam antrean, `video58-bubunyoku-seishiki.md`) |
 | 59 | 入浴・清潔保持の介護 | ③ 特殊浴槽（とくしゅよくそう）・機械浴（きかいよく） | ★★★ | — | A 画面の数字が正常でも手で湯温を確認 (吉田さん) | — (status: naskah lolos QA 18 Des, video dalam antrean, `video59-tokushu-yokusou.md`) |
-| 60 | 排泄（はいせつ）の介護（かいご） | ① 失禁（しっきん）の種類（しゅるい） | ★★★ | — | B 機能性尿失禁 (佐々木さん) | — (status: naskah lolos QA 18 Des, video sedang dibuat, `video60-shikkin-shurui.md`) |
+| 60 | 排泄（はいせつ）の介護（かいご） | ① 失禁（しっきん）の種類（しゅるい） | ★★★ | 164 dtk | B 機能性尿失禁 (佐々木さん) | — (status: video lolos QA 18 Des setelah revisi, menunggu persetujuan Kang Adis, `video60-shikkin-shurui.md`) |
 | 61 | 排泄の介護 | ② おむつ・ポータブルトイレ | ★★★ | 155 dtk | A 右側（みぎがわ）＝健側（けんそく） (左片麻痺, 松本さん) | — (status: video lolos QA 18 Des setelah revisi, menunggu persetujuan Kang Adis, `video61-omutsu-portable.md`) |
 
 Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B 39A 40B 41A 42B 43A 44B 45A 46B 47A 48B 49A 50B 51A 52B 53A 54B 55A 56B → **video 57 jawabannya A** bila pola selang-seling dipertahankan.
