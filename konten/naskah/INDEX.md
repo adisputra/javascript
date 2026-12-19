@@ -53,7 +53,7 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 60 | 排泄（はいせつ）の介護（かいご） | ① 失禁（しっきん）の種類（しゅるい） | ★★★ | 164 dtk | B 機能性尿失禁 (佐々木さん) | — (status: video lolos QA 18 Des setelah revisi, menunggu persetujuan Kang Adis, `video60-shikkin-shurui.md`) |
 | 61 | 排泄の介護 | ② おむつ・ポータブルトイレ | ★★★ | 155 dtk | A 右側（みぎがわ）＝健側（けんそく） (左片麻痺, 松本さん) | — (status: video lolos QA 18 Des setelah revisi, menunggu persetujuan Kang Adis, `video61-omutsu-portable.md`) |
 | 62 | 移動（いどう）の介護（かいご） | ① 歩行（ほこう）・杖（つえ）・車（くるま）いす | ★★★ | 151 dtk | B 階段（かいだん）を下（お）りる介助（かいじょ）は１段下（だんした）・前（まえ） (清水さん) | — (status: video lolos QA 19 Des, menunggu persetujuan Kang Adis, `video62-ido-hokou-tsue-kurumaisu.md`) |
-| 63 | 移動の介護 | ② 移乗（いじょう）とボディメカニクス | ★★★ | — | A 両足底（りょうそくてい）が床（ゆか）に付（つ）く高（たか）さ (岡田さん) | — (status: revisi QA sudah diterapkan, siap produksi (menunggu kuota TTS), `video63-ijou-body-mechanics.md`) |
+| 63 | 移動の介護 | ② 移乗（いじょう）とボディメカニクス | ★★★ | 163 dtk | A 両足底（りょうそくてい）が床（ゆか）に付（つ）く高（たか）さ (岡田さん) | — (status: video lolos QA 19 Des, menunggu persetujuan Kang Adis, `video63-ijou-body-mechanics.md`) |
 
 Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B 39A 40B 41A 42B 43A 44B 45A 46B 47A 48B 49A 50B 51A 52B 53A 54B 55A 56B 57A 58B 59A 60B 61A 62B 63A → **video 64 jawabannya B** bila pola selang-seling dipertahankan.
 

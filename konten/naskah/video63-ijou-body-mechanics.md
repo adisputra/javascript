@@ -3,7 +3,7 @@
 **Prioritas:** ★★★ (Unit 50)
 **Jawaban kuis:** A (sesuai arahan koordinator; urutan akhir dicatat koordinator di `INDEX.md`)
 **Perkiraan durasi:** ±140–155 dtk (narasi ±1700–1800 karakter; rasio video 55: 1776 karakter → 148 dtk)
-**Status:** revisi QA (18 Des) sudah diterapkan sesuai teks pemeriksa; siap produksi (menunggu kuota TTS).
+**Status:** video lolos QA (19 Des; kalimat soal kuis diperbaiki setelah QA video), menunggu persetujuan Kang Adis.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor umum: ★★★ di intro card, exam pill, label atas; label seri 移動（いどう）の介護（かいご）②; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, piktogram datar, oranye (#E8590C / #C2410C) atau abu-abu**, tanpa pink. Tanpa orang nyata, lansia, fasilitas/interior nyata, seragam, merek, atau gambar dari buku. Merah hanya untuk ✕ pada tindakan yang salah, hijau hanya untuk ✓ pada tindakan yang benar; **jangan menempelkan ✕ pada prinsip yang benar** (adegan 3–5 semuanya prinsip benar: pakai nomor/ikon oranye, bukan ✓/✕)._
@@ -22,7 +22,7 @@ _Arah putar badan: di adegan 移乗 (adegan 8) yang memutar badan hanya **penggu
 7. 車（くるま）いすは健側（けんそく）に置（お）く・ブレーキをかける kursi roda di sisi sehat, rem dikunci ／ 健側（けんそく）の手（て）で遠（とお）い方（ほう）のアームサポート tangan sehat memegang sandaran lengan yang jauh ／ 介護職（かいごしょく）は患側（かんそく）の膝折（ひざお）れを防（ふせ）ぐ petugas mencegah lutut sisi lumpuh menekuk
 8. 前傾姿勢（ぜんけいしせい）でゆっくり立（た）つ → 車（くるま）いすの方（ほう）にからだを回（まわ）す berdiri pelan condong ke depan, badan diputar ke kursi roda ／ 深（ふか）く座（すわ）る・フットサポートに足（あし） duduk dalam, kaki di sandaran kaki ／ 気分（きぶん）・体調（たいちょう）を確認（かくにん） tanyakan kondisi ／ 麻痺（まひ）のある人（ひと）は健側（けんそく）から先（さき）に sisi sehat bergerak lebih dulu
 9. 覚（おぼ）えよう — ボディメカニクス：足（あし）を開（ひら）く・重心（じゅうしん）は低（ひく）く近（ちか）く・引（ひ）く・介護職（かいごしょく）はねじらない ／ 移乗（いじょう）：車（くるま）いすは健側（けんそく）・ブレーキ・健側（けんそく）の手（て）で遠（とお）いアームサポート・患側（かんそく）の膝（ひざ）を支（ささ）える — mekanika tubuh: kaki dibuka, titik berat rendah & dekat, tarik, petugas jangan memutar · pindah: kursi roda di sisi sehat, rem, tangan sehat pegang sandaran jauh, topang lutut sisi lumpuh
-10. クイズ — 岡田（おかだ）さんが、ベッドから車（くるま）いすへ移乗（いじょう）してもらう。ベッドの高（たか）さは？ — 岡田（おかだ）さん memindahkan pengguna dari tempat tidur ke kursi roda. Bagaimana tinggi tempat tidur?
+10. クイズ — 岡田（おかだ）さんが、利用者（りようしゃ）をベッドから車（くるま）いすへ移乗介助（いじょうかいじょ）する。ベッドの高（たか）さは？ — 岡田（おかだ）さん memindahkan pengguna dari tempat tidur ke kursi roda. Bagaimana tinggi tempat tidur?
 11. A. 端座位（たんざい）で利用者（りようしゃ）の両足底（りょうそくてい）が床（ゆか）に付（つ）く高（たか）さ tinggi yang membuat kedua telapak kaki pengguna menyentuh lantai saat duduk di tepi ／ B. 岡田（おかだ）さんの腰（こし）の高（たか）さまで上（あ）げる（足（あし）が床（ゆか）に付（つ）かない） dinaikkan setinggi pinggang 岡田（おかだ）さん (kaki pengguna menggantung)
 12. CTA: 保存（ほぞん） Simpan · フォロー Follow · コメント A か B？
 

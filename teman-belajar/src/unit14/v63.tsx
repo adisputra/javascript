@@ -542,7 +542,7 @@ export const SPEC63: UnitSpec = {
     cue: "Sekarang",
     avatar: "adult",
     who: "[岡田|おかだ]さん",
-    lines: ["[岡田|おかだ]さんが、ベッドから[車|くるま]いすへ", "[移乗|いじょう]してもらう"],
+    lines: ["[岡田|おかだ]さんが、[利用者|りようしゃ]を", "ベッドから[車|くるま]いすへ[移乗介助|いじょうかいじょ]する"],
     ask: "ベッドの[高|たか]さは？",
     idLines: ["[岡田|おかだ]さん memindahkan pengguna dari tempat tidur ke kursi roda.", "Bagaimana tinggi tempat tidur yang tepat?"],
     askCue: "Bagaimana",
