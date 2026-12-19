@@ -9,6 +9,7 @@ import { Video57, calculateVideo57Metadata } from "./v57";
 import { Video58, calculateVideo58Metadata } from "./v58";
 import { Video59, calculateVideo59Metadata } from "./v59";
 import { Video60, calculateVideo60Metadata } from "./v60";
+import { Video62, calculateVideo62Metadata } from "./v62";
 import { Video61, calculateVideo61Metadata } from "./v61";
 
 export const UNIT14 = [
@@ -21,6 +22,7 @@ export const UNIT14 = [
   { id: "Video57-NyuuyokuChuui", component: Video57, calculateMetadata: calculateVideo57Metadata },
   { id: "Video58-BubunyokuSeishiki", component: Video58, calculateMetadata: calculateVideo58Metadata },
   { id: "Video59-TokushuYokusou", component: Video59, calculateMetadata: calculateVideo59Metadata },
+  { id: "Video62-HokouTsueKurumaisu", component: Video62, calculateMetadata: calculateVideo62Metadata },
   { id: "Video60-ShikkinShurui", component: Video60, calculateMetadata: calculateVideo60Metadata },
   { id: "Video61-OmutsuPortable", component: Video61, calculateMetadata: calculateVideo61Metadata },
 ];
