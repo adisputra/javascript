@@ -1,0 +1,16 @@
+{
+ "dialog": {
+  "S1": {"wav": "s1.wav", "rom": "Tanaka-san, oshokuji no jikan desu. Otetsudai shimashou ka."},
+  "T1": {"wav": "t1.wav", "rom": "Arigatou. Jibun de tabemasu yo."},
+  "S2": {"wav": "s2.wav", "rom": "Hai, wakarimashita. Yukkuri meshiagatte kudasai."},
+  "S3": {"wav": "s3.wav", "rom": "Nanika areba, osshatte kudasai."},
+  "SP": {"wav": "s4.wav", "rom": "Otetsudai shimashou ka."},
+  "SPs": {"wav": "s4.wav", "rom": "Otetsudai shimashou ka.", "slow": true}
+ },
+ "seq": [
+  ["n", 0, 0.5], ["n", 1, 0.35], ["S1", 0.5], ["n", 2, 0.0], ["wait", 1.5, "wait"], ["T1", 0.5],
+  ["n", 3, 0.35], ["S2", 0.5], ["n", 4, 0.35], ["S3", 0.5], ["n", 5, 0.8],
+  ["n", 6, 0.6], ["n", 7, 0.2], ["count", 4.0, "count"], ["SP", 0.6], ["n", 8, 0.35], ["SPs", 0.7],
+  ["n", 9, 0.5], ["n", 10, 0.0]
+ ]
+}
