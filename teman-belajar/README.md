@@ -38,3 +38,19 @@ npx remotion still  Video32-EnjoKankei out/video32-sample-sampul.png --frame=0
 npx remotion render Video33-HiyariHatto out/Teman_Belajar_33_KaigoKihon6_HiyariHatto.mp4 --crf=18
 npx remotion still  Video33-HiyariHatto out/video33-sampul.png --frame=0
 ```
+
+## Alat QA (`tools/`) — dipakai untuk setiap video unit14/15 dan Hari
+Ruang kerja baru: jalankan dulu `bash paket-awal/videokit/install.sh --whisper` (alat suara + whisper.cpp + npm install).
+**Aset yang tidak di-commit dan harus disediakan manual:** `public/TB_logo_horizontal.png` (logo TB asli, dari zip VideoKit di Drive),
+`public/vNN/` dan `public/hNN/` (`vo.wav`, `vo.json`, `music.wav`). Tanpa logo, render kartu CTA/penutup gagal (404).
+```bash
+B=/tmp/.../scratchpad/bu64; rm -rf $B && npx remotion bundle --out-dir=$B --log=error    # bundle per video
+tools/sheet.sh $B Video64-SuiminShikumi /tmp/.../s64 0 20 45 90       # still setengah ukuran + sheet.png, lalu LIHAT
+npx remotion still  $B Video64-SuiminShikumi out/<nama>-sampul.png --frame=0 --browser-executable=/opt/pw-browsers/chromium
+npx remotion render $B Video64-SuiminShikumi out/<nama>.mp4 --browser-executable=/opt/pw-browsers/chromium
+tools/qa.sh out/<nama>.mp4 out/unit14stills/v64 2 30 60 90 120          # still dari MP4 + resolusi/durasi + LUFS/true peak
+python3 tools/pinkscan.py out/<nama>.mp4                                 # harus "flagged 0"
+python3 tools/glyphs.py                                                  # glyph unit14/15 di src/theme.ts
+python3 tools/glyphs.py "Hari 07 (judul)" src/hari07                     # glyph seri Hari
+npx tsc --noEmit
+```
