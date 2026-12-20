@@ -55,7 +55,7 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 62 | 移動（いどう）の介護（かいご） | ① 歩行（ほこう）・杖（つえ）・車（くるま）いす | ★★★ | 151 dtk | B 階段（かいだん）を下（お）りる介助（かいじょ）は１段下（だんした）・前（まえ） (清水さん) | — (status: video lolos QA 19 Des, menunggu persetujuan Kang Adis, `video62-ido-hokou-tsue-kurumaisu.md`) |
 | 63 | 移動の介護 | ② 移乗（いじょう）とボディメカニクス | ★★★ | 163 dtk | A 両足底（りょうそくてい）が床（ゆか）に付（つ）く高（たか）さ (岡田さん) | — (status: video lolos QA 19 Des, menunggu persetujuan Kang Adis, `video63-ijou-body-mechanics.md`) |
 | 64 | 睡眠の介護 | ① 睡眠（すいみん）のしくみ | ★★★ | 148 dtk | B 起床時（きしょうじ）に日光（にっこう）を浴（あ）びる機会（きかい）をつくり、適度（てきど）に体（からだ）を動（うご）かす (池田さん) | — (status: video lolos QA 19 Des, menunggu persetujuan Kang Adis, `video64-suimin-shikumi.md`) |
-| 65 | 睡眠の介護 | ② 不眠（ふみん）と睡眠（すいみん）の効果（こうか）／介護（かいご）のポイント | ★★★ | — | A 日中の過ごし方と部屋の環境を確かめ、支障があれば医療職と連携 (石井さん) | — (status: revisi QA sudah diterapkan, siap produksi (menunggu alat produksi dan kuota TTS), `video65-suimin-annin-fumin.md`) |
+| 65 | 睡眠の介護 | ② 不眠（ふみん）と睡眠（すいみん）の効果（こうか）／介護（かいご）のポイント | ★★★ | 144 dtk | A 日中の過ごし方と部屋の環境を確かめ、支障があれば医療職と連携 (石井さん) | — (status: video lolos QA 20 Des, menunggu persetujuan Kang Adis; pilihan B kuis = prinsip umum, bukan butir teks ujian; `video65-suimin-annin-fumin.md`) |
 
 Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B 39A 40B 41A 42B 43A 44B 45A 46B 47A 48B 49A 50B 51A 52B 53A 54B 55A 56B 57A 58B 59A 60B 61A 62B 63A 64B 65A → **video 64 jawabannya B** bila pola selang-seling dipertahankan.
 
