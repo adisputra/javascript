@@ -3,7 +3,7 @@
 **Prioritas:** ★★★ (label dari koordinator; menunggu keputusan Kang Adis. Naskah tidak mengklaim topik ini sebagai materi ujian; framing: materi belajar kaigo / wawasan untuk pekerja kaigo)
 **Jawaban kuis:** A (sesuai arahan koordinator; video 66 = B)
 **Perkiraan durasi:** ±140 dtk (naskah suara perkiraan manual 810 + 920 karakter tanpa spasi; belum diukur dengan `len.py`)
-**Status:** naskah (menunggu `pemeriksa-konten`)
+**Status:** video lolos QA, menunggu persetujuan Kang Adis.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor umum: ★★★ di intro card, exam pill, label atas; label seri 終末期（しゅうまつき）の介護（かいご）④; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, flat, oranye (#E8590C / #C2410C) atau abu-abu**, tanpa pink dan tanpa biru. **Topik duka: nada tenang, hanya piktogram/ikon**, tanpa gambar orang sakit atau meninggal, tanpa lansia, fasilitas/interior nyata, seragam, atau gambar dari buku. Adegan materi (3–7) semuanya fakta benar: pakai nomor ①②③④⑤ atau ikon oranye, **bukan ✓/✕**. Kuis: tanpa ✓/✕ dan tanpa sorotan. Gerak animasi pelan, tanpa efek keras._
