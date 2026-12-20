@@ -11,14 +11,14 @@ _Furigana pada SETIAP kanji di SETIAP kemunculan; furigana label kecil ≥ ±18 
 _Ikon `Icon15Kind` yang dipakai (semua valid): `question`, `thought`, `heart`, `alert`, `scale`, `calendar`, `moon`, `sun`, `meeting`, `dignity`, `clipboard`, `people`, `check` (hanya INGAT bila perlu)._
 _Adegan 1 (hook): ikon `thought` + `question`; teks 「もう長（なが）くない」と知（し）った人（ひと）。その気持（きも）ちに、どう向（む）き合（あ）う？ Orang yang tahu waktunya tidak lama lagi. Bagaimana menyikapi perasaannya? **Jangan menampilkan jawaban.**_
 _Adegan 2: judul 終末期（しゅうまつき）の介護（かいご）② 死（し）の受容（じゅよう）の五段階（ごだんかい） + ★★★ + exam pill._
-_Adegan 3 (① lima tahap, lima kartu bernomor muncul berurutan, mengikuti kata di suara): ①否認（ひにん） 「まさか」 penyangkalan (`question`) ／ ②怒（いか）り 「なぜ私（わたし）が」 kemarahan (`alert`) ／ ③取引（とりひき） 「〜すれば良（よ）くなるかも」 tawar-menawar (`scale`) ／ ④抑（よく）うつ 気力（きりょく）が落（お）ち、黙（だま）りがち sangat sedih, kehilangan semangat (`moon`) ／ ⑤受容（じゅよう） 少（すこ）しずつ受（う）け入（い）れる perlahan menerima (`sun`). Teks kecil: アメリカの精神科医（せいしんかい）キューブラー・ロスが示（しめ）したモデル model dari psikiater Amerika (nama Latin hanya di subtitle)._
+_Adegan 3 (① lima tahap, lima kartu bernomor muncul berurutan, mengikuti kata di suara): ①否認（ひにん） 「まさか」 penyangkalan (`question`) ／ ②怒（いか）り 「なぜ私（わたし）が」 kemarahan (`alert`) ／ ③取引（とりひき） 「〜すれば良（よ）くなるかも」 tawar-menawar (`scale`) ／ ④抑（よく）うつ 気力（きりょく）が落（お）ち、黙（だま）りがち sangat sedih, kehilangan semangat (`moon`) ／ ⑤受容（じゅよう） 少（すこ）しずつ受（う）け入（い）れる perlahan menerima (`sun`). Teks kecil: アメリカの精神科医（せいしんかい）キューブラー・ロスが示（しめ）したモデル model dari psikiater (nama Latin hanya di subtitle)._
 _Adegan 4 (② tidak selalu berurutan): ② あくまで目安（めやす）。順番（じゅんばん）や進（すす）み方（かた）は人（ひと）それぞれ hanya gambaran; urutan dan alurnya berbeda tiap orang. Visual: lima titik oranye dengan panah maju-mundur (`heart` di tengah). Teks kecil: 前（まえ）の段階（だんかい）に戻（もど）ることも、飛（と）ばすこともある bisa kembali ke tahap sebelumnya atau melewatkan satu tahap._
 _Adegan 5 (③ sikap petugas, empat butir bernomor): ③ 介護職（かいごしょく）の姿勢（しせい） sikap petugas: 気持（きも）ちをそのまま受（う）け止（と）める・否定（ひてい）や評価（ひょうか）をしない terima perasaan apa adanya, tanpa menyangkal atau menilai (`heart`) ／ 静（しず）かに耳（みみ）を傾（かたむ）ける dengarkan dengan tenang (`thought`) ／ 無理（むり）に励（はげ）まさない jangan memaksa menyemangati (`dignity`) ／ 気（き）づいた言葉（ことば）や様子（ようす）をチームに報告（ほうこく） laporkan kata dan keadaan yang dilihat ke tim (`clipboard` + `people`)._
 _Adegan 6 (INGAT): 覚（おぼ）えよう — 否認（ひにん）→怒（いか）り→取引（とりひき）→抑（よく）うつ→受容（じゅよう）／順番（じゅんばん）は人（ひと）それぞれ／受（う）け止（と）める・聞（き）く・無理（むり）に励（はげ）まさない・チームに報告（ほうこく） — lima tahap, urutan tiap orang berbeda, petugas menerima, mendengar, tidak memaksa menyemangati, melapor._
 _Adegan 7–8 (kuis): hanya avatar 高木（たかぎ）さん (bukan foto, tanpa seragam) + teks soal + pilihan A/B berupa teks. Jangan memberi ✓/✕ atau sorotan; jangan menampilkan jawaban._
 1. 「もう長（なが）くない」と知（し）った人（ひと）。その気持（きも）ちに、どう向（む）き合（あ）う？ — Orang yang tahu waktunya tidak lama lagi. Bagaimana menyikapi perasaannya?
 2. 終末期（しゅうまつき）の介護（かいご）② 死（し）の受容（じゅよう）の五段階（ごだんかい） — Lima Tahap Perasaan Menghadapi Akhir Hayat
-3. ① 否認（ひにん）→怒（いか）り→取引（とりひき）→抑（よく）うつ→受容（じゅよう）／キューブラー・ロスのモデル lima tahap menurut model psikiater Amerika
+3. ① 否認（ひにん）→怒（いか）り→取引（とりひき）→抑（よく）うつ→受容（じゅよう）／キューブラー・ロスのモデル lima tahap menurut model psikiater
 4. ② 順番（じゅんばん）は人（ひと）それぞれ／戻（もど）ることも飛（と）ばすこともある urutan berbeda tiap orang; bisa kembali atau melewatkan
 5. ③ 受（う）け止（と）める・聞（き）く・無理（むり）に励（はげ）まさない・チームに報告（ほうこく） terima, dengar, jangan memaksa menyemangati, lapor ke tim
 6. 覚（おぼ）えよう — 五段階（ごだんかい）／順番（じゅんばん）は人（ひと）それぞれ／姿勢（しせい） — lima tahap, urutan berbeda, sikap petugas
@@ -31,7 +31,7 @@ Seseorang tahu bahwa waktunya tidak lama lagi. Perasaannya naik turun, dari hari
 
 Ini akhir hayat bagian dua: lima tahap perasaan menghadapi akhir hayat.
 
-Pertama, lima tahap. Ada sebuah model, dari psikiater Amerika bernama Kyubura Rosu, yang menggambarkan perasaan seseorang menjelang akhir hayat. Satu, hining, penyangkalan. Perasaannya: tidak mungkin, pasti salah. Dua, ikari, kemarahan. Perasaannya: kenapa harus saya. Tiga, torihiki, tawar-menawar. Perasaannya: kalau saya berusaha, mungkin bisa membaik. Empat, yokuutsu, kesedihan yang dalam. Semangat menurun, dan lebih banyak diam. Lima, juyou, penerimaan. Perlahan, kenyataan mulai diterima.
+Pertama, lima tahap. Ada sebuah model, dari psikiater bernama Kyubura Rosu, yang menggambarkan perasaan seseorang menjelang akhir hayat. Satu, hining, penyangkalan. Perasaannya: tidak mungkin, pasti salah. Dua, ikari, kemarahan. Perasaannya: kenapa harus saya. Tiga, torihiki, tawar-menawar. Perasaannya: kalau saya berusaha, mungkin bisa membaik. Empat, yokuutsu, kesedihan yang dalam. Semangat menurun, dan lebih banyak diam. Lima, juyou, penerimaan. Perlahan, kenyataan mulai diterima.
 
 Kedua, ini hanya gambaran umum. Urutan dan alurnya berbeda pada tiap orang. Ada yang kembali ke tahap sebelumnya. Ada yang melewatkan satu tahap.
 
@@ -44,11 +44,11 @@ Urutannya berbeda pada tiap orang.
 Petugas menerima, mendengarkan, tidak memaksa menyemangati, dan melapor ke tim.
 
 Sekarang, kuis.
-Kemarin pengguna terlihat tenang menerima keadaannya. Hari ini ia marah dan berkata, kenapa harus saya. Apa yang dilakukan Takagi-sang?
+Kemarin pengguna terlihat tenang. Hari ini ia marah dan berkata, kenapa harus saya. Apa yang dilakukan Takagi-sang?
 A. Menerima perasaannya hari ini, dan menceritakan perubahan itu kepada tim.
 B. Mengingatkan bahwa kemarin ia sudah tenang, dan memintanya bersikap seperti kemarin.
 
-Simpan video ini, supaya bisa diulang sebelum ujian.
+Simpan video ini, supaya bisa diulang kapan saja.
 Follow Teman Belajar, supaya belajarmu terus berlanjut.
 Tulis jawaban kuismu di komentar, A atau B?
 
@@ -67,9 +67,9 @@ Catatan TTS: akhiran "n" → "ng": "hinin" ditulis "hining". Saran cek dengar: "
 
 ### Caption (draf)
 Bagaimana perasaan seseorang menjelang akhir hayat, dan bagaimana petugas menyikapinya? Kenali lima tahap 否認（ひにん）・怒（いか）り・取引（とりひき）・抑（よく）うつ・受容（じゅよう）, yang hanya gambaran umum, bukan urutan wajib. Petugas menerima, mendengarkan, tidak memaksa menyemangati, dan melapor ke tim. Materi belajar untuk calon 介護福祉士（かいごふくしし）.
-Simpan untuk diulang sebelum ujian. Jawab kuisnya di komentar: A atau B?
+Simpan untuk diulang kapan saja. Jawab kuisnya di komentar: A atau B?
 
-#介護福祉士 #kaigo #kaigofukushishi #ujiankaigo #belajarbahasajepang #kerjadijepang #tokuteiginou #終末期 #受容 #TemanBelajar
+#介護福祉士 #kaigo #kaigofukushishi #belajarkaigo #belajarbahasajepang #kerjadijepang #tokuteiginou #終末期 #受容 #TemanBelajar
 
 ### Catatan & sumber
 - **Terverifikasi:** nama model dan lima tahapnya (否認・怒り・取引・抑うつ・受容) dikenal luas dari Elisabeth Kübler-Ross, psikiater, berasal dari pengamatan pasien terminal (diterbitkan 1969). Isi lima tahap mengikuti pengetahuan umum; saya belum membuka sumber primer pada sesi ini. [PERLU CEK] mohon `pemeriksa-konten` mencocokkan ke sumber resmi/ensiklopedia (mis. Britannica, atau materi 日本語でケアナビ / buku teks kaigo bila ada).
