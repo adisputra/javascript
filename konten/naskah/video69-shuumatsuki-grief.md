@@ -1,8 +1,8 @@
 # Video 69 · 終末期の介護④ · グリーフケア
 **Judul layar:** 終末期（しゅうまつき）の介護（かいご）④ グリーフケア Mendampingi Orang yang Berduka
-**Prioritas:** ★★★ (label dari koordinator; topik 終末期 tidak ada di teks ujian MHLW yang dipakai pada video 66, menunggu keputusan Kang Adis)
+**Prioritas:** ★★★ (label dari koordinator; menunggu keputusan Kang Adis. Naskah tidak mengklaim topik ini sebagai materi ujian; framing: materi belajar kaigo / wawasan untuk pekerja kaigo)
 **Jawaban kuis:** A (sesuai arahan koordinator; video 66 = B)
-**Perkiraan durasi:** ±140 dtk (naskah suara perkiraan manual ±710 + ±830 karakter tanpa spasi; belum diukur dengan `len.py`)
+**Perkiraan durasi:** ±140 dtk (naskah suara perkiraan manual 810 + 920 karakter tanpa spasi; belum diukur dengan `len.py`)
 **Status:** naskah (menunggu `pemeriksa-konten`)
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
@@ -12,7 +12,7 @@ _Adegan 1 (hook): ikon `family` + `question`; teks 大切（たいせつ）な�
 _Adegan 2: judul 終末期（しゅうまつき）の介護（かいご）④ グリーフケア + ★★★ + exam pill._
 _Adegan 3 (① arti grief): ① グリーフ＝大切（たいせつ）な人（ひと）を亡（な）くしたときの自然（しぜん）な心（こころ）の反応（はんのう）／悲（かな）しみ・怒（いか）り・罪悪感（ざいあくかん）・無感覚（むかんかく）など人（ひと）それぞれ Grief = reaksi wajar setelah kehilangan; bisa sedih, marah, bersalah, mati rasa, berbeda tiap orang (`thought` + `family`)._
 _Adegan 4 (② duka juga milik petugas): ② 家族（かぞく）だけでなく、介護職（かいごしょく）も悲（かな）しみを感（かん）じる Bukan hanya keluarga, petugas juga bisa merasa sedih; itu hal yang wajar (`people` + `thought`)._
-_Adegan 5 (③ cara mendampingi keluarga, tiga butir): ③ 家族（かぞく）への寄（よ）り添（そ）い pendampingan: 評価（ひょうか）せず最後（さいご）まで聞（き）く dengarkan sampai selesai tanpa menghakimi (`meeting`) ／ 短（みじか）く心（こころ）のこもったお悔（く）やみ ucapan belasungkawa singkat dan tulus (`dignity`) ／ 「悲（かな）しまないで」「運命（うんめい）だった」は言（い）わない jangan berkata "jangan sedih" atau "sudah takdir" (teks biasa, tanpa ✕)._
+_Adegan 5 (③ cara mendampingi keluarga, tiga butir): ③ 家族（かぞく）への寄（よ）り添（そ）い pendampingan: 評価（ひょうか）せず最後（さいご）まで聞（き）く dengarkan sampai selesai tanpa menghakimi (`meeting`) ／ 短（みじか）く心（こころ）のこもったお悔（く）やみ ucapan belasungkawa singkat dan tulus (`dignity`) ／ 「悲（かな）しまないで」「運命（うんめい）だった」は言（い）わない jangan berkata "jangan sedih" atau "sudah takdir"; bila keluarga menyalahkan diri, jangan buru-buru membantah atau menjelaskan. **Pecah dua tampilan** agar teks tetap besar: 5a = butir 1 dan 2; 5b = butir 3 dan catatan menyalahkan diri (teks biasa, tanpa ✕)._
 _Adegan 6 (④ beri waktu): ④ 悲（かな）しみは人（ひと）それぞれ・時間（じかん）がかかる／「早（はや）く忘（わす）れて」と言（い）わない duka berbeda tiap orang dan butuh waktu; jangan menyuruh cepat melupakan (`thought`)._
 _Adegan 7 (⑤ perawatan diri petugas): ⑤ 職員（しょくいん）自身（じしん）のケア perawatan diri petugas: 休（やす）む・気持（きも）ちを話（はな）す istirahat dan ceritakan perasaan／チームで共有（きょうゆう）し、一人（ひとり）で抱（かか）えない bagikan dalam tim, jangan dipendam sendiri (`people` + `clipboard`)._
 _Adegan 8 (INGAT): 覚（おぼ）えよう — グリーフ＝自然（しぜん）な反応（はんのう）／聞（き）く・励（はげ）まし言葉（ことば）で閉（と）じない・時間（じかん）をあげる／職員（しょくいん）も休（やす）み、チームで共有（きょうゆう） — grief wajar; dengar, jangan tutup dengan kata penghibur, beri waktu; petugas ikut beristirahat dan berbagi dalam tim._
@@ -25,8 +25,8 @@ _Adegan 9–10 (kuis, **disederhanakan sesuai engine kuis**): hanya avatar 坂�
 6. ④ 悲（かな）しみは人（ひと）それぞれ・時間（じかん）がかかる — duka berbeda tiap orang dan butuh waktu
 7. ⑤ 職員（しょくいん）も休（やす）み、気持（きも）ちを話（はな）し、チームで共有（きょうゆう） — petugas juga beristirahat, bercerita, dan berbagi dalam tim
 8. 覚（おぼ）えよう — グリーフ／聞（き）く・時間（じかん）をあげる／職員（しょくいん）のケア — grief, mendengar dan memberi waktu, perawatan diri petugas
-9. クイズ — 亡（な）くなった利用者（りようしゃ）の家族（かぞく）が、玄関（げんかん）で涙（なみだ）を流（なが）している。坂本（さかもと）さんはどうする？ — Keluarga pengguna yang telah berpulang menangis di pintu. Apa yang dilakukan 坂本（さかもと）さん?
-10. A. 静（しず）かにそばで耳（みみ）を傾（かたむ）け、短（みじか）くお悔（く）やみを伝（つた）える mendampingi dengan tenang, mendengarkan, dan menyampaikan belasungkawa singkat ／ B. 「もう大丈夫（だいじょうぶ）ですよ、早（はや）く忘（わす）れましょう」と元気（げんき）づける menyemangati dengan "sudah tidak apa-apa, ayo cepat dilupakan"
+9. クイズ — 家族（かぞく）が「もっと早（はや）く病院（びょういん）に連（つ）れて行（い）っていれば…」と涙（なみだ）を流（なが）した。坂本（さかもと）さんはどうする？ — Keluarga menangis dan berkata, "Seandainya saya membawanya ke rumah sakit lebih awal…". Apa yang dilakukan 坂本（さかもと）さん?
+10. A. 反論（はんろん）も評価（ひょうか）もせず、話（はな）が終（お）わるまで静（しず）かに聞（き）く tidak membantah atau menilai, mendengarkan tenang sampai selesai ／ B. すぐに「あなたのせいではありません、運命（うんめい）でした」と説明（せつめい）する segera menjelaskan "Itu bukan salah Anda, sudah takdir"
 11. CTA: 保存（ほぞん） Simpan · フォロー Follow · コメント A か B？
 
 ### Naskah suara — Bagian 1 (≤ ±1000 karakter)
@@ -38,7 +38,7 @@ Pertama, apa itu guriifu. Guriifu adalah duka, yaitu reaksi alami setelah kehila
 
 Kedua, duka bukan hanya milik keluarga. Petugas yang merawat juga bisa merasa kehilangan. Itu perasaan yang wajar, bukan kelemahan.
 
-Ketiga, cara mendampingi keluarga. Dengarkan sampai selesai, tanpa menghakimi. Sampaikan belasungkawa dengan kalimat singkat dan tulus. Jangan berkata, jangan sedih. Jangan juga berkata, ini sudah takdir. Kalimat seperti itu bisa menutup perasaan mereka.
+Ketiga, cara mendampingi keluarga. Dengarkan sampai selesai, tanpa menghakimi. Sampaikan belasungkawa dengan kalimat singkat dan tulus. Jangan berkata, jangan sedih. Jangan juga berkata, ini sudah takdir. Kalimat seperti itu bisa menutup perasaan mereka. Bila keluarga menyalahkan diri sendiri, jangan buru-buru membantah atau menjelaskan. Biarkan mereka mengungkapkannya dulu.
 
 ### Naskah suara — Bagian 2 (≤ ±1000 karakter)
 Keempat, beri waktu. Duka tidak selesai dalam sehari, dan kecepatan tiap orang berbeda. Jangan menyuruh orang cepat melupakan. Cukup hadir dengan tenang, dan biarkan mereka berbicara bila ingin.
@@ -51,11 +51,11 @@ Dengarkan, jangan tutup dengan kata penghibur, dan beri waktu.
 Petugas juga beristirahat dan berbagi dalam tim.
 
 Sekarang, kuis.
-Keluarga pengguna yang sudah berpulang menangis di depan pintu. Apa yang dilakukan Sakamoto-sang?
-A. Berdiri di dekatnya dengan tenang, mendengarkan, dan menyampaikan belasungkawa singkat.
-B. Menyemangatinya, katanya, sudah tidak apa-apa, ayo cepat dilupakan.
+Keluarga yang ditinggalkan menangis dan berkata, seandainya saya membawanya ke rumah sakit lebih awal. Apa yang dilakukan Sakamoto-sang?
+A. Mendengarkan dengan tenang sampai selesai, tanpa membantah dan tanpa menilai.
+B. Segera menjelaskan, itu bukan salah Anda, sudah takdir.
 
-Simpan video ini, supaya bisa diulang sebelum ujian.
+Simpan video ini, supaya bisa diulang kapan saja.
 Follow Teman Belajar, supaya belajarmu terus berlanjut.
 Tulis jawaban kuismu di komentar, A atau B?
 
@@ -69,20 +69,20 @@ Tulis jawaban kuismu di komentar, A atau B?
 Catatan TTS: tidak ada kata 睡眠 (sui-) dan tidak ada istilah Jepang selain guriifu kea. Saran cek dengar: "guriifu kea" dan "Sakamoto-sang". Bila terdengar janggal, ganti "gurif" menjadi "grif" lalu sesuaikan tabel. Tidak ada kata berakhiran "n" Jepang selain nama (-sang).
 
 ### Caption (draf)
-Keluarga baru kehilangan orang tersayang, apa yang bisa dilakukan petugas? Kenalan dengan グリーフケア: duka itu wajar, dengarkan tanpa menghakimi, beri waktu, dan jangan lupa jaga dirimu sendiri. Materi ujian 介護福祉士（かいごふくしし）.
-Simpan untuk diulang sebelum ujian. Jawab kuisnya di komentar: A atau B?
+Keluarga baru kehilangan orang tersayang, apa yang bisa dilakukan petugas? Kenalan dengan グリーフケア: duka itu wajar, dengarkan tanpa menghakimi, beri waktu, dan jangan lupa jaga dirimu sendiri. Materi belajar kaigo / wawasan untuk pekerja kaigo.
+Simpan untuk diulang kapan saja. Jawab kuisnya di komentar: A atau B?
 
-#介護福祉士 #kaigo #kaigofukushishi #ujiankaigo #belajarbahasajepang #kerjadijepang #tokuteiginou #グリーフケア #終末期 #TemanBelajar
+#介護福祉士 #kaigo #kaigofukushishi #belajarbahasajepang #kerjadijepang #tokuteiginou #グリーフケア #終末期 #TemanBelajar
 
 ### Catatan & sumber
 - **[PERLU CEK] 1.** Definisi grief sebagai reaksi alami dan beragam (sedih, marah, bersalah, mati rasa) berasal dari pengetahuan umum penulis, belum dicocokkan dengan sumber resmi. Saran: `pemeriksa-konten` memeriksa ke MHLW (pedoman 人生の最終段階における医療・ケア) atau sumber グリーフケア/悲嘆ケア dalam teks kaigo.
-- **[PERLU CEK] 2.** Istilah グリーフケア di ujian kaigo (apakah muncul, dan apakah ditulis 悲嘆（ひたん）ケア). Label ★★★ dari koordinator; tidak terverifikasi dari teks MHLW.
-- **[PERLU CEK] 3.** Pernyataan bahwa petugas juga bisa berduka dan perlu berbagi dalam tim (prinsip umum; selaras dengan prinsip 報告・共有 pada video 66 yang bersumber MHLW, tetapi bagian duka petugas belum terverifikasi).
-- **[PERLU CEK] 4.** Anjuran "jangan berkata jangan sedih / sudah takdir" dan "jangan menyuruh cepat melupakan": praktik pendampingan umum, belum bersumber. Kunci kuis A bergantung pada ini.
+- **[PERLU CEK] 2.** Label ★★★ dari koordinator, menunggu keputusan Kang Adis; relevansi グリーフケア (atau 悲嘆（ひたん）ケア) terhadap ujian tidak terverifikasi, karena itu caption dan naskah tidak menyebut "ujian".
+- **[PERLU CEK] 3.** Butir ② (petugas juga bisa berduka) dan butir ⑤ (perawatan diri, berbagi dalam tim) berdasar praktik umum, tanpa sumber resmi; hanya selaras dengan prinsip 報告・共有 di video 66.
+- **[PERLU CEK] 4.** Anjuran "jangan berkata jangan sedih / sudah takdir", "jangan buru-buru membantah rasa bersalah keluarga", dan "jangan menyuruh cepat melupakan": praktik pendampingan umum, belum bersumber. Kunci kuis A bergantung pada ini.
 - Kalimat bagian 2 "bila perasaan berat berlangsung lama, bicarakan agar mendapat dukungan" sengaja netral dan bukan nasihat medis; tidak menyebut diagnosis.
-- **Kuis:** skenario 坂本さん; jebakan B terdengar peduli ("sudah tidak apa-apa, cepat dilupakan") tetapi menutup perasaan keluarga dan menekan agar cepat pulih. Jawaban **A**. Soal tidak menyalin INGAT (INGAT umum; kuis menguji penerapan). Tanpa ✓/✕.
-- **Tokoh 坂本さん:** grep 0 hasil di repositori (kode dan naskah); tidak memakai 木村, 藤田, 石井. Video 67 dan 68 belum ada file saat penulisan, jadi bentrok dengan tokoh keduanya belum bisa dicek; koordinator mohon cocokkan.
+- **Kuis (direvisi):** skenario 坂本さん; keluarga berkata "Seandainya saya membawanya ke rumah sakit lebih awal…". A (benar) mendengarkan sampai selesai tanpa membantah/menilai; B (jebakan) segera menjelaskan "bukan salah Anda, sudah takdir", terdengar menghibur tetapi memotong dan menutup perasaan bersalah. Panjang A dan B mirip; kalimat tidak sama dengan INGAT. Jawaban **A**. Tanpa ✓/✕.
+- **Tokoh 坂本さん:** tidak bentrok; video 67 memakai 高木さん, video 68 memakai 前田さん.
 - **Privasi & kepekaan:** skenario fiktif; hanya piktogram; tanpa gambar orang sakit/meninggal; tanpa nama tempat kerja; nada tenang.
 - **Bacaan romaji TTS:** guriifu kea, guriifu, Sakamoto-sang. Hanya satu istilah Jepang.
-- **Panjang:** perkiraan manual Bagian 1 ±710 karakter, Bagian 2 ±830 karakter (tanpa spasi); belum diukur dengan `len.py`, mohon diukur editor. Total ±250 kata, ±125–145 dtk.
+- **Panjang:** perkiraan manual Bagian 1 810 karakter, Bagian 2 920 karakter (tanpa spasi); belum diukur dengan `len.py`, mohon diukur editor. Total ±250 kata, ±125–145 dtk.
 - Kalimat sendiri, tidak menyalin soal/buku, tidak menyebut nama buku.

@@ -59,7 +59,7 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 66 | 終末期の介護 | ① ACP（人生会議） | ★★★ (label menunggu keputusan Kang Adis; topik tidak ada di teks ujian MHLW yang dipakai) | 144 dtk | B 本人の思いを最後まで聞き、チームに報告する (藤田さん) | — (status: video lolos QA, menunggu persetujuan Kang Adis, `video66-shuumatsuki-acp.md`) |
 | 67 | 終末期の介護 | ② 死の受容の5段階 | ★★★ (label menunggu keputusan Kang Adis; [PERLU CEK] ada tidaknya di teks ujian) | ±145 dtk (perkiraan) | A 隣で最後まで聞き、評価せず、チームに伝える (高木さん) | — (status: naskah, menunggu pemeriksa-konten, `video67-shuumatsuki-judou5.md`) |
 | 68 | 終末期の介護 | ③ 臨終期（りんじゅうき）の変化（へんか） | ★★★ (label dari koordinator, belum diverifikasi) | ±140 dtk (perkiraan) | B 様子を記録し、すぐ看護師に報告する (前田さん) | — (status: naskah draf, menunggu QA, `video68-shuumatsuki-rinjuuki.md`) |
-| 69 | 終末期の介護 | ④ グリーフケア | ★★★ (label menunggu keputusan Kang Adis; [PERLU CEK] ada tidaknya di teks ujian) | ±140 dtk (perkiraan) | A 静かに聞き、短くお悔やみを伝える (坂本さん) | — (status: naskah, menunggu pemeriksa-konten, `video69-shuumatsuki-grief.md`) |
+| 69 | 終末期の介護 | ④ グリーフケア | ★★★ (label menunggu keputusan Kang Adis; naskah tidak mengklaim materi ujian) | ±145 dtk (perkiraan) | A 反論も評価もせず最後まで聞く (坂本さん; skenario "seandainya lebih awal ke RS") | — (status: naskah, menunggu pemeriksa-konten, `video69-shuumatsuki-grief.md`) |
 
 Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B 39A 40B 41A 42B 43A 44B 45A 46B 47A 48B 49A 50B 51A 52B 53A 54B 55A 56B 57A 58B 59A 60B 61A 62B 63A 64B 65A 66B 67A → **video 68 jawabannya B** bila pola selang-seling dipertahankan.
 
