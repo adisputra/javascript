@@ -89,7 +89,7 @@ export type UnitSpec = {
     A: { jp: string; id?: string; size?: number };
     B: { jp: string; id?: string; size?: number };
     /** last word of option B (the 1.5 s pause follows it). */
-    bEnd: string;
+    bEnd: Cue;
     size?: number;
     card?: { jp: string };
     avatar?: Icon15Kind;
