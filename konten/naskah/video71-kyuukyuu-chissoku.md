@@ -2,9 +2,9 @@
 **Judul layar:** 緊急時（きんきゅうじ）の対応（たいおう）② 窒息（ちっそく）・誤嚥（ごえん）時（じ）の対応（たいおう） Tersedak: Apa yang Dilakukan dalam Hitungan Detik
 **Prioritas:** ★★★ (keputusan koordinator/Bos dari rencana, Unit 41; belum diverifikasi ke sumber ujian. Naskah tidak menulis "sering keluar di ujian".)
 **Jawaban kuis:** A (pola: 67A → 68B → 69A → 70B → **71A** → 72B)
-**Panjang naskah suara (tanpa spasi, dihitung manual per kalimat karena alat ukur tidak tersedia di sesi ini; galat ±15, mohon ukur ulang dengan `len.py`/python):** Bagian 1 = ±874, Bagian 2 = ±935. Keduanya ≤ ±950.
+**Panjang naskah suara (diukur python, tanpa spasi):** Bagian 1 = 875, Bagian 2 = 934. Keduanya ≤ ±950.
 **Perkiraan durasi:** ±165 dtk (±1810 karakter tanpa spasi)
-**Status:** revisi sesuai QA (22 Des), menunggu QA ulang `pemeriksa-konten`.
+**Status:** lolos QA ulang (22 Des), siap suara.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 緊急時（きんきゅうじ）の対応（たいおう）②; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama menampilkan teks adegan 1 (sampul). **Visual buatan sendiri, flat, oranye (#E8590C / #C2410C) atau abu-abu**, tanpa pink. **Hanya piktogram/ikon**: tanpa gambar orang sakit atau tersedak yang realistis, tanpa wajah membiru (tanda "wajah membiru" cukup teks), tanpa lansia, fasilitas/interior, seragam, atau gambar dari buku. Boleh siluet tangan sederhana (garis) untuk tepukan punggung dan dorongan perut, tanpa wajah. Merah hanya untuk peringatan (adegan 7, 8), hijau hanya untuk ✓ bila perlu; kuis tanpa ✓/✕ dan tanpa sorotan._
@@ -45,7 +45,7 @@ Kalau batuknya lemah atau tidak keluar, minta bantuan dengan suara keras. Minta 
 
 Lalu haibu kouda-hou, tepukan punggung. Topang tubuh bagian atas, condongkan ke depan, tepuk kuat di antara tulang belikat dengan pangkal telapak tangan.
 
-Kalau belum keluar, fukubu tsukiage-hou, dorongan perut. Dari belakang, lingkarkan kedua lengan, kepalkan tangan di atas pusar, lalu tarik cepat ke dalam dan ke atas.
+Kalau belum keluar, fukubu tsukiage-hou, dorongan perut. Dari belakang, lingkarkan kedua lengan, kepalkan tangan sedikit di atas pusar, lalu dorong cepat ke atas.
 
 Dorongan perut tidak dilakukan pada ibu hamil dan orang yang sangat gemuk; cukup tepukan punggung. Setelah dorongan perut, pengguna tetap diperiksa dokter.
 
@@ -99,7 +99,7 @@ Simpan untuk diulang kapan saja. Jawab kuisnya di komentar: A atau B?
   - 背部叩打法 dulu; bila tidak efektif → 腹部突き上げ法 dari belakang, lengan melingkar, dorong cepat ke atas, sedikit di atas pusar. Narasi: "dorong/tarik cepat ke atas"; layar: 少し上.
   - 盲目的指拭法は行わない: jangan mengorek buta dengan jari; ambil hanya bila benda terlihat. Narasi memakai ini tanpa alasan tambahan (alasan "terdorong lebih dalam" dihapus).
   - Ulangi bergantian sampai benda keluar atau pengguna tidak sadar → 119 bila belum + resusitasi (CPR).
-- **Ibu hamil dan orang sangat gemuk tanpa dorongan perut (cukup tepukan punggung); setelah dorongan perut tetap diperiksa dokter:** sesuai arahan revisi koordinator dan pedoman pertolongan pertama umum (JRC, Kota Yachiyo, Kota Miyazaki; ringkasan pencarian). Tanpa klaim tentang bayi. **[PERLU CEK ringan]** apakah prosedur fasilitas membatasi dorongan perut pada lansia rapuh; saran: `pemeriksa-konten` memeriksa.
+- **Ibu hamil dan orang sangat gemuk tanpa dorongan perut (cukup tepukan punggung); setelah dorongan perut tetap diperiksa dokter:** sesuai arahan revisi koordinator dan pedoman pertolongan pertama umum (sumber umum: Kota Sapporo, Kota Yachiyo; bukan sumber primer 消防庁). Tanpa klaim tentang bayi. **[PERLU CEK ringan]** apakah prosedur fasilitas membatasi dorongan perut pada lansia rapuh; saran: `pemeriksa-konten` memeriksa.
 - **119 oleh rekan:** skenario dan narasi memakai rekan yang memanggil. **[PERLU CEK]** di fasilitas, urutan panggil perawat/119 mengikuti prosedur tempat kerja.
 - **Kuis (skenario/jebakan):** 中島さん; pengguna mendadak diam, wajah pucat kebiruan, batuk tidak bersuara. A (benar): minta bantuan/119 lewat rekan, lalu tepukan punggung kuat. B (jebakan): menahan duduk tenang, tepuk pelan, mengamati dulu; terdengar peduli tetapi lambat dan tanpa 119. Kalimat berbeda dari INGAT. Jawaban **A**.
 - **Tokoh 中島さん:** grep 22 Des: 0 hasil lain di `konten/` dan `teman-belajar/src`. Pastikan tokoh video 70/72 bukan 中島 (70 = 青木, 72 = 村上).
