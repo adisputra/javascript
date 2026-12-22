@@ -52,6 +52,17 @@ const Faucet: React.FC<{ size?: number }> = ({ size = 220 }) => {
   );
 };
 
+/** Two stacked hands pressing a cloth pad straight down (no motion lines, no wound). */
+const PressPad: React.FC<{ size?: number }> = ({ size = 170 }) => (
+  <svg viewBox="0 0 200 200" width={size} height={size}>
+    <rect x={40} y={140} width={120} height={30} rx={10} fill="#FFFFFF" stroke={GREY} strokeWidth={6} />
+    <rect x={58} y={62} width={84} height={40} rx={18} fill="#F3C9A2" stroke={OD} strokeWidth={5} />
+    <rect x={50} y={94} width={100} height={44} rx={20} fill="#F3C9A2" stroke={OD} strokeWidth={5} />
+    <path d="M100 8 V44" stroke={O} strokeWidth={11} strokeLinecap="round" />
+    <path d="M82 28 L100 48 L118 28" fill="none" stroke={O} strokeWidth={11} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
 /** Small red prohibition sign (danger only). Red edges touch dark grey only, never white (no pale-pink antialias). */
 const NoSign: React.FC<{ size?: number }> = ({ size = 64 }) => (
   <svg viewBox="0 0 64 64" width={size} height={size} style={{ flexShrink: 0 }}>
@@ -133,7 +144,7 @@ const BurnNo: React.FC = () => {
     <Scene jp="やけどでしないこと" id="yang tidak dilakukan" gap={16}>
       <NoRow at={cue()} jp={"[服|ふく]がはりついたら\n[無理|むり]に[脱|ぬ]がさない"} id="pakaian menempel: jangan dipaksa lepas" />
       <NoRow at={cue("Jangan")} jp={"[水|みず]ぶくれをつぶさない・\n[強|つよ]い[水流|すいりゅう]をあてない"} id="jangan pecahkan lepuh, jangan semprot keras" />
-      <NoRow at={cue(["Jangan", "Jangan", "Jangan"])} jp={"[診察|しんさつ]の[前|まえ]に\n[薬|くすり]・[油|あぶら]をぬらない"} id="sebelum diperiksa: jangan oles salep, minyak, obat" />
+      <NoRow at={cue("mengoleskan")} jp={"[診察|しんさつ]の[前|まえ]に\n[薬|くすり]・[油|あぶら]をぬらない"} id="sebelum diperiksa: jangan oles salep, minyak, obat" />
     </Scene>
   );
 };
@@ -161,10 +172,10 @@ const Bleed: React.FC = () => {
     <Scene jp="[出血|しゅっけつ]" id="perdarahan" gap={18}>
       <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 18, ...popIn(a, 0.7) }}>
         <NumBadge n={2} size={64} bg={O} />
-        <Icon15 kind="handSign" size={150} />
+        <PressPad size={170} />
       </div>
-      <At at={cue("Tekan")} icon="medical" jp={"きれいな[布|ぬの]・ガーゼで\n[直接|ちょくせつ][強|つよ]く[押|お]さえる"} id="tekan langsung dengan kain bersih atau kasa" size={46} hl />
-      <At at={cue("Bila")} jp={"にじんだら[布|ぬの]を[足|た]して\n[押|お]さえ[続|つづ]ける"} id="bila tembus, tumpuk kain baru dan terus tekan" size={46} />
+      <At at={cue("Tekan")} icon="medical" jp={"きれいな[布|ぬの]・ガーゼで\n[直接|ちょくせつ] [強|つよ]く[押|お]さえる"} id="tekan langsung dengan kain bersih atau kasa" size={46} hl />
+      <At at={cue("Bila")} icon="medical" jp={"にじんだら[布|ぬの]を[足|た]して\n[押|お]さえ[続|つづ]ける"} id="bila tembus, tumpuk kain baru dan terus tekan" size={46} />
     </Scene>
   );
 };
@@ -189,7 +200,7 @@ const Fracture: React.FC = () => {
     <Scene jp="[骨折|こっせつ]" id="patah tulang" gap={14}>
       <PCard t={a} n={3} icon="body" jp={"[痛|いた]み・[腫|は]れ・[変形|へんけい]\n→ [骨折|こっせつ]を[疑|うたが]う"} id="nyeri, bengkak, bentuk aneh: curigai patah" size={44} />
       <NoRow at={cue("Jangan")} jp={"[動|うご]かさない・\n[元|もと]に[戻|もど]そうとしない"} id="jangan digerakkan, jangan diluruskan" size={44} />
-      <At at={cue("Topang")} icon="handSign" jp="[見|み]つけた[姿勢|しせい]のまま[支|ささ]える" id="topang pada posisi seperti ditemukan" size={42} />
+      <At at={cue("Topang")} icon="body" jp="[見|み]つけた[姿勢|しせい]のまま[支|ささ]える" id="topang pada posisi seperti ditemukan" size={42} />
       <At at={cue("panggil")} icon="people" jp="[看護師|かんごし]か119[番|ばん]" id="panggil perawat atau 119" size={46} hl />
     </Scene>
   );
@@ -249,7 +260,8 @@ export const SPEC72: UnitSpec = {
     rows: [
       { cue: "Luka", jp: "やけど＝[流水|りゅうすい]で[冷|ひ]やす", id: "luka bakar: air mengalir", size: 42 },
       { cue: "Perdarahan", jp: "[出血|しゅっけつ]＝[直接|ちょくせつ][圧迫|あっぱく]", id: "perdarahan: tekan langsung", size: 42 },
-      { cue: "Patah", jp: "[骨折|こっせつ]＝[動|うご]かさない・[報告|ほうこく]・[記録|きろく]", id: "patah tulang: jangan digerakkan; lapor & catat", size: 42 },
+      { cue: "Patah", jp: "[骨折|こっせつ]＝[動|うご]かさない", id: "patah tulang: jangan digerakkan", size: 42 },
+      { cue: "Lalu", jp: "[助|たす]けを[呼|よ]ぶ・[報告|ほうこく]・[記録|きろく]", id: "panggil bantuan, lapor & catat", size: 42 },
     ],
   },
   quiz: {
@@ -264,7 +276,7 @@ export const SPEC72: UnitSpec = {
     ask: "[村上|むらかみ]さんはどうする？",
     idLines: ["Pengguna menumpahkan teh panas ke paha, dan celananya menempel di kulit.", "Apa yang dilakukan [村上|むらかみ]さん?"],
     askCue: "Apa",
-    A: { jp: "すぐにズボンを[引|ひ]っ[張|ぱ]って[脱|ぬ]がせ、\nあった[軟膏|なんこう]をぬる", id: "langsung tarik lepas celana, oles salep yang ada", size: 38 },
+    A: { jp: "すぐにズボンを[引|ひ]っ[張|ぱ]って[脱|ぬ]がせ、\nあった[軟膏|なんこう]をぬる", id: "tarik lepas celana, oles salep yang ada", size: 38 },
     B: { jp: "[服|ふく]の[上|うえ]から[流水|りゅうすい]で[冷|ひ]やしながら\n[助|たす]けを[呼|よ]び、あとで[報告|ほうこく]する", id: "dinginkan dari atas celana dengan air mengalir sambil panggil bantuan, lalu lapor", size: 38 },
     bEnd: "melapor",
     size: 40,

@@ -40,11 +40,13 @@ const BackBlow: React.FC<{ size?: number }> = ({ size = 200 }) => {
   const f = useCurrentFrame();
   const k = (Math.sin((f / 30) * Math.PI * 2 * 0.9) + 1) / 2;
   return (
-    <svg viewBox="0 0 260 220" width={size * 1.2} height={size}>
+    <svg viewBox="0 0 300 220" width={size * 1.36} height={size}>
       <path d="M40 200 C40 150 46 110 70 80 C92 52 130 40 160 46 C176 50 184 62 180 80 C172 120 168 160 170 200" fill="#FFF3EA" stroke={GREY} strokeWidth={8} strokeLinejoin="round" />
+      <circle cx={66} cy={50} r={30} fill="#FFF3EA" stroke={GREY} strokeWidth={8} />
       <path d="M150 74 C160 86 162 100 158 112 M128 70 C136 84 138 98 134 110" fill="none" stroke={GREY} strokeWidth={6} strokeLinecap="round" opacity={0.7} />
       <circle cx={150} cy={96} r={10} fill={O} opacity={0.35} />
       <g transform={`translate(${k * 22} ${-k * 4})`}>
+        <path d="M236 96 L280 152" stroke={OD} strokeWidth={22} strokeLinecap="round" />
         <rect x={194} y={78} width={46} height={34} rx={15} fill="#F3C9A2" stroke={OD} strokeWidth={5} />
       </g>
       <path d="M192 74 L176 66 M194 96 L176 96 M192 118 L176 126" stroke={O} strokeWidth={7} strokeLinecap="round" />
@@ -190,7 +192,7 @@ const Repeat: React.FC = () => {
   const b = useSpringAt(cue("Kalau") - 4, 14);
   return (
     <Scene jp="[出|で]なければ[繰|く]り[返|かえ]す" id="bila belum keluar, ulangi" gap={18}>
-      <PCard t={a} n={6} icon="handSign" jp={"[叩打|こうだ]と[突|つ]き[上|あ]げを\n[交互|こうご]に[繰|く]り[返|かえ]す"} id="tepukan dan dorongan bergantian" size={44} />
+      <PCard t={a} n={6} icon="handSign" jp={"[叩打|こうだ]と[突|つ]き[上|あ]げを[各|かく]5[回|かい][程度|ていど]、\n[交互|こうご]に[繰|く]り[返|かえ]す"} id="tepukan dan dorongan bergantian, masing‑masing sekitar 5 kali" size={44} />
       <Arrow t={b} />
       <PCard t={b} icon="alert" jp="[反応|はんのう]がなくなったら" id="bila pengguna tidak sadar" size={44} />
       <At at={cue("panggil")} icon="heart" jp={"119[番|ばん]（まだなら）＋\n[心肺蘇生|しんぱいそせい]"} id="119 bila belum, lalu resusitasi jantung paru" size={44} hl />
@@ -254,13 +256,13 @@ export const SPEC71: UnitSpec = {
     { id: "abdo", cue: "Kalau", spec: { kind: "custom", C: Abdo }, enter: "slide" },
     { id: "abdowarn", cue: "Dorongan", spec: { kind: "custom", C: AbdoWarn }, enter: "slide" },
     { id: "repeat", cue: "Bila", spec: { kind: "custom", C: Repeat }, enter: "slide" },
-    { id: "finger", cue: ["Kalau", "Kalau"], spec: { kind: "custom", C: Finger }, enter: "slide" },
+    { id: "finger", cue: ["resusitasi", "Kalau"], spec: { kind: "custom", C: Finger }, enter: "slide" },
     { id: "report", cue: "Lalu", spec: { kind: "custom", C: Report }, enter: "slide" },
   ],
   recap: {
     cue: "Ingat",
     rows: [
-      { cue: "Tidak", jp: "サイン → [助|たす]けと119[番|ばん]", id: "tak bisa bicara, pegang leher, wajah biru: bantuan & 119", size: 40 },
+      { cue: "Ingat", jp: "サイン → [助|たす]けと119[番|ばん]", id: "tak bisa bicara, pegang leher, wajah biru: bantuan & 119", size: 40 },
       { cue: "Tepukan", jp: "[背部叩打|はいぶこうだ] → [腹部突|ふくぶつ]き[上|あ]げ、[交互|こうご]に", id: "tepukan punggung, lalu dorongan perut", size: 40 },
       { cue: ["Tepukan", "Tidak"], jp: "[反応|はんのう]なし → 119[番|ばん]・[蘇生|そせい]・[報告|ほうこく]", id: "tidak sadar: resusitasi, lalu lapor & catat", size: 40 },
     ],
