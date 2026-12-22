@@ -5,7 +5,7 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 ## Seri & status
 | No | Seri | Topik | Prioritas | Durasi | Jawaban kuis | Suara |
 |---|---|---|---|---|---|---|
-| 15 | 認知症（にんちしょう） | ① | ★★★ | — | B | — |
+| 15 | 認知症（にんちしょう） | ① | ★★★ | 155 dtk (v2, tanpa klaim jumlah soal; menunggu persetujuan Kang Adis) | B | — |
 | 16 | 認知症 | ② Bisa diobati, usia muda, MCI | ★★★ | 162 dtk | B 正常圧水頭症（せいじょうあつすいとうしょう） | rekaman Kang Adis |
 | 17 | 認知症 | ③ 中核症状（ちゅうかくしょうじょう） | ★★★ | 167 dtk | A 失行（しっこう） | rekaman Kang Adis |
 | 18 | 認知症 | ④ BPSD | ★★★ | 172 dtk | B | rekaman Kang Adis |

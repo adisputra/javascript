@@ -5,7 +5,7 @@ Hashtag sudah ada di akhir caption dan deskripsi (TikTok 5). Komentar pin sama u
 
 | Video | Durasi | Tanggal (USULAN) |
 |---|---|---|
-| 15 | belum tercatat | Kam 7 Jan 2027 |
+| 15 | 155 dtk (v2) | Kam 7 Jan 2027 |
 | 16 | 162 dtk | Jum 8 Jan 2027 |
 | 17 | 167 dtk | Sab 9 Jan 2027 |
 | 18 | 172 dtk | Min 10 Jan 2027 |

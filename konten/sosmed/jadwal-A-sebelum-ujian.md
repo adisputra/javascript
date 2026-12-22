@@ -50,7 +50,7 @@ Ritme: **1 video materi per hari**, di luar Bedah Soal/Tryout yang sudah berjala
 | Jum 29 Jan | 53 | 障害者福祉③ 虐待防止法 | siap |
 | Sab 30 Jan | 66 | 終末期① ACP | siap |
 
-Semua caption sebelum ujian disetujui Kang Adis 23 Des. Video 15 direvisi dulu (jumlah soal) sebelum 7 Jan.
+Semua caption sebelum ujian disetujui Kang Adis 23 Des. Video 15: pakai versi v2 (tanpa klaim jumlah soal), menunggu persetujuan Kang Adis.
 
 ## Setelah ujian (Senin–Jumat, HARI tiap Sabtu)
 | Tanggal | Video | Topik | Caption |
