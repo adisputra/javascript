@@ -91,7 +91,7 @@ const TanakaHead: React.FC<{ nod: number; unsure: boolean }> = ({ nod, unsure })
     {unsure ? (
       <>
         <path d="M660 291 Q673 286 686 292" fill="none" stroke={INK} strokeWidth={4.5} strokeLinecap="round" />
-        <path d="M648 244 L664 248 M686 248 L702 243" stroke={INK} strokeWidth={4} strokeLinecap="round" />
+        <path d="M648 247 L664 240 M686 240 L702 247" stroke={INK} strokeWidth={4} strokeLinecap="round" />
       </>
     ) : (
       <path d="M658 288 Q672 297 686 288" fill="none" stroke={INK} strokeWidth={4.5} strokeLinecap="round" />
