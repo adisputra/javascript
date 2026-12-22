@@ -1,12 +1,12 @@
 # Paket unggah · Video 62–63 · 移動（いどう）の介護（かいご）①–②
 
-Unit 50 · ★★★ · Video sudah disetujui Kang Adis. **Teks ini DRAF**: lolos `pemeriksa-konten` 22 Des, belum disetujui, belum diposting.
+Unit 50 · ★★★ · Video sudah disetujui Kang Adis. Teks lolos `pemeriksa-konten` 22 Des, **disetujui Kang Adis 23 Des**, belum diposting.
 Hashtag sudah ada di akhir caption dan deskripsi (TikTok 5). Komentar pin sama untuk TikTok dan YouTube. Tidak ada gambar organ, jadi tanpa kredit.
 
 | Video | Durasi | Tanggal (USULAN) |
 |---|---|---|
-| 62 | 151 dtk | Selasa 23 Feb 2027 |
-| 63 | 163 dtk | Rabu 24 Feb 2027 |
+| 62 | 151 dtk | Kam 31 Des 2026 |
+| 63 | 163 dtk | Jum 1 Jan 2027 |
 
 Jam: TikTok 20.30 JST (18.30 WIB), YouTube Shorts 21.00 JST (19.00 WIB).
 

@@ -1,16 +1,16 @@
 # Paket unggah · Video 66–69 · 終末期（しゅうまつき）の介護（かいご）①–④
 
-Unit 54 · Video sudah disetujui Kang Adis. **Teks ini DRAF**: lolos `pemeriksa-konten` 22 Des, belum disetujui, belum diposting.
+Unit 54 · Video sudah disetujui Kang Adis. Teks lolos `pemeriksa-konten` 22 Des, **disetujui Kang Adis 23 Des**, belum diposting.
 Hashtag sudah ada di akhir caption dan deskripsi (TikTok 5). Komentar pin sama untuk TikTok dan YouTube. Tidak ada gambar organ, jadi tanpa kredit.
 
 Nada unit ini tenang dan hormat: tanpa emoji, tanpa tanda seru. Caption memakai "materi belajar kaigo", bukan "materi ujian ★★★", karena topiknya belum terbukti ada di teks ujian.
 
 | Video | Durasi | Tanggal (USULAN) |
 |---|---|---|
-| 66 | 144 dtk | Senin 1 Mar 2027 |
-| 67 | 175 dtk | Selasa 2 Mar 2027 |
-| 68 | 139 dtk | Rabu 3 Mar 2027 |
-| 69 | 170 dtk | Kamis 4 Mar 2027 |
+| 66 | 144 dtk | Sab 30 Jan 2027 |
+| 67 | 175 dtk | Jum 26 Feb 2027 |
+| 68 | 139 dtk | Sen 1 Mar 2027 |
+| 69 | 170 dtk | Sel 2 Mar 2027 |
 
 Jam: TikTok 20.30 JST (18.30 WIB), YouTube Shorts 21.00 JST (19.00 WIB).
 

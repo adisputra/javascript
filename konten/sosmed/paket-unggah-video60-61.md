@@ -1,12 +1,12 @@
 # Paket unggah · Video 60–61 · 排泄（はいせつ）の介護（かいご）①–②
 
-Unit 48 · ★★★ · Video sudah disetujui Kang Adis. **Teks ini DRAF**: lolos `pemeriksa-konten` 22 Des, belum disetujui, belum diposting.
+Unit 48 · ★★★ · Video sudah disetujui Kang Adis. Teks lolos `pemeriksa-konten` 22 Des, **disetujui Kang Adis 23 Des**, belum diposting.
 Hashtag sudah ada di akhir caption dan deskripsi (TikTok 5). Komentar pin sama untuk TikTok dan YouTube. Tidak ada gambar organ (hanya ikon buatan sendiri), jadi tanpa kredit.
 
 | Video | Durasi | Tanggal (USULAN) |
 |---|---|---|
-| 60 | 164 dtk | Jumat 19 Feb 2027 |
-| 61 | 155 dtk | Senin 22 Feb 2027 |
+| 60 | 164 dtk | Sel 29 Des 2026 |
+| 61 | 155 dtk | Rab 30 Des 2026 |
 
 Jam: TikTok 20.30 JST (18.30 WIB), YouTube Shorts 21.00 JST (19.00 WIB).
 

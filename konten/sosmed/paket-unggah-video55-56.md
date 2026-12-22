@@ -1,12 +1,12 @@
 # Paket unggah · Video 55–56 · 食事（しょくじ）の介護（かいご）①–②
 
-Unit 45 · ★★★ · Video sudah disetujui Kang Adis. **Teks ini DRAF**: lolos `pemeriksa-konten` 22 Des, belum disetujui, belum diposting.
+Unit 45 · ★★★ · Video sudah disetujui Kang Adis. Teks lolos `pemeriksa-konten` 22 Des, **disetujui Kang Adis 23 Des**, belum diposting.
 Hashtag sudah ada di akhir caption dan deskripsi (TikTok 5). Komentar pin sama untuk TikTok dan YouTube. Tidak ada gambar organ, jadi tanpa kredit.
 
 | Video | Durasi | Tanggal (USULAN) |
 |---|---|---|
-| 55 | 148 dtk | Jumat 12 Feb 2027 |
-| 56 | 152 dtk | Senin 15 Feb 2027 |
+| 55 | 148 dtk | Kam 24 Des 2026 |
+| 56 | 152 dtk | Jum 25 Des 2026 |
 
 Jam: TikTok 20.30 JST (18.30 WIB), YouTube Shorts 21.00 JST (19.00 WIB).
 

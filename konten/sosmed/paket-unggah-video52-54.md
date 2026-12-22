@@ -1,13 +1,13 @@
 # Paket unggah · Video 52–54 · 障害者福祉（しょうがいしゃふくし）②–④
 
-Unit 14 · ★★★ · Video sudah disetujui Kang Adis. **Teks ini DRAF**: lolos `pemeriksa-konten` 22 Des, belum disetujui, belum diposting.
+Unit 14 · ★★★ · Video sudah disetujui Kang Adis. Teks lolos `pemeriksa-konten` 22 Des, **disetujui Kang Adis 23 Des**, belum diposting.
 Hashtag sudah ada di akhir caption dan deskripsi (TikTok 5). Komentar pin sama untuk TikTok dan YouTube. Tidak ada gambar organ, jadi tanpa kredit.
 
 | Video | Durasi | Tanggal (USULAN) |
 |---|---|---|
-| 52 | 149 dtk | Selasa 9 Feb 2027 |
-| 53 | 153 dtk | Rabu 10 Feb 2027 |
-| 54 | 156 dtk | Kamis 11 Feb 2027 |
+| 52 | 149 dtk | Kam 28 Jan 2027 |
+| 53 | 153 dtk | Jum 29 Jan 2027 |
+| 54 | 156 dtk | Kam 25 Feb 2027 |
 
 Jam: TikTok 20.30 JST (18.30 WIB), YouTube Shorts 21.00 JST (19.00 WIB).
 

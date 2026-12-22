@@ -5,7 +5,7 @@
 **Label layar:** HARI 06
 **Prioritas:** — (percakapan praktik kerja, bukan materi ujian bertanda bintang)
 **Kuis A/B:** tidak ada. Bagian latihan diakhiri jawaban sendiri dan CTA "Tulis di komentar". Urutan jawaban kuis di `INDEX.md` tidak terpengaruh.
-**Status:** video lolos QA (19 Des), menunggu persetujuan Kang Adis. Catatan: ikon ご oranye dan jam pasir di naskah diganti balon pikiran "…" di video.
+**Status:** video lolos QA (19 Des), disetujui Kang Adis 23 Des. Catatan: ikon ご oranye dan jam pasir di naskah diganti balon pikiran "…" di video.
 
 ## Alasan tema
 - Belum dipakai: Hari 02 = izin masuk kamar, Hari 03 = teh atau air, Hari 04 = sapaan pagi + tanya kondisi, Hari 05 = ajak ke toilet.

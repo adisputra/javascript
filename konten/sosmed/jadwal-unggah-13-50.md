@@ -1,5 +1,7 @@
 # Jadwal unggah · Video materi 13–50 + Hari 02 & Hari 03
 
+> **TIDAK BERLAKU sejak 23 Des 2026.** Pakai `jadwal-A-sebelum-ujian.md`.
+
 Disusun 11 Des 2026 oleh `manajer-sosmed`. Status: **DRAF, menunggu persetujuan Kang Adis.** Tidak ada yang diposting oleh agen; Kang Adis yang mengunggah.
 
 Dasar: keputusan Kang Adis 11 Des. Yang sudah tayang hanya video materi 01–12, Bedah Soal 01, dan dua animasi (`status-tayang.md`). Jadi **38 video materi (13–50) + Hari 02 + Hari 03 = 40 unggahan** masih antre.

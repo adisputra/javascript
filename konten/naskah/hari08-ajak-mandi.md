@@ -5,7 +5,7 @@
 **Label layar:** HARI 08
 **Prioritas:** — (percakapan praktik kerja, bukan materi ujian bertanda bintang)
 **Kuis A/B:** tidak ada. Bagian latihan diakhiri jawaban sendiri dan CTA "Tulis di komentar". Urutan jawaban kuis di `INDEX.md` tidak terpengaruh.
-**Status:** video lolos QA 22 Des, menunggu persetujuan Kang Adis (117 dtk).
+**Status:** video lolos QA 22 Des, disetujui Kang Adis 23 Des (117 dtk).
 
 ## Alasan tema
 - Belum dipakai: Hari 02 = izin masuk kamar, Hari 03 = teh atau air, Hari 04 = sapaan pagi + tanya kondisi, Hari 05 = ajak ke toilet, Hari 06 = keluarga datang, Hari 07 = bantuan makan.

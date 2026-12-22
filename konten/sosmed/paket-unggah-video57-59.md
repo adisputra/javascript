@@ -1,13 +1,13 @@
 # Paket unggah · Video 57–59 · 入浴（にゅうよく）・清潔保持（せいけつほじ）の介護（かいご）①–③
 
-Unit 47 · ★★★ · Video sudah disetujui Kang Adis. **Teks ini DRAF**: lolos `pemeriksa-konten` 22 Des, belum disetujui, belum diposting.
+Unit 47 · ★★★ · Video sudah disetujui Kang Adis. Teks lolos `pemeriksa-konten` 22 Des, **disetujui Kang Adis 23 Des**, belum diposting.
 Hashtag sudah ada di akhir caption dan deskripsi (TikTok 5). Komentar pin sama untuk TikTok dan YouTube. Tidak ada gambar organ, jadi tanpa kredit.
 
 | Video | Durasi | Tanggal (USULAN) |
 |---|---|---|
-| 57 | 171 dtk | Selasa 16 Feb 2027 |
-| 58 | 169 dtk | Rabu 17 Feb 2027 |
-| 59 | 158 dtk | Kamis 18 Feb 2027 |
+| 57 | 171 dtk | Sab 26 Des 2026 |
+| 58 | 169 dtk | Min 27 Des 2026 |
+| 59 | 158 dtk | Sen 28 Des 2026 |
 
 Jam: TikTok 20.30 JST (18.30 WIB), YouTube Shorts 21.00 JST (19.00 WIB).
 
