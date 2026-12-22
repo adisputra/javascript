@@ -1,0 +1,17 @@
+{
+ "dialog": {
+  "S1": {"wav": "s1.wav", "rom": "Tanaka-san, ofuro no jikan desu ga, ikaga desu ka."},
+  "T1": {"wav": "t1.wav", "rom": "Uun, ima wa chotto..."},
+  "S2": {"wav": "s2.wav", "rom": "Dewa, ato ni shimashou ka."},
+  "T2": {"wav": "t2.wav", "rom": "Ee, onegai shimasu."},
+  "S3": {"wav": "s3.wav", "rom": "Hai, wakarimashita. Mata, ato de ukagaimasu."},
+  "SP": {"wav": "s2.wav", "rom": "Dewa, ato ni shimashou ka."},
+  "SPs": {"wav": "s2.wav", "rom": "Dewa, ato ni shimashou ka.", "slow": true}
+ },
+ "seq": [
+  ["n", 0, 0.5], ["n", 1, 0.35], ["S1", 0.5], ["n", 2, 0.0], ["wait", 1.5, "wait"], ["T1", 0.5],
+  ["n", 3, 0.35], ["S2", 0.5], ["n", 4, 0.35], ["T2", 0.5], ["n", 5, 0.35], ["S3", 0.5], ["n", 6, 0.8],
+  ["n", 7, 0.6], ["n", 8, 0.2], ["count", 4.0, "count"], ["SP", 0.6], ["n", 9, 0.35], ["SPs", 0.7],
+  ["n", 10, 0.5], ["n", 11, 0.0]
+ ]
+}
