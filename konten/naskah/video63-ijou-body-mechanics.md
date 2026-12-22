@@ -3,7 +3,7 @@
 **Prioritas:** ★★★ (Unit 50)
 **Jawaban kuis:** A (sesuai arahan koordinator; urutan akhir dicatat koordinator di `INDEX.md`)
 **Perkiraan durasi:** ±140–155 dtk (narasi ±1700–1800 karakter; rasio video 55: 1776 karakter → 148 dtk)
-**Status:** video lolos QA (19 Des; kalimat soal kuis diperbaiki setelah QA video), menunggu persetujuan Kang Adis.
+**Status:** video lolos QA (19 Des; kalimat soal kuis diperbaiki setelah QA video), disetujui Kang Adis 22 Des.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor umum: ★★★ di intro card, exam pill, label atas; label seri 移動（いどう）の介護（かいご）②; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, piktogram datar, oranye (#E8590C / #C2410C) atau abu-abu**, tanpa pink. Tanpa orang nyata, lansia, fasilitas/interior nyata, seragam, merek, atau gambar dari buku. Merah hanya untuk ✕ pada tindakan yang salah, hijau hanya untuk ✓ pada tindakan yang benar; **jangan menempelkan ✕ pada prinsip yang benar** (adegan 3–5 semuanya prinsip benar: pakai nomor/ikon oranye, bukan ✓/✕)._

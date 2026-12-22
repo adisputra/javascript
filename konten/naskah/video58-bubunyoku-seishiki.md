@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** B (ditetapkan koordinator untuk batch 57–61; urutan di `INDEX.md` diperbarui koordinator)
 **Perkiraan durasi:** ±146–155 dtk (narasi ±1804 karakter; video 55 ±1776 → 148 dtk, rasio ±0,083 dtk/karakter → ±150 dtk)
-**Status:** video lolos QA (18 Des), menunggu persetujuan Kang Adis.
+**Status:** video lolos QA (18 Des), disetujui Kang Adis 22 Des.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 入浴（にゅうよく）・清潔保持（せいけつほじ）の介護（かいご）②; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, piktogram flat sederhana berwarna oranye**: baskom (洗面器) dengan uap, ember dengan uap, telapak tangan dan telapak kaki (ikon), handuk terlipat dengan garis uap, termometer ruangan, ceret/teko air panas, gunting kuku, ikon tempat tidur dengan selimut/handuk besar, figur manusia polos ala piktogram toilet (tanpa detail tubuh) untuk urutan bagian tubuh, ikon lengan (garis luar) dengan panah. **Tanpa tubuh telanjang** (figur selalu berupa siluet polos atau tertutup handuk), tanpa foto/orang nyata, tanpa lansia, tanpa seragam, tanpa interior/fasilitas, tanpa gambar dari buku. Tokoh kuis 加藤さん = maskot/ikon (bukan foto, tanpa seragam). Warna: oranye #E8590C utama, #C2410C aksen, sisanya abu-abu/krem; tetes air & uap boleh abu-abu muda/biru sangat pucat (bukan pink). Merah hanya untuk ✕, hijau hanya untuk ✓; adegan 13–14 tanpa ✓/✕. Jangan pakai pink._

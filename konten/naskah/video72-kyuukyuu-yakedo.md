@@ -4,7 +4,7 @@
 **Jawaban kuis:** B (sesuai arahan koordinator; video 69 = A, 70 dan 71 mengikuti pola selang-seling)
 **Panjang suara (karakter tanpa spasi; perkiraan dari selisih terhadap ukuran python versi sebelumnya 889/889, mohon diukur ulang dengan `len.py`):** Bagian 1 ≈ 795, Bagian 2 ≈ 927 (batas ≤ ±950).
 **Perkiraan durasi:** ±135–145 dtk
-**Status:** video lolos QA 22 Des, menunggu persetujuan Kang Adis (163 dtk). Isi keselamatan cocok dengan halaman JRC; larangan salep dan kriteria 119 dari sumber daerah.
+**Status:** video lolos QA 22 Des, disetujui Kang Adis 22 Des (163 dtk). Isi keselamatan cocok dengan halaman JRC; larangan salep dan kriteria 119 dari sumber daerah.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 緊急時（きんきゅうじ）の対応（たいおう）③; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama = teks adegan 1 (sampul). **Hanya piktogram flat oranye (#E8590C / #C2410C) atau abu-abu; tanpa gambar luka, darah, atau orang sakit**, tanpa lansia, fasilitas/interior nyata, seragam. **Tanpa merah darah**: merah hanya untuk tanda bahaya/salah (mis. tanda larangan pada butir "jangan"). Tanpa pink. Adegan materi memakai nomor ①②③ atau ikon oranye._

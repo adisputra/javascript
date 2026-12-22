@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** A (pola ditetapkan koordinator untuk batch 57–61; 59 = A)
 **Perkiraan durasi:** ±145–155 dtk (narasi ±1767 karakter; video 55 ±1776 → 148 dtk, video 56 ±1868 → 152 dtk)
-**Status:** video lolos QA (18 Des), menunggu persetujuan Kang Adis.
+**Status:** video lolos QA (18 Des), disetujui Kang Adis 22 Des.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 入浴（にゅうよく）・清潔保持（せいけつほじ）の介護（かいご）③; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, flat & sederhana, berupa ikon alat generik berwarna oranye, tanpa merek dan tanpa bentuk produk tertentu**: bak mandi biasa (persegi panjang dengan riak air), kursi mandi khusus kosong di atas bak (ikon kursi + panah turun), tandu mandi kosong (persegi panjang sempit + pagar di kedua sisi), gesper sabuk, pagar/rel, daftar periksa (clipboard ✓), roda gigi kecil (cek alat), ikon tangan + tetesan air, ikon layar angka suhu (tanpa angka derajat yang spesifik, cukup "〇〇℃"), handuk terlipat, ikon gembok/tirai untuk privasi, ikon jam pasir/langkah kaki untuk "pergi". **Tanpa tubuh telanjang, tanpa orang nyata, tanpa foto, tanpa lansia, tanpa interior kamar mandi fasilitas, tanpa seragam, tanpa gambar dari buku atau katalog.** Tokoh kuis 吉田さん = maskot/ikon (bukan foto, tanpa seragam/apron). Warna: oranye #E8590C utama, #C2410C aksen, sisanya abu-abu/krem; air boleh biru muda pucat; merah hanya untuk ✕ (adegan 9), hijau hanya untuk ✓ (adegan 6, 8, 10); tanda "hati-hati" adegan 8 memakai ⚠ oranye tua, bukan merah; adegan 13–14 tanpa ✓/✕. Jangan pakai pink._

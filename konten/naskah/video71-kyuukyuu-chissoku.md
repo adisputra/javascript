@@ -4,7 +4,7 @@
 **Jawaban kuis:** A (pola: 67A → 68B → 69A → 70B → **71A** → 72B)
 **Panjang naskah suara (diukur python, tanpa spasi):** Bagian 1 = 875, Bagian 2 = 934. Keduanya ≤ ±950.
 **Perkiraan durasi:** ±165 dtk (±1810 karakter tanpa spasi)
-**Status:** video lolos QA 22 Des, menunggu persetujuan Kang Adis (168 dtk). Aturan ibu hamil/sangat gemuk dan 5 kali bergantian cocok dengan 指針2025 消防庁 (https://www.fdma.go.jp/laws/tutatsu/items/20261023_kyuuki_01.pdf).
+**Status:** video lolos QA 22 Des, disetujui Kang Adis 22 Des (168 dtk). Aturan ibu hamil/sangat gemuk dan 5 kali bergantian cocok dengan 指針2025 消防庁 (https://www.fdma.go.jp/laws/tutatsu/items/20261023_kyuuki_01.pdf).
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 緊急時（きんきゅうじ）の対応（たいおう）②; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama menampilkan teks adegan 1 (sampul). **Visual buatan sendiri, flat, oranye (#E8590C / #C2410C) atau abu-abu**, tanpa pink. **Hanya piktogram/ikon**: tanpa gambar orang sakit atau tersedak yang realistis, tanpa wajah membiru (tanda "wajah membiru" cukup teks), tanpa lansia, fasilitas/interior, seragam, atau gambar dari buku. Boleh siluet tangan sederhana (garis) untuk tepukan punggung dan dorongan perut, tanpa wajah. Merah hanya untuk peringatan (adegan 7, 8), hijau hanya untuk ✓ bila perlu; kuis tanpa ✓/✕ dan tanpa sorotan._

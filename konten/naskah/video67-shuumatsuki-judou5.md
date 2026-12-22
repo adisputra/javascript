@@ -3,7 +3,7 @@
 **Prioritas:** ★★★ (label ikut video 66; diputuskan tetap ★★★ oleh Kang Adis 21 Des, topik tidak terbukti ada di teks ujian MHLW yang dipakai) [PERLU CEK]
 **Jawaban kuis:** A (video 66 = B)
 **Perkiraan durasi:** ±140–150 dtk (terukur 724 + 886 sebelum revisi kuis; belum diukur ulang)
-**Status:** video lolos QA, menunggu persetujuan Kang Adis.
+**Status:** video lolos QA, disetujui Kang Adis 22 Des.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor umum: sama dengan video 66. ★★★ di intro card, exam pill, label atas; label seri 終末期（しゅうまつき）の介護（かいご）②; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama menampilkan teks adegan 1 (sampul). Visual buatan sendiri, flat, oranye (#E8590C / #C2410C) atau abu-abu, tanpa pink dan biru. Topik akhir hayat: nada tenang, hanya piktogram/ikon, tanpa gambar orang sakit atau meninggal, tanpa lansia, fasilitas/interior nyata, seragam. Adegan materi semuanya fakta benar: pakai nomor ①〜⑤ atau ikon oranye, **bukan ✓/✕**. Gerak animasi pelan. Kuis: avatar + teks saja, tanpa ✓/✕ dan tanpa sorotan._

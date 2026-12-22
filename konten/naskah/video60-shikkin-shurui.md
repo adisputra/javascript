@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** B (jawaban ditetapkan koordinator; cek urutan 57–59 di `INDEX.md`)
 **Perkiraan durasi:** ±148–158 dtk (narasi ±1830 karakter setelah revisi QA; video 56 ±1868 → ±156 dtk, video 55 ±1776 → 148 dtk)
-**Status:** naskah lolos QA (18 Des) setelah revisi, siap produksi.
+**Status:** video lolos QA (18 Des) setelah revisi, disetujui Kang Adis 22 Des.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 排泄（はいせつ）の介護（かいご）①; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama sudah menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, flat & sederhana, berupa ikon**: kandung kemih sebagai **ikon skematis** (kantong bulat oranye dengan "isi" naik seperti gelas ukur, bukan anatomi), tetes urin oranye muda transparan, ikon toilet **satu warna** (oranye/abu-abu; tanpa biru/merah, tanpa simbol pria/wanita berwarna), ikon celana sederhana, ikon jam, ikon buku catatan, ikon pintu/tirai, ikon tanda tanya. **Tanpa tubuh telanjang, tanpa siluet badan berisi organ, tanpa foto orang, tanpa lansia nyata, tanpa interior/fasilitas, tanpa seragam, tanpa gambar dari buku.** Tokoh kuis 佐々木さん = maskot/ikon (bukan foto, tanpa seragam). Warna: oranye #E8590C utama, #C2410C aksen, sisanya abu-abu/krem; merah hanya untuk ✕ (adegan 9), hijau hanya untuk ✓ (adegan 9); adegan 11–12 tanpa ✓/✕. Jangan pakai pink._

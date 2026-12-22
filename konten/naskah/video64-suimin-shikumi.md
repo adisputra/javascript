@@ -3,7 +3,7 @@
 **Prioritas:** ★★★ (Unit 50)
 **Jawaban kuis:** B (sesuai arahan koordinator)
 **Perkiraan durasi:** ±140–155 dtk (narasi ±1700 karakter; rasio 0,083 dtk/karakter dari video 55)
-**Status:** video lolos QA (19 Des), menunggu persetujuan Kang Adis.
+**Status:** video lolos QA (19 Des), disetujui Kang Adis 22 Des.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor umum: ★★★ di intro card, exam pill, label atas; label seri 睡眠（すいみん）の介護（かいご）①; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, flat, oranye (#E8590C / #C2410C) atau abu-abu**, tanpa pink dan tanpa biru (malam diwakili abu-abu tua/oranye tua). Hanya piktogram/ikon: tanpa orang nyata, lansia, fasilitas/interior nyata, seragam, atau gambar dari buku. Merah hanya untuk ✕ pada tindakan salah, hijau hanya untuk ✓ pada tindakan benar. Adegan materi (3–6) semuanya fakta benar: pakai nomor ①②③ atau ikon oranye, **bukan ✓/✕**._

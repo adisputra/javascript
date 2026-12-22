@@ -3,7 +3,7 @@
 **Prioritas:** ★★★ (label dari koordinator, Unit 41; relevansi tepat di teks ujian belum diverifikasi, lihat [PERLU CEK] 1)
 **Jawaban kuis:** B (sesuai arahan koordinator; video 69 = A)
 **Perkiraan durasi:** ±160 dtk (naskah suara dihitung manual tanpa spasi/newline: Bagian 1 = 934, Bagian 2 = 935 karakter (diukur python, batas ≤ ±950))
-**Status:** video lolos QA 22 Des, menunggu persetujuan Kang Adis (171 dtk). Suara: "sepuluh detik"; layar: "paling lama 10 detik".
+**Status:** video lolos QA 22 Des, disetujui Kang Adis 22 Des (171 dtk). Suara: "sepuluh detik"; layar: "paling lama 10 detik".
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor umum: ★★★ di intro card, exam pill, label atas; label seri 緊急時（きんきゅうじ）の対応（たいおう）①; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, flat, oranye (#E8590C / #C2410C) atau abu-abu**, tanpa pink. **Hanya piktogram/ikon, tanpa gambar orang sakit, orang tergeletak, luka atau darah**, tanpa lansia, fasilitas/interior nyata, seragam, atau gambar dari buku. Adegan materi (3-8) semuanya fakta benar: pakai nomor ①②③④⑤⑥ atau ikon oranye, **bukan ✓/✕**. Kuis: tanpa ✓/✕ dan tanpa sorotan. Untuk ilustrasi kompresi cukup piktogram tangan bertumpuk + panah turun/naik dan angka; bukan gambar tubuh orang. Gerak animasi pelan._
