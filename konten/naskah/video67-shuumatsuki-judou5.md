@@ -1,6 +1,6 @@
 # Video 67 · 終末期の介護② · 死の受容の5段階
 **Judul layar:** 終末期（しゅうまつき）の介護（かいご）② 死（し）の受容（じゅよう）の五段階（ごだんかい） Lima Tahap Perasaan Menghadapi Akhir Hayat
-**Prioritas:** ★★★ (label ikut video 66; menunggu keputusan Kang Adis, topik tidak terbukti ada di teks ujian MHLW yang dipakai) [PERLU CEK]
+**Prioritas:** ★★★ (label ikut video 66; diputuskan tetap ★★★ oleh Kang Adis 21 Des, topik tidak terbukti ada di teks ujian MHLW yang dipakai) [PERLU CEK]
 **Jawaban kuis:** A (video 66 = B)
 **Perkiraan durasi:** ±140–150 dtk (terukur 724 + 886 sebelum revisi kuis; belum diukur ulang)
 **Status:** video lolos QA, menunggu persetujuan Kang Adis.
@@ -73,7 +73,7 @@ Simpan untuk diulang kapan saja. Jawab kuisnya di komentar: A atau B?
 
 ### Catatan & sumber
 - **Terverifikasi:** nama model dan lima tahapnya (否認・怒り・取引・抑うつ・受容) dikenal luas dari Elisabeth Kübler-Ross, psikiater, berasal dari pengamatan pasien terminal (diterbitkan 1969). Isi lima tahap mengikuti pengetahuan umum; saya belum membuka sumber primer pada sesi ini. [PERLU CEK] mohon `pemeriksa-konten` mencocokkan ke sumber resmi/ensiklopedia (mis. Britannica, atau materi 日本語でケアナビ / buku teks kaigo bila ada).
-- [PERLU CEK] Apakah 死の受容の5段階 muncul di kisi-kisi atau teks ujian 介護福祉士 / MHLW (di bidang 人間の尊厳, 死にゆく人の介護, atau こころとからだのしくみ). Label ★★★ ikut video 66 dan menunggu keputusan Kang Adis. Bila tidak ada dasar resmi, usulkan turun ke ★★ atau —.
+- [PERLU CEK] Apakah 死の受容の5段階 muncul di kisi-kisi atau teks ujian 介護福祉士 / MHLW (di bidang 人間の尊厳, 死にゆく人の介護, atau こころとからだのしくみ). Label ★★★ ikut video 66 dan diputuskan tetap ★★★ oleh Kang Adis 21 Des. Bila tidak ada dasar resmi, usulkan turun ke ★★ atau —.
 - [PERLU CEK] Pernyataan "tidak semua orang melalui urutan sama, bisa kembali/melewatkan" adalah kritik umum atas model ini (Kübler-Ross sendiri menyebut tahap tidak linear). Mohon dikonfirmasi.
 - [PERLU CEK] Bagian sikap petugas (terima tanpa menilai, dengarkan, jangan memaksa menyemangati, lapor ke tim): prinsip umum asuhan akhir hayat dan 人間の尊厳／コミュニケーション／報告・連絡. Dasar tertulis yang sudah terverifikasi di MHLW dari video 66: 介護者の価値観で介護をしてはいけない, 情報をチームで共有・報告, dasar "melapor ke tim". "Jangan memaksa menyemangati" belum dicocokkan ke sumber tertulis.
 - **Kuis (direvisi sesuai QA):** skenario "tahap bisa kembali" dengan 高木さん; kemarin tenang (menerima), hari ini marah. Jebakan B terdengar masuk akal (mengingatkan pengguna pada kemarin) tetapi menolak perasaan hari ini dan menganggap tahap hanya maju. Jawaban **A** (pola selang-seling setelah video 66 = B). Materi sudah mengajarkan "bisa kembali/melewatkan tahap" (Bagian 1, adegan 4) dan "terima tanpa menilai, lapor ke tim" (Bagian 2). INGAT tidak memuat kalimat kuis. Panjang A dan B dibuat mirip. Tanpa ✓/✕.

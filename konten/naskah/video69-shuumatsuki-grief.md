@@ -1,6 +1,6 @@
 # Video 69 · 終末期の介護④ · グリーフケア
 **Judul layar:** 終末期（しゅうまつき）の介護（かいご）④ グリーフケア Mendampingi Orang yang Berduka
-**Prioritas:** ★★★ (label dari koordinator; menunggu keputusan Kang Adis. Naskah tidak mengklaim topik ini sebagai materi ujian; framing: materi belajar kaigo / wawasan untuk pekerja kaigo)
+**Prioritas:** ★★★ (label dari koordinator; diputuskan tetap ★★★ oleh Kang Adis 21 Des. Naskah tidak mengklaim topik ini sebagai materi ujian; framing: materi belajar kaigo / wawasan untuk pekerja kaigo)
 **Jawaban kuis:** A (sesuai arahan koordinator; video 66 = B)
 **Perkiraan durasi:** ±140 dtk (naskah suara perkiraan manual 810 + 920 karakter tanpa spasi; belum diukur dengan `len.py`)
 **Status:** video lolos QA, menunggu persetujuan Kang Adis.
@@ -76,7 +76,7 @@ Simpan untuk diulang kapan saja. Jawab kuisnya di komentar: A atau B?
 
 ### Catatan & sumber
 - **[PERLU CEK] 1.** Definisi grief sebagai reaksi alami dan beragam (sedih, marah, bersalah, mati rasa) berasal dari pengetahuan umum penulis, belum dicocokkan dengan sumber resmi. Saran: `pemeriksa-konten` memeriksa ke MHLW (pedoman 人生の最終段階における医療・ケア) atau sumber グリーフケア/悲嘆ケア dalam teks kaigo.
-- **[PERLU CEK] 2.** Label ★★★ dari koordinator, menunggu keputusan Kang Adis; relevansi グリーフケア (atau 悲嘆（ひたん）ケア) terhadap ujian tidak terverifikasi, karena itu caption dan naskah tidak menyebut "ujian".
+- **[PERLU CEK] 2.** Label ★★★ dari koordinator, diputuskan tetap ★★★ oleh Kang Adis 21 Des; relevansi グリーフケア (atau 悲嘆（ひたん）ケア) terhadap ujian tidak terverifikasi, karena itu caption dan naskah tidak menyebut "ujian".
 - **[PERLU CEK] 3.** Butir ② (petugas juga bisa berduka) dan butir ⑤ (perawatan diri, berbagi dalam tim) berdasar praktik umum, tanpa sumber resmi; hanya selaras dengan prinsip 報告・共有 di video 66.
 - **[PERLU CEK] 4.** Anjuran "jangan berkata jangan sedih / sudah takdir", "jangan buru-buru membantah rasa bersalah keluarga", dan "jangan menyuruh cepat melupakan": praktik pendampingan umum, belum bersumber. Kunci kuis A bergantung pada ini.
 - Kalimat bagian 2 "bila perasaan berat berlangsung lama, bicarakan agar mendapat dukungan" sengaja netral dan bukan nasihat medis; tidak menyebut diagnosis.

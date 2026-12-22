@@ -3,7 +3,7 @@
 **Prioritas:** ★★★
 **Jawaban kuis:** B (sesuai arahan koordinator; video 65 = A)
 **Durasi realisasi:** 143,6 dtk (naskah suara terukur 629 + 837 karakter)
-**Status:** video lolos QA, menunggu persetujuan Kang Adis. Definisi ACP, julukan 人生会議, dan "繰り返し話し合い" terverifikasi ke MHLW (https://www.mhlw.go.jp/stf/newpage_02783.html, https://www.mhlw.go.jp/acp-jinseikaigi/library). Topik 終末期 tidak ada di teks ujian MHLW yang dipakai; label ★★★ menunggu keputusan Kang Adis.
+**Status:** video lolos QA, menunggu persetujuan Kang Adis. Definisi ACP, julukan 人生会議, dan "繰り返し話し合い" terverifikasi ke MHLW (https://www.mhlw.go.jp/stf/newpage_02783.html, https://www.mhlw.go.jp/acp-jinseikaigi/library). Topik 終末期 tidak ada di teks ujian MHLW yang dipakai; label ★★★ diputuskan tetap ★★★ oleh Kang Adis 21 Des.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor umum: ★★★ di intro card, exam pill, label atas; label seri 終末期（しゅうまつき）の介護（かいご）①; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama menampilkan teks adegan 1 (sampul). **Semua visual buatan sendiri, flat, oranye (#E8590C / #C2410C) atau abu-abu**, tanpa pink dan tanpa biru. **Topik akhir hayat: nada tenang, hanya piktogram/ikon**, tanpa gambar orang sakit atau meninggal, tanpa lansia, fasilitas/interior nyata, seragam, atau gambar dari buku. Adegan materi (3–6) semuanya fakta benar: pakai nomor ①②③ atau ikon oranye, **bukan ✓/✕**. Kuis: tanpa ✓/✕ dan tanpa sorotan. Gerak animasi pelan, tanpa efek keras._
