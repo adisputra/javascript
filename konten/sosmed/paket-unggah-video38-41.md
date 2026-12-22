@@ -1,6 +1,6 @@
 # Paket unggah · Video 38–41 · 人体（じんたい）の構造（こうぞう）と機能（きのう）①–④
 
-Unit 20 · ★★★ · Video sudah disetujui Kang Adis. Teks **DRAF**: belum diperiksa `pemeriksa-konten`, belum disetujui Kang Adis, belum diposting.
+Unit 20 · ★★★ · Video sudah disetujui Kang Adis. Teks **DRAF**: lolos `pemeriksa-konten` 22 Des, belum disetujui Kang Adis, belum diposting.
 Hashtag sudah ada di akhir caption dan deskripsi (TikTok 5). Komentar pin sama untuk TikTok dan YouTube. Tidak ada gambar organ Servier (semua diagram buatan sendiri), jadi tanpa kredit.
 
 | Video | Durasi | Tanggal (USULAN) |
