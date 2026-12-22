@@ -7,6 +7,7 @@ const { all, get, run, tx } = require('./db');
 const auth = require('./auth');
 const svc = require('./services');
 const chatbot = require('./chatbot');
+const { optimizeUploadedImage } = require('./imageOptimizer');
 
 const router = express.Router();
 const admin = express.Router();
@@ -283,7 +284,8 @@ function equipmentFields(body, file, existing = {}) {
   };
 }
 
-admin.post('/equipment', upload.single('image'), (req, res) => {
+admin.post('/equipment', upload.single('image'), wrap(async (req, res) => {
+  if (req.file) await optimizeUploadedImage(req.file);
   const f = equipmentFields(req.body, req.file);
   const stock = Math.max(0, int(req.body.stock_total));
   if (!f.name || f.price_per_day === undefined) return res.status(400).json({ error: 'Nama dan harga wajib diisi.' });
@@ -302,18 +304,19 @@ admin.post('/equipment', upload.single('image'), (req, res) => {
     return id;
   });
   res.status(201).json(svc.equipmentWithAvailability(get('SELECT * FROM equipment WHERE id = ?', id)));
-});
+}));
 
-admin.put('/equipment/:id', upload.single('image'), (req, res) => {
+admin.put('/equipment/:id', upload.single('image'), wrap(async (req, res) => {
   const e = get('SELECT * FROM equipment WHERE id = ?', req.params.id);
   if (!e) return res.status(404).json({ error: 'Barang tidak ditemukan.' });
+  if (req.file) await optimizeUploadedImage(req.file);
   const f = equipmentFields(req.body, req.file, e);
   run(
     'UPDATE equipment SET name=?, category=?, description=?, price_per_day=?, image_url=?, sku=?, active=? WHERE id=?',
     f.name, f.category, f.description, f.price_per_day, f.image_url, f.sku, f.active, e.id
   );
   res.json(svc.equipmentWithAvailability(get('SELECT * FROM equipment WHERE id = ?', e.id)));
-});
+}));
 
 admin.delete('/equipment/:id', (req, res) => {
   const e = get('SELECT * FROM equipment WHERE id = ?', req.params.id);

@@ -588,7 +588,8 @@
     const f = (k, label, type = 'text', hint = '') => `<div class="field"><label>${label}</label>${type === 'textarea' ? `<textarea name="${k}" rows="3">${esc(s[k])}</textarea>` : `<input name="${k}" type="${type}" value="${esc(s[k])}" />`}${hint ? `<div class="small muted">${hint}</div>` : ''}</div>`;
     view.innerHTML = `<form class="card pad" id="setForm" style="max-width:820px">
       <h3>Profil usaha</h3>
-      <div class="grid-2">${f('business_name', 'Nama usaha')}${f('instagram', 'Instagram (tanpa @)')}</div>
+      ${f('business_name', 'Nama usaha')}
+      <div class="grid-2">${f('instagram', 'Instagram (tanpa @)', 'text', 'Contoh: shichiadventure')}${f('tiktok', 'TikTok (tanpa @)', 'text', 'Opsional, kosongkan jika belum dipakai')}</div>
       ${f('tagline', 'Tagline')}${f('about', 'Tentang usaha', 'textarea')}
       <h3 style="margin-top:10px">Kontak & lokasi</h3>
       ${f('address', 'Alamat lengkap')}
