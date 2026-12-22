@@ -152,3 +152,42 @@ test('form kontak & pengaturan', async () => {
   await call('/admin/settings', { method: 'PUT', token: adminToken, body: { business_name: 'Toko Uji' } });
   assert.equal((await call('/info')).data.business_name, 'Toko Uji');
 });
+
+test('rute SEO, robots.txt, sitemap.xml, dan header Cache-Control', async () => {
+  const fetchRaw = (p) => fetch(`${base}${p}`);
+
+  const home = await fetchRaw('/');
+  assert.equal(home.status, 200);
+  assert.match(home.headers.get('cache-control') || '', /no-cache/);
+  const homeHtml = await home.text();
+  assert.match(homeHtml, /Shichi Adventure — Sewa Alat Camping Cicurug, Sukabumi/);
+  assert.match(homeHtml, /application\/ld\+json/);
+  assert.match(homeHtml, /Booking Cepat via WhatsApp/);
+
+  for (const p of ['/katalog', '/pricelist', '/cara-sewa', '/admin/']) {
+    const r = await fetchRaw(p);
+    assert.equal(r.status, 200, `Expected 200 for ${p}`);
+    assert.match(r.headers.get('content-type') || '', /text\/html/);
+  }
+
+  const robots = await fetchRaw('/robots.txt');
+  assert.equal(robots.status, 200);
+  assert.match(await robots.text(), /Disallow: \/admin/);
+
+  const sitemap = await fetchRaw('/sitemap.xml');
+  assert.equal(sitemap.status, 200);
+  assert.match(await sitemap.text(), /shichiadventure\.com\/katalog/);
+
+  const css = await fetchRaw('/css/style.css');
+  assert.equal(css.status, 200);
+  assert.match(css.headers.get('cache-control') || '', /max-age=86400/);
+
+  const img = await fetchRaw('/img/tenda.svg');
+  assert.equal(img.status, 200);
+  assert.match(img.headers.get('cache-control') || '', /max-age=604800/);
+});
+
+test('pengaturan TikTok tersimpan dan muncul di /api/info', async () => {
+  await call('/admin/settings', { method: 'PUT', token: adminToken, body: { tiktok: 'shichiadventure' } });
+  assert.equal((await call('/info')).data.tiktok, 'shichiadventure');
+});

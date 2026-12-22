@@ -18,18 +18,68 @@
   if (state.start < todayStr()) { state.start = todayStr(1); state.end = todayStr(3); }
 
   /* ---------- Info usaha ---------- */
+  function cleanHandle(val) {
+    return String(val || '').trim().replace(/^@+/, '');
+  }
+
+  function cleanPhoneDigits(val) {
+    const d = String(val || '').replace(/\D+/g, '');
+    if (!d) return '6282298991370';
+    return d.startsWith('0') ? '62' + d.slice(1) : d;
+  }
+
   async function loadInfo() {
     const info = (state.info = await api('/info'));
-    $$('[data-info]').forEach((el) => { if (info[el.dataset.info]) el.textContent = info[el.dataset.info]; });
-    document.title = `${info.business_name} — Sewa Alat Kamping`;
-    const wa = `https://wa.me/${info.whatsapp}`;
+    $('[data-info]').forEach((el) => { if (info[el.dataset.info]) el.textContent = info[el.dataset.info]; });
+    if (info.business_name) {
+      document.title = `${info.business_name} — Sewa Alat Camping Cicurug, Sukabumi`;
+    }
+    const waNum = cleanPhoneDigits(info.whatsapp || info.phone);
+    const wa = `https://wa.me/${waNum}`;
     $('#waLink').href = wa;
     $('#waFab').href = wa;
-    $('#mailLink').href = `mailto:${info.email}`;
-    $('#igLink').href = `https://instagram.com/${info.instagram}`;
-    $('#igLink').textContent = '@' + info.instagram;
+    $('#mailLink').href = `mailto:${info.email || ''}`;
+
+    const ig = cleanHandle(info.instagram);
+    if (ig) {
+      const igUrl = `https://instagram.com/${ig}`;
+      $('#igRow')?.classList.remove('hidden');
+      $('#igLink').href = igUrl;
+      $('#igLink').textContent = '@' + ig;
+      if ($('#footerIg')) {
+        $('#footerIg').href = igUrl;
+        $('#footerIg').textContent = 'Instagram @' + ig;
+        $('#footerIg').classList.remove('hidden');
+      }
+    } else {
+      $('#igRow')?.classList.add('hidden');
+      $('#footerIg')?.classList.add('hidden');
+    }
+
+    const tt = cleanHandle(info.tiktok);
+    if (tt) {
+      const ttUrl = `https://www.tiktok.com/@${tt}`;
+      $('#tiktokRow')?.classList.remove('hidden');
+      $('#tiktokLink').href = ttUrl;
+      $('#tiktokLink').textContent = '@' + tt;
+      if ($('#footerTiktok')) {
+        $('#footerTiktok').href = ttUrl;
+        $('#footerTiktok').textContent = 'TikTok @' + tt;
+        $('#footerTiktok').classList.remove('hidden');
+      }
+    } else {
+      $('#tiktokRow')?.classList.add('hidden');
+      $('#footerTiktok')?.classList.add('hidden');
+    }
+
     $('#map').src = `https://www.google.com/maps?q=${encodeURIComponent(info.maps_query || info.address)}&output=embed`;
-    $('#statRating').textContent = info.rating_count ? `${info.rating_avg} ★` : '–';
+    if (info.rating_count) {
+      $('#statRating').textContent = `${info.rating_avg} ★`;
+      if ($('#statRatingLabel')) $('#statRatingLabel').textContent = `rating (${info.rating_count} ulasan)`;
+    } else {
+      $('#statRating').textContent = '100%';
+      if ($('#statRatingLabel')) $('#statRatingLabel').textContent = 'alat bersih & terawat';
+    }
     $('#ratingSummary').textContent = info.rating_count
       ? `Rata-rata ${info.rating_avg} dari 5 (${info.rating_count} ulasan).`
       : 'Jadilah yang pertama memberi ulasan.';
@@ -148,6 +198,7 @@
       $('#cartItems').innerHTML = '<div class="empty">Keranjang masih kosong.<br/>Pilih barang di katalog.</div>';
       $('#cartSummary').innerHTML = '';
       $('#checkoutBtn').disabled = true;
+      if ($('#waCheckoutBtn')) $('#waCheckoutBtn').disabled = true;
       return;
     }
     let total = 0;
@@ -170,7 +221,8 @@
     $('#cartSummary').innerHTML = `<div><span class="muted">Durasi</span><span>${days} hari</span></div>
       <div class="total"><span>Total</span><span class="tnum">${rupiah(total)}</span></div>`;
     $('#checkoutBtn').disabled = problem;
-    $('#checkoutBtn').textContent = state.user ? 'Kirim pesanan' : 'Masuk untuk memesan';
+    $('#checkoutBtn').textContent = state.user ? 'Kirim pesanan via akun' : 'Masuk & pesan via akun';
+    if ($('#waCheckoutBtn')) $('#waCheckoutBtn').disabled = problem;
   }
 
   $('#cartItems').addEventListener('click', (e) => {
@@ -194,6 +246,48 @@
 
   $('#cartStart').onchange = () => setDates($('#cartStart').value, $('#cartEnd').value);
   $('#cartEnd').onchange = () => setDates($('#cartStart').value, $('#cartEnd').value);
+
+  function buildWhatsAppOrderUrl() {
+    const lines = cartLines();
+    const days = daysBetween(state.start, state.end);
+    const biz = state.info.business_name || 'Shichi Adventure';
+    const waNum = cleanPhoneDigits(state.info.whatsapp || state.info.phone);
+    const pickupText = $('#pickup').value === 'antar' ? 'Diantar (ongkir menyusul)' : 'Ambil di toko';
+    const notes = ($('#notes').value || '').trim();
+
+    let total = 0;
+    const itemLines = lines.map(({ item, qty }) => {
+      const sub = item.price_per_day * qty * days;
+      total += sub;
+      return `• ${item.name} × ${qty} (${rupiah(item.price_per_day)}/hari × ${days} hari) = ${rupiah(sub)}`;
+    });
+
+    const msgLines = [
+      `Halo ${biz}, saya mau booking sewa alat camping:`,
+      '',
+      `📅 Tanggal sewa: ${fmtDate(state.start)} – ${fmtDate(state.end)} (${days} hari)`,
+      `📦 Metode pengambilan: ${pickupText}`,
+      '',
+      'Daftar alat:',
+      ...itemLines,
+      '',
+      `💰 Estimasi total: ${rupiah(total)}`,
+    ];
+    if (notes) msgLines.push(`📝 Catatan: ${notes}`);
+    msgLines.push('', 'Mohon konfirmasi ketersediaan & cara DP ya. Terima kasih!');
+
+    return `https://wa.me/${waNum}?text=${encodeURIComponent(msgLines.join('\n'))}`;
+  }
+
+  if ($('#waCheckoutBtn')) {
+    $('#waCheckoutBtn').onclick = () => {
+      const lines = cartLines();
+      if (!lines.length) { toast('Keranjang masih kosong.'); return; }
+      const over = lines.find(({ item, qty }) => qty > item.available);
+      if (over) { toast(`Stok ${over.item.name} hanya ${over.item.available} untuk tanggal ini.`); return; }
+      window.open(buildWhatsAppOrderUrl(), '_blank', 'noopener');
+    };
+  }
 
   $('#checkoutBtn').onclick = async () => {
     if (!state.user) { openModal('authModal'); return; }
@@ -423,6 +517,12 @@
       try { setUser(await api('/me')); } catch { setUser(null, null); }
     }
     await Promise.all([loadInfo().catch(() => {}), loadCatalog(), loadReviews().catch(() => {})]);
+    const path = location.pathname.replace(/\/+$/, '');
+    if (path === '/katalog' || path === '/pricelist') {
+      $('#katalog')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (path === '/cara-sewa') {
+      $('#cara-sewa')?.scrollIntoView({ behavior: 'smooth' });
+    }
   }
   init();
 })();

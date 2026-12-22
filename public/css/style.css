@@ -250,3 +250,12 @@ footer { padding: 28px 0 90px; color: var(--muted); font-size: 0.875rem; border-
 .quick button { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; padding: 5px 10px; font: inherit; font-size: 0.8rem; cursor: pointer; }
 .chat-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); background: var(--surface); }
 .chat-form input { flex: 1; }
+
+/* ===== Booking Cepat WA & Sosial ===== */
+.btn-wa { background: #1fa855; color: #ffffff; border-color: transparent; }
+.btn-wa:hover { filter: brightness(1.06); }
+.drawer-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.wa-hint { text-align: center; font-size: 0.78rem; margin-top: -2px; }
+.footer-socials { display: inline-flex; gap: 14px; align-items: center; }
+.footer-socials a { text-decoration: none; }
+.footer-socials a:hover { text-decoration: underline; }

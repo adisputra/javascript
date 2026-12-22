@@ -4,6 +4,30 @@ const { loadUser } = require('./src/auth');
 const routes = require('./src/routes');
 const { ensureSeed } = require('./src/seed');
 
+const PUBLIC_DIR = path.join(__dirname, 'public');
+const INDEX_HTML = path.join(PUBLIC_DIR, 'index.html');
+const ADMIN_HTML = path.join(PUBLIC_DIR, 'admin', 'index.html');
+
+function setStaticCacheHeaders(res, filePath) {
+  const rel = path.relative(PUBLIC_DIR, filePath).replace(/\\/g, '/');
+  if (rel.startsWith('uploads/')) {
+    res.setHeader('Cache-Control', 'public, max-age=2592000'); // 30 hari
+  } else if (rel.startsWith('img/')) {
+    res.setHeader('Cache-Control', 'public, max-age=604800'); // 7 hari
+  } else if (rel.startsWith('css/') || rel.startsWith('js/')) {
+    res.setHeader('Cache-Control', 'public, max-age=86400'); // 1 hari
+  } else if (rel === 'robots.txt' || rel === 'sitemap.xml') {
+    res.setHeader('Cache-Control', 'public, max-age=3600'); // 1 jam
+  } else if (rel.endsWith('.html')) {
+    res.setHeader('Cache-Control', 'no-cache');
+  }
+}
+
+function sendHtml(res, file) {
+  res.setHeader('Cache-Control', 'no-cache');
+  res.sendFile(file);
+}
+
 function createApp() {
   ensureSeed();
   const app = express();
@@ -21,8 +45,13 @@ function createApp() {
   });
 
   app.use('/api', loadUser, routes);
-  app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
-  app.get('/admin', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'index.html')));
+  app.use(express.static(PUBLIC_DIR, { extensions: ['html'], setHeaders: setStaticCacheHeaders }));
+
+  // Rute SEO-friendly untuk halaman utama (tidak mengembalikan 404)
+  app.get(['/katalog', '/katalog/', '/pricelist', '/pricelist/', '/cara-sewa', '/cara-sewa/'], (_req, res) =>
+    sendHtml(res, INDEX_HTML)
+  );
+  app.get(['/admin', '/admin/'], (_req, res) => sendHtml(res, ADMIN_HTML));
   return app;
 }
 
