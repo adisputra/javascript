@@ -87,6 +87,9 @@ const BigNum: React.FC<{ t: number; num: string; unit: string; id: string }> = (
   </Card>
 );
 
+/** Down arrow that appears together with the card below it. */
+const StepArrow: React.FC<{ at: number }> = ({ at }) => <Arrow t={useSpringAt(at - 4, 14)} />;
+
 const Arrow: React.FC<{ t: number }> = ({ t }) => <div style={{ textAlign: "center", fontSize: 44, fontWeight: 900, color: OD, lineHeight: 0.8, ...popIn(t, 0.6) }}>↓</div>;
 
 // ---------- scenes ----------
@@ -150,7 +153,7 @@ const Breath: React.FC = () => {
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <Head head={{ jp: "[呼吸|こきゅう]を[確認|かくにん]", id: "periksa napas" }} />
       <div style={{ position: "absolute", top: 404, left: L, width: W, display: "flex", flexDirection: "column", gap: 14 }}>
-        <PCard t={a} n={3} icon="alert" jp="10[秒|びょう][以内|いない]で[確認|かくにん]" id="kurang lebih 10 detik" size={46} />
+        <PCard t={a} n={3} icon="alert" jp="10[秒|びょう][以内|いない]で[確認|かくにん]" id="paling lama 10 detik" size={46} />
         <At at={cue("Tidak")} jp={"[普段|ふだん]どおりの[呼吸|こきゅう]がない\n→ [心停止|しんていし]とみなす"} id="tidak bernapas: anggap jantung berhenti" size={42} />
         <At at={cue("Napas")} jp={"[普段|ふだん]どおりでない[呼吸|こきゅう]は\n[正常|せいじょう]ではない"} id="napas tersengal / tidak biasa: bukan normal" size={42} />
         <At at={cue("Bila")} jp={"[迷|まよ]ったら[心停止|しんていし]とみなして\n[胸骨圧迫|きょうこつあっぱく]"} id="bila ragu: anggap henti jantung, mulai kompresi" size={42} hl />
@@ -163,6 +166,7 @@ const Breath: React.FC = () => {
 const Press: React.FC = () => {
   const cue = useCue();
   const f = useCurrentFrame();
+  const h = useSpringAt(cue() + 2, 14);
   const a = useSpringAt(cue("Tumpuk") - 4, 14);
   const d = useSpringAt(cue("sedalam") - 4, 14);
   const press = (Math.sin((f / 30) * Math.PI * 2 * (110 / 60)) + 1) / 2;
@@ -170,10 +174,11 @@ const Press: React.FC = () => {
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <Head head={{ jp: "[胸骨圧迫|きょうこつあっぱく]", id: "kompresi dada" }} />
       <div style={{ position: "absolute", top: 404, left: L, width: W, display: "flex", flexDirection: "column", gap: 18 }}>
-        <div style={{ display: "flex", justifyContent: "center", ...popIn(a, 0.7) }}>
-          <Hands press={a > 0.9 ? press : 0} size={200} />
+        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 18, ...popIn(h, 0.7) }}>
+          <NumBadge n={4} size={64} bg={O} />
+          <Hands press={h > 0.9 ? press : 0} size={200} />
         </div>
-        <PCard t={a} n={4} icon="heart" jp={"[胸|むね]の[真|ま]ん[中|なか]に[手|て]を[重|かさ]ね、\n[真上|まうえ]から[押|お]す"} id="tumpuk tangan di tengah dada, tekan lurus" size={42} />
+        <PCard t={a} icon="heart" jp={"[胸|むね]の[真|ま]ん[中|なか]に[手|て]を[重|かさ]ね、\n[真上|まうえ]から[押|お]す"} id="tumpuk tangan di tengah dada, tekan lurus" size={42} />
         <div style={{ display: "flex", gap: 16 }}>
           <BigNum t={d} num="5" unit="cm" id="kedalaman sekitar 5 cm" />
           <BigNum t={useSpringAt(cue(["sedalam", "tidak"]) - 4, 14)} num="6" unit="cmまで" id="tidak lebih dari 6 cm" />
@@ -233,7 +238,7 @@ const AedSteps: React.FC = () => {
         </div>
         {steps.map((s, i) => (
           <React.Fragment key={s.cue}>
-            {i > 0 && <Arrow t={1} />}
+            {i > 0 && <StepArrow at={cue(s.cue)} />}
             <At at={cue(s.cue)} jp={s.jp} id={s.id} size={48} />
           </React.Fragment>
         ))}
@@ -270,8 +275,13 @@ const Role: React.FC = () => {
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <Head head={{ jp: "[介護職|かいごしょく]の[役割|やくわり]", id: "peran petugas kaigo" }} />
       <div style={{ position: "absolute", top: 404, left: L, width: W, display: "flex", flexDirection: "column", gap: 14 }}>
-        {rows.map((r, i) => (
-          <At key={r.cue} at={cue(r.cue)} n={i === 0 ? 6 : undefined} icon={r.icon} jp={r.jp} id={r.id} size={44} />
+        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 24, ...popIn(useSpringAt(cue() + 2, 14), 0.7) }}>
+          <NumBadge n={6} size={64} bg={O} />
+          <Icon15 kind="people" size={110} />
+          <Icon15 kind="medical" size={110} />
+        </div>
+        {rows.map((r) => (
+          <At key={r.cue} at={cue(r.cue)} icon={r.icon} jp={r.jp} id={r.id} size={44} />
         ))}
       </div>
     </AbsoluteFill>
@@ -285,7 +295,7 @@ const Wish: React.FC = () => {
   const b = useSpringAt(cue("ikuti") - 4, 14);
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
-      <Head head={{ jp: "[蘇生|そせい]しない[希望|きぼう]があれば", id: "bila ada permintaan tidak resusitasi" }} />
+      <Head head={{ jp: "[蘇生|そせい]しない[希望|きぼう]があれば", id: "bila ada permintaan tidak resusitasi", size: 70 }} />
       <div style={{ position: "absolute", top: 404, left: L, width: W, display: "flex", flexDirection: "column", gap: 24 }}>
         <PCard t={a} icon="family" jp={"[本人|ほんにん]・[家族|かぞく]の\n[希望|きぼう]がある"} id="permintaan dari pengguna atau keluarga" size={46} />
         <Arrow t={b} />
