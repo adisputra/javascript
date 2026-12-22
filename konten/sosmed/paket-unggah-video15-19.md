@@ -1,6 +1,6 @@
 # Paket unggah · Video 15–19 · 認知症（にんちしょう）の理解（りかい）①–⑤
 
-Unit 24 · ★★★ · Teks **DRAF**: lolos `pemeriksa-konten` 22 Des, belum disetujui Kang Adis, belum diposting.
+Unit 24 · ★★★ · Teks lolos `pemeriksa-konten` 22 Des, **disetujui Kang Adis 23 Des**, belum diposting.
 Hashtag sudah ada di akhir caption dan deskripsi (TikTok 5). Komentar pin sama untuk TikTok dan YouTube. Kredit gambar organ hanya tercatat untuk video 42–45, jadi di sini tanpa kredit.
 
 | Video | Durasi | Tanggal (USULAN) |

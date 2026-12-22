@@ -1,6 +1,6 @@
 # Paket unggah · Video 29 · 介護（かいご）の基本（きほん）② 身体拘束（しんたいこうそく）の禁止（きんし）
 
-★★★ · Video sudah disetujui Kang Adis (30 Nov). Teks **DRAF**: lolos `pemeriksa-konten` 22 Des, belum disetujui Kang Adis, belum diposting.
+★★★ · Video sudah disetujui Kang Adis (30 Nov). Teks lolos `pemeriksa-konten` 22 Des, **disetujui Kang Adis 23 Des**, belum diposting.
 Hashtag sudah ada di akhir caption dan deskripsi (TikTok 5). Komentar pin sama untuk TikTok dan YouTube. Kredit gambar organ hanya tercatat untuk video 42–45, jadi di sini tanpa kredit.
 
 | Video | Durasi | Tanggal (USULAN) |

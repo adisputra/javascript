@@ -1,6 +1,6 @@
 # Paket unggah · Video 42–45 · 人体（じんたい）の構造（こうぞう）と機能（きのう）⑤–⑧
 
-Unit 20 · ★★★ · Video sudah disetujui Kang Adis. Teks **DRAF**: lolos `pemeriksa-konten` 22 Des, belum disetujui Kang Adis, belum diposting.
+Unit 20 · ★★★ · Video sudah disetujui Kang Adis. Teks lolos `pemeriksa-konten` 22 Des, **disetujui Kang Adis 23 Des**, belum diposting.
 Hashtag sudah ada di caption dan deskripsi (TikTok 5). Komentar pin sama untuk TikTok dan YouTube.
 **Keempat video memakai gambar organ Servier Medical Art. Baris kredit di akhir caption dan deskripsi wajib dan jangan dihapus** (teks dari `konten/naskah/kredit-gambar-organ.md`).
 
