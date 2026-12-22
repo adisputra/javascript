@@ -25,32 +25,32 @@ Ritme: **1 video materi per hari**, di luar Bedah Soal/Tryout yang sudah berjala
 | Sen 4 Jan | 70 | 緊急時① AED | siap |
 | Sel 5 Jan | 71 | 緊急時② 窒息 | siap |
 | Rab 6 Jan | 72 | 緊急時③ やけど・出血・骨折 | siap |
-| Kam 7 Jan | 15 | 認知症① | **belum** |
-| Jum 8 Jan | 16 | 認知症② bisa diobati, usia muda, MCI | **belum** |
-| Sab 9 Jan | 17 | 認知症③ 中核症状 | **belum** |
-| Min 10 Jan | 18 | 認知症④ BPSD | **belum** |
-| Sen 11 Jan | 19 | 認知症⑤ HDS-R vs MMSE | **belum** |
-| Sel 12 Jan | 20 | 認知症⑥ 認知症／うつ／せん妄 | **belum** |
-| Rab 13 Jan | 21 | 認知症⑦ 認知症ケア | **belum** |
-| Kam 14 Jan | 22 | 認知症⑧ 薬物療法 | **belum** |
-| Jum 15 Jan | 23 | 認知症⑨ 基本法と機関 | **belum** |
-| Sab 16 Jan | 24 | 認知症⑩ 地域の支え | **belum** |
-| Min 17 Jan | 38 | 人体① 骨・筋肉 | **belum** |
-| Sen 18 Jan | 39 | 人体② 関節の動き | **belum** |
-| Sel 19 Jan | 40 | 人体③ 心臓と血液循環 | **belum** |
-| Rab 20 Jan | 41 | 人体④ 呼吸器 | **belum** |
-| Kam 21 Jan | 42 | 人体⑤ 消化と吸収 | **belum** |
-| Jum 22 Jan | 43 | 人体⑥ 腎臓と排泄 | **belum** |
-| Sab 23 Jan | 44 | 人体⑦ 脳と神経 | **belum** |
-| Min 24 Jan | 45 | 人体⑧ 感覚器と皮膚 | **belum** |
-| Sen 25 Jan | 29 | 介護の基本② 身体拘束の禁止 | **belum** |
+| Kam 7 Jan | 15 | 認知症① | lolos QA, tunggu persetujuan |
+| Jum 8 Jan | 16 | 認知症② bisa diobati, usia muda, MCI | lolos QA, tunggu persetujuan |
+| Sab 9 Jan | 17 | 認知症③ 中核症状 | lolos QA, tunggu persetujuan |
+| Min 10 Jan | 18 | 認知症④ BPSD | lolos QA, tunggu persetujuan |
+| Sen 11 Jan | 19 | 認知症⑤ HDS-R vs MMSE | lolos QA, tunggu persetujuan |
+| Sel 12 Jan | 20 | 認知症⑥ 認知症／うつ／せん妄 | lolos QA, tunggu persetujuan |
+| Rab 13 Jan | 21 | 認知症⑦ 認知症ケア | lolos QA, tunggu persetujuan |
+| Kam 14 Jan | 22 | 認知症⑧ 薬物療法 | lolos QA, tunggu persetujuan |
+| Jum 15 Jan | 23 | 認知症⑨ 基本法と機関 | lolos QA, tunggu persetujuan |
+| Sab 16 Jan | 24 | 認知症⑩ 地域の支え | lolos QA, tunggu persetujuan |
+| Min 17 Jan | 38 | 人体① 骨・筋肉 | lolos QA, tunggu persetujuan |
+| Sen 18 Jan | 39 | 人体② 関節の動き | lolos QA, tunggu persetujuan |
+| Sel 19 Jan | 40 | 人体③ 心臓と血液循環 | lolos QA, tunggu persetujuan |
+| Rab 20 Jan | 41 | 人体④ 呼吸器 | lolos QA, tunggu persetujuan |
+| Kam 21 Jan | 42 | 人体⑤ 消化と吸収 | lolos QA, tunggu persetujuan |
+| Jum 22 Jan | 43 | 人体⑥ 腎臓と排泄 | lolos QA, tunggu persetujuan |
+| Sab 23 Jan | 44 | 人体⑦ 脳と神経 | lolos QA, tunggu persetujuan |
+| Min 24 Jan | 45 | 人体⑧ 感覚器と皮膚 | lolos QA, tunggu persetujuan |
+| Sen 25 Jan | 29 | 介護の基本② 身体拘束の禁止 | lolos QA, tunggu persetujuan |
 | Sel 26 Jan | 46 | 総合支援法① 目的と対象 | siap |
 | Rab 27 Jan | 47 | 総合支援法② 自立支援給付 | siap |
 | Kam 28 Jan | 52 | 障害者福祉② 差別解消法 | siap |
 | Jum 29 Jan | 53 | 障害者福祉③ 虐待防止法 | siap |
 | Sab 30 Jan | 66 | 終末期① ACP | siap |
 
-Batas caption: 15–24 siap sebelum 7 Jan, 38–45 dan 29 siap sebelum 17 Jan.
+Caption 15–24, 29, dan 38–45 lolos QA 22 Des, menunggu persetujuan Kang Adis.
 
 ## Setelah ujian (Senin–Jumat, HARI tiap Sabtu)
 | Tanggal | Video | Topik | Caption |
