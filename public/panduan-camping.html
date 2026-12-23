@@ -74,86 +74,149 @@
         <a href="/#kontak">Kontak</a>
       </nav>
       <div class="spacer"></div>
-      <a class="btn btn-wa" data-wa target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ghost page-wa-btn" data-wa target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.5 2.5 0 0 0 1.7-1.2 2 2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+        <span class="btn-label">WhatsApp</span>
+      </a>
+      <a class="btn" href="/katalog">Sewa alat</a>
       <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
     </div>
   </header>
 
   <section class="page-hero">
-    <div class="container guide-wrap">
-      <span class="badge ok">Cicurug • Cidahu • Gunung Salak</span>
+    <div class="container">
+      <span class="badge ok page-kicker">Cicurug • Cidahu • Gunung Salak</span>
       <h1>Panduan camping lokal untuk pemula</h1>
       <p class="lead">Ringkas, praktis, dan dekat lokasi sewa. Cocok untuk trip 2H1M dari Sukabumi, Bogor, atau Jakarta selatan.</p>
-    </div>
-  </section>
-
-  <section class="alt" style="padding-top:12px">
-    <div class="container guide-wrap">
-      <h2>Checklist perlengkapan camping pemula (2H1M)</h2>
-      <ul>
-        <li>Tenda sesuai jumlah orang, plus flysheet jika area terbuka atau rawan angin.</li>
-        <li>Sleeping bag dan matras untuk setiap peserta.</li>
-        <li>Kompor portable, gas, dan nesting/cooking set.</li>
-        <li>Lampu tenda atau headlamp, terutama jika camping di kaki Gunung Salak.</li>
-        <li>Carrier jika jalur masuk berupa trek, plus air minum dan logistik pribadi.</li>
-      </ul>
-      <p>Kalau tidak mau menyusun satuan, mulai dari <a href="/paket">paket sewa 2H1M</a>.</p>
-
-      <h2>Tips memilih tenda sesuai jumlah orang</h2>
-      <ul>
-        <li><b>2 orang:</b> tenda kapasitas 2–3. Lebih ringan dibawa, cukup untuk sleeping bag berdua.</li>
-        <li><b>3–4 orang:</b> tenda kapasitas 4–5 agar ada ruang gerak dan tas di dalam.</li>
-        <li><b>Keluarga atau grup kecil:</b> tenda 4–5 / Pavillo, atau beberapa tenda kecil jika area camp sempit.</li>
-        <li>Untuk rombongan sekolah atau kantor, hitung kebutuhan di <a href="/sewa-grup">estimator sewa grup</a>.</li>
-      </ul>
-
-      <h2>Aturan sewa singkat &amp; jam buka</h2>
-      <ul>
-        <li>Lokasi: Jl. Pasir Pacar, Pasawahan, Cicurug, Sukabumi.</li>
-        <li>Jam buka: setiap hari 07.00–22.00 WIB.</li>
-        <li>Booking bisa via WhatsApp 0822-9899-1370 atau akun di website.</li>
-        <li>Ambil barang di toko dengan identitas asli. Konfirmasi stok dulu, terutama akhir pekan.</li>
-        <li>Paket resmi berlaku per 2H1M. Alat tambahan bisa disewa satuan di katalog.</li>
-      </ul>
-
-      <h2>FAQ</h2>
-      <div class="faq">
-        <details open>
-          <summary>Berapa lama durasi sewa standar?</summary>
-          <p>Durasi standar paket adalah <b>2H1M</b> (2 hari 1 malam). Jika lebih lama, sebutkan tanggal kembali saat booking.</p>
-        </details>
-        <details>
-          <summary>Apakah harus ambil paket?</summary>
-          <p>Tidak. Paket lebih hemat untuk kebutuhan umum. Sewa satuan tetap tersedia di <a href="/katalog">katalog</a>.</p>
-        </details>
-        <details>
-          <summary>Bisa untuk LDKS, makrab, atau gathering?</summary>
-          <p>Bisa. Buka <a href="/sewa-grup">Sewa Grup</a>, isi jumlah peserta, lalu kirim permintaan penawaran via WhatsApp.</p>
-        </details>
-        <details>
-          <summary>Bagaimana cara ke lokasi?</summary>
-          <p>Shichi Adventure ada di Jl. Pasir Pacar, Pasawahan, Cicurug. Area ini dekat akses wisata Gunung Salak dan Cidahu.</p>
-        </details>
-      </div>
-
-      <div class="cta-row">
-        <a class="btn" href="/paket">Lihat paket 2H1M</a>
-        <a class="btn btn-ghost" href="/sewa-grup">Sewa grup</a>
-        <a class="btn btn-ghost" href="/katalog">Katalog satuan</a>
-        <button class="btn btn-wa" type="button" data-panduan-wa>Tanya via WhatsApp</button>
+      <div class="jump-pills">
+        <a class="chip" href="#checklist">Checklist 2H1M</a>
+        <a class="chip" href="#pilih-tenda">Pilih tenda</a>
+        <a class="chip" href="#aturan">Aturan &amp; lokasi</a>
+        <a class="chip" href="#faq">FAQ</a>
       </div>
     </div>
   </section>
 
-  <footer>
-    <div class="container row">
+  <section class="alt guide-page">
+    <div class="container guide-stack">
+      <article class="card guide-card" id="checklist">
+        <h2>Checklist perlengkapan camping pemula (2H1M)</h2>
+        <p>Daftar singkat sebelum berangkat. Kalau belum mau menyusun satuan, mulai dari paket sewa 2H1M.</p>
+        <ul class="check-grid">
+          <li><span class="chk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span><span>Tenda sesuai jumlah orang, plus flysheet jika area terbuka atau rawan angin.</span></li>
+          <li><span class="chk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span><span>Sleeping bag dan matras untuk setiap peserta.</span></li>
+          <li><span class="chk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span><span>Kompor portable, gas, dan nesting/cooking set.</span></li>
+          <li><span class="chk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span><span>Lampu tenda atau headlamp, terutama jika camping di kaki Gunung Salak.</span></li>
+          <li><span class="chk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span><span>Carrier jika jalur masuk berupa trek, plus air minum dan logistik pribadi.</span></li>
+        </ul>
+        <div class="guide-cta-inline">
+          <a class="btn" href="/paket">Lihat paket 2H1M</a>
+          <a class="btn btn-ghost" href="/katalog">Susun dari katalog</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" id="pilih-tenda">
+        <h2>Tips memilih tenda sesuai jumlah orang</h2>
+        <p>Pilih kapasitas dengan ruang gerak dan tas di dalam, bukan hanya jumlah orang di label.</p>
+        <div class="tent-grid">
+          <div class="tent-card">
+            <span class="badge ok kicker">2 orang</span>
+            <h3>Tenda kapasitas 2–3</h3>
+            <p>Lebih ringan dibawa, cukup untuk sleeping bag berdua.</p>
+          </div>
+          <div class="tent-card">
+            <span class="badge ok kicker">3–4 orang</span>
+            <h3>Tenda kapasitas 4–5</h3>
+            <p>Ada ruang gerak dan tas di dalam tenda.</p>
+          </div>
+          <div class="tent-card">
+            <span class="badge ok kicker">Keluarga / grup</span>
+            <h3>Tenda 4–5 / Pavillo</h3>
+            <p>Atau beberapa tenda kecil jika area camp sempit. Rombongan besar bisa dihitung di estimator sewa grup.</p>
+          </div>
+        </div>
+        <div class="guide-cta-inline">
+          <a class="btn btn-ghost" href="/sewa-grup">Estimator sewa grup</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" id="aturan">
+        <h2>Aturan sewa singkat &amp; jam buka</h2>
+        <p>Ambil barang di toko setelah stok dikonfirmasi, terutama akhir pekan.</p>
+        <ul class="rule-list">
+          <li><span class="ico">📍</span><div><b>Lokasi</b><div class="muted" data-info="address">Jl. Pasir Pacar, Pasawahan, Cicurug, Sukabumi.</div></div></li>
+          <li><span class="ico">🕗</span><div><b>Jam buka</b><div class="muted" data-info="hours">Setiap hari 07.00–22.00 WIB.</div></div></li>
+          <li><span class="ico">💬</span><div><b>Booking</b><div class="muted">Bisa via WhatsApp <span data-info="phone">0822-9899-1370</span> atau akun di website.</div></div></li>
+          <li><span class="ico">🪪</span><div><b>Ambil barang</b><div class="muted">Ambil di toko dengan identitas asli. Konfirmasi stok dulu, terutama akhir pekan.</div></div></li>
+          <li><span class="ico">⛺</span><div><b>Paket &amp; satuan</b><div class="muted">Paket resmi berlaku per 2H1M. Alat tambahan bisa disewa satuan di <a href="/katalog">katalog</a>. Langkah lengkap ada di <a href="/cara-sewa">cara sewa</a>.</div></div></li>
+        </ul>
+      </article>
+
+      <article class="card guide-card" id="faq">
+        <h2>FAQ</h2>
+        <p>Jawaban singkat sebelum booking.</p>
+        <div class="faq">
+          <details open>
+            <summary>Berapa lama durasi sewa standar?</summary>
+            <p>Durasi standar paket adalah <b>2H1M</b> (2 hari 1 malam). Jika lebih lama, sebutkan tanggal kembali saat booking.</p>
+          </details>
+          <details>
+            <summary>Apakah harus ambil paket?</summary>
+            <p>Tidak. Paket lebih hemat untuk kebutuhan umum. Sewa satuan tetap tersedia di <a href="/katalog">katalog</a>.</p>
+          </details>
+          <details>
+            <summary>Bisa untuk LDKS, makrab, atau gathering?</summary>
+            <p>Bisa. Buka <a href="/sewa-grup">Sewa Grup</a>, isi jumlah peserta, lalu kirim permintaan penawaran via WhatsApp.</p>
+          </details>
+          <details>
+            <summary>Bagaimana cara ke lokasi?</summary>
+            <p>Shichi Adventure ada di Jl. Pasir Pacar, Pasawahan, Cicurug. Area ini dekat akses wisata Gunung Salak dan Cidahu.</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="card guide-bottom-cta">
+        <h2>Siap berangkat camping?</h2>
+        <p>Pilih paket 2H1M, hitung sewa grup, atau susun alat satuan dari katalog.</p>
+        <div class="cta-row">
+          <a class="btn" href="/paket">Lihat paket 2H1M</a>
+          <a class="btn btn-ghost" href="/sewa-grup">Sewa grup</a>
+          <a class="btn btn-ghost" href="/katalog">Katalog satuan</a>
+          <button class="btn btn-wa-quiet" type="button" data-panduan-wa>Tanya via WhatsApp</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="brand">
+          <span class="brand-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 12 4l9 16Z"/><path d="M12 20v-6"/></svg></span>
+          <span data-info="business_name">Shichi Adventure</span>
+        </a>
+        <p data-info="address">Jl. Pasir Pacar, Pasawahan, Cicurug, Sukabumi</p>
+        <p data-info="hours">Setiap hari 07.00 – 22.00 WIB</p>
+      </div>
+      <div class="footer-col">
+        <b>Jelajahi</b>
+        <a href="/katalog">Katalog</a>
+        <a href="/paket">Paket 2H1M</a>
+        <a href="/sewa-grup">Sewa Grup</a>
+        <a href="/panduan-camping">Panduan</a>
+        <a href="/cara-sewa">Cara Sewa</a>
+        <a href="/#kontak">Kontak</a>
+      </div>
+      <div class="footer-col">
+        <b>Hubungi</b>
+        <a data-wa target="_blank" rel="noopener">WhatsApp <span data-info="phone">0822-9899-1370</span></a>
+        <a data-ig class="hidden" target="_blank" rel="noopener">Instagram</a>
+        <a data-tiktok class="hidden" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+    <div class="container footer-copy">
       <span>© <span id="year"></span> <span data-info="business_name">Shichi Adventure</span></span>
-      <span class="footer-socials">
-        <a href="/paket" class="muted">Paket</a>
-        <a href="/sewa-grup" class="muted">Sewa Grup</a>
-        <a data-ig class="muted hidden" target="_blank" rel="noopener">Instagram</a>
-        <a data-tiktok class="muted hidden" target="_blank" rel="noopener">TikTok</a>
-      </span>
+      <a href="/admin">Login admin</a>
     </div>
   </footer>
   <div class="toast" id="toast"></div>
