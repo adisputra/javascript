@@ -73,6 +73,7 @@ Per bab: materi → kuis ("Jawab dalam hati… 3, 2, 1", tanpa CTA pendek) → k
   - Naskah dibagi 2 bagian, masing-masing ≤ ±1000 karakter.
 - Bila kuota gratis habis, boleh pindah ke model TTS lain **setelah disetujui Kang Adis**.
 - **Video panjang memakai suara klon Kang Adis dari ElevenLabs** (keputusan 30 Nov). Video panjang dibuat per unit setelah semua video pendek unit itu lengkap, ★★★ dulu.
+  - Naskah untuk ElevenLabs (`eleven_multilingual_v2`): istilah Jepang di dalam kalimat Indonesia ditulis **hiragana/katakana**, jangan kanji (kanji dibaca bahasa Mandarin; hasil uji 23 Des). Batas file contoh klon 10 MB per file.
 - Rujukan utama isi: materi di buku Kang Adis (tetap kalimat sendiri, nama buku tidak disebut).
 - (Catatan lama) Pembuka 15–30 dtk dengan suara Kang Adis sendiri untuk video panjang (syarat monetisasi YouTube: konten massal mirip template tidak dimonetisasi, jadi perlu ciri khas sendiri).
 
