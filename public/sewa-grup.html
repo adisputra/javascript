@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sewa Alat Camping Grup &amp; Event — Shichi Adventure Cicurug</title>
+  <meta name="description" content="Sewa perlengkapan camping untuk LDKS, makrab, gathering, dan event sekolah atau kantor di Cicurug, Sukabumi. Cek kapasitas stok live dan minta penawaran grup via WhatsApp." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://shichiadventure.com/sewa-grup" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Shichi Adventure" />
+  <meta property="og:title" content="Sewa Alat Camping Grup &amp; Event — Shichi Adventure Cicurug" />
+  <meta property="og:description" content="Estimator sewa grup 20/50/100 orang dengan stok katalog live. Cocok untuk LDKS, makrab, dan gathering." />
+  <meta property="og:url" content="https://shichiadventure.com/sewa-grup" />
+  <meta property="og:image" content="https://shichiadventure.com/img/tenda.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/img/tenda.svg" />
+</head>
+<body>
+  <header class="nav page-nav">
+    <div class="container">
+      <a href="/" class="brand">
+        <span class="brand-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 12 4l9 16Z"/><path d="M12 20v-6"/></svg></span>
+        <span data-info="business_name">Shichi Adventure</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="/katalog">Katalog</a>
+        <a href="/paket">Paket</a>
+        <a href="/sewa-grup" class="active">Sewa Grup</a>
+        <a href="/panduan-camping">Panduan</a>
+        <a href="/cara-sewa">Cara Sewa</a>
+        <a href="/#kontak">Kontak</a>
+      </nav>
+      <div class="spacer"></div>
+      <a class="btn btn-wa" data-wa target="_blank" rel="noopener">WhatsApp</a>
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="badge ok">LDKS • Makrab • Gathering</span>
+      <h1>Sewa grup &amp; event camping</h1>
+      <p class="lead">Untuk sekolah, kampus, komunitas, dan perusahaan yang camping di sekitar Cicurug, Cidahu, atau Gunung Salak. Kapasitas di bawah diambil langsung dari stok katalog.</p>
+      <div class="cap-grid">
+        <div class="card"><b id="capTents">–</b><span class="muted small">unit tenda</span></div>
+        <div class="card"><b id="capBags">–</b><span class="muted small">sleeping bag</span></div>
+        <div class="card"><b id="capMats">–</b><span class="muted small">matras</span></div>
+        <div class="card"><b id="capUnits">–</b><span class="muted small">total unit tersedia</span></div>
+        <div class="card"><b id="capTypes">–</b><span class="muted small">jenis alat aktif</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" style="padding-top:24px">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Estimator sewa grup</h2>
+          <p>Hitungan cepat dari harga katalog per hari. Penawaran final dikonfirmasi admin.</p>
+        </div>
+      </div>
+      <form class="card pad" id="grpForm">
+        <div class="preset-row">
+          <button class="chip" type="button" data-preset="20">20 orang</button>
+          <button class="chip" type="button" data-preset="50">50 orang</button>
+          <button class="chip" type="button" data-preset="100">100 orang</button>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label for="grpPeople">Jumlah peserta</label><input type="number" id="grpPeople" min="1" max="500" value="20" /></div>
+          <div class="field"><label for="grpStart">Tanggal ambil</label><input type="date" id="grpStart" /></div>
+        </div>
+        <div class="field"><label for="grpEnd">Tanggal kembali</label><input type="date" id="grpEnd" /></div>
+        <div class="toggle-row">
+          <label><input type="checkbox" id="grpLarger" checked /> Utamakan tenda lebih besar</label>
+          <label><input type="checkbox" id="grpChairs" /> Tambah kursi lipat</label>
+          <label><input type="checkbox" id="grpLamps" /> Tambah lampu</label>
+        </div>
+      </form>
+      <div id="estResult"></div>
+      <p class="small muted" style="margin-top:14px">Untuk paket 2–4 orang, lihat <a href="/paket">halaman paket 2H1M</a>. Alat satuan ada di <a href="/katalog">katalog</a>.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container row">
+      <span>© <span id="year"></span> <span data-info="business_name">Shichi Adventure</span></span>
+      <span class="footer-socials">
+        <a href="/paket" class="muted">Paket</a>
+        <a href="/panduan-camping" class="muted">Panduan</a>
+        <a data-ig class="muted hidden" target="_blank" rel="noopener">Instagram</a>
+        <a data-tiktok class="muted hidden" target="_blank" rel="noopener">TikTok</a>
+      </span>
+    </div>
+  </footer>
+  <div class="toast" id="toast"></div>
+  <script src="/js/common.js"></script>
+  <script src="/js/site.js"></script>
+  <script src="/js/sewa-grup.js"></script>
+</body>
+</html>

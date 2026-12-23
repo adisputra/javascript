@@ -5,18 +5,18 @@ const { all, get, run, tx } = require('./db');
 const ACTIVE_STATUSES = ['menunggu', 'dikonfirmasi', 'diambil'];
 
 const DEFAULT_SETTINGS = {
-  business_name: 'Rimba Camp Rental',
-  tagline: 'Sewa perlengkapan kamping lengkap, bersih, siap petualangan.',
+  business_name: 'Shichi Adventure',
+  tagline: 'Sewa perlengkapan camping & hiking lengkap, bersih, siap petualangan.',
   about:
-    'Kami menyediakan tenda, carrier, sleeping bag, alat masak, dan perlengkapan outdoor lain yang dirawat setelah setiap pemakaian.',
-  address: 'Jl. Contoh No. 1, Kota Anda',
-  phone: '0812-0000-0000',
-  whatsapp: '6281200000000',
-  email: 'halo@contoh.com',
+    'Sewa alat camping dan hiking di Pasawahan, Cicurug, Sukabumi, dekat Gunung Salak dan Cidahu. Tenda, carrier, sleeping bag, dan alat masak dirawat setelah setiap pemakaian.',
+  address: 'Jl. Pasir Pacar, Pasawahan, Cicurug, Sukabumi',
+  phone: '0822-9899-1370',
+  whatsapp: '6282298991370',
+  email: 'halo@shichiadventure.com',
   instagram: 'shichiadventure',
-  tiktok: '',
-  hours: 'Setiap hari 08.00 – 21.00',
-  maps_query: 'Monas, Jakarta',
+  tiktok: 'shichiadventure',
+  hours: 'Setiap hari 07.00 – 22.00 WIB',
+  maps_query: 'Jl. Pasir Pacar, Pasawahan, Cicurug, Sukabumi',
   bank_info: 'BCA 1234567890 a.n. Pemilik Usaha',
   late_fee_percent: '100',
   min_days: '1',

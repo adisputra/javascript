@@ -1,5 +1,5 @@
 // Data awal: akun admin, katalog contoh, dan (opsional) data demo.
-const { get, run, tx, db } = require('./db');
+const { get, run, tx, db, seedPackages } = require('./db');
 const { hashPassword } = require('./auth');
 const { today, addDays } = require('./services');
 
@@ -25,6 +25,7 @@ const REVIEWS = [
 ];
 
 function ensureSeed({ demo = process.env.SEED_DEMO !== '0' } = {}) {
+  seedPackages();
   const adminEmail = (process.env.ADMIN_EMAIL || 'admin@rental.local').toLowerCase();
   if (!get("SELECT id FROM users WHERE role = 'admin'")) {
     run(
@@ -33,7 +34,10 @@ function ensureSeed({ demo = process.env.SEED_DEMO !== '0' } = {}) {
       hashPassword(process.env.ADMIN_PASSWORD || 'admin123')
     );
   }
-  if (get('SELECT COUNT(*) AS n FROM equipment').n > 0) return;
+  if (get('SELECT COUNT(*) AS n FROM equipment').n > 0) {
+    seedPackages();
+    return;
+  }
 
   tx(() => {
     for (const [name, category, description, price, stock, img] of EQUIPMENT) {
@@ -91,12 +95,14 @@ function ensureSeed({ demo = process.env.SEED_DEMO !== '0' } = {}) {
     mk('RKDEMO-0004', c2, addDays(t, 3), addDays(t, 5), 'menunggu', [[2, 2], [7, 4]], 0);
     run("INSERT INTO maintenance (equipment_id, qty, description, cost) VALUES (1, 1, 'Ganti frame patah & jahit flysheet', 75000)");
   });
+  seedPackages();
 }
 
 if (require.main === module) {
   if (process.argv.includes('--reset')) {
     db.exec(`DELETE FROM sessions; DELETE FROM payments; DELETE FROM booking_items; DELETE FROM stock_movements;
              DELETE FROM bookings; DELETE FROM maintenance; DELETE FROM reviews; DELETE FROM messages;
+             DELETE FROM package_items; DELETE FROM packages; DELETE FROM wa_clicks;
              DELETE FROM equipment; DELETE FROM users; DELETE FROM sqlite_sequence;`);
   }
   ensureSeed();

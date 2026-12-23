@@ -176,7 +176,9 @@ test('rute SEO, robots.txt, sitemap.xml, dan header Cache-Control', async () => 
 
   const sitemap = await fetchRaw('/sitemap.xml');
   assert.equal(sitemap.status, 200);
-  assert.match(await sitemap.text(), /shichiadventure\.com\/katalog/);
+  const sitemapXml = await sitemap.text();
+  assert.match(sitemapXml, /shichiadventure\.com\/katalog/);
+  assert.match(sitemapXml, /shichiadventure\.com\/paket/);
 
   const css = await fetchRaw('/css/style.css');
   assert.equal(css.status, 200);
@@ -190,4 +192,79 @@ test('rute SEO, robots.txt, sitemap.xml, dan header Cache-Control', async () => 
 test('pengaturan TikTok tersimpan dan muncul di /api/info', async () => {
   await call('/admin/settings', { method: 'PUT', token: adminToken, body: { tiktok: 'shichiadventure' } });
   assert.equal((await call('/info')).data.tiktok, 'shichiadventure');
+});
+
+test('GET /api/packages menampilkan 4 paket resmi dan seeding idempoten', async () => {
+  const { seedPackages } = require('../src/db');
+  seedPackages();
+  seedPackages();
+  const { status, data } = await call('/packages');
+  assert.equal(status, 200);
+  assert.equal(data.length, 4);
+  const names = data.map((p) => p.name);
+  assert.deepEqual(names, ['Paket Camping Berdua', 'Paket Muncak Berdua', 'Paket Keluarga', 'Paket Camping Ceria']);
+  const berdua = data[0];
+  assert.equal(berdua.capacity, 2);
+  assert.equal(berdua.item_count, 9);
+  assert.equal(berdua.normal_price, 110000);
+  assert.equal(berdua.package_price, 95000);
+  assert.equal(berdua.savings, 15000);
+  assert.equal(berdua.duration_label, '2H1M');
+  assert.equal(berdua.items.length, 7);
+  assert.equal(data[3].package_price, 220000);
+  assert.equal(data[3].savings, 35000);
+  const again = await call('/packages');
+  assert.equal(again.data.length, 4);
+});
+
+test('POST /api/events menerima payload valid dan menolak yang tidak lengkap', async () => {
+  const bad = await call('/events', { method: 'POST', body: { source: 'tiktok' } });
+  assert.equal(bad.status, 400);
+  const empty = await call('/events', { method: 'POST', body: {} });
+  assert.equal(empty.status, 400);
+  const ok = await call('/events', {
+    method: 'POST',
+    body: { source: 'tiktok', medium: 'social', campaign: 'paket2h1m', page: '/paket', action: 'booking_paket' },
+  });
+  assert.equal(ok.status, 201);
+  assert.equal(ok.data.ok, true);
+  const ok2 = await call('/events', {
+    method: 'POST',
+    body: { source: 'tiktok', page: '/paket', action: 'booking_paket' },
+  });
+  assert.equal(ok2.status, 201);
+});
+
+test('GET /api/admin/wa-sources wajib admin dan mengelompokkan sumber', async () => {
+  assert.equal((await call('/admin/wa-sources')).status, 401);
+  assert.equal((await call('/admin/wa-sources', { token: userToken })).status, 403);
+  const { status, data } = await call('/admin/wa-sources', { token: adminToken });
+  assert.equal(status, 200);
+  assert.ok(data.days_7.total >= 2);
+  assert.ok(data.days_30.total >= 2);
+  assert.ok(data.all_time.total >= 2);
+  const tiktok = data.all_time.by_source.find((r) => r.key === 'tiktok');
+  assert.ok(tiktok && tiktok.count >= 2);
+  assert.ok(data.all_time.by_page.some((r) => r.key === '/paket'));
+  assert.ok(data.all_time.by_action.some((r) => r.key === 'booking_paket'));
+});
+
+test('rute HTML Fase 2 dan sitemap memuat paket, sewa grup, panduan', async () => {
+  const fetchRaw = (p) => fetch(`${base}${p}`);
+  for (const p of ['/paket', '/sewa-grup', '/panduan-camping', '/paket/', '/sewa-grup/', '/panduan-camping/']) {
+    const r = await fetchRaw(p);
+    assert.equal(r.status, 200, `Expected 200 for ${p}`);
+    assert.match(r.headers.get('content-type') || '', /text\/html/);
+  }
+  const paket = await (await fetchRaw('/paket')).text();
+  assert.match(paket, /Paket Camping|Memuat paket/);
+  const grup = await (await fetchRaw('/sewa-grup')).text();
+  assert.match(grup, /Estimator Sewa Grup|Estimator sewa grup/);
+  const panduan = await (await fetchRaw('/panduan-camping')).text();
+  assert.match(panduan, /FAQPage/);
+  assert.match(panduan, /BreadcrumbList/);
+  const sitemap = await (await fetchRaw('/sitemap.xml')).text();
+  assert.match(sitemap, /shichiadventure\.com\/paket/);
+  assert.match(sitemap, /shichiadventure\.com\/sewa-grup/);
+  assert.match(sitemap, /shichiadventure\.com\/panduan-camping/);
 });

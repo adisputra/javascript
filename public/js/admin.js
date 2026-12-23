@@ -144,6 +144,27 @@
         </div>
       </div>`;
     $$('[data-booking]', view).forEach((a) => (a.onclick = (e) => { e.preventDefault(); bookingDetail(+a.dataset.booking); }));
+
+    try {
+      const wa = await api('/admin/wa-sources');
+      const period = (title, block) => `
+        <div class="card pad panel">
+          <h3>${title} <span class="muted small">(${block.total} klik)</span></h3>
+          ${table(['Sumber', '#Klik'], (block.by_source || []).map((r) => `<tr><td>${esc(r.key || '-')}</td><td class="num">${r.count}</td></tr>`), 'Belum ada klik.')}
+          <div class="small muted" style="margin-top:10px">Halaman: ${(block.by_page || []).map((r) => `${esc(r.key || '-')} (${r.count})`).join(' • ') || '—'}</div>
+          <div class="small muted">Aksi: ${(block.by_action || []).map((r) => `${esc(r.key || '-')} (${r.count})`).join(' • ') || '—'}</div>
+        </div>`;
+      view.insertAdjacentHTML('beforeend', `
+        <div class="card pad panel" style="margin-top:16px">
+          <h3>Sumber Klik WhatsApp</h3>
+          <p class="small muted">Rekap klik tombol booking WhatsApp dari UTM, ref, atau kunjungan langsung.</p>
+        </div>
+        <div class="panel-grid" style="margin-top:12px">
+          ${period('7 hari terakhir', wa.days_7)}
+          ${period('30 hari terakhir', wa.days_30)}
+        </div>
+        <div style="margin-top:12px">${period('Sepanjang waktu', wa.all_time)}</div>`);
+    } catch {}
   };
 
   /* =========================================================
