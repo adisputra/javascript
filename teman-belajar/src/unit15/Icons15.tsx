@@ -13,6 +13,7 @@ const W = "#FFFFFF";
 export type Icon15Kind =
   | "body"
   | "bulb"
+  | "lamp"
   | "heart"
   | "pill"
   | "box"
@@ -90,6 +91,14 @@ const shapes: Record<Icon15Kind, React.ReactNode> = {
       <circle cx={48} cy={40} r={15} fill={W} />
       <path d="M42 54 L54 54 M43 59 L53 59" stroke={W} strokeWidth={4} strokeLinecap="round" />
       <path d="M48 20 L48 15 M30 28 L26 24 M66 28 L70 24" stroke={W} strokeWidth={4} strokeLinecap="round" />
+    </g>
+  ),
+  lamp: (
+    <g>
+      <path d="M50 4 L50 24" stroke={OD} strokeWidth={5} strokeLinecap="round" />
+      <path d="M22 52 Q24 26 50 24 Q76 26 78 52 Z" fill={O} />
+      <circle cx={50} cy={58} r={11} fill="#FFD8BF" stroke={OD} strokeWidth={4} />
+      <path d="M50 76 L50 92 M30 70 L19 82 M70 70 L81 82" stroke={O} strokeWidth={6} strokeLinecap="round" />
     </g>
   ),
   heart: <path d="M50 88 Q14 62 12 38 Q12 16 32 14 Q44 14 50 28 Q56 14 68 14 Q88 16 88 38 Q86 62 50 88 Z" fill={O} />,

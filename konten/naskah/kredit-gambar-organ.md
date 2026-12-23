@@ -1,4 +1,4 @@
-# Kredit gambar organ (video 42–45)
+# Kredit gambar organ (video 42–45, 74)
 
 Keputusan Kang Adis (5 Des): organ tubuh memakai **ilustrasi medis berlisensi** dengan **warna alami organ**. Ini pengecualian dari aturan warna oranye, dan hanya berlaku untuk gambar organ. Teks, label, dan sorotan tetap oranye.
 
@@ -10,7 +10,7 @@ Keputusan Kang Adis (5 Des): organ tubuh memakai **ilustrasi medis berlisensi** 
 - File gambar beserta daftar asalnya ada di `teman-belajar/public/organ/` (lihat `KREDIT.md` di folder itu).
 
 ## Teks kredit untuk caption
-Wajib ditempel di akhir caption TikTok dan deskripsi YouTube untuk video 42, 43, 44, dan 45:
+Wajib ditempel di akhir caption TikTok dan deskripsi YouTube untuk video 42, 43, 44, 45, dan 74:
 ```
 Ilustrasi organ: Servier Medical Art (smart.servier.com) via Wikimedia Commons, CC BY-SA 3.0 (creativecommons.org/licenses/by-sa/3.0), dimodifikasi.
 ```
@@ -29,3 +29,6 @@ Di layar, kredit kecil juga dicantumkan pada kartu penutup.
 | 45 | Mata | Visual system - Normal eye 1 |
 | 45 | Telinga | Auditory system - Ear 2 |
 | 45 | Kulit | Dermatology - Skin |
+| 74 | Mata (老視, 白内障: sorotan lensa) | Visual system - Normal eye 1 |
+| 74 | Telinga (聴覚) | Auditory system - Ear 2 |
+| 74 | Kulit (皮膚感覚) | Dermatology - Skin |

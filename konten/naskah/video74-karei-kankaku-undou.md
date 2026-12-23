@@ -4,7 +4,7 @@
 **Jawaban kuis:** B (sesuai arahan koordinator; 72 = B, 73 = A, pola selang-seling)
 **Panjang suara:** hitungan manual termasuk spasi dan baris baru: Bagian 1 ±926, Bagian 2 ±932 karakter (batas ≤ 1000); ukur ulang dengan `len.py` sebelum TTS.
 **Perkiraan durasi:** ±150–165 dtk
-**Status:** naskah lolos QA 23 Des (saran diterapkan); produksi video
+**Status:** video lolos QA 23 Des (162 dtk), menunggu persetujuan Kang Adis
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 加齢（かれい）による変化（へんか）①; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar" + kredit kecil gambar organ. Frame pertama = teks adegan 1 (sampul). Piktogram flat oranye (#E8590C / #C2410C) atau abu-abu; tanpa foto lansia, interior rumah/fasilitas nyata, atau seragam. Jangan menggambar lansia bungkuk atau lemah. Tanpa pink; merah hanya untuk tanda larangan kecil. Furigana pada pita/label kecil minimal ±18 px._
@@ -42,7 +42,7 @@ _Kuis: avatar 西村（にしむら）さん bukan foto, tanpa seragam. **Tanpa 
 ### Naskah suara — Bagian 1 (850–950 karakter)
 Airnya terasa hangat biasa, padahal terlalu panas. Kenapa bisa begitu?
 
-Ini karei ni yoru shintai kinou no henka, perubahan fungsi tubuh karena usia. Bagian satu: indra dan gerak tubuh.
+Temanya, karei ni yoru shintai kinou no henka. Artinya, perubahan fungsi tubuh karena usia. Bagian satu: indra dan gerak tubuh.
 
 Perubahannya berbeda pada setiap orang. Jadi, kenali orangnya, jangan menebak dari umur saja.
 
@@ -130,3 +130,4 @@ Ilustrasi organ: Servier Medical Art (smart.servier.com) via Wikimedia Commons, 
 ### Catatan QA (23 Des 2026)
 - Dibaca langsung oleh QA: 老視 dan 白内障 https://www.mhlw.go.jp/content/12600000/001446632.pdf ; silau https://www.mhlw.go.jp/content/000653510.pdf ; 暗順応・バランス・個人差 https://www.mhlw.go.jp/content/11302000/000585317.pdf ; panas & haus https://www.mhlw.go.jp/content/001118213.pdf ; サルコペニア https://www.mhlw.go.jp/content/12401000/000557577.pdf ; cek suhu air dengan tangan petugas https://www.mhlw.go.jp/topics/bukyoku/isei/i-anzen/1/torikumi/naiyou/manual/5m.html dan buku teks MHLW 001471473.pdf (±hlm. 191).
 - **[PERLU CEK]** rasa **dingin** yang menumpul: hanya ringkasan pencarian (makalah universitas), belum ada sumber MHLW yang terbaca. Narasi memakai "bisa kurang terasa".
+- **Pelafalan (23 Des):** rekaman pertama membaca "Ini karei ni yoru" menjadi "karena nenrei ni yoru". Kalimat diganti "Temanya, karei ni yoru ..."; rekaman kedua terdengar benar (かれいによる).

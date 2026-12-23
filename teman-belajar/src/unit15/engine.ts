@@ -93,8 +93,12 @@ export type UnitSpec = {
     size?: number;
     card?: { jp: string };
     avatar?: Icon15Kind;
+    /** extra frames before the "Jawab di komentar!" pill (default 0). */
+    pillDelay?: number;
   };
   ctaCue: Cue;
+  /** small credit line on the closing logo card (e.g. organ illustrations). */
+  credit?: string;
 };
 
 export type UnitProps = { captions: WordCaption[]; pages: CaptionPage[] };

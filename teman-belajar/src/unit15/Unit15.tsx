@@ -690,7 +690,7 @@ const Quiz: React.FC = () => {
   const ta = useSpringAt(cue("A") - 2, 14);
   const tb = useSpringAt(cue("B", aSec) - 2, 14);
   const fBEnd = cue(q.bEnd, bSec);
-  const comment = useSpringAt(fBEnd + 16, 10);
+  const comment = useSpringAt(fBEnd + 16 + (q.pillDelay ?? 0), 10);
   const jpLine: React.CSSProperties = { fontSize: q.size ?? 40, fontWeight: 900, color: INK, lineHeight: 1.6, whiteSpace: "nowrap", textAlign: "left" };
   const idLine: React.CSSProperties = { fontSize: 29, fontWeight: 900, color: INK, lineHeight: 1.35 };
   return (
@@ -800,6 +800,7 @@ const Cta: React.FC = () => {
 };
 
 const Outro: React.FC = () => {
+  const s = useSpec();
   const t = useSpringAt(T_FRAMES - 4, 12);
   const line = useSpringAt(T_FRAMES + 8);
   return (
@@ -807,6 +808,7 @@ const Outro: React.FC = () => {
       <div style={{ marginTop: -180, display: "flex", flexDirection: "column", alignItems: "center", gap: 40 }}>
         <Img src={staticFile("TB_logo_horizontal.png")} style={{ width: 820, ...popIn(t, 0.7) }} />
         <div style={{ height: 12, width: 520 * line, borderRadius: 6, background: `linear-gradient(90deg, ${O}, ${OD})` }} />
+        {s.credit && <div style={{ fontSize: 24, fontWeight: 700, color: "#6B5E57", opacity: t, whiteSpace: "nowrap" }}>{s.credit}</div>}
       </div>
     </AbsoluteFill>
   );
