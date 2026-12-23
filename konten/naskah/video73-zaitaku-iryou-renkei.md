@@ -4,7 +4,7 @@
 **Jawaban kuis:** A (sesuai arahan koordinator; 71 = A, 72 = B, pola selang-seling)
 **Panjang suara:** kedua bagian 850–980 karakter termasuk spasi (batas ≤ 1000); ukur ulang dengan `len.py` sebelum TTS.
 **Perkiraan durasi:** ±150–165 dtk
-**Status:** naskah lolos QA 23 Des setelah revisi; produksi video
+**Status:** video lolos QA 23 Des (156 dtk), menunggu persetujuan Kang Adis
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 在宅医療（ざいたくいりょう）・緊急時（きんきゅうじ）の対応（たいおう）④; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama = teks adegan 1 (sampul). Piktogram flat oranye (#E8590C / #C2410C) atau abu-abu; tanpa foto lansia, interior rumah/fasilitas nyata, atau seragam. Tanpa pink; merah hanya untuk tanda larangan kecil. Furigana pada pita/label kecil minimal ±18 px._
@@ -56,13 +56,13 @@ Keempat, peran kaigo fukushishi. Kamu melihat keseharian orang itu dari dekat. P
 ### Naskah suara — Bagian 2 (850–980 karakter)
 Catat perubahannya, lalu laporkan kepada perawat atau penanggung jawab layanan. Jangan menebak penyakitnya, dan jangan mengubah obatnya sendiri.
 
-Kelima, tashokushu renkei, kerja sama antarprofesi. Dokter, perawat, apoteker, dan petugas kaigo saling berbagi informasi. Rapatnya bernama saabisu tantousha kaigi. Kea maneejaa yang mengundang. Pada dasarnya, pengguna layanan dan keluarga juga ikut.
+Kelima, kerja sama antarprofesi, atau tashokushu renkei. Dokter, perawat, apoteker, dan petugas kaigo saling berbagi informasi. Rapatnya bernama saabisu tantousha kaigi. Kea manejaa yang mengundang. Pada dasarnya, pengguna layanan dan keluarga juga ikut.
 
 Ingat.
 Oushing, dipanggil.
 Houmong shinryou, terjadwal.
 Houmong kango, pakai shijisho.
-Rapat tim, oleh kea maneejaa.
+Rapat tim, oleh kea manejaa.
 
 Sekarang, kuis.
 Ogawa-sang berkunjung. Pengguna layanan makan jauh lebih sedikit dan tampak lesu. Dokter baru datang tiga hari lagi. Apa yang dilakukan Ogawa-sang?
@@ -86,7 +86,7 @@ Tulis jawaban kuismu di komentar, A atau B?
 | kaigo fukushishi | kaigo fukushishi (介護福祉士) |
 | tashokushu renkei | tashokushu renkei (多職種連携) |
 | saabisu tantousha kaigi | saabisu tantousha kaigi (サービス担当者会議) |
-| kea maneejaa | kea maneejaa (ケアマネジャー) |
+| kea manejaa | kea maneejaa (ケアマネジャー) |
 
 Catatan TTS: cek dengar "oushing" (o panjang), "houmong shinryou", "zaitaku ryouyou shieng shinryoujo" (panjang, jangan terburu-buru), "tashokushu", "kea maneejaa". "dua puluh empat jam" dan "tiga hari" ditulis dengan kata.
 
