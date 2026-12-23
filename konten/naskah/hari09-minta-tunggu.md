@@ -5,7 +5,7 @@
 **Label layar:** HARI 09
 **Prioritas:** — (percakapan praktik kerja, bukan materi ujian bertanda bintang)
 **Kuis A/B:** tidak ada. Bagian latihan diakhiri jawaban sendiri dan CTA "Tulis di komentar". Urutan jawaban kuis di `INDEX.md` tidak terpengaruh.
-**Status:** naskah lolos QA 23 Des (saran diterapkan); produksi video
+**Status:** video lolos QA 23 Des (117 dtk), menunggu persetujuan Kang Adis
 
 ## Alasan tema
 - Belum dipakai: Hari 02 = izin masuk kamar, Hari 03 = teh atau air, Hari 04 = sapaan pagi + tanya kondisi, Hari 05 = ajak ke toilet, Hari 06 = keluarga datang, Hari 07 = bantuan makan, Hari 08 = ajak mandi.
@@ -144,7 +144,7 @@ Subtitle mengikuti suara. Narasi: teks Indonesia apa adanya. Dialog Jepang: roma
 - Nampan kosong polos; ditaruh di meja kecil sebelum petugas mendekat. Jangan ada tulisan atau nama di nampan.
 - Beliau **tidak diberi label** kondisi atau penyakit apa pun, termasuk di adegan keselamatan (cukup teks dan ikon netral, tanpa gambar orang jatuh atau kesakitan).
 - Ikon jam: angka tidak wajib; busur 5 menit oranye. Jarum bergerak hanya di adegan "Minta menunggu" dan "Kembali".
-- Warna: oranye merek (`#E8590C`, aksen `#C2410C`). Merah hanya untuk garis kartu "Jangan minta menunggu"; hijau hanya untuk centang saat kembali dan kartu "Tangani dulu, atau panggil rekan". Tanpa pink.
+- Warna: oranye merek (`#E8590C`, aksen `#C2410C`). Merah hanya untuk garis kartu "Jangan minta menunggu"; hijau hanya untuk centang saat kembali dan kartu "Dahulukan beliau, atau panggil rekan". Tanpa pink.
 - Panggilan beliau **tidak** digambarkan sebagai gangguan; wajah petugas tetap ramah.
 - Balon: font ±44 atau lebar ±540 px, teks tidak menempel tepi. Arti dipecah sesuai ` / `.
 - Label latihan: "Kamu (petugas)".

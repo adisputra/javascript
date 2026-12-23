@@ -83,7 +83,7 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 | Hari 06 · Memberi tahu keluarga datang (seri HARI, いらっしゃいました / お会いになりますか / ご案内します) | 119 dtk | video lolos QA 19 Des, disetujui Kang Adis 23 Des — `hari06-keluarga-datang.md` |
 | Hari 07 · Menawarkan bantuan makan (seri HARI, お手伝いしましょうか / 召し上がってください / おっしゃってください) | 137 dtk | video lolos QA 20 Des, disetujui Kang Adis 23 Des — `hari07-tawarkan-bantuan-makan.md` |
 | Hari 08 · Mengajak mandi ketika beliau ragu (seri HARI, いかがですか / 後にしましょうか / また後で伺います) | 117 dtk | video lolos QA 22 Des, disetujui Kang Adis 23 Des — `hari08-ajak-mandi.md` |
-| Hari 09 · Meminta beliau menunggu dengan sopan (seri HARI, お待ちいただけますか / どうされましたか / お待たせしました) | ±118 dtk (perkiraan) | naskah draf (23 Des), menunggu QA — `hari09-minta-tunggu.md` |
+| Hari 09 · Meminta beliau menunggu dengan sopan (seri HARI, どうされましたか / お待ちいただけますか / お待たせしました) | 117 dtk | video lolos QA 23 Des, menunggu persetujuan Kang Adis — `hari09-minta-tunggu.md` |
 | Dokumenter 01 · Kenapa Jepang Butuh Kita? (TikTok 9:16, tanpa kuis) | 205 dtk | video jadi, QA lolos; **mix suara v3 disetujui Kang Adis 4 Des** (SFX rekaman asli Openverse/Freesound, kredit di `dokumenter01-kredit-suara.md`, wajib dicantumkan di caption). Menunggu: pelafalan "EPA", teks tambahan adegan 12, caption — `dokumenter01-kenapa-jepang-butuh-kita.md` |
 
 ## Antrean
@@ -114,3 +114,4 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 - Seri HARI (dari QA Hari 04): balon jangan sampai teks menempel tepi (font ±44 atau balon ±540); pecah arti panjang secara manual; label latihan pertimbangkan "Kamu (petugas)".
 - Piktogram kepala (dari QA video 55): di SVG rotasi positif = searah jarum jam. Untuk kepala menghadap kiri, "dagu naik" = rotasi positif, "dagu ditekuk" = negatif. Selalu cek still sebelum QA. Kepala lingkaran perlu hidung/dagu supaya arah terlihat.
 - Seri HARI (dari QA Hari 05): saat mengantar berjalan, petugas di samping/agak belakang pengguna, jangan di depan membelakangi. Siluet orang lain skala ≥0,8 supaya tidak tampak seperti anak kecil.
+- Seri HARI (dari Hari 09): ukur nada (F0) tiap klip tokoh sebelum render; usahakan satu tokoh satu model TTS. Balon kalimat kunci tetap tampil saat artinya dibacakan.
