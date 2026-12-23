@@ -52,3 +52,64 @@ Urutan didahulukan untuk unit dengan soal terbanyak dan yang paling dekat dengan
 - Rujukan utama isi: **materi di buku** (tetap pakai kalimat sendiri, nama buku tidak disebut).
 - Usulan lama 38–40 (難聴・視覚障害, komunikasi demensia, チーム) dibatalkan; 難聴・視覚 masuk putaran ★★ (Unit 53).
 - Video panjang dibuat per unit **setelah semua video pendek unit itu lengkap**, ★★★ dulu, memakai **suara klon Kang Adis dari ElevenLabs**. Yang sudah lengkap: Unit 24 認知症 (No 9) dan Unit 10 介護保険 (No 3).
+
+## Pemetaan ★★ dan ★ (usulan koordinator, 23 Des 2026; permintaan Kang Adis)
+Jumlah per unit dibagi dari perkiraan total (★★ ±28, ★ ±22) menurut panjang rangkuman. Nomor dan isi [BELUM PASTI], dicek dengan rangkuman unit sebelum ditulis. ★★ dibuat setelah video 79; ★ paling akhir sebagai klip <60 dtk atau digabung ke video panjang (kode S, belum memakai nomor seri).
+
+### ★★
+| No | Unit | Judul unit | Usulan isi |
+|---|---|---|---|
+| 80 | 6 | 社会保障制度の概要 | 社会保障のしくみ (Gambaran jaminan sosial) |
+| 81 | 6 | 社会保障制度の概要 | 社会保障の歴史 (Sejarahnya) |
+| 82 | 6 | 社会保障制度の概要 | 社会保障の財源と給付 (Dana & manfaat) |
+| 83 | 13 | 高齢者福祉 | 老人福祉法・高齢者虐待防止法 (UU kesejahteraan & anti-kekerasan lansia) |
+| 84 | 16 | こころの発達・人格 | 発達段階 (Tahap perkembangan) |
+| 85 | 16 | こころの発達・人格 | 人格・老年期の心理 (Kepribadian & psikologi lansia) |
+| 86 | 18 | 障害受容・適応機制 | 障害受容と適応機制 (Menerima disabilitas & mekanisme adaptasi) |
+| 87 | 21 | 身体の成長と発達 | 身体の成長と発達 (Pertumbuhan tubuh) |
+| 88 | 23 | 脳血管疾患 | 脳梗塞・脳出血・後遺症 (Stroke & gejala sisanya, termasuk 失語症) |
+| 89 | 26 | 運動器疾患 | 骨粗鬆症・骨折・関節リウマチ (Osteoporosis, patah tulang, rematik) |
+| 90 | 35 | 精神疾患 | 統合失調症 (Skizofrenia) |
+| 91 | 35 | 精神疾患 | うつ病・依存症など (Depresi, ketergantungan, dll.) |
+| 92 | 36 | 発達障害 | 自閉スペクトラム症・ADHD・LD (Gangguan perkembangan) |
+| 93 | 39 | 喀痰吸引 | 医療的ケアの基本 (Dasar perawatan medis) |
+| 94 | 39 | 喀痰吸引 | 喀痰吸引の手順 (Langkah menyedot dahak) |
+| 95 | 40 | 経管栄養 | 経管栄養 (Nutrisi lewat selang) |
+| 96 | 42 | 社会福祉士及び介護福祉士法 | 介護福祉士の定義と義務 (Definisi & kewajiban) |
+| 97 | 44 | 国際生活機能分類 | ICF (Klasifikasi fungsi hidup) |
+| 98 | 46 | 口腔ケア | 口腔ケア (Perawatan mulut) |
+| 99 | 49 | 着脱の介護 | 着脱の介護 (Ganti pakaian) |
+| 100 | 51 | 福祉用具 | 福祉用具 (Alat bantu) |
+| 101 | 53 | 視覚・聴覚障害者の介護 | 視覚・聴覚障害者の介護 (Tunanetra & tunarungu) |
+| 102 | 57 | 被服・洗濯 | 繊維と被服 (Serat & pakaian) |
+| 103 | 57 | 被服・洗濯 | 洗濯・しみ抜き (Mencuci & menghilangkan noda) |
+| 104 | 58 | 住生活 | 高齢者の住環境 (Lingkungan rumah lansia) |
+| 105 | 58 | 住生活 | 室内環境・住宅改修 (Kondisi ruangan & renovasi) |
+| 106 | 60 | チームマネジメント | チームマネジメント (Mengelola tim) |
+| 107 | 62 | チームアプローチと専門職 | 専門職の役割 (Peran tiap profesi) |
+
+### ★
+| No | Unit | Judul unit | Usulan isi |
+|---|---|---|---|
+| S01 | 7 | 医療保険 | 医療保険の種類 (Jenis asuransi kesehatan) |
+| S02 | 7 | 医療保険 | 後期高齢者医療・高額療養費 (Lansia 75+ & batas biaya) |
+| S03 | 8 | 年金保険 | 年金保険 (Asuransi pensiun) |
+| S04 | 9 | 労働関連 | 労働関連の法律 (Hukum ketenagakerjaan) |
+| S05 | 11 | 社会福祉法関連 | 社会福祉法 (UU kesejahteraan sosial) |
+| S06 | 12 | 生活保護・社会手当 | 生活保護・社会手当 (Bantuan hidup & tunjangan) |
+| S07 | 17 | 記憶・知能・学習 | 記憶・知能・学習 (Ingatan & kecerdasan) |
+| S08 | 19 | 欲求・動機 | 欲求・動機 (Kebutuhan & motivasi) |
+| S09 | 27 | 循環器疾患 | 循環器疾患 (Penyakit jantung & pembuluh) |
+| S10 | 28 | 呼吸器疾患 | 呼吸器疾患 (Penyakit pernapasan) |
+| S11 | 29 | 消化器疾患 | 消化器疾患 (Penyakit pencernaan) |
+| S12 | 30 | 腎・泌尿器疾患 | 腎・泌尿器疾患 (Penyakit ginjal & saluran kemih) |
+| S13 | 31 | 内分泌・代謝疾患 | 内分泌・代謝疾患 (Diabetes & penyakit hormon) |
+| S14 | 32 | 感覚器疾患 | 感覚器疾患 (Penyakit mata & telinga) |
+| S15 | 33 | 先天性疾患 | 先天性疾患 (Penyakit bawaan) |
+| S16 | 34 | 感染症 | 感染症 (Penyakit menular) |
+| S17 | 37 | リハビリテーション | リハビリテーション (Rehabilitasi) |
+| S18 | 38 | 廃用症候群・褥瘡 | 廃用症候群・褥瘡 (Akibat kurang gerak & luka tekan) |
+| S19 | 55 | 家庭生活の経営 | 家庭生活の経営 (Mengelola rumah tangga) |
+| S20 | 56 | 食生活 | 栄養素 (Zat gizi) |
+| S21 | 56 | 食生活 | 食中毒と衛生 (Keracunan makanan & kebersihan) |
+| S22 | 56 | 食生活 | 調理と食品表示 (Memasak & label makanan) |
