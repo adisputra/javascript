@@ -20,8 +20,24 @@
     return m ? Math.max(1, Number(m[1])) : 4;
   }
 
-  function pick(list, re) {
-    return list.filter((e) => re.test(`${e.name} ${e.category}`));
+  function hay(e) {
+    return `${e.name} ${e.category}`;
+  }
+  function isTent(e) {
+    if (/lampu|headlamp|flysheet|pasak|tali/i.test(e.name)) return false;
+    return /tenda/i.test(e.category) || /^tenda\b/i.test(e.name);
+  }
+  function isBag(e) {
+    return /sleeping/i.test(hay(e));
+  }
+  function isMat(e) {
+    return /matras/i.test(hay(e));
+  }
+  function isChair(e) {
+    return /kursi/i.test(hay(e));
+  }
+  function isLamp(e) {
+    return /lampu|headlamp|penerangan/i.test(hay(e));
   }
 
   function sumStock(list, field = 'stock_total') {
@@ -29,9 +45,9 @@
   }
 
   function renderCapacity() {
-    const tents = pick(equipment, /tenda/i);
-    const bags = pick(equipment, /sleeping/i);
-    const mats = pick(equipment, /matras/i);
+    const tents = equipment.filter(isTent);
+    const bags = equipment.filter(isBag);
+    const mats = equipment.filter(isMat);
     $('#capTents').textContent = sumStock(tents);
     $('#capBags').textContent = sumStock(bags);
     $('#capMats').textContent = sumStock(mats);
@@ -69,18 +85,18 @@
     const days = daysBetween(start, end);
     const largerFirst = !!form.larger.checked;
 
-    const tents = allocate(pick(equipment, /tenda/i), people, largerFirst, true);
-    const bags = allocate(pick(equipment, /sleeping/i), people, false, false);
-    const mats = allocate(pick(equipment, /matras/i), people, false, false);
+    const tents = allocate(equipment.filter(isTent), people, largerFirst, true);
+    const bags = allocate(equipment.filter(isBag), people, false, false);
+    const mats = allocate(equipment.filter(isMat), people, false, false);
     const extras = [];
-    if (form.chairs.checked) extras.push(allocate(pick(equipment, /kursi/i), Math.ceil(people / 2), false, false));
-    if (form.lamps.checked) extras.push(allocate(pick(equipment, /lampu|headlamp/i), Math.ceil(people / 4), false, false));
+    if (form.chairs.checked) extras.push({ label: 'Kursi lipat', ...allocate(equipment.filter(isChair), Math.ceil(people / 2), false, false) });
+    if (form.lamps.checked) extras.push({ label: 'Lampu', ...allocate(equipment.filter(isLamp), Math.ceil(people / 4), false, false) });
 
     const groups = [
       { label: 'Tenda', ...tents },
       { label: 'Sleeping bag', ...bags },
       { label: 'Matras', ...mats },
-      ...extras.map((g, i) => ({ label: i === 0 && form.chairs.checked ? 'Kursi lipat' : 'Lampu', ...g })),
+      ...extras,
     ];
 
     let total = 0;

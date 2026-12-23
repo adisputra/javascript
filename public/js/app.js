@@ -24,7 +24,7 @@
 
   async function loadInfo() {
     const info = (state.info = await api('/info'));
-    $('[data-info]').forEach((el) => { if (info[el.dataset.info]) el.textContent = info[el.dataset.info]; });
+    $$('[data-info]').forEach((el) => { if (info[el.dataset.info]) el.textContent = info[el.dataset.info]; });
     if (info.business_name) {
       document.title = `${info.business_name} — Sewa Alat Camping Cicurug, Sukabumi`;
     }

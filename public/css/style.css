@@ -256,7 +256,7 @@ footer { padding: 28px 0 90px; color: var(--muted); font-size: 0.875rem; border-
 .btn-wa:hover { filter: brightness(1.06); }
 .drawer-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 .wa-hint { text-align: center; font-size: 0.78rem; margin-top: -2px; }
-.footer-socials { display: inline-flex; gap: 14px; align-items: center; }
+.footer-socials { display: inline-flex; gap: 14px; align-items: center; flex-wrap: wrap; max-width: 100%; }
 .footer-socials a { text-decoration: none; }
 .footer-socials a:hover { text-decoration: underline; }
 
@@ -271,9 +271,14 @@ footer { padding: 28px 0 90px; color: var(--muted); font-size: 0.875rem; border-
 .pkg-card { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
 .pkg-card h3 { margin: 0; font-size: 1.15rem; }
 .pkg-card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.9rem; }
-.pkg-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.pkg-card .row { justify-content: space-between; align-items: flex-start; }
+.pkg-card .badge { white-space: normal; max-width: 100%; }
+.pkg-price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .pkg-price .now { font-size: 1.35rem; font-weight: 800; }
+.pkg-price .now small { font-weight: 500; color: var(--muted); font-size: 0.8rem; }
 .pkg-price .was { color: var(--muted); text-decoration: line-through; font-size: 0.95rem; }
+.pkg-price small { white-space: nowrap; }
+footer .container.row { align-items: flex-start; }
 .note-box { padding: 14px 16px; border-radius: 12px; background: var(--accent-soft); color: var(--text); margin: 18px 0; }
 .cap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin: 18px 0; }
 .cap-grid .card { padding: 16px; }

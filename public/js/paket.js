@@ -40,7 +40,7 @@
   function badge(pkg) {
     if (pkg.availability === 'ready') return '<span class="badge ok">Stok katalog siap</span>';
     if (pkg.availability === 'limited') return '<span class="badge warn">Stok terbatas</span>';
-    if (pkg.availability === 'partial') return '<span class="badge info">Cek kelengkapan</span>';
+    if (pkg.availability === 'partial') return '<span class="badge info">Konfirmasi WA</span>';
     return '<span class="badge">Konfirmasi via WA</span>';
   }
 
@@ -60,8 +60,7 @@
         <ul>${p.items.map((it) => `<li>${esc(it.name)} (${it.qty})</li>`).join('')}</ul>
         <div class="pkg-price">
           <span class="was">${rupiah(p.normal_price)}</span>
-          <span class="now">${rupiah(p.package_price)}</span>
-          <small class="muted">/ ${esc(p.duration_label)}</small>
+          <span class="now">${rupiah(p.package_price)} <small>/ ${esc(p.duration_label)}</small></span>
         </div>
         <span class="badge warn">Hemat ${rupiah(p.savings)}</span>
         <p class="small muted" style="margin:0">${esc(p.availability_hint)}</p>
