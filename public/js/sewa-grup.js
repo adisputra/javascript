@@ -112,6 +112,9 @@
     }
 
     lastEstimate = { people, start, end, days, lines, total, shortages, largerFirst, chairs: form.chairs.checked, lamps: form.lamps.checked };
+    const daysPreview = $('#grpDaysPreview');
+    if (daysPreview) daysPreview.value = `${days} hari`;
+    $$('[data-preset]').forEach((btn) => btn.classList.toggle('active', Number(btn.dataset.preset) === people));
     renderEstimate();
   }
 
@@ -120,17 +123,17 @@
     if (!lastEstimate) { box.innerHTML = ''; return; }
     const e = lastEstimate;
     box.innerHTML = `
-      <div class="card pad est-result">
+      <aside class="card est-card est-result">
         <div class="row" style="justify-content:space-between">
-          <h3 style="margin:0">Estimasi untuk ${e.people} orang</h3>
+          <h3>Estimasi untuk ${e.people} orang</h3>
           <span class="badge info">${e.days} hari</span>
         </div>
         <p class="small muted">${fmtDate(e.start)} – ${fmtDate(e.end)} • dihitung dari harga katalog per hari.</p>
-        ${e.lines.length ? `<ul>${e.lines.map((l) => `<li>${esc(l.item.name)} × ${l.qty} = ${rupiah(l.sub)}</li>`).join('')}</ul>` : '<p>Belum ada alat yang cocok di katalog.</p>'}
-        <div class="summary" style="margin-top:12px"><div class="total"><span>Estimasi total</span><span>${rupiah(e.total)}</span></div></div>
+        ${e.lines.length ? `<div class="est-lines">${e.lines.map((l) => `<div class="est-line"><span>${esc(l.item.name)} × ${l.qty}</span><b>${rupiah(l.sub)}</b></div>`).join('')}</div>` : '<p>Belum ada alat yang cocok di katalog.</p>'}
+        <div class="summary"><div class="total"><span>Estimasi total</span><span>${rupiah(e.total)}</span></div></div>
         ${e.shortages.length ? `<div class="alert err" style="margin-top:12px">Stok katalog belum cukup: ${esc(e.shortages.join(', '))}. Admin bisa bantu kombinasi lain via WhatsApp.</div>` : '<div class="alert ok" style="margin-top:12px">Stok katalog mencukupi untuk kombinasi ini.</div>'}
-        <button class="btn btn-wa btn-block" id="grpWaBtn" type="button">Minta Penawaran Grup via WA</button>
-      </div>`;
+        <button class="btn btn-block" id="grpWaBtn" type="button">Minta Penawaran via WA</button>
+      </aside>`;
     $('#grpWaBtn').onclick = sendWa;
   }
 
@@ -174,6 +177,10 @@
       form.people.value = btn.dataset.preset;
       estimate();
     };
+  });
+  form.people?.addEventListener('input', () => {
+    const people = Math.floor(Number(form.people.value) || 0);
+    $$('[data-preset]').forEach((btn) => btn.classList.toggle('active', Number(btn.dataset.preset) === people));
   });
   $('#grpForm').addEventListener('input', () => {
     if (form.end.value <= form.start.value) form.end.value = addDays(form.start.value, 1);
