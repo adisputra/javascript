@@ -8,6 +8,7 @@ const auth = require('./auth');
 const svc = require('./services');
 const chatbot = require('./chatbot');
 const { optimizeUploadedImage } = require('./imageOptimizer');
+const { listPackages } = require('./packages');
 
 const router = express.Router();
 const admin = express.Router();
@@ -77,6 +78,70 @@ router.get('/equipment/:id', (req, res) => {
   const e = get('SELECT * FROM equipment WHERE id = ? AND active = 1', req.params.id);
   if (!e) return res.status(404).json({ error: 'Barang tidak ditemukan.' });
   res.json(svc.equipmentWithAvailability(e, req.query.start, req.query.end));
+});
+
+/** GET /api/packages?start=YYYY-MM-DD&end=YYYY-MM-DD */
+router.get('/packages', (req, res) => {
+  const { start, end } = req.query;
+  if ((start && !svc.isValidDate(start)) || (end && !svc.isValidDate(end)))
+    return res.status(400).json({ error: 'Format tanggal harus YYYY-MM-DD.' });
+  res.json(listPackages({ start, end }));
+});
+
+const EVENT_HITS = new Map();
+const EVENT_WINDOW_MS = 60_000;
+const EVENT_MAX_PER_WINDOW = 40;
+const TOKEN_RE = /^[a-z0-9][a-z0-9._:-]{0,79}$/i;
+
+function clientIp(req) {
+  return String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown')
+    .split(',')[0]
+    .trim()
+    .slice(0, 80);
+}
+
+function allowEvent(ip) {
+  const now = Date.now();
+  const recent = (EVENT_HITS.get(ip) || []).filter((t) => now - t < EVENT_WINDOW_MS);
+  if (recent.length >= EVENT_MAX_PER_WINDOW) {
+    EVENT_HITS.set(ip, recent);
+    return false;
+  }
+  recent.push(now);
+  EVENT_HITS.set(ip, recent);
+  if (EVENT_HITS.size > 5000) {
+    for (const [k, v] of EVENT_HITS) {
+      if (!v.length || now - v[v.length - 1] > EVENT_WINDOW_MS) EVENT_HITS.delete(k);
+    }
+  }
+  return true;
+}
+
+function cleanToken(v, max = 80) {
+  const s = str(v, max);
+  if (!s) return null;
+  const cleaned = s.replace(/\s+/g, '-').slice(0, max);
+  return TOKEN_RE.test(cleaned) ? cleaned.toLowerCase() : cleaned.slice(0, max);
+}
+
+/** POST /api/events — catat klik WhatsApp (publik, ringan, dibatasi). */
+router.post('/events', (req, res) => {
+  if (!allowEvent(clientIp(req))) return res.status(429).json({ error: 'Terlalu banyak permintaan. Coba lagi sebentar.' });
+  const source = cleanToken(req.body.source, 80);
+  const page = str(req.body.page, 80);
+  const action = cleanToken(req.body.action, 40);
+  if (!source || !page || !action)
+    return res.status(400).json({ error: 'source, page, dan action wajib diisi.' });
+  if (page.length > 80) return res.status(400).json({ error: 'page terlalu panjang.' });
+  run(
+    'INSERT INTO wa_clicks (source, medium, campaign, page, action) VALUES (?, ?, ?, ?, ?)',
+    source,
+    cleanToken(req.body.medium, 80),
+    cleanToken(req.body.campaign, 80),
+    page,
+    action
+  );
+  res.status(201).json({ ok: true });
 });
 
 router.get('/reviews', (_req, res) => {
@@ -564,6 +629,27 @@ admin.put('/messages/:id', (req, res) => {
 
 admin.get('/settings', (_req, res) => res.json(svc.getSettings()));
 admin.put('/settings', (req, res) => res.json(svc.saveSettings(req.body)));
+
+function waSourceSummary(sinceSql) {
+  const where = sinceSql ? `WHERE created_at >= ${sinceSql}` : '';
+  const total = get(`SELECT COUNT(*) AS n FROM wa_clicks ${where}`).n;
+  const group = (col) =>
+    all(`SELECT ${col} AS key, COUNT(*) AS count FROM wa_clicks ${where} GROUP BY ${col} ORDER BY count DESC, key`);
+  return {
+    total,
+    by_source: group('source'),
+    by_page: group('page'),
+    by_action: group('action'),
+  };
+}
+
+admin.get('/wa-sources', (_req, res) => {
+  res.json({
+    days_7: waSourceSummary("datetime('now','localtime','-7 days')"),
+    days_30: waSourceSummary("datetime('now','localtime','-30 days')"),
+    all_time: waSourceSummary(null),
+  });
+});
 
 router.use('/admin', admin);
 

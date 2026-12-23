@@ -1,6 +1,6 @@
 /* Halaman pelanggan */
 (function () {
-  const { api, store, TOKEN_KEY, rupiah, esc, todayStr, addDays, daysBetween, fmtDate, toast, STATUS_LABEL, PAY_LABEL } = window.RK;
+  const { api, store, TOKEN_KEY, rupiah, esc, todayStr, addDays, daysBetween, fmtDate, toast, STATUS_LABEL, PAY_LABEL, appendSourceTag, trackWaClick, cleanPhoneDigits } = window.RK;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -20,12 +20,6 @@
   /* ---------- Info usaha ---------- */
   function cleanHandle(val) {
     return String(val || '').trim().replace(/^@+/, '');
-  }
-
-  function cleanPhoneDigits(val) {
-    const d = String(val || '').replace(/\D+/g, '');
-    if (!d) return '6282298991370';
-    return d.startsWith('0') ? '62' + d.slice(1) : d;
   }
 
   async function loadInfo() {
@@ -276,7 +270,7 @@
     if (notes) msgLines.push(`📝 Catatan: ${notes}`);
     msgLines.push('', 'Mohon konfirmasi ketersediaan & cara DP ya. Terima kasih!');
 
-    return `https://wa.me/${waNum}?text=${encodeURIComponent(msgLines.join('\n'))}`;
+    return `https://wa.me/${waNum}?text=${encodeURIComponent(appendSourceTag(msgLines.join('\n')))}`;
   }
 
   if ($('#waCheckoutBtn')) {
@@ -285,6 +279,7 @@
       if (!lines.length) { toast('Keranjang masih kosong.'); return; }
       const over = lines.find(({ item, qty }) => qty > item.available);
       if (over) { toast(`Stok ${over.item.name} hanya ${over.item.available} untuk tanggal ini.`); return; }
+      trackWaClick(location.pathname || '/', 'checkout_keranjang');
       window.open(buildWhatsAppOrderUrl(), '_blank', 'noopener');
     };
   }

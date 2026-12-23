@@ -56,15 +56,17 @@
   <!-- ===== NAV ===== -->
   <header class="nav">
     <div class="container">
-      <a href="#" class="brand">
+      <a href="/" class="brand">
         <span class="brand-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 12 4l9 16Z"/><path d="M12 20v-6"/></svg></span>
         <span data-info="business_name">Shichi Adventure</span>
       </a>
       <nav class="nav-links" id="navLinks">
-        <a href="#katalog">Katalog</a>
-        <a href="#cara-sewa">Cara Sewa</a>
-        <a href="#ulasan">Ulasan</a>
-        <a href="#kontak">Kontak & Lokasi</a>
+        <a href="/katalog">Katalog</a>
+        <a href="/paket">Paket</a>
+        <a href="/sewa-grup">Sewa Grup</a>
+        <a href="/panduan-camping">Panduan</a>
+        <a href="/cara-sewa">Cara Sewa</a>
+        <a href="#kontak">Kontak</a>
       </nav>
       <div class="spacer"></div>
       <button class="btn btn-ghost cart-btn" id="cartBtn" aria-label="Keranjang sewa">
@@ -92,6 +94,11 @@
           <div><label for="heroEnd">Tanggal kembali</label><input type="date" id="heroEnd" required /></div>
           <button class="btn" type="submit">Cek stok</button>
         </form>
+        <div class="hero-links">
+          <a class="btn btn-ghost btn-sm" href="/paket">Lihat paket 2H1M</a>
+          <a class="btn btn-ghost btn-sm" href="/sewa-grup">Sewa grup & event</a>
+          <a class="btn btn-ghost btn-sm" href="/panduan-camping">Panduan camping</a>
+        </div>
         <div class="hero-stats">
           <div><b id="statItems">30+</b><span class="muted small">jenis alat</span></div>
           <div><b id="statRating">100%</b><span class="muted small" id="statRatingLabel">alat bersih &amp; terawat</span></div>
@@ -189,6 +196,11 @@
       <span class="footer-socials">
         <a id="footerIg" class="muted hidden" target="_blank" rel="noopener">Instagram</a>
         <a id="footerTiktok" class="muted hidden" target="_blank" rel="noopener">TikTok</a>
+      </span>
+      <span class="footer-socials">
+        <a href="/paket" class="muted">Paket</a>
+        <a href="/sewa-grup" class="muted">Sewa Grup</a>
+        <a href="/panduan-camping" class="muted">Panduan</a>
       </span>
       <span class="spacer"></span>
       <a href="/admin" class="muted">Login admin</a>

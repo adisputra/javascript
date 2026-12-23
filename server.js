@@ -7,6 +7,9 @@ const { ensureSeed } = require('./src/seed');
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const INDEX_HTML = path.join(PUBLIC_DIR, 'index.html');
 const ADMIN_HTML = path.join(PUBLIC_DIR, 'admin', 'index.html');
+const PAKET_HTML = path.join(PUBLIC_DIR, 'paket.html');
+const SEWA_GRUP_HTML = path.join(PUBLIC_DIR, 'sewa-grup.html');
+const PANDUAN_HTML = path.join(PUBLIC_DIR, 'panduan-camping.html');
 
 function setStaticCacheHeaders(res, filePath) {
   const rel = path.relative(PUBLIC_DIR, filePath).replace(/\\/g, '/');
@@ -51,6 +54,9 @@ function createApp() {
   app.get(['/katalog', '/katalog/', '/pricelist', '/pricelist/', '/cara-sewa', '/cara-sewa/'], (_req, res) =>
     sendHtml(res, INDEX_HTML)
   );
+  app.get(['/paket', '/paket/'], (_req, res) => sendHtml(res, PAKET_HTML));
+  app.get(['/sewa-grup', '/sewa-grup/'], (_req, res) => sendHtml(res, SEWA_GRUP_HTML));
+  app.get(['/panduan-camping', '/panduan-camping/'], (_req, res) => sendHtml(res, PANDUAN_HTML));
   app.get(['/admin', '/admin/'], (_req, res) => sendHtml(res, ADMIN_HTML));
   return app;
 }

@@ -87,6 +87,8 @@ Basis URL: `https://domain-anda/api`. Semua request/response JSON. Untuk endpoin
 | GET | `/info` | Info usaha, kontak, rating rata-rata |
 | GET | `/equipment?start=YYYY-MM-DD&end=YYYY-MM-DD&category=&q=` | Katalog + `available` untuk rentang tanggal |
 | GET | `/equipment/:id?start=&end=` | Detail barang |
+| GET | `/packages?start=&end=` | 4 paket resmi 2H1M + isi paket & petunjuk ketersediaan |
+| POST | `/events` | `{ source, page, action, medium?, campaign? }` — catat klik WhatsApp |
 | GET | `/categories` | Daftar kategori |
 | GET | `/reviews` | Ulasan yang disetujui |
 | POST | `/contact` | `{ name, contact, message }` |
@@ -113,7 +115,7 @@ Basis URL: `https://domain-anda/api`. Semua request/response JSON. Untuk endpoin
 `GET|POST /bookings`, `GET /bookings/:id`, `POST /bookings/:id/status` (`{ status, late_fee? }`), `POST /bookings/:id/payments` (`{ amount, method, note }`) ·
 `GET /payments?from=&to=`, `DELETE /payments/:id` · `GET /outstanding` ·
 `GET|POST /customers`, `GET|PUT /customers/:id` ·
-`GET /reviews`, `PUT|DELETE /reviews/:id` · `GET /messages`, `PUT /messages/:id` · `GET|PUT /settings`
+`GET /reviews`, `PUT|DELETE /reviews/:id` · `GET /messages`, `PUT /messages/:id` · `GET|PUT /settings` · `GET /wa-sources`
 
 Alur status booking: `menunggu → dikonfirmasi → diambil → dikembalikan` (atau `dibatalkan` sebelum diambil). Saat **diambil** dan **dikembalikan**, catatan keluar/masuk barang dibuat otomatis. Denda telat = hari terlambat × tarif harian × `late_fee_percent`%.
 
