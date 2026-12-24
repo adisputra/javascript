@@ -120,3 +120,4 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 - Seri HARI (dari QA Hari 05): saat mengantar berjalan, petugas di samping/agak belakang pengguna, jangan di depan membelakangi. Siluet orang lain skala ≥0,8 supaya tidak tampak seperti anak kecil.
 - Seri HARI (dari Hari 09): ukur nada (F0) tiap klip tokoh sebelum render; usahakan satu tokoh satu model TTS. Balon kalimat kunci tetap tampil saat artinya dibacakan.
 - Suara (dari video 74–75): cek dengar tiap istilah Jepang SEBELUM mengerjakan layar. Bila satu istilah salah, rekam kalimat pendek dengan beberapa ejaan lalu sambung; ejaan yang berhasil: "Temanya, karei ni yoru", "kiritsu-sei tei-ke-tsu-atsu", "men-eki".
+- Render (dari video 76): setiap video wajib dipindai dengan `python3 tools/dropscan.py <mp4>` (dari folder `teman-belajar/`) sebelum dikirim. Baris g=1–3 berarti ada blok gambar yang hilang sesaat dan harus dirender ulang; g=4–5 biasanya hanya transisi kartu.
