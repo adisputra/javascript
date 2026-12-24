@@ -8,8 +8,9 @@ import type { UnitProps, UnitSpec } from "../unit15/engine";
 import { makeMetadata } from "../unit15/engine";
 import { Icon15, type Icon15Kind } from "../unit15/Icons15";
 import { GREY, Head, INK, O, OD, TextPair, makeUnitVideo, useCue, useTone } from "../unit15/Unit15";
-import { CLAY_BG, CLAY_EMPH, CLAY_MUTED, CLAY_SHADOW, RAISED_SM, SUNKEN, clayFill, useLook } from "../components/materi/look";
+import { CLAY_BG, CLAY_EMPH, CLAY_SHADOW, RAISED_SM, clayFill, useLook } from "../components/materi/look";
 import { ClayPerson } from "../components/materi/ClayPerson";
+import { StepArrow, StepPill } from "../components/materi/StepPills";
 
 // Video 76 · 介護過程① · 4つの段階 (★★★, kuis B). Unit 15 engine (registered with Unit 14 videos).
 // One scene per step (アセスメント / 計画 / 実施 / 評価) so the 4-step bar stays still inside a step; sub-beats swap
@@ -30,7 +31,6 @@ const TROUSER = "#7E8C99";
 const STEM = "#A08C78";
 const PETAL = "#F4A261";
 const LINE = "#E6D8CC";
-const PALE = "#F3EEEA";
 const DIM = "#8F847C";
 
 // ---------- cards ----------
@@ -80,43 +80,14 @@ const StepBar: React.FC<{ active: number; fold?: number; back?: number }> = ({ a
   const x0 = pillX(0) + PILL_W[0] / 2;
   const x3 = pillX(3) + PILL_W[3] / 2;
   const len = 900;
-  const clay = useLook() === "clay";
   return (
     <div style={{ position: "absolute", top: BAR_TOP, left: 0, width: 1080, height: 140, scale: `1 ${1 - fold}`, transformOrigin: "50% 0%", fontFamily: FONT }}>
       {STEPS.map((s, i) => {
         const on = i === active;
         return (
           <React.Fragment key={i}>
-            <div
-              style={{
-                position: "absolute",
-                left: pillX(i),
-                top: 0,
-                width: PILL_W[i],
-                height: 86,
-                borderRadius: 43,
-                background: clay ? (on ? clayFill(O) : CLAY_BG) : on ? O : PALE,
-                ...(clay ? { boxShadow: on ? CLAY_SHADOW : SUNKEN } : {}),
-                color: on ? "#FFFFFF" : clay ? CLAY_MUTED : DIM,
-                display: "flex",
-                // clay: a label without furigana is centred vertically; labels with furigana sit on the bottom line
-                alignItems: clay && !s.includes("[") ? "center" : "flex-end",
-                justifyContent: "center",
-                paddingBottom: clay && !s.includes("[") ? 4 : 12,
-                boxSizing: "border-box",
-                fontSize: i === 0 ? 30 : 38,
-                fontWeight: 900,
-                lineHeight: 1.1,
-                whiteSpace: "nowrap",
-              }}
-            >
-              <Jp text={s} kanaColor={on ? "#FFFFFF" : clay ? CLAY_MUTED : DIM} />
-            </div>
-            {i < 3 && (
-              <svg style={{ position: "absolute", left: pillX(i) + PILL_W[i], top: 25, width: ARROW_W, height: 36 }} viewBox="0 0 44 36">
-                <path d="M8 18 L30 18 M22 8 L34 18 L22 28" fill="none" stroke={GREY} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            )}
+            <StepPill text={s} on={on} width={PILL_W[i]} height={86} fontSize={i === 0 ? 30 : 38} style={{ position: "absolute", left: pillX(i), top: 0 }} />
+            {i < 3 && <StepArrow width={ARROW_W} style={{ position: "absolute", left: pillX(i) + PILL_W[i], top: 25 }} />}
           </React.Fragment>
         );
       })}

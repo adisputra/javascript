@@ -820,7 +820,9 @@ const Quiz: React.FC = () => {
             <div style={{ fontSize: 40, lineHeight: 1.55 }}>
               <Jp text={q.answer!.why} kanaColor="#FFFFFF" />
             </div>
-            <div style={{ fontSize: 30, lineHeight: 1.25, color: "#FFC078" }}>{q.answer!.whyId}</div>
+            <div style={{ fontSize: 30, lineHeight: q.answer!.whyId.includes("[") ? 1.5 : 1.25, color: "#FFC078" }}>
+              <Jp text={q.answer!.whyId} kanaColor="#FFC078" />
+            </div>
           </div>
         </div>
       )}
