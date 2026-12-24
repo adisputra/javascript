@@ -42,7 +42,8 @@ export type Timeline = { beat: Record<string, number>; total: number };
 export const buildTimeline = (captions: WordCaption[], marks: Marks): Timeline => {
   const { at, endOf, lastEnd } = makeFinder(captions);
   const f = (sec: number) => Math.round(sec * FPS);
-  const terlewat = at("terlewat");
+  const minta = at("Permintaan");
+  const terlewat = at("terlewat", minta);
   const t1 = at("Ano", terlewat);
   const n2 = at("Tidak", t1);
   const itu = at("Itu", n2);
@@ -69,6 +70,7 @@ export const buildTimeline = (captions: WordCaption[], marks: Marks): Timeline =
   const cta = at("Simpan", steps);
   const end = lastEnd();
   const b: Record<string, number> = {
+    minta,
     terlewat,
     t1,
     t1End: endOf("Ano", t1),

@@ -6,6 +6,7 @@ import { Jp } from "../components/Furigana";
 import { WordSubtitle } from "../components/materi/WordSubtitle";
 import { Card, Mark, MateriBg, NumBadge, SAFE, SAFE_WIDTH } from "../components/materi/ui";
 import { CtaIcon } from "../components/materi/Icons";
+import { Icon15 } from "../unit15/Icons15";
 import { popIn, rise, useSpringAt } from "../components/materi/motion";
 import { Stage, STAGE_H, TANAKA_HEAD_X, WORKER_FAR_HEAD_X, WORKER_HEAD_X } from "./Figures";
 import { MUSIC_SEC, MUSIC_SRC, VO_OFFSET, VO_SRC, buildTimeline, type Hari10Props, type Timeline } from "./timeline";
@@ -150,7 +151,7 @@ const Hint: React.FC<{ t: number; out: number; children: React.ReactNode; top?: 
   const vis = t * (1 - out);
   if (vis <= 0.01) return null;
   return (
-    <Box top={top} style={{ ...rise(t, 16), opacity: Math.min(1, vis * 1.6) }}>
+    <Box top={top} style={{ ...rise(t, 16), opacity: vis > 0.2 ? 1 : 0 }}>
       <div style={{ display: "inline-flex", alignItems: "center", gap: 18, background: "#FFFFFF", border: `5px solid ${O}`, borderRadius: 26, padding: "6px 28px 10px" }}>{children}</div>
     </Box>
   );
@@ -201,7 +202,7 @@ const DialogPart: React.FC = () => {
   const s2 = useSpringAt(b("s2") - 4, 14);
   const t3 = useSpringAt(b("t3") - 4, 14);
   const okS2 = useSpringAt(b("s2End") + 4, 14);
-  const hMiss = useSpringAt(b("terlewat") - 4, 14);
+  const hMiss = useSpringAt(b("minta") - 4, 14);
   const hFaint = useSpringAt(b("t1") - 4, 14);
   const hOk = useSpringAt(b("itu") - 4, 14);
   const hNear = useSpringAt(b("dekat") - 4, 14);
@@ -210,20 +211,20 @@ const DialogPart: React.FC = () => {
   const outAt = (k: string) => prog(frame, b(k) - 6, 6);
   const near = prog(frame, b("dekat"), 10);
   const sit = prog(frame, b("sejajar"), 10);
-  const ear = useSpringAt(b("t1") - 4, 14) * (1 - prog(frame, b("rules") - 10, 6));
+  const ear = useSpringAt(b("t1") - 4, 14) * (1 - prog(frame, b("s2End") - 2, 6));
   const clear = frame >= b("t2") - 4 ? 1 : 0;
   const blanket = useSpringAt(b("t2") + 6, 14);
-  const lap = prog(frame, b("s2End") + 6, 20);
+  const give = prog(frame, b("s2End") + 4, 35);
   const speaking = (a: string, e: string) => frame >= b(a) && frame < b(e);
-  const talkT = speaking("t1", "t1End") || speaking("t2", "t2End") || (frame < b("terlewat") && frame > 8);
+  const talkT = speaking("t1", "t1End") || speaking("t2", "t2End") || (frame < b("minta") && frame > 8);
   const talk = talkT ? Math.abs(Math.sin(frame / 3.2)) : 0;
   const puzzled = 1 - prog(frame, b("dekat") - 6, 6);
   const smile = prog(frame, b("t3"), 10);
   return (
     <AbsoluteFill>
-      {frame < b("t1") - 6 && frame < b("terlewat") - 4 && <Hook />}
+      {frame < b("minta") - 4 && <Hook />}
       <div style={{ position: "absolute", top: STAGE_TOP, left: SAFE.left, width: SAFE_WIDTH, height: STAGE_H }}>
-        <Stage near={near} sit={sit} talk={talk} smile={smile} blanket={blanket} lap={lap} ear={ear} clear={clear} />
+        <Stage near={near} sit={sit} talk={talk} smile={smile} blanket={blanket} give={give} ear={ear} clear={clear} />
         <Puzzled t={puzzled} x={WORKER_FAR_HEAD_X + (WORKER_HEAD_X + 40 - WORKER_FAR_HEAD_X) * near} y={70} />
       </div>
       <Hint t={hMiss} out={outAt("t1")}>
@@ -315,6 +316,12 @@ const RulesPart: React.FC = () => {
   const live = head >= 0.97 && frame >= b("kalau") - 4 + FADE && frame < b("practice") - 4 - FADE;
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
+      {frame < b("kalau") - 4 && (
+        <div style={{ position: "absolute", top: 560, left: SAFE.left, width: SAFE_WIDTH, display: "flex", justifyContent: "center", gap: 40, opacity: help * (1 - prog(frame, b("kalau") - 14, 9)) }}>
+          <Icon15 kind="question" size={230} />
+          <Icon15 kind="consult" size={230} />
+        </div>
+      )}
       <div style={{ position: "absolute", top: 200, left: SAFE.left, width: SAFE_WIDTH, display: "flex", flexDirection: "column", gap: 30 }}>
         <Card accent={O} style={{ ...rise(help, 0, 50), padding: "16px 30px 18px", display: "flex", alignItems: "center", gap: 24 }}>
           <CtaIcon kind="comment" size={96} />
@@ -322,7 +329,7 @@ const RulesPart: React.FC = () => {
             Belum paham?
             <br />
             Tidak memalukan.
-            <div style={{ ...rise(help2, 10), display: "flex", alignItems: "flex-end", gap: 14, marginTop: 4 }}>
+            <div style={{ opacity: help2, height: 76 * help2, overflow: "hidden", display: "flex", alignItems: "flex-end", gap: 14, marginTop: 4 * help2 }}>
               <span style={{ fontSize: 46, color: O, lineHeight: 1.55, whiteSpace: "nowrap" }}>
                 <Jp text="[迷|まよ]ったら[相談|そうだん]" kanaColor={INK} />
               </span>
@@ -439,12 +446,13 @@ const STEPS_END: { beat: string; jp: string; id: string }[] = [
 const StepsPart: React.FC = () => {
   const b = useB();
   const head = useSpringAt(b("steps") - 2, 14);
+  const cards = useSpringAt(b("steps") + 2, 14);
   return (
     <AbsoluteFill>
       <Box top={196} style={{ ...rise(head, 20), fontSize: 64, fontWeight: 900, color: O, lineHeight: 1.3 }}>
         Ingat urutannya
       </Box>
-      <div style={{ position: "absolute", top: 320, left: SAFE.left + 30, width: SAFE_WIDTH - 60, display: "flex", flexDirection: "column", gap: 22, fontFamily: FONT }}>
+      <div style={{ position: "absolute", top: 320, left: SAFE.left + 30, width: SAFE_WIDTH - 60, display: "flex", flexDirection: "column", gap: 22, fontFamily: FONT, ...rise(cards, 0, 60) }}>
         {STEPS_END.map((s, i) => (
           <StepCard key={s.beat} n={i + 1} jp={s.jp} id={s.id} at={b(s.beat)} />
         ))}
@@ -455,7 +463,7 @@ const StepsPart: React.FC = () => {
 const StepCard: React.FC<{ n: number; jp: string; id: string; at: number }> = ({ n, jp, id, at }) => {
   const t = useSpringAt(at - 4, 14);
   return (
-    <Card accent={t > 0.5 ? O : undefined} style={{ ...rise(t, 0, 90), display: "flex", alignItems: "center", gap: 24, padding: "6px 28px 10px" }}>
+    <Card accent={t > 0.5 ? O : undefined} style={{ opacity: 0.3 + 0.7 * t, scale: String(0.97 + 0.03 * t), display: "flex", alignItems: "center", gap: 24, padding: "6px 28px 10px" }}>
       <NumBadge n={n} size={78} bg={n % 2 ? O : OD} />
       <div>
         <div style={{ fontSize: 58, fontWeight: 900, color: INK, lineHeight: 1.5, whiteSpace: "nowrap" }}>

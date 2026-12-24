@@ -5,7 +5,7 @@
 **Label layar:** HARI 10
 **Prioritas:** — (percakapan praktik kerja, bukan materi ujian bertanda bintang)
 **Kuis A/B:** tidak ada. Bagian latihan diakhiri jawaban sendiri dan CTA "Tulis di komentar". Urutan jawaban kuis di `INDEX.md` tidak terpengaruh.
-**Status:** naskah lolos QA 24 Des (revisi diterapkan); produksi video
+**Status:** video lolos QA 24 Des (116 dtk), menunggu persetujuan Kang Adis
 
 ## Alasan tema
 - Belum dipakai: Hari 02 = izin masuk kamar, Hari 03 = teh atau air, Hari 04 = sapaan pagi + tanya kondisi, Hari 05 = ajak ke toilet, Hari 06 = keluarga datang, Hari 07 = bantuan makan, Hari 08 = ajak mandi, Hari 09 = minta menunggu.

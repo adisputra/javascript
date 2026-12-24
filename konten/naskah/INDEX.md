@@ -86,7 +86,7 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 | Hari 07 · Menawarkan bantuan makan (seri HARI, お手伝いしましょうか / 召し上がってください / おっしゃってください) | 137 dtk | video lolos QA 20 Des, disetujui Kang Adis 23 Des — `hari07-tawarkan-bantuan-makan.md` |
 | Hari 08 · Mengajak mandi ketika beliau ragu (seri HARI, いかがですか / 後にしましょうか / また後で伺います) | 117 dtk | video lolos QA 22 Des, disetujui Kang Adis 23 Des — `hari08-ajak-mandi.md` |
 | Hari 09 · Meminta beliau menunggu dengan sopan (seri HARI, どうされましたか / お待ちいただけますか / お待たせしました) | 117 dtk | video lolos QA 23 Des, menunggu persetujuan Kang Adis — `hari09-minta-tunggu.md` |
-| Hari 10 · Tidak menangkap ucapan beliau? Tanya ulang dengan sopan (seri HARI, もう一度おっしゃっていただけますか / 〜ですね / お持ちします) | ±117 dtk (perkiraan) | naskah draf 24 Des, menunggu QA — `hari10-tanya-ulang.md` |
+| Hari 10 · Tidak menangkap ucapan beliau? Tanya ulang dengan sopan (seri HARI, もう一度おっしゃっていただけますか / 〜ですね / お持ちします) | 116 dtk | video lolos QA 24 Des, menunggu persetujuan Kang Adis — `hari10-tanya-ulang.md` |
 | Dokumenter 01 · Kenapa Jepang Butuh Kita? (TikTok 9:16, tanpa kuis) | 205 dtk | video jadi, QA lolos; **mix suara v3 disetujui Kang Adis 4 Des** (SFX rekaman asli Openverse/Freesound, kredit di `dokumenter01-kredit-suara.md`, wajib dicantumkan di caption). Menunggu: pelafalan "EPA", teks tambahan adegan 12, caption — `dokumenter01-kenapa-jepang-butuh-kita.md` |
 
 ## Antrean

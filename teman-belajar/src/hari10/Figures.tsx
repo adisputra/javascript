@@ -23,12 +23,12 @@ export const STAGE_W = 876;
 export const STAGE_H = 720;
 
 const FAR_X = -96; // worker offset (standing away, hook)
-const STAND_X = 60; // worker offset (standing beside)
+const STAND_X = 40; // worker offset (standing beside)
 const SIT_X = 20; // worker offset (sitting)
 const SIT_DY = 112; // torso drop when sitting
 
 /** Upper body of the care worker (torso, head, arms), facing right. `reach` 0..1 raises the right arm (points at the tub). */
-const WorkerTop: React.FC<{ reach: number }> = ({ reach }) => (
+const WorkerTop: React.FC<{ reach: number; ang?: number }> = ({ reach, ang }) => (
   <g>
     <path d="M196 330 Q170 410 186 488" fill="none" stroke={SHIRT} strokeWidth={34} strokeLinecap="round" />
     <circle cx={187} cy={494} r={19} fill={SKIN} />
@@ -40,7 +40,7 @@ const WorkerTop: React.FC<{ reach: number }> = ({ reach }) => (
     <circle cx={282} cy={222} r={6.5} fill={INK} />
     <path d="M276 250 Q288 258 298 248" fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />
     <ellipse cx={226} cy={232} rx={10} ry={14} fill="#E9B48C" />
-    <g transform={`rotate(${-62 * reach} 286 326)`}>
+    <g transform={`rotate(${ang ?? -62 * reach} 286 326)`}>
       <path d="M286 326 Q306 410 300 486" fill="none" stroke={SHIRT} strokeWidth={34} strokeLinecap="round" />
       <circle cx={300} cy={486} r={21} fill={SKIN} />
     </g>
@@ -59,7 +59,7 @@ const WorkerStand: React.FC<{ reach: number }> = ({ reach }) => (
 );
 
 /** Worker sitting on a low stool beside the table, hands on the knees. */
-const WorkerSit: React.FC = () => (
+const WorkerSit: React.FC<{ ang?: number; lean?: number }> = ({ ang = 0, lean = 0 }) => (
   <g>
     {/* stool */}
     <rect x={176} y={622} width={120} height={20} rx={8} fill={WOOD} />
@@ -69,8 +69,8 @@ const WorkerSit: React.FC = () => (
     <rect x={196} y={590} width={140} height={40} rx={18} fill={PANTS} />
     <rect x={302} y={596} width={36} height={66} rx={14} fill={PANTS} />
     <ellipse cx={330} cy={664} rx={30} ry={12} fill={INK} />
-    <g transform={`translate(0 ${SIT_DY})`}>
-      <WorkerTop reach={0} />
+    <g transform={`translate(${lean} ${SIT_DY})`}>
+      <WorkerTop reach={0} ang={ang} />
     </g>
   </g>
 );
@@ -137,26 +137,60 @@ const Table: React.FC = () => (
   </g>
 );
 
-const BLK = "#FFD8BF";
-const BLK_D = "#E9A77E";
-/** Knee blanket: p 0 = folded on the table, 1 = spread on Tanaka-san's lap (moves along a small arc). */
-const Blanket: React.FC<{ show: number; p: number }> = ({ show, p }) => {
+const BLK = "#F9C08A";
+const BLK_D = "#D9843F";
+/** Knee blanket at (x, y) top-left, size w x h; `spread` 0 = folded (one fold line), 1 = spread (hem line). */
+const Blanket: React.FC<{ show: number; x: number; y: number; w: number; h: number; spread: number }> = ({ show, x, y, w, h, spread }) => {
   if (show <= 0.01) return null;
-  const lerp = (a: number, b: number) => a + (b - a) * p;
-  const x = lerp(420, 566);
-  const y = lerp(472, 432) - Math.sin(Math.PI * p) * 70;
-  const w = lerp(96, 150);
-  const h = lerp(28, 112);
   return (
     <g opacity={Math.min(1, show * 1.5)} transform={`translate(${x} ${y})`}>
       <rect x={0} y={0} width={w} height={h} rx={12} fill={BLK} stroke={BLK_D} strokeWidth={4} />
-      {p < 0.5 ? (
-        <path d={`M6 ${h / 2} H${w - 6}`} stroke={BLK_D} strokeWidth={3} opacity={1 - 2 * p} />
+      {spread < 0.5 ? (
+        <path d={`M6 ${h / 2} H${w - 6}`} stroke={BLK_D} strokeWidth={3} opacity={1 - 2 * spread} />
       ) : (
-        <path d={`M14 ${h - 18} H${w - 14}`} stroke={BLK_D} strokeWidth={3} opacity={2 * p - 1} strokeDasharray="10 8" />
+        <path d={`M14 ${h - 18} H${w - 14}`} stroke={BLK_D} strokeWidth={3} opacity={2 * spread - 1} strokeDasharray="10 8" />
       )}
     </g>
   );
+};
+
+// Hand-over of the blanket (`give` 0..1): reach to the folded blanket on the table, carry it (hand stays on it) to
+// Tanaka-san's lap while leaning forward, release, arm back. Arm = 160 px from the shoulder, rest angle 85 deg.
+const SH_X = 286 + SIT_X;
+const SH_Y = 326 + SIT_DY;
+const ARM = Math.hypot(14, 160);
+const REST = (Math.atan2(160, 14) * 180) / Math.PI;
+const A1 = -67; // pointing at the blanket on the table
+const A2 = -84; // pointing at the lap
+const LEAN = 60;
+const smooth = (v: number) => v * v * (3 - 2 * v);
+const seg = (v: number, a: number, b: number) => smooth(Math.min(1, Math.max(0, (v - a) / (b - a))));
+const hand = (ang: number, lean: number): [number, number] => {
+  const r = ((REST + ang) * Math.PI) / 180;
+  return [SH_X + lean + ARM * Math.cos(r), SH_Y + ARM * Math.sin(r)];
+};
+const OFF_F: [number, number] = [-38, -15];
+const OFF_S: [number, number] = [-6, -12];
+export const giveState = (give: number) => {
+  const p1 = seg(give, 0, 0.3);
+  const p2 = seg(give, 0.3, 0.72);
+  const p3 = seg(give, 0.78, 1);
+  const ang = give < 0.3 ? A1 * p1 : give < 0.78 ? A1 + (A2 - A1) * p2 : A2 * (1 - p3);
+  const lean = give < 0.3 ? 0 : give < 0.78 ? LEAN * p2 : LEAN * (1 - p3);
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const [h1x, h1y] = hand(A1, 0);
+  const [h2x, h2y] = hand(A2, LEAN);
+  const start = { x: h1x + OFF_F[0], y: h1y + OFF_F[1], w: 96, h: 28 };
+  const end = { x: h2x + OFF_S[0], y: h2y + OFF_S[1], w: 150, h: 112 };
+  let bl = start;
+  if (give >= 0.3) {
+    if (give < 0.78) {
+      const [hx, hy] = hand(ang, lean);
+      const off = [lerp(OFF_F[0], OFF_S[0], p2), lerp(OFF_F[1], OFF_S[1], p2)];
+      bl = { x: hx + off[0], y: hy + off[1], w: lerp(96, 150, p2), h: lerp(28, 112, p2) };
+    } else bl = end;
+  }
+  return { ang, lean, bl, spread: p2 };
 };
 
 /** Ear + sound waves between the two (pre-mirror coordinates; waves come from Tanaka-san's side). */
@@ -196,12 +230,13 @@ export const Stage: React.FC<{
   talk?: number;
   smile?: number;
   blanket?: number;
-  /** 0..1 blanket table → lap */
-  lap?: number;
+  /** 0..1 worker hands the blanket over (table → lap) */
+  give?: number;
   ear?: number;
   clear?: number;
-}> = ({ near = 1, sit = 1, nod = 0, unsure = false, talk = 0, smile = 0, blanket = 0, lap = 0, ear = 0, clear = 0 }) => {
+}> = ({ near = 1, sit = 1, nod = 0, unsure = false, talk = 0, smile = 0, blanket = 0, give = 0, ear = 0, clear = 0 }) => {
   const sx = FAR_X + (STAND_X - FAR_X) * near;
+  const g = giveState(give);
   return (
     <svg viewBox={`0 0 ${STAGE_W} ${STAGE_H}`} width={STAGE_W} height={STAGE_H} style={{ overflow: "visible" }}>
       <g transform={`translate(${STAGE_W} 0) scale(-1 1)`}>
@@ -218,10 +253,10 @@ export const Stage: React.FC<{
         )}
         {sit > 0.01 && (
           <g opacity={sit} transform={`translate(${SIT_X} 0)`}>
-            <WorkerSit />
+            <WorkerSit ang={g.ang} lean={g.lean} />
           </g>
         )}
-        <Blanket show={blanket} p={lap} />
+        <Blanket show={blanket} x={g.bl.x} y={g.bl.y} w={g.bl.w} h={g.bl.h} spread={g.spread} />
         <EarWaves show={ear} clear={clear} />
       </g>
     </svg>
