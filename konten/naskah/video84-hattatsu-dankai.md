@@ -19,9 +19,9 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | 2a (judul) | "Temanya" | こころの発達（はったつ）① エリクソンの8段階（だんかい） + ★★ + exam pill | `stairs` |
 | 2b | "Kita ikuti" | 太田（おおた）さんの人生（じんせい） perjalanan hidup 太田（おおた）さん | `stairs` |
 | 3a | "Waktu bayi" | 乳児期（にゅうじき） bayi → 信頼感（しんらいかん） rasa percaya | `heart` |
-| 3b | "Masa balita" | 幼児前期（ようじぜんき） balita → 自律感（じりつかん） kendali diri | `child` |
-| 3c | "Menjelang sekolah" | 幼児後期（ようじこうき） prasekolah → 積極性（せっきょくせい） inisiatif | `people` |
-| 3d | "Masa sekolah dasar" | 児童期（じどうき） usia sekolah dasar → 勤勉性（きんべんせい） ketekunan | `clipboard` |
+| 3b | "Masa balita" | 幼児前期（ようじぜんき） balita → 自律感（じりつかん）（自律性（じりつせい）） kendali diri | `child` |
+| 3c | "Menjelang sekolah" | 幼児後期（ようじこうき） prasekolah → 積極性（せっきょくせい）（自発性（じはつせい）） inisiatif | `people` |
+| 3d | "Masa sekolah dasar" | 児童期（じどうき）（学童期（がくどうき）） usia sekolah dasar → 勤勉性（きんべんせい） ketekunan | `clipboard` |
 | 4 | "Lalu, masa remaja" | ★ 青年期（せいねんき） remaja → 同一性（どういつせい） jati diri | `thought` |
 | 5 | "Saat dewasa muda" | 成人前期（せいじんぜんき） dewasa muda → 親密性（しんみつせい） kedekatan | `people` |
 | 6a | "Berikutnya" | ★ 成人期（せいじんき） dewasa → 生殖性（せいしょくせい） peduli pada generasi berikutnya | `family` |

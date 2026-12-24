@@ -25,8 +25,8 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | 4a | "Keempat" | 外罰型（がいばつがた）（憤慨型（ふんがいがた）） menyalahkan orang lain ／ 「あの人（ひと）のせいだ」 "Gara-gara dia" | `people` |
 | 4b | "Kelima" | 内罰型（ないばつがた）（自責型（じせきがた）） menyalahkan diri sendiri ／ 「私（わたし）が悪（わる）い」 "Ini salah saya" | `heart` |
 | 4c | "Lihat kanjinya" | 外（がい）＝そと luar ／ 内（ない）＝うち dalam | `scale` |
-| 5a | "Lalu, hindari" | エイジズム prasangka karena usia ／ ✕「高齢（こうれい）だからできない」 "sudah tua, pasti tidak bisa" | `alert` |
-| 5b | "Sebaliknya" | サクセスフル・エイジング menua dengan baik ／ 変化（へんか）を受（う）け入（い）れ、適応（てきおう）する menerima perubahan / dan menyesuaikan diri | `dignity` |
+| 5a | "Lalu, hindari" | エイジズム prasangka atau diskriminasi / karena usia ／ ✕「高齢（こうれい）だからできない」 "sudah tua, pasti tidak bisa" | `alert` |
+| 5b | "Istilah" | サクセスフル・エイジング menua dengan baik ／ 変化（へんか）を受（う）け入（い）れ、適応（てきおう）する menerima perubahan / dan menyesuaikan diri | `dignity` |
 | 5c | "Dengarkan" | 話（はなし）を聴（き）く dengarkan cerita beliau | `consult` |
 | 6 (INGAT) | "Ingat." | 覚（おぼ）えよう — 円熟（えんじゅく） matang・依存（いぞん） bergantung・防衛（ぼうえい） bertahan／外罰（がいばつ） orang lain・内罰（ないばつ） diri sendiri／理論（りろん）で決（き）めつけない jangan menilai orang dari tipenya | `check` |
 | 7 (kuis) | "Sekarang, kuis." | クイズ — 平野（ひらの）さんは退職後（たいしょくご）、毎日（まいにち）予定（よてい）を入（い）れています。疲（つか）れていても休（やす）みません。「休（やす）んだら老（お）いてしまう」と言（い）います。どの型（かた）に近（ちか）いですか。 平野（ひらの）さん mengisi jadwalnya setiap hari / dan tidak mau istirahat walaupun lelah. / "Kalau istirahat, nanti saya jadi tua." / Paling dekat dengan tipe mana? | `question` |
@@ -60,7 +60,7 @@ Kelima, naibatsugata, menyalahkan diri sendiri. Misalnya, semua ini salah saya.
 Lihat kanjinya. Gai berarti luar, nai berarti dalam.
 
 Lalu, hindari eijizumu, prasangka karena usia. Contohnya, sudah tua, pasti tidak bisa.
-Sebaliknya, sakusesufuru eijingu, menua dengan baik. Artinya, menerima perubahan, dan menyesuaikan diri.
+Istilah lain, sakusesufuru eijingu, menua dengan baik. Artinya, menerima perubahan, dan menyesuaikan diri.
 Dengarkan dulu cerita beliau, sebelum menilai. Setiap orang menua dengan caranya sendiri.
 
 Ingat.
@@ -110,7 +110,7 @@ Sama-sama pensiun, mengapa sikapnya berbeda? Video ini membahas lima tipe dari t
 - WHO, https://www.who.int/activities/changing-how-we-think-feel-and-act-towards-age-and-ageing (cuplikan pencarian): エイジズム mencakup stereotip, prasangka, dan diskriminasi karena usia, terhadap orang lain maupun diri sendiri.
 
 **Perlu dicek**
-- **[PERLU CEK] 1.** Penjelasan 防衛型, 外罰型, dan 内罰型 hanya dari bahan materi; cuplikan sumber terpotong sebelum ketiganya.
+- **[DICOCOKKAN dengan bahan rujukan utama, 24 Des] 1.** 防衛型 = cemas akan penuaan, ditahan dengan terus aktif. Penjelasan 防衛型, 外罰型, dan 内罰型 hanya dari bahan materi; cuplikan sumber terpotong sebelum ketiganya.
 - **[PERLU CEK] 2.** Nama tipe berbeda antarsumber: 依存型／安楽いす型／ロッキングチェア型, 防衛型／装甲型, 外罰型／憤慨型, 内罰型／自責型. Layar menampilkan dua nama dari bahan.
 - **[PERLU CEK] 3.** サクセスフル・エイジング punya beberapa definisi; naskah memakai arti di bahan (menerima perubahan dan menyesuaikan diri).
 - **[PERLU CEK] 4.** Label ★★ dan keterkaitan dengan butir ujian.

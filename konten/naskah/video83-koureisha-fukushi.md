@@ -25,11 +25,11 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `house24`, `
 | 5a | "Undang-undang kedua" | ② 高齢者虐待防止法（こうれいしゃぎゃくたいぼうしほう） UU pencegahan kekerasan terhadap lansia ／ 65歳（さい）以上（いじょう） 65 tahun ke atas | `shield` |
 | 5b | "Pelakunya" | 養護者（ようごしゃ） keluarga atau orang yang merawat ／ 施設（しせつ）などの職員（しょくいん） petugas fasilitas dan layanan | `family` |
 | 6a | "Shintaiteki" | 身体的虐待（しんたいてきぎゃくたい） menyakiti tubuh | `body` |
-| 6b | "Houki hounin" | 介護（かいご）・世話（せわ）の放棄（ほうき）・放任（ほうにん） menelantarkan | `alert` |
+| 6b | "Houki houning" | 介護（かいご）・世話（せわ）の放棄（ほうき）・放任（ほうにん） menelantarkan | `alert` |
 | 6c | "Shinriteki" | 心理的虐待（しんりてきぎゃくたい） melukai perasaan | `thought` |
 | 6d | "Seiteki" | 性的虐待（せいてきぎゃくたい） pelecehan seksual | `dignity` |
 | 6e | "Keizaiteki" | 経済的虐待（けいざいてきぎゃくたい） menyalahgunakan uang | `wallet` |
-| 7a | "Bagaimana" | 職場（しょくば）で「虐待（ぎゃくたい）かも」 dugaan di tempat kerja → 市町村（しちょうそん）に通報（つうほう）する義務（ぎむ） wajib lapor ke pemerintah kota | `cityHall` |
+| 7a | "Bagaimana" | 職場（しょくば）で「虐待（ぎゃくたい）かも」 dugaan di tempat kerja → 市町村（しちょうそん）にすぐ通報（つうほう）する義務（ぎむ） wajib segera lapor ke pemerintah kota | `cityHall` |
 | 7b | "Buktinya" | 確（たし）かな証拠（しょうこ）がなくても通報（つうほう） tidak perlu bukti pasti ／ 通報（つうほう）した職員（しょくいん）は守（まも）られる pelapor dilindungi ／ kecil: うその通報（つうほう）などは除（のぞ）く kecuali laporan palsu dan sejenisnya | `magnifier` |
 | 8 (INGAT) | "Ingat." | 覚（おぼ）えよう — 特養（とくよう）＝介護老人福祉施設（かいごろうじんふくししせつ） satu gedung, dua nama／虐待（ぎゃくたい）は5種類（しゅるい） lima jenis kekerasan／職場（しょくば）の疑（うたが）い → 市町村（しちょうそん）へ通報（つうほう） dugaan di tempat kerja, lapor | `check` |
 | 9 (kuis) | "Sekarang, kuis." | クイズ — 福田（ふくだ）さんは施設（しせつ）で暮（く）らしています。3日間（みっかかん）、高（たか）い熱（ねつ）があります。職員（しょくいん）は知（し）っていますが、看護師（かんごし）に伝（つた）えず、受診（じゅしん）もさせません。どの虐待（ぎゃくたい）ですか。 福田（ふくだ）さん demam tinggi tiga hari. / Petugas tahu, tetapi tidak memberi tahu perawat / dan tidak membawanya ke dokter. / Jenis yang mana? | `question` |
@@ -38,7 +38,7 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `house24`, `
 | 12 (penutup, tanpa suara) | — | logo TB + temanbelajarjp.com | — |
 
 _Kuis: selama adegan 9–10 dan jeda berpikir, tanpa ✓/✕ dan tanpa sorotan. ✓ hijau baru muncul di adegan 11._
-_Pemicu dipakai pada kemunculan **pertama** setelah adegan sebelumnya. Adegan 5a ada di awal Bagian 2. "Houki hounin" dan "Shintaiteki" muncul lagi di pilihan kuis; pakai yang pertama untuk 6a dan 6b._
+_Pemicu dipakai pada kemunculan **pertama** setelah adegan sebelumnya. Adegan 5a ada di awal Bagian 2. "Houki houning" dan "Shintaiteki" muncul lagi di pilihan kuis; pakai yang pertama untuk 6a dan 6b._
 
 ### Kartu jawaban (adegan 11, ±3 dtk, tanpa suara)
 - **Huruf:** A ✓
@@ -65,12 +65,12 @@ Pelakunya bisa keluarga yang merawat, bisa juga petugas.
 
 Jenisnya ada lima.
 Shintaiteki, menyakiti tubuh.
-Houki hounin, menelantarkan, misalnya tidak memberi cukup makan.
+Houki houning, menelantarkan, misalnya tidak memberi cukup makan.
 Shinriteki, melukai perasaan, misalnya menghina.
 Seiteki, pelecehan seksual.
 Keizaiteki, misalnya memakai uang beliau tanpa izin.
 
-Bagaimana bila kamu menduga ada kekerasan oleh petugas di tempat kerjamu? Kamu wajib melapor ke shichousong, pemerintah kota.
+Bagaimana bila kamu menduga ada kekerasan oleh petugas di tempat kerjamu? Kamu wajib segera melapor ke shichousong, pemerintah kota.
 Buktinya tidak harus pasti. Pelapor pun dilindungi.
 
 Ingat.
@@ -79,7 +79,7 @@ Lima jenis kekerasan. Dugaan di tempat kerja, laporkan.
 
 Sekarang, kuis.
 Fukuda-sang tinggal di fasilitas lansia. Sudah tiga hari beliau demam tinggi. Petugas tahu, tetapi tidak memberi tahu perawat, dan tidak membawanya ke dokter. Jenis yang mana?
-A. Houki hounin, karena petugas tidak bertindak.
+A. Houki houning, karena petugas tidak bertindak.
 B. Shintaiteki, karena kondisi tubuhnya memburuk.
 
 ### Subtitle (ejaan TTS → ejaan normal)
@@ -94,7 +94,7 @@ B. Shintaiteki, karena kondisi tubuhnya memburuk.
 | sochi | sochi (措置) |
 | koureisha gyakutai boushi hou | koureisha gyakutai boushi hou (高齢者虐待防止法) |
 | shintaiteki / shinriteki / seiteki / keizaiteki | sama (身体的 / 心理的 / 性的 / 経済的) |
-| houki hounin | houki hounin (放棄・放任) |
+| houki houning | houki hounin (放棄・放任) |
 | shichousong | shichouson (市町村) |
 | seribu sembilan ratus enam puluh tiga / dua ribu | 1963 / 2000 |
 
@@ -104,7 +104,7 @@ Catatan TTS: cek dengar tiap istilah **sebelum** mengerjakan layar. Ejaan cadang
 | Istilah | Risiko | Cadangan 1 | Cadangan 2 |
 |---|---|---|---|
 | shintaiteki / shinriteki | keduanya terdengar mirip | shing-taiteki / shing-riteki | shintai-teki / shinri-teki |
-| houki hounin | terdengar "hoki honin" | hooki hooning | hou-ki hou-nin |
+| houki houning | terdengar "hoki honin" | hooki hooning | hou-ki hou-nin |
 | kaigo roujing fukushi shisetsu | terlalu cepat | kaigo roujing, fukushi shisetsu | kaigo rou-jing fuku-shi shi-setsu |
 | sochi | terdengar "soci" | so-chi | sotchi |
 | gyakutai boushi hou | "gya" tertelan | gya-kutai boushi-hou | gyaku-tai booshi hoo |
@@ -116,7 +116,8 @@ Satu gedung, dua nama: 特別養護老人（とくべつようごろうじん）
 
 ### Catatan & sumber
 **Didukung sumber yang dibuka**
-- MHLW, manual pencegahan kekerasan terhadap lansia, bagian Ⅰ, https://www.mhlw.go.jp/content/12304250/001225719.pdf (hlm. 2–12 dibaca langsung): berlaku 1 April 2006; 65 tahun ke atas; dua kelompok pelaku; definisi lima jenis; contoh perilaku petugas. Kasus kuis (tidak memeriksakan orang yang membutuhkan pengobatan) tercantum di 介護・世話の放棄・放任, bukan 身体的虐待.
+- MHLW, pedoman kekerasan lansia edisi Maret 2026, https://www.mhlw.go.jp/content/12304250/001683361.pdf (dibaca QA 24 Des, hlm. 10: kasus kuis termasuk 放棄・放任).
+- Edisi lama: MHLW, manual pencegahan kekerasan terhadap lansia, bagian Ⅰ, https://www.mhlw.go.jp/content/12304250/001225719.pdf (hlm. 2–12 dibaca langsung): berlaku 1 April 2006; 65 tahun ke atas; dua kelompok pelaku; definisi lima jenis; contoh perilaku petugas. Kasus kuis (tidak memeriksakan orang yang membutuhkan pengobatan) tercantum di 介護・世話の放棄・放任, bukan 身体的虐待.
 - 高齢者虐待防止法, https://www.mhlw.go.jp/web/t_doc?dataId=82aa7582&dataType=0&pageNo=1 (lewat ringkasan alat): Pasal 21 ayat 1 petugas yang menemukan orang yang **diduga** mengalami kekerasan oleh petugas di tempat kerjanya wajib segera melapor ke 市町村; pelapor tidak boleh dirugikan, kecuali laporan palsu atau karena kelalaian. Pasal 9: 市町村 dapat memakai 措置 untuk melindungi beliau.
 - 老人福祉法, https://www.mhlw.go.jp/web/t_doc?dataId=82111000&dataType=0&pageNo=1 (lewat ringkasan alat): 1963, tujuh fasilitas di Pasal 5の3, 措置 di Pasal 10の4 dan 11.
 - 介護保険法 Pasal 8 ayat 27 dan Pasal 86 (cuplikan pencarian situs MHLW): 介護老人福祉施設 = 特別養護老人ホーム berkapasitas 30 orang ke atas yang ditunjuk. Yang 29 orang ke bawah masuk 地域密着型, karena itu ada teks kecil di adegan 4a.

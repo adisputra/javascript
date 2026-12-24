@@ -73,6 +73,9 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 80 | 社会保障（しゃかいほしょう） | ① しくみ (Unit 6) | ★★ (label dari koordinator) | ±160 dtk | B 労災保険 (岡本さん; lawan A: 医療保険 karena jam kerja belum mulai) | — (status: naskah lolos QA 24 Des, menunggu suara; gaya clay + kartu JAWABAN, `video80-shakai-hoshou-shikumi.md`) |
 | 81 | 社会保障（しゃかいほしょう） | ② 歴史（れきし） (Unit 6) | ★★ (label dari koordinator) | ±160 dtk | A kantor kota yang memutuskan = 措置 (三浦さん; lawan B: memilih dan mendaftar sendiri) | — (status: naskah lolos QA 24 Des, menunggu suara; gaya clay + kartu JAWABAN, `video81-shakai-hoshou-rekishi.md`) |
 | 82 | 社会保障（しゃかいほしょう） | ③ 財源（ざいげん）と給付（きゅうふ） (Unit 6) | ★★ (label dari koordinator) | ±160 dtk | B 福祉その他 (上田さん; lawan A: 医療) | — (status: naskah lolos QA 24 Des, menunggu suara; gaya clay + kartu JAWABAN, `video82-shakai-hoshou-zaigen.md`) |
+| 83 | 高齢者福祉（こうれいしゃふくし） | 老人福祉法・高齢者虐待防止法 (Unit 13) | ★★ (label dari koordinator) | ±160 dtk | A 放棄・放任 (福田さん; lawan B: 身体的虐待) | — (status: naskah lolos QA 24 Des, menunggu suara; gaya clay + kartu JAWABAN, `video83-koureisha-fukushi.md`) |
+| 84 | こころの発達（はったつ）・人格（じんかく） | ① エリクソンの発達段階 (Unit 16) | ★★ (label dari koordinator) | ±160 dtk | B 生殖性 (柴田さん; lawan A: 統合性) | — (status: naskah lolos QA 24 Des, menunggu suara; gaya clay + kartu JAWABAN, `video84-hattatsu-dankai.md`) |
+| 85 | こころの発達（はったつ）・人格（じんかく） | ② 人格・老年期の心理 (Unit 16) | ★★ (label dari koordinator) | ±160 dtk | A 防衛型 (平野さん; lawan B: 円熟型) | — (status: naskah lolos QA 24 Des, menunggu suara; gaya clay + kartu JAWABAN, `video85-rounenki-shinri.md`) |
 
 Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B 39A 40B 41A 42B 43A 44B 45A 46B 47A 48B 49A 50B 51A 52B 53A 54B 55A 56B 57A 58B 59A 60B 61A 62B 63A 64B 65A 66B 67A 68B 69A 70B 71A 72B 73A 74B 75A 76B → **video 77 jawabannya A** bila pola selang-seling dipertahankan.
 
