@@ -5,7 +5,7 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 ## Seri & status
 | No | Seri | Topik | Prioritas | Durasi | Jawaban kuis | Suara |
 |---|---|---|---|---|---|---|
-| 15 | 認知症（にんちしょう） | ① | ★★★ | 155 dtk (v2, tanpa klaim jumlah soal; menunggu persetujuan Kang Adis) | B | — |
+| 15 | 認知症（にんちしょう） | ① | ★★★ | 155 dtk (v2, tanpa klaim jumlah soal; disetujui Kang Adis 24 Des; penutup diganti logo + website) | B | — |
 | 16 | 認知症 | ② Bisa diobati, usia muda, MCI | ★★★ | 162 dtk | B 正常圧水頭症（せいじょうあつすいとうしょう） | rekaman Kang Adis |
 | 17 | 認知症 | ③ 中核症状（ちゅうかくしょうじょう） | ★★★ | 167 dtk | A 失行（しっこう） | rekaman Kang Adis |
 | 18 | 認知症 | ④ BPSD | ★★★ | 172 dtk | B | rekaman Kang Adis |
@@ -63,8 +63,8 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 70 | 緊急時（きんきゅうじ）の対応（たいおう） | ① 救急蘇生（きゅうきゅうそせい）・AED (Unit 41) | ★★★ (label dari koordinator; [PERLU CEK] relevansi ujian) | 171 dtk | B 119番とAEDを頼み、その場ですぐ胸骨圧迫 (青木さん; lawan: pindah ruangan & tunggu perawat) | — (status: video lolos QA 22 Des, disetujui Kang Adis 22 Des, `video70-kyuukyuu-aed.md`) |
 | 71 | 緊急時（きんきゅうじ）の対応（たいおう） | ② 窒息（ちっそく）・誤嚥（ごえん）時（じ）の対応（たいおう） (Unit 41) | ★★★ (keputusan koordinator/Bos dari rencana; belum diverifikasi ke sumber ujian) | 168 dtk | A 助けを呼び119番を頼み、背中を強く叩く (中島さん; lawan B: duduk tenang, tepuk pelan, mengamati) | — (status: video lolos QA 22 Des, disetujui Kang Adis 22 Des, `video71-kyuukyuu-chissoku.md`) |
 | 72 | 緊急時（きんきゅうじ）の対応（たいおう） | ③ やけど・出血（しゅっけつ）・骨折（こっせつ） (Unit 41) | ★★★ (label dari koordinator; [PERLU CEK] relevansi ujian) | 163 dtk | B 服の上から流水で冷やし、助けを呼んで報告 (村上さん; 熱いお茶・ズボンが貼りつく) | — (status: video lolos QA 22 Des, disetujui Kang Adis 22 Des, `video72-kyuukyuu-yakedo.md`) |
-| 73 | 在宅医療（ざいたくいりょう）・緊急時（きんきゅうじ）の対応（たいおう） | ④ 在宅医療（ざいたくいりょう）の連携（れんけい） (Unit 41, penutup) | ★★★ (label dari koordinator; [PERLU CEK] relevansi ujian) | 156 dtk | A その日のうちに看護師に連絡し、見たことを書き残す (小川さん; lawan B: mencatat rinci & menunggu dokter 3 hari lagi) | — (status: video lolos QA 23 Des, menunggu persetujuan Kang Adis, `video73-zaitaku-iryou-renkei.md`) |
-| 74 | 加齢（かれい）による身体機能（しんたいきのう）の変化（へんか） | ① 感覚（かんかく）・運動（うんどう）の変化（へんか） (Unit 22) | ★★★ (label dari koordinator; [PERLU CEK] relevansi ujian) | 162 dtk | B 廊下の電気をつけ、目が慣れてから一緒に歩く (西村さん; lawan A: lorong tetap gelap & langsung menggandeng) | — (status: video lolos QA 23 Des, menunggu persetujuan Kang Adis, `video74-karei-kankaku-undou.md`; gambar organ Servier, kredit wajib di caption) |
+| 73 | 在宅医療（ざいたくいりょう）・緊急時（きんきゅうじ）の対応（たいおう） | ④ 在宅医療（ざいたくいりょう）の連携（れんけい） (Unit 41, penutup) | ★★★ (label dari koordinator; [PERLU CEK] relevansi ujian) | 156 dtk | A その日のうちに看護師に連絡し、見たことを書き残す (小川さん; lawan B: mencatat rinci & menunggu dokter 3 hari lagi) | — (status: video lolos QA 23 Des, disetujui Kang Adis 24 Des (penutup diganti logo + website), `video73-zaitaku-iryou-renkei.md`) |
+| 74 | 加齢（かれい）による身体機能（しんたいきのう）の変化（へんか） | ① 感覚（かんかく）・運動（うんどう）の変化（へんか） (Unit 22) | ★★★ (label dari koordinator; [PERLU CEK] relevansi ujian) | 162 dtk | B 廊下の電気をつけ、目が慣れてから一緒に歩く (西村さん; lawan A: lorong tetap gelap & langsung menggandeng) | — (status: video lolos QA 23 Des, disetujui Kang Adis 24 Des (penutup diganti logo + website), `video74-karei-kankaku-undou.md`; gambar organ Servier, kredit wajib di caption) |
 | 75 | 加齢（かれい）による身体機能（しんたいきのう）の変化（へんか） | ② 内臓（ないぞう）・免疫（めんえき）の変化（へんか） (Unit 22, penutup) | ★★★ (label dari koordinator; [PERLU CEK] relevansi ujian) | 154 dtk | A 理由を聞き、こまめに飲み物をすすめ、看護師に伝える (橋本さん; lawan B: menuruti & membatasi minum sampai malam) | — (status: video lolos QA 24 Des, menunggu persetujuan Kang Adis, `video75-karei-naizou-meneki.md`; gambar organ Servier, kredit wajib di caption) |
 | 76 | 介護過程（かいごかてい） | ① アセスメント・計画（けいかく）・実施（じっし）・評価（ひょうか） (Unit 61) | ★★★ (label dari koordinator; [PERLU CEK] relevansi ujian) | ±150–165 dtk (perkiraan) | B 本人やチームと原因を探り、計画を調整する (山口さん; lawan A: menyemangati & meneruskan rencana yang sama lebih giat) | — (status: naskah draf 24 Des, menunggu QA, `video76-kaigo-katei.md`; tanpa gambar organ) |
 
@@ -86,8 +86,8 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 | Hari 06 · Memberi tahu keluarga datang (seri HARI, いらっしゃいました / お会いになりますか / ご案内します) | 119 dtk | video lolos QA 19 Des, disetujui Kang Adis 23 Des — `hari06-keluarga-datang.md` |
 | Hari 07 · Menawarkan bantuan makan (seri HARI, お手伝いしましょうか / 召し上がってください / おっしゃってください) | 137 dtk | video lolos QA 20 Des, disetujui Kang Adis 23 Des — `hari07-tawarkan-bantuan-makan.md` |
 | Hari 08 · Mengajak mandi ketika beliau ragu (seri HARI, いかがですか / 後にしましょうか / また後で伺います) | 117 dtk | video lolos QA 22 Des, disetujui Kang Adis 23 Des — `hari08-ajak-mandi.md` |
-| Hari 09 · Meminta beliau menunggu dengan sopan (seri HARI, どうされましたか / お待ちいただけますか / お待たせしました) | 117 dtk | video lolos QA 23 Des, menunggu persetujuan Kang Adis — `hari09-minta-tunggu.md` |
-| Hari 10 · Tidak menangkap ucapan beliau? Tanya ulang dengan sopan (seri HARI, もう一度おっしゃっていただけますか / 〜ですね / お持ちします) | 116 dtk | video lolos QA 24 Des, menunggu persetujuan Kang Adis — `hari10-tanya-ulang.md` |
+| Hari 31 (dulu Hari 09) · Meminta beliau menunggu dengan sopan (seri HARI, どうされましたか / お待ちいただけますか / お待たせしました) | 117 dtk | video lolos QA 23 Des, disetujui Kang Adis 24 Des (penutup diganti logo + website) — `hari31-minta-tunggu.md` |
+| Hari 32 (dulu Hari 10) · Tidak menangkap ucapan beliau? Tanya ulang dengan sopan (seri HARI, もう一度おっしゃっていただけますか / 〜ですね / お持ちします) | 116 dtk | video lolos QA 24 Des, menunggu persetujuan Kang Adis — `hari32-tanya-ulang.md` |
 | Dokumenter 01 · Kenapa Jepang Butuh Kita? (TikTok 9:16, tanpa kuis) | 205 dtk | video jadi, QA lolos; **mix suara v3 disetujui Kang Adis 4 Des** (SFX rekaman asli Openverse/Freesound, kredit di `dokumenter01-kredit-suara.md`, wajib dicantumkan di caption). Menunggu: pelafalan "EPA", teks tambahan adegan 12, caption — `dokumenter01-kenapa-jepang-butuh-kita.md` |
 
 ## Antrean
@@ -119,5 +119,7 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 - Piktogram kepala (dari QA video 55): di SVG rotasi positif = searah jarum jam. Untuk kepala menghadap kiri, "dagu naik" = rotasi positif, "dagu ditekuk" = negatif. Selalu cek still sebelum QA. Kepala lingkaran perlu hidung/dagu supaya arah terlihat.
 - Seri HARI (dari QA Hari 05): saat mengantar berjalan, petugas di samping/agak belakang pengguna, jangan di depan membelakangi. Siluet orang lain skala ≥0,8 supaya tidak tampak seperti anak kecil.
 - Seri HARI (dari Hari 09): ukur nada (F0) tiap klip tokoh sebelum render; usahakan satu tokoh satu model TTS. Balon kalimat kunci tetap tampil saat artinya dibacakan.
+- **Nomor seri HARI:** 01–30 dipakai seri "Nihongo Kaigo" di Drive, jadi seri ini lanjut dari **31**. Berikutnya **Hari 33**. (Hari 02–08 sudah disetujui dengan nomor lama dan belum diubah.)
+- **Penutup (keputusan Kang Adis 24 Des):** semua video baru tanpa CTA; hanya logo TB + `temanbelajarjp.com`. Naskah lama yang masih memuat Simpan/Follow/komentar jangan dijadikan contoh untuk bagian itu.
 - Suara (dari video 74–75): cek dengar tiap istilah Jepang SEBELUM mengerjakan layar. Bila satu istilah salah, rekam kalimat pendek dengan beberapa ejaan lalu sambung; ejaan yang berhasil: "Temanya, karei ni yoru", "kiritsu-sei tei-ke-tsu-atsu", "men-eki".
 - Render (dari video 76): setiap video wajib dipindai dengan `python3 tools/dropscan.py <mp4>` (dari folder `teman-belajar/`) sebelum dikirim. Baris g=1–3 berarti ada blok gambar yang hilang sesaat dan harus dirender ulang; g=4–5 biasanya hanya transisi kartu.

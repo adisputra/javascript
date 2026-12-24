@@ -1,11 +1,11 @@
-# Hari 09 · Percakapan kaigo · Meminta beliau menunggu dengan sopan
+# Hari 31 · Percakapan kaigo · Meminta beliau menunggu dengan sopan
 
 **Asal:** penulis-naskah (23 Des), melanjutkan seri HARI. Format, gaya, dan keputusan mengikuti `hari08-ajak-mandi.md`, ditambah catatan seri HARI dari QA (`INDEX.md`).
 **Format:** 9:16, 1080×1920, target 118 dtk, paling lama 120 dtk
-**Label layar:** HARI 09
+**Label layar:** HARI 31
 **Prioritas:** — (percakapan praktik kerja, bukan materi ujian bertanda bintang)
 **Kuis A/B:** tidak ada. Bagian latihan diakhiri jawaban sendiri dan CTA "Tulis di komentar". Urutan jawaban kuis di `INDEX.md` tidak terpengaruh.
-**Status:** video lolos QA 23 Des (117 dtk), menunggu persetujuan Kang Adis
+**Status:** video lolos QA 23 Des (117 dtk), disetujui Kang Adis 24 Des; penutup diganti logo + website (tanpa CTA)
 
 ## Alasan tema
 - Belum dipakai: Hari 02 = izin masuk kamar, Hari 03 = teh atau air, Hari 04 = sapaan pagi + tanya kondisi, Hari 05 = ajak ke toilet, Hari 06 = keluarga datang, Hari 07 = bantuan makan, Hari 08 = ajak mandi.
@@ -40,7 +40,7 @@ Tata letak: ruangan polos. 田中（たなか）さん duduk di kursi. Petugas (
 
 | Waktu (perkiraan) | Adegan | Animasi |
 |---|---|---|
-| 00:00–00:09 | Pembuka | Petugas memegang nampan, menoleh ke 田中（たなか）さん yang mengangkat tangan. Teks 「ちょっと待（ま）って」だけで大丈夫（だいじょうぶ）？ + 'Cukup bilang / "tunggu sebentar"?' + label HARI 09 tampil penuh di frame 0 tanpa fade-in (= sampul). |
+| 00:00–00:09 | Pembuka | Petugas memegang nampan, menoleh ke 田中（たなか）さん yang mengangkat tangan. Teks 「ちょっと待（ま）って」だけで大丈夫（だいじょうぶ）？ + 'Cukup bilang / "tunggu sebentar"?' + label HARI 31 tampil penuh di frame 0 tanpa fade-in (= sampul). |
 | 00:09–00:18 | Beliau memanggil | Balon 田中（たなか）さん: すみません、ちょっといいですか。 (arti: Permisi, / boleh minta waktu sebentar?) Petugas menaruh nampan, lalu mendekat ke samping beliau. |
 | 00:18–00:29 | Jawab, lalu tanyakan | Petugas sejajar mata. Balon petugas はい、田中（たなか）さん。どうされましたか。 (arti: Ya, Tanaka-san. / Ada apa?) Kartu oranye どうされましたか · Menanyakan keperluan. Kartu kecil: "Mendesak / atau tidak?" |
 | 00:29–00:40 | Keperluan beliau | Balon 田中（たなか）さん: めがねが見（み）つからなくて…。 (arti: Kacamata saya / tidak ketemu…) Ikon kacamata dengan garis putus-putus. Beliau tetap duduk tenang. |
@@ -153,5 +153,7 @@ Subtitle mengikuti suara. Narasi: teks Indonesia apa adanya. Dialog Jepang: roma
 - Pengulangan lebih pelan memakai klip TTS yang sama diperlambat.
 
 ## Caption (draf, untuk `manajer-sosmed`)
-Beliau memanggil saat kamu sedang sibuk? Jawab dulu, tanyakan keperluannya, lalu sebutkan berapa lama. Hari 09: 五分ほどお待ちいただけますか。 Simpan untuk latihan, Follow Teman Belajar, dan tulis kalimat Jepangmu di komentar!
+Beliau memanggil saat kamu sedang sibuk? Jawab dulu, tanyakan keperluannya, lalu sebutkan berapa lama. Hari 31: 五分ほどお待ちいただけますか。 Simpan untuk latihan, Follow Teman Belajar, dan tulis kalimat Jepangmu di komentar!
 #kaigo #介護 #bahasajepang #belajarjepang #teman_belajar
+
+> Dulu bernomor Hari 09; diganti 24 Des karena 01–30 dipakai seri lain. Penutup video memakai logo + temanbelajarjp.com; bagian CTA di naskah ini tidak dipakai lagi.

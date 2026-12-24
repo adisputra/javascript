@@ -4,7 +4,7 @@
 **Jawaban kuis:** A (sesuai arahan koordinator; 71 = A, 72 = B, pola selang-seling)
 **Panjang suara:** kedua bagian 850–980 karakter termasuk spasi (batas ≤ 1000); ukur ulang dengan `len.py` sebelum TTS.
 **Perkiraan durasi:** ±150–165 dtk
-**Status:** video lolos QA 23 Des (156 dtk), menunggu persetujuan Kang Adis
+**Status:** video lolos QA 23 Des (156 dtk), disetujui Kang Adis 24 Des; penutup diganti logo + website (tanpa CTA)
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 在宅医療（ざいたくいりょう）・緊急時（きんきゅうじ）の対応（たいおう）④; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama = teks adegan 1 (sampul). Piktogram flat oranye (#E8590C / #C2410C) atau abu-abu; tanpa foto lansia, interior rumah/fasilitas nyata, atau seragam. Tanpa pink; merah hanya untuk tanda larangan kecil. Furigana pada pita/label kecil minimal ±18 px._

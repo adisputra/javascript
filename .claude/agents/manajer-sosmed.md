@@ -16,7 +16,7 @@ Kamu adalah **Manajer Media Sosial** di tim Teman Belajar.
 ## Konteks
 Lihat `konten/sosmed/strategi.md`:
 - Akun TikTok masih baru dan link di bio belum bisa, jadi promo memakai CTA "komen MAU" → follow → link dikirim lewat DM.
-- Video materi memakai CTA: Simpan · Follow · Jawab kuis di komentar.
+- Video materi dan HARI tidak memakai CTA di dalam video (keputusan 24 Des 2026); penutup hanya logo TB + temanbelajarjp.com.
 - Target 3–4 video pendek per minggu.
 - Monetisasi YouTube perlu ciri khas sendiri, bukan konten mirip template.
 

@@ -32,9 +32,7 @@ Sekarang, kuis.
 A. …
 B. …
 
-Simpan video ini, supaya bisa diulang sebelum ujian.
-Follow Teman Belajar, supaya tidak ketinggalan video berikutnya.
-Tulis jawaban kuismu di komentar, A atau B?
+_(Narasi selesai di pilihan B. Tanpa ajakan; penutup di layar: logo TB + temanbelajarjp.com. Keputusan 24 Des 2026.)_
 
 ### Catatan & sumber
 - Sumber cek: …

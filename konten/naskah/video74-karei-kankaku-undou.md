@@ -4,7 +4,7 @@
 **Jawaban kuis:** B (sesuai arahan koordinator; 72 = B, 73 = A, pola selang-seling)
 **Panjang suara:** hitungan manual termasuk spasi dan baris baru: Bagian 1 ±926, Bagian 2 ±932 karakter (batas ≤ 1000); ukur ulang dengan `len.py` sebelum TTS.
 **Perkiraan durasi:** ±150–165 dtk
-**Status:** video lolos QA 23 Des (162 dtk), menunggu persetujuan Kang Adis
+**Status:** video lolos QA 23 Des (162 dtk), disetujui Kang Adis 24 Des; penutup diganti logo + website (tanpa CTA)
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 加齢（かれい）による変化（へんか）①; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar" + kredit kecil gambar organ. Frame pertama = teks adegan 1 (sampul). Piktogram flat oranye (#E8590C / #C2410C) atau abu-abu; tanpa foto lansia, interior rumah/fasilitas nyata, atau seragam. Jangan menggambar lansia bungkuk atau lemah. Tanpa pink; merah hanya untuk tanda larangan kecil. Furigana pada pita/label kecil minimal ±18 px._
@@ -118,7 +118,7 @@ Ilustrasi organ: Servier Medical Art (smart.servier.com) via Wikimedia Commons, 
 **Perlu dicek**
 - **[PERLU CEK] 1.** 老視 (sulit melihat dekat): pengetahuan umum; belum ada sumber resmi yang terbaca di sesi ini.
 - **[PERLU CEK] 2.** "Menunggu mata terbiasa" sebagai langkah petugas (kuis B): turunan logis dari 暗順応 yang melambat; anjuran tertulis untuk petugas kaigo belum ditemukan. Penerangan jalan ada sumbernya.
-- **[PERLU CEK] 3.** Rasa **dingin** yang menumpul: sumber di atas terutama membahas panas dan perbedaan suhu. Cocokkan dengan buku materi.
+- **3 (selesai, 24 Des).** Rasa dingin: dikonfirmasi Kang Adis dari materi sendiri (触覚: kepekaan panas/dingin/nyeri menurun).
 - **[PERLU CEK] 4.** Label ★★★ dan keterkaitan dengan butir ujian berasal dari koordinator; tidak diklaim di narasi.
 - **Cakupan:** 加齢性難聴 rinci dan kulit tipis/kering sudah ada di video 45, tidak diulang. 内臓・免疫 disimpan untuk video 75.
 - **Kuis:** jawaban **B**. A masuk akal karena petugas memikirkan tidur penghuni lain dan tetap menggandeng beliau, tetapi beliau berjalan di lorong gelap sebelum matanya terbiasa, sehingga risiko jatuh naik. "Beliau tidak terburu-buru" sengaja disebut supaya alasan "takut tidak sempat" tidak membenarkan A. INGAT tidak menyebut gelap, lampu, atau waktu; contoh di materi memakai "ruangan yang lampunya mati", bukan lorong malam hari. Tanpa ✓/✕.
@@ -129,5 +129,5 @@ Ilustrasi organ: Servier Medical Art (smart.servier.com) via Wikimedia Commons, 
 
 ### Catatan QA (23 Des 2026)
 - Dibaca langsung oleh QA: 老視 dan 白内障 https://www.mhlw.go.jp/content/12600000/001446632.pdf ; silau https://www.mhlw.go.jp/content/000653510.pdf ; 暗順応・バランス・個人差 https://www.mhlw.go.jp/content/11302000/000585317.pdf ; panas & haus https://www.mhlw.go.jp/content/001118213.pdf ; サルコペニア https://www.mhlw.go.jp/content/12401000/000557577.pdf ; cek suhu air dengan tangan petugas https://www.mhlw.go.jp/topics/bukyoku/isei/i-anzen/1/torikumi/naiyou/manual/5m.html dan buku teks MHLW 001471473.pdf (±hlm. 191).
-- **[PERLU CEK]** rasa **dingin** yang menumpul: hanya ringkasan pencarian (makalah universitas), belum ada sumber MHLW yang terbaca. Narasi memakai "bisa kurang terasa".
+- Rasa dingin: selesai, lihat butir 3.
 - **Pelafalan (23 Des):** rekaman pertama membaca "Ini karei ni yoru" menjadi "karena nenrei ni yoru". Kalimat diganti "Temanya, karei ni yoru ..."; rekaman kedua terdengar benar (かれいによる).

@@ -1,8 +1,8 @@
-# Hari 10 · Percakapan kaigo · Tidak menangkap ucapan beliau? Tanya ulang dengan sopan
+# Hari 32 · Percakapan kaigo · Tidak menangkap ucapan beliau? Tanya ulang dengan sopan
 
-**Asal:** penulis-naskah (24 Des), melanjutkan seri HARI. Format, gaya, dan keputusan mengikuti `hari09-minta-tunggu.md`, ditambah catatan seri HARI dari QA (`INDEX.md`).
+**Asal:** penulis-naskah (24 Des), melanjutkan seri HARI. Format, gaya, dan keputusan mengikuti `hari31-minta-tunggu.md`, ditambah catatan seri HARI dari QA (`INDEX.md`).
 **Format:** 9:16, 1080×1920, target 117 dtk (sasaran 110–120), paling lama 120 dtk
-**Label layar:** HARI 10
+**Label layar:** HARI 32
 **Prioritas:** — (percakapan praktik kerja, bukan materi ujian bertanda bintang)
 **Kuis A/B:** tidak ada. Bagian latihan diakhiri jawaban sendiri dan CTA "Tulis di komentar". Urutan jawaban kuis di `INDEX.md` tidak terpengaruh.
 **Status:** video lolos QA 24 Des (116 dtk), menunggu persetujuan Kang Adis
@@ -44,7 +44,7 @@ Tata letak: ruangan polos. 田中（たなか）さん duduk tegak di kursi. Pet
 
 | Waktu (perkiraan) | Adegan | Animasi |
 |---|---|---|
-| 00:00–00:10 | Pembuka | 田中（たなか）さん berbicara, petugas menoleh dengan tanda tanya kecil. Teks 「はい、はい」だけで大丈夫（だいじょうぶ）？ + 'Cukup jawab / "ya, ya"?' + label HARI 10 tampil penuh di frame 0 tanpa fade-in (= sampul). Saat "terlewat" diucapkan: kartu kecil "Permintaan / bisa terlewat". |
+| 00:00–00:10 | Pembuka | 田中（たなか）さん berbicara, petugas menoleh dengan tanda tanya kecil. Teks 「はい、はい」だけで大丈夫（だいじょうぶ）？ + 'Cukup jawab / "ya, ya"?' + label HARI 32 tampil penuh di frame 0 tanpa fade-in (= sampul). Saat "terlewat" diucapkan: kartu kecil "Permintaan / bisa terlewat". |
 | 00:10–00:15 | Suara belum jelas | Balon 田中（たなか）さん hanya berisi あの……を……; bagian yang hilang berupa garis titik abu-abu. **Tanpa arti dan tanpa ikon selimut.** Gelombang suara tipis putus-putus. Kartu kecil: "Suaranya / belum jelas". Cara suara: lihat "Catatan produksi". |
 | 00:15–00:24 | Mendekat | Petugas berjalan ke samping beliau, lalu merendah sampai sejajar mata. Kartu kecil: "Itu wajar", lalu "Mendekat / dan dengarkan". |
 | 00:24–00:40 | Minta ulang | Balon petugas すみません、もう一度（いちど）おっしゃっていただけますか。 (arti: Maaf, bisakah Bapak / mengatakannya sekali lagi?) Balon tetap tampil saat artinya dibacakan. Kartu oranye もう一度（いちど）おっしゃっていただけますか · Meminta ulang / dengan sopan. |
@@ -161,7 +161,7 @@ Baris pertama **jangan** ditulis lengkap di subtitle, supaya permintaannya tidak
 - Pengulangan lebih pelan memakai klip TTS yang sama diperlambat.
 
 ## Caption (draf, untuk `manajer-sosmed`)
-Tidak menangkap ucapan beliau? Itu wajar. Mendekat, minta ulang dengan sopan, lalu ulangi untuk memastikan. Hari 10: もう一度おっしゃっていただけますか。 Simpan untuk latihan, Follow Teman Belajar, dan tulis kalimat Jepangmu di komentar!
+Tidak menangkap ucapan beliau? Itu wajar. Mendekat, minta ulang dengan sopan, lalu ulangi untuk memastikan. Hari 32: もう一度おっしゃっていただけますか。 Simpan untuk latihan, Follow Teman Belajar, dan tulis kalimat Jepangmu di komentar!
 #kaigo #介護 #bahasajepang #belajarjepang #teman_belajar
 
 ## Catatan QA (24 Des 2026)
@@ -169,3 +169,5 @@ Tidak menangkap ucapan beliau? Itu wajar. Mendekat, minta ulang dengan sopan, la
 - Didukung buku teks MHLW 001471473.pdf (hlm. PDF 103 傾聴, 106 繰り返し & sejajar mata, 120 相談, 131 & 222 lapor ke tenaga medis). "Jangan pura-pura mengerti" tidak tertulis eksplisit di sana: jangan disebut anjuran resmi MHLW.
 - Pola pendukung 〜ですね dan お持ちします sudah pernah muncul di Hari 03; di sini fungsinya memastikan hasil dengar.
 - Subtitle baris pertama hanya "Ano..." (ganti manual, vo.json memuat kalimat lengkap).
+
+> Dulu bernomor Hari 10; diganti 24 Des karena 01–30 dipakai seri lain. Penutup video memakai logo + temanbelajarjp.com; bagian CTA di naskah ini tidak dipakai lagi.

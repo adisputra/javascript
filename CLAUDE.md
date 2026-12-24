@@ -40,7 +40,7 @@ Agen hanya menyiapkan draf; tidak ada agen yang memposting sendiri.
 | **Video panjang** | 16:9, 1920×1080 | ±6–22 menit | Gabungan satu seri, dibuat setelah seri lengkap. Tidak menggantikan video pendek |
 
 ### Struktur video materi
-hook → materi → **INGAT** (rangkuman) → **KUIS** A/B (jawaban tidak diungkap, "Jawab di komentar!", jeda 1,5 dtk setelah pilihan terakhir) → **CTA 3 poin**: Simpan, Follow, Jawab di komentar. Tidak ada teaser "video berikutnya".
+hook → materi → **INGAT** (rangkuman) → **KUIS** A/B (jawaban tidak diungkap, pil "Pilih A atau B?", jeda ±2,5 dtk setelah pilihan terakhir) → **penutup**: logo TB + `temanbelajarjp.com`. **Tanpa CTA** (keputusan Kang Adis 24 Des 2026, berlaku untuk setiap video baru, termasuk seri HARI). Tidak ada teaser "video berikutnya".
 - Kuis tidak menyalin kalimat rangkuman; utamakan kuis jebakan atau skenario (tokoh "-san").
 - Variasikan jawaban A/B (lihat `konten/naskah/INDEX.md`).
 - Bintang prioritas ujian (★★★ / ★★) tampil di intro card, exam pill, dan label atas.
@@ -61,7 +61,7 @@ Per bab: materi → kuis ("Jawab dalam hati… 3, 2, 1", tanpa CTA pendek) → k
 - Teks besar & tebal, warna merek **oranye saja**: utama `#E8590C`, oranye tua `#C2410C` untuk aksen. **Jangan pakai merah muda/pink** (permintaan Kang Adis, 28 Nov). Merah hanya untuk tanda bahaya/salah, hijau untuk benar. Untuk klip singkat: 1–2 baris, 3–7 kata per tampilan.
 - **Gambar organ tubuh**: pakai ilustrasi medis berlisensi dengan **warna alami** (pengecualian aturan oranye, keputusan Kang Adis 5 Des). Sumber utama Servier Medical Art via Wikimedia Commons (CC BY-SA 3.0); simpan di `teman-belajar/public/organ/` dan catat asalnya di `KREDIT.md`. Label, sorotan, dan panah tetap oranye; bagian yang dibahas disorot (bagian lain diredupkan), organ tidak diwarnai ulang. Kredit wajib: kecil di kartu penutup + teks di caption (lihat `konten/naskah/kredit-gambar-organ.md`).
 - Frame pertama sudah berisi teks pembuka (= gambar sampul).
-- Penutup: logo TB + "Teman Belajar".
+- Penutup: logo TB + `temanbelajarjp.com`, tanpa kalimat ajakan.
 
 ## Suara
 - Saat ini suara dibuat dengan **Gemini TTS (Google AI Studio), suara "Algenib"**. Model utama `gemini-2.5-flash-preview-tts`; cadangan saat kuota habis `gemini-3.1-flash-tts-preview`. Kuota gratis terbatas (±10 permintaan per model).
@@ -85,7 +85,7 @@ Per bab: materi → kuis ("Jawab dalam hati… 3, 2, 1", tanpa CTA pendek) → k
 Jangan merekam/mengunggah lansia, rekan kerja, gedung/mobil fasilitas, seragam, kartu identitas, atau menyebut nama tempat kerja. Gunakan maskot atau teks.
 
 ## Ajakan (CTA)
-- Video materi: Simpan · Follow · Jawab kuis di komentar.
+- Video materi dan HARI: **tidak ada CTA di dalam video** (keputusan Kang Adis 24 Des 2026); penutup hanya logo TB + `temanbelajarjp.com`.
 - Promo (link bio TikTok belum bisa): "Yang mau materi gratisnya, komen MAU di kolom komentar." + "Follow Teman Belajar dulu, nanti saya kirim lewat DM."
 - Hanya materi gratis (Paket Contoh Gratis, 50 Kosakata) sampai urusan izin jelas.
 
