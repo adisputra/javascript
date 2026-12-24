@@ -40,7 +40,7 @@ Agen hanya menyiapkan draf; tidak ada agen yang memposting sendiri.
 | **Video panjang** | 16:9, 1920×1080 | ±6–22 menit | Gabungan satu seri, dibuat setelah seri lengkap. Tidak menggantikan video pendek |
 
 ### Struktur video materi
-hook → materi → **INGAT** (rangkuman) → **KUIS** A/B (jawaban tidak diungkap, pil "Pilih A atau B?", jeda ±2,5 dtk setelah pilihan terakhir) → **penutup**: logo TB + `temanbelajarjp.com`. **Tanpa CTA** (keputusan Kang Adis 24 Des 2026, berlaku untuk setiap video baru, termasuk seri HARI). Tidak ada teaser "video berikutnya".
+hook → materi → **INGAT** (rangkuman) → **KUIS** A/B (pil "Pilih A atau B?", jeda ±2,5 dtk setelah pilihan terakhir) → **JAWABAN** di layar ±3 dtk (mulai video 77, keputusan Kang Adis 24 Des 2026; video 76 ke bawah tidak mengungkap jawaban) → **penutup**: logo TB + `temanbelajarjp.com`. **Tanpa CTA** (keputusan Kang Adis 24 Des 2026, berlaku untuk setiap video baru, termasuk seri HARI). Tidak ada teaser "video berikutnya".
 - Kuis tidak menyalin kalimat rangkuman; utamakan kuis jebakan atau skenario (tokoh "-san").
 - Variasikan jawaban A/B (lihat `konten/naskah/INDEX.md`).
 - Bintang prioritas ujian (★★★ / ★★) tampil di intro card, exam pill, dan label atas.
