@@ -263,7 +263,7 @@ const SideBalloon: React.FC<{ t: number; x: number; y: number; w: number; jp: st
   if (t <= 0.02) return null;
   return (
     <div style={{ position: "absolute", left: x, top: y, width: w, ...still({ scale: String(0.4 + 0.6 * t), opacity: Math.min(1, t * 2) }, t), transformOrigin: "0% 30%" }}>
-      <div style={{ background: "#FFFFFF", border: `3px solid ${O}`, borderRadius: 30, boxShadow: RAISED_SM, padding: "4px 12px 8px", textAlign: "center" }}>
+      <div style={{ width: "max-content", minWidth: w, boxSizing: "border-box", background: "#FFFFFF", border: `3px solid ${O}`, borderRadius: 30, boxShadow: RAISED_SM, padding: "4px 12px 8px", textAlign: "center" }}>
         <TextPair jp={jp} id={id} size={25} idSize={21} align="center" />
       </div>
       <svg width={30} height={40} viewBox="0 0 30 40" style={{ position: "absolute", left: -24, top: 30 }}>

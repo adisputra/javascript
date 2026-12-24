@@ -30,8 +30,9 @@ export type ClayPersonProps = {
   smile?: number;
   /** Walking phase (radians); undefined = standing still. */
   step?: number;
-  /** Small orange marker on the facing-side elbow (e.g. "check this spot"), no wound drawn. */
-  elbowMark?: boolean;
+  /** Orange ring on an elbow ("check this spot"), no wound drawn. true = the facing-side arm;
+   * "right" / "left" = the person's own right / left elbow (figure faces the viewer: right elbow = screen left). */
+  elbowMark?: boolean | "right" | "left";
 };
 
 const SKIN = "#F5CDA8";
@@ -72,7 +73,7 @@ const defaults = (p: ClayPersonProps) => {
 const Arm: React.FC<{ sx: number; sy: number; a: number; len: number; c: string; finger?: boolean; mark?: boolean }> = ({ sx, sy, a, len, c, finger, mark }) => (
   <g transform={`rotate(${a} ${sx} ${sy})`}>
     <rect x={sx - 16} y={sy - 16} width={32} height={len + 16} rx={16} fill={f(c)} />
-    {mark && <circle cx={sx} cy={sy + len * 0.55} r={9} fill="none" stroke="#E8590C" strokeWidth={5} />}
+    {mark && <circle cx={sx} cy={sy + len * 0.55} r={14} fill="none" stroke="#E8590C" strokeWidth={6} />}
     {finger && <rect x={sx - 6} y={sy + len} width={12} height={30} rx={6} fill={f(SKIN)} />}
     <circle cx={sx} cy={sy + len + 4} r={18} fill={f(SKIN)} />
   </g>
@@ -114,6 +115,8 @@ export const ClayPerson: React.FC<ClayPersonProps> = (p) => {
   const sh = ty + 22; // shoulder y
   const colors = [SKIN, d.hairColor, d.shirt, d.pants, SHOE, WOOD, FRAME, "#FFFFFF", "#FBF2DC"];
   const near = facing; // side of the "action" arm
+  // screen side (−1 left / +1 right) of the marked elbow
+  const markSide = p.elbowMark === "right" ? -1 : p.elbowMark === "left" ? 1 : p.elbowMark ? near : 0;
   const armA = (side: 1 | -1): { a: number; len: number; finger?: boolean } => {
     const act = side === near;
     if (hand === "point" && act) return { a: -side * 128, len: 64, finger: true };
@@ -151,14 +154,39 @@ export const ClayPerson: React.FC<ClayPersonProps> = (p) => {
         <g>
           {pose === "sit" && <rect x={-80} y={-128} width={160} height={24} rx={12} fill={f(WOOD)} />}
           {pose === "sit" && [-62, 62].map((x) => <rect key={x} x={x - 8} y={-110} width={16} height={108} rx={8} fill={f(WOOD)} />)}
-          <rect x={-58} y={hip - 30} width={116} height={46} rx={23} fill={f(d.pants)} />
-          {[-1, 1].map((s) => (
-            <g key={s}>
-              <rect x={s * 24 - 18} y={hip - 4} width={36} height={-hip - (pose === "wheelchair" ? 26 : 10)} rx={18} fill={f(d.pants)} />
-              <ellipse cx={s * 24 + facing * 4} cy={pose === "wheelchair" ? -26 : -12} rx={25} ry={14} fill={f(SHOE)} />
+          {pose === "wheelchair" ? (
+            <g>
+              {/* seat (front edge visible below the lap) */}
+              <rect x={-80} y={hip + 2} width={160} height={26} rx={12} fill={f(FRAME)} />
+              {/* lap: thighs seen end-on */}
+              <rect x={-60} y={hip - 30} width={120} height={40} rx={20} fill={f(d.pants)} />
+              {/* frame legs down to the footrest */}
+              {[-1, 1].map((s) => (
+                <rect key={`f${s}`} x={s * 52 - 6} y={hip + 20} width={12} height={-hip - 46} rx={6} fill={f(FRAME)} />
+              ))}
+              {[-1, 1].map((s) => (
+                <g key={s}>
+                  {/* shin from the knee to the footrest */}
+                  <rect x={s * 26 - 16} y={hip + 14} width={32} height={-hip - 56} rx={16} fill={f(d.pants)} />
+                  {/* knee toward the viewer */}
+                  <circle cx={s * 26} cy={hip + 12} r={22} fill={f(d.pants)} />
+                  <ellipse cx={s * 26 + facing * 3} cy={-40} rx={24} ry={13} fill={f(SHOE)} />
+                </g>
+              ))}
+              {/* footrest */}
+              <rect x={-70} y={-30} width={140} height={14} rx={7} fill={f(FRAME)} />
             </g>
-          ))}
-          {pose === "wheelchair" && <rect x={-66} y={-16} width={132} height={14} rx={7} fill={f(FRAME)} />}
+          ) : (
+            <g>
+              <rect x={-58} y={hip - 30} width={116} height={46} rx={23} fill={f(d.pants)} />
+              {[-1, 1].map((s) => (
+                <g key={s}>
+                  <rect x={s * 24 - 18} y={hip - 4} width={36} height={-hip - 10} rx={18} fill={f(d.pants)} />
+                  <ellipse cx={s * 24 + facing * 4} cy={-12} rx={25} ry={14} fill={f(SHOE)} />
+                </g>
+              ))}
+            </g>
+          )}
         </g>
       )}
 
@@ -166,7 +194,8 @@ export const ClayPerson: React.FC<ClayPersonProps> = (p) => {
       {pose !== "bust" && (() => {
         const s = -near as 1 | -1;
         const a = armA(s);
-        return hand === "clipboard" ? null : <Arm sx={s * 46} sy={sh} c={d.shirt} {...a} />;
+        // a marked back arm is drawn in front of the torso (below) so the ring stays visible
+        return hand === "clipboard" || markSide === s ? null : <Arm sx={s * 46} sy={sh} c={d.shirt} {...a} />;
       })()}
 
       {/* torso */}
@@ -185,12 +214,16 @@ export const ClayPerson: React.FC<ClayPersonProps> = (p) => {
       {/* soft highlight on the torso */}
       <ellipse cx={-24} cy={ty + 26} rx={16} ry={10} fill="#FFFFFF" opacity={0.22} />
 
+      {/* marked back arm: in front, hanging slightly outward so the elbow shows beside the torso */}
+      {pose !== "bust" && hand !== "clipboard" && markSide === -near && (
+        <Arm sx={-near * 46} sy={sh} c={d.shirt} a={near * 12} len={seated ? 56 : 64} mark />
+      )}
       {/* front arm(s) */}
-      {pose !== "bust" && hand !== "clipboard" && <Arm sx={near * 46} sy={sh} c={d.shirt} {...armA(near as 1 | -1)} mark={p.elbowMark} />}
+      {pose !== "bust" && hand !== "clipboard" && <Arm sx={near * 46} sy={sh} c={d.shirt} {...armA(near as 1 | -1)} mark={markSide === near} />}
       {pose !== "bust" && hand === "clipboard" && (
         <g>
           {([-1, 1] as const).map((s) => (
-            <Arm key={s} sx={s * 46} sy={sh} c={d.shirt} {...armA(s)} />
+            <Arm key={s} sx={s * 46} sy={sh} c={d.shirt} {...armA(s)} mark={markSide === s} />
           ))}
           <g transform={`translate(${facing * 6} ${sh + 18})`}>
             <rect x={-40} y={0} width={80} height={96} rx={12} fill={f(WOOD)} />

@@ -19,7 +19,7 @@ import { At, Balloon, PCard, Pages, Stage, still } from "./v77";
 const L = SAFE.left;
 const W = SAFE_WIDTH;
 
-const KONDOU: ClayPersonProps = { role: "elder", sex: "m", hair: "short", hairColor: "#D9D5D0", glasses: true, shirt: "#9DB4C8", pants: "#7E8C99", pose: "wheelchair", smile: 1, elbowMark: true };
+const KONDOU: ClayPersonProps = { role: "elder", sex: "m", hair: "short", hairColor: "#D9D5D0", glasses: true, shirt: "#9DB4C8", pants: "#7E8C99", pose: "wheelchair", smile: 1, elbowMark: "right" };
 const S1: ClayPersonProps = { role: "staff", sex: "f", hair: "short", hairColor: "#6B4A33", shirt: "#93B5A0", pants: "#5B6470" };
 const S2: ClayPersonProps = { role: "staff", sex: "m", hair: "short", shirt: "#6F8FAF", pants: "#4A4E57" };
 /** leader / atasan */
@@ -107,18 +107,18 @@ const Step2: React.FC = () => {
     <>
       <SubHead jp="② [連絡|れんらく]" id="memberi kabar" cue="Kedua" />
       <Cards>
-        <At at={cue(["Kedua", "orang"])} icon="envelope" jp="[必要|ひつよう]な[人|ひと]に、[自分|じぶん]から" id="kepada yang perlu tahu, atas inisiatif sendiri" size={44} hl />
+        <At at={cue(["Kedua", "renraku"])} icon="envelope" jp="[必要|ひつよう]な[人|ひと]に、[自分|じぶん]から" id="kepada yang perlu tahu, atas inisiatif sendiri" size={44} hl />
         <At at={cue(["Kedua", "Misalnya"])} icon="people" jp="[次|つぎ]の[勤務|きんむ]の[人|ひと]へ" id="ke shift berikutnya" size={44} />
         <Stage
           h={470}
           ground={st > 0.02}
           style={{ marginTop: 10 }}
           figs={[
-            { x: 200, p: { ...S1, facing: 1, hand: "point" }, t: st },
-            { x: 690, p: { ...S2, facing: -1, hand: "clipboard" }, t: st },
+            { x: 160, p: { ...S1, facing: 1, hand: "point" }, t: st },
+            { x: 720, p: { ...S2, facing: -1, hand: "clipboard" }, t: st },
           ]}
         >
-          <Balloon t={say} x={250} y={-20} w={390} jp="ひじの[様子|ようす]を[見|み]てください" id="Mohon amati siku beliau" size={32} />
+          <Balloon t={say} x={250} y={0} w={240} jp={"ひじの[様子|ようす]を\n[見|み]てください"} id={"Mohon amati\nsiku beliau"} size={38} />
         </Stage>
       </Cards>
     </>
@@ -127,7 +127,7 @@ const Step2: React.FC = () => {
 
 const Step3: React.FC = () => {
   const cue = useCue();
-  const st = useSpringAt(cue(["Ketiga", "Misalnya"]) - 4, 14);
+  const st = useSpringAt(cue(["Ketiga", "soudan"]) - 4, 14);
   const say = useSpringAt(cue(["Ketiga", "Misalnya"]) + 4, 12);
   return (
     <>
@@ -135,15 +135,15 @@ const Step3: React.FC = () => {
       <Cards>
         <At at={cue(["Ketiga", "Siapkan"])} icon="consult" jp="[自分|じぶん]の[考|かんが]えを[持|も]ってから" id="siapkan pikiranmu dulu" size={44} hl />
         <Stage
-          h={450}
+          h={470}
           ground={st > 0.02}
-          style={{ marginTop: 10 }}
+          style={{ marginTop: 30 }}
           figs={[
-            { x: 200, p: { ...S1, facing: 1, hand: "wave" }, t: st },
-            { x: 770, p: { ...LEAD, facing: -1 }, t: st },
+            { x: 150, p: { ...S1, facing: 1, hand: "wave" }, t: st },
+            { x: 780, p: { ...LEAD, facing: -1 }, t: st },
           ]}
         >
-          <Balloon t={say} x={240} y={-24} w={420} jp={"ドアを[広|ひろ]く[開|あ]けてから\n[通|とお]ろうと[思|おも]います。いかがでしょうか"} id="Saya buka pintu lebih lebar dulu, bagaimana menurut Anda?" size={30} />
+          <Balloon t={say} x={240} y={-24} w={300} jp={"ドアを[広|ひろ]く[開|あ]けてから\n[通|とお]ろうと[思|おも]います。\nいかがでしょうか"} id={"Saya buka pintu\nlebih lebar dulu,\nbagaimana menurut Anda?"} size={32} />
         </Stage>
         <At at={cue(["Ketiga", "ragu"])} icon="people" jp="[一人|ひとり]で[抱|かか]えこまない" id="jangan memendam sendirian" size={44} />
       </Cards>
@@ -269,7 +269,7 @@ export const SPEC79: UnitSpec = {
     [/^kojing/, "kojin"],
     [/^Kojing/, "Kojin"],
   ],
-  keep: ["kojin jouhou,", "Kojin jouhou,", "Kondou-san", "Harada-san?", "Teman Belajar"],
+  keep: ["kojin jouhou,", "Kojin jouhou,", "Kondou-san", "Harada-san?", "pukul sepuluh", "yang perlu tahu", "informasi itu", "Teman Belajar"],
   cover: {
     jp: "ひじがドアに[当|あ]たって[赤|あか]い。\n[報告|ほうこく]は[今|いま]？[後|あと]で？",
     id: "Siku beliau terbentur dan merah.\nLapor sekarang, atau nanti?",
