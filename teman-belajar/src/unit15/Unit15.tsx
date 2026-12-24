@@ -636,7 +636,7 @@ const Recap: React.FC = () => {
           {s.recap.rows.map((r, i) => (
             <React.Fragment key={i}>
               {i > 0 && <div style={{ borderTop: "5px dashed #F3DFD0" }} />}
-              <RecapRow n={i + 1} at={cue(r.cue)} jp={r.jp} id={r.id} size={r.size} />
+              <RecapRow n={i + 1} at={cue(r.cue) - (r.lead ?? 0)} jp={r.jp} id={r.id} size={r.size} />
             </React.Fragment>
           ))}
         </Card>

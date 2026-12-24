@@ -77,7 +77,7 @@ export type UnitSpec = {
   hookCue: Cue;
   title: { cue: Cue; jp: string; id: string; icons: Icon15Kind[]; size?: number; beats?: Cue[] };
   scenes: Scene[];
-  recap: { cue: Cue; rows: { cue: Cue; jp: string; id: string; size?: number }[] };
+  recap: { cue: Cue; rows: { cue: Cue; jp: string; id: string; size?: number; /** frames earlier than the cue */ lead?: number }[] };
   quiz: {
     cue: Cue;
     who: string;

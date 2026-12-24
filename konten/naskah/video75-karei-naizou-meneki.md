@@ -4,7 +4,7 @@
 **Jawaban kuis:** A (sesuai arahan koordinator; 73 = A, 74 = B, pola selang-seling)
 **Panjang suara:** hitungan manual termasuk spasi dan baris baru: Bagian 1 ±942, Bagian 2 ±945 karakter (batas ≤ 1000); ukur ulang dengan `len.py` sebelum TTS.
 **Perkiraan durasi:** ±150–165 dtk
-**Status:** naskah lolos QA 24 Des (revisi diterapkan); produksi video
+**Status:** video lolos QA 24 Des (154 dtk), menunggu persetujuan Kang Adis
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 加齢（かれい）による変化（へんか）②; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar" + kredit kecil gambar organ. Frame pertama = teks adegan 1 (sampul). Piktogram flat oranye (#E8590C / #C2410C) atau abu-abu; tanpa foto lansia, interior rumah/fasilitas nyata, atau seragam. Jangan menggambar lansia bungkuk atau lemah. Tanpa pink (kecuali warna alami gambar organ); merah hanya untuk tanda larangan kecil. Furigana pada pita/label kecil minimal ±18 px._
