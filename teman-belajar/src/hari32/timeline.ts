@@ -1,6 +1,6 @@
-// Hari 10 · Tanya ulang dengan sopan (もう一度おっしゃっていただけますか) — timing from the real voice (narration + Japanese dialog).
+// Hari 32 · Tanya ulang dengan sopan (もう一度おっしゃっていただけますか) — timing from the real voice (narration + Japanese dialog).
 //
-// Source of truth: public/h10/vo.json, built by hari_build.py (spec: /home/claude/h10/spec.json; dialog word times corrected from the real pauses):
+// Source of truth: public/h32/vo.json, built by hari_build.py (spec: /home/claude/h10/spec.json; dialog word times corrected from the real pauses):
 //   segments: narration lines (speaker "N") and dialog lines (speaker "S" = petugas, "T" = Tanaka-san; romaji
 //   words for the subtitle), marks: { count } (seconds in vo.wav).
 // Beats are looked up by spoken word (forward search), so a new vo.json only needs a re-render.
@@ -12,14 +12,16 @@ import { SUBTITLE_FONT_SIZE, SUBTITLE_FONT_WEIGHT, SUBTITLE_TEXT_WIDTH } from ".
 
 export const FPS = 30;
 export const VO_OFFSET = 0.6; // s
-export const END_HOLD = 2.0; // s after the last word
-export const VO_SRC = "h10/vo.wav";
-export const VO_JSON = "h10/vo.json";
-export const MUSIC_SRC = "h10/music.wav";
+/** Closing (24 Dec): no CTA; after the last step a short gap, then logo + temanbelajarjp.com (CLOSE_SEC). */
+export const CLOSE_GAP = 1.5;
+export const CLOSE_SEC = 3.8;
+export const VO_SRC = "h32/vo.wav";
+export const VO_JSON = "h32/vo.json";
+export const MUSIC_SRC = "h32/music.wav";
 export const MUSIC_SEC = 200.0;
 
 export type Marks = { count: number };
-export type Hari10Props = { captions: WordCaption[]; pages: CaptionPage[]; marks: Marks };
+export type Hari32Props = { captions: WordCaption[]; pages: CaptionPage[]; marks: Marks };
 
 const KEEP = [
   ...KEEP_TOGETHER,
@@ -67,7 +69,6 @@ export const buildTimeline = (captions: WordCaption[], marks: Marks): Timeline =
   const slowN = at("Ucapkan", ps);
   const psSlow = at("Sumimasen", slowN);
   const steps = at("Ingat", psSlow);
-  const cta = at("Simpan", steps);
   const end = lastEnd();
   const b: Record<string, number> = {
     minta,
@@ -111,14 +112,11 @@ export const buildTimeline = (captions: WordCaption[], marks: Marks): Timeline =
     st2: at("minta", steps),
     st3: at("pastikan", steps),
     st4: at("ragu", steps),
-    cta,
-    ctaFollow: at("Follow", cta),
-    ctaComment: at("Tulis", cta),
-    outro: end + 0.3,
+    outro: end + CLOSE_GAP,
   };
   const beat: Record<string, number> = {};
   Object.entries(b).forEach(([k, v]) => (beat[k] = f(v)));
-  return { beat, total: Math.ceil((end + END_HOLD) * FPS) };
+  return { beat, total: Math.ceil((end + CLOSE_GAP + CLOSE_SEC) * FPS) };
 };
 
 const loadFonts = async () => {
@@ -130,7 +128,7 @@ const loadFonts = async () => {
   }
 };
 
-export const calculateHari10Metadata: CalculateMetadataFunction<Hari10Props> = async ({ abortSignal }) => {
+export const calculateHari32Metadata: CalculateMetadataFunction<Hari32Props> = async ({ abortSignal }) => {
   const res = await fetch(staticFile(VO_JSON), { signal: abortSignal });
   const vo = (await res.json()) as VoJson & { marks: Marks };
   await loadFonts();

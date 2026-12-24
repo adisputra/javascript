@@ -36,7 +36,7 @@ export type PagedCaption = WordCaption & { pageBreakAfter?: boolean; lineBreakAf
 export const KEEP_TOGETHER = ["A atau B"];
 
 const bare = (s: string) => s.trim().replace(/^[“"(]+|[.,:;?!”")]+$/g, "").toLowerCase();
-const isSentenceEnd = (c: WordCaption) => /[.?!]$/.test(c.text);
+const isSentenceEnd = (c: WordCaption) => /[.?!][”")]?$/.test(c.text);
 const isComma = (c: WordCaption) => /[,:;]$/.test(c.text);
 
 /**

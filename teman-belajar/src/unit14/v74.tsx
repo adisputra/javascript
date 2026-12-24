@@ -239,6 +239,7 @@ export const SPEC74: UnitSpec = {
     size: 38,
   },
   ctaCue: "Simpan",
+  closing: "site",
   credit: "Ilustrasi organ: Servier Medical Art, CC BY-SA 3.0",
 };
 

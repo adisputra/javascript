@@ -254,6 +254,7 @@ export const SPEC73: UnitSpec = {
     size: 38,
   },
   ctaCue: "Simpan",
+  closing: "site",
 };
 
 export const Video73 = makeUnitVideo(SPEC73);

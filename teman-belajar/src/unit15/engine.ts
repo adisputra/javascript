@@ -16,6 +16,9 @@ import type { Icon15Kind } from "./Icons15";
 export const FPS = 30;
 export const VO_OFFSET = 1.0; // s
 export const END_HOLD = 2.2; // s after the last word
+/** closing "site": thinking pause after option B (s) and closing card length (s). */
+export const SITE_PAUSE = 2.5;
+export const SITE_CLOSE = 3.8;
 export const TRANSITION = springTiming({ config: { damping: 200 }, durationInFrames: 16 });
 export const T_FRAMES = TRANSITION.getDurationInFrames({ fps: FPS });
 
@@ -75,9 +78,9 @@ export type UnitSpec = {
   merge?: [string, string][];
   cover: { jp: string; id: string; icons: Icon15Kind[]; size?: number };
   hookCue: Cue;
-  title: { cue: Cue; jp: string; id: string; icons: Icon15Kind[]; size?: number; beats?: Cue[] };
+  title: { cue: Cue; jp: string; id: string; icons: Icon15Kind[]; size?: number; beats?: Cue[]; /** frames earlier for the title card (full when the scene enters) */ cardLead?: number };
   scenes: Scene[];
-  recap: { cue: Cue; rows: { cue: Cue; jp: string; id: string; size?: number; /** frames earlier than the cue */ lead?: number }[] };
+  recap: { cue: Cue; /** number badges visible from the start, text follows its cue */ numbersFirst?: boolean; rows: { cue: Cue; jp: string; id: string; size?: number; /** frames earlier than the cue */ lead?: number }[] };
   quiz: {
     cue: Cue;
     who: string;
@@ -97,6 +100,9 @@ export type UnitSpec = {
     pillDelay?: number;
   };
   ctaCue: Cue;
+  /** "site" (videos from 24 Dec): no CTA scene/narration; after option B a 2.5 s thinking pause with a neutral
+   * "Pilih A atau B?" pill, then the closing card (logo + temanbelajarjp.com, ~3.8 s). vo.wav/vo.json end at option B. */
+  closing?: "site";
   /** small credit line on the closing logo card (e.g. organ illustrations). */
   credit?: string;
 };
@@ -128,6 +134,12 @@ export const buildTimeline = (spec: UnitSpec, captions: WordCaption[]): Timeline
   spec.scenes.forEach((s) => push(s.id, s.cue));
   push("recap", spec.recap.cue);
   push("quiz", spec.quiz.cue);
+  if (spec.closing === "site") {
+    const endSec = finder.lastEnd();
+    const outro = endSec + SITE_PAUSE;
+    starts.push({ id: "outro", sec: outro });
+    return { starts, endSec, total: Math.ceil((outro + SITE_CLOSE) * FPS) };
+  }
   push("cta", spec.ctaCue);
   const endSec = finder.lastEnd();
   starts.push({ id: "outro", sec: endSec + 0.25 });

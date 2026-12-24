@@ -30,6 +30,7 @@ import { FPS as VIDEO44_FPS, calculateVideo44Metadata } from "./video44/timeline
 import { Video45 } from "./video45/Video45";
 import { UNIT15 } from "./unit15";
 import { UNIT14 } from "./unit14";
+import { PENUTUP_SEC, PenutupSitus, PilPilihAB } from "./penutup/Penutup";
 import { FPS as UNIT15_FPS } from "./unit15/engine";
 import { FPS as VIDEO45_FPS, calculateVideo45Metadata } from "./video45/timeline";
 import { Hari02 } from "./hari02/Hari02";
@@ -46,10 +47,10 @@ import { Hari07 } from "./hari07/Hari07";
 import { FPS as HARI07_FPS, calculateHari07Metadata } from "./hari07/timeline";
 import { Hari08 } from "./hari08/Hari08";
 import { FPS as HARI08_FPS, calculateHari08Metadata } from "./hari08/timeline";
-import { Hari09 } from "./hari09/Hari09";
-import { FPS as HARI09_FPS, calculateHari09Metadata } from "./hari09/timeline";
-import { Hari10 } from "./hari10/Hari10";
-import { FPS as HARI10_FPS, calculateHari10Metadata } from "./hari10/timeline";
+import { Hari31 } from "./hari31/Hari31";
+import { FPS as HARI31_FPS, calculateHari31Metadata } from "./hari31/timeline";
+import { Hari32 } from "./hari32/Hari32";
+import { FPS as HARI32_FPS, calculateHari32Metadata } from "./hari32/timeline";
 import { Sampul } from "./sampul/Sampul";
 import { Dok01Sample } from "./dokumenter01/Dok01Sample";
 import { FPS as DOK01_FPS, calculateDok01Metadata } from "./dokumenter01/timeline";
@@ -309,26 +310,26 @@ export const RemotionRoot: React.FC = () => (
       calculateMetadata={calculateHari08Metadata}
     />
     <Composition
-      id="Hari09-MintaTunggu"
-      component={Hari09}
-      // Real duration comes from public/h09/vo.json (see calculateHari09Metadata).
-      durationInFrames={HARI09_FPS * 118}
-      fps={HARI09_FPS}
+      id="Hari31-MintaTunggu"
+      component={Hari31}
+      // Real duration comes from public/h31/vo.json (see calculateHari31Metadata).
+      durationInFrames={HARI31_FPS * 118}
+      fps={HARI31_FPS}
       width={1080}
       height={1920}
       defaultProps={{ captions: [], pages: [], marks: { wait: 0, nod: 0, count: 0 } }}
-      calculateMetadata={calculateHari09Metadata}
+      calculateMetadata={calculateHari31Metadata}
     />
     <Composition
-      id="Hari10-TanyaUlang"
-      component={Hari10}
-      // Real duration comes from public/h10/vo.json (see calculateHari10Metadata).
-      durationInFrames={HARI10_FPS * 118}
-      fps={HARI10_FPS}
+      id="Hari32-TanyaUlang"
+      component={Hari32}
+      // Real duration comes from public/h32/vo.json (see calculateHari32Metadata).
+      durationInFrames={HARI32_FPS * 118}
+      fps={HARI32_FPS}
       width={1080}
       height={1920}
       defaultProps={{ captions: [], pages: [], marks: { count: 0 } }}
-      calculateMetadata={calculateHari10Metadata}
+      calculateMetadata={calculateHari32Metadata}
     />
     <Composition
       id="Dok01-Sample"
@@ -352,6 +353,9 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{ captions: [], pages: [] }}
       calculateMetadata={calculateDok01FullMetadata}
     />
+    {/* Closing card without CTA (logo + site), for re-closing videos rendered outside this repo */}
+    <Composition id="Penutup-Situs" component={PenutupSitus} durationInFrames={Math.round(PENUTUP_SEC * 30)} fps={30} width={1080} height={1920} defaultProps={{ bg: "#FFF7EF" }} />
+    <Still id="Pil-PilihAB" component={PilPilihAB} width={1080} height={1920} defaultProps={{ x: 160, y: 1470, w: 760, h: 120, bg: "#FEC225", ink: "#16151A" }} />
     {/* TikTok cover for VideoKit videos 15–32: --props='{"no":16}' */}
     <Still id="Sampul" component={Sampul} width={1080} height={1920} defaultProps={{ no: 15 }} />
   </>

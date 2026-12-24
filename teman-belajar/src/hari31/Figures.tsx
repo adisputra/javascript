@@ -1,7 +1,7 @@
 import React from "react";
 import { BRAND } from "../theme";
 
-// Flat cartoon stage for Hari 09 (drawn here, no photos): a plain room, Tanaka-san (no glasses: he cannot find them)
+// Flat cartoon stage for Hari 31 (drawn here, no photos): a plain room, Tanaka-san (no glasses: he cannot find them)
 // on a plain chair, a small plain table with an empty plain tray (no text). The care worker (same figure as Hari 02–08,
 // plain shirt, no uniform/logo/ID card).
 // Hook: the worker stands holding the tray and looks at Tanaka-san, who raises his hand. Then the tray goes on the

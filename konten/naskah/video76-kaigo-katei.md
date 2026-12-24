@@ -4,7 +4,7 @@
 **Jawaban kuis:** B (sesuai arahan koordinator; 74 = B, 75 = A, pola selang-seling)
 **Panjang suara:** Bagian 1 ±927, Bagian 2 ±996 karakter (batas ≤ 1000; jangan menambah kalimat di Bagian 2)
 **Perkiraan durasi:** ±150–165 dtk
-**Status:** naskah lolos QA 24 Des (revisi diterapkan); produksi video
+**Status:** video lolos QA 24 Des (151 dtk), menunggu persetujuan Kang Adis. Penutup logo + temanbelajarjp.com; bagian CTA di naskah ini tidak dipakai.
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★★ di intro card, exam pill, label atas; label seri 介護過程（かいごかてい）①; jeda 1,5 dtk setelah pilihan B; penutup logo TB + "Teman Belajar". Frame pertama = teks adegan 1 (sampul). Ikon dan kartun flat oranye (#E8590C / #C2410C) atau abu-abu; tanpa gambar organ (jadi tanpa kredit gambar), tanpa foto lansia, interior fasilitas nyata, atau seragam. Jangan menggambar lansia bungkuk atau lemah. Tanpa pink. Furigana pada pita/label kecil minimal ±18 px. Arti kartu dipecah di tanda " / "._

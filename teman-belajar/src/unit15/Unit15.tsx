@@ -583,7 +583,7 @@ const Title: React.FC = () => {
   const s = useSpec();
   const cue = useCue();
   const t0 = useSpringAt(cue() - 8, 12);
-  const card = useSpringAt(cue(s.title.beats?.[0] ?? s.title.cue) + 6, 14);
+  const card = useSpringAt(cue(s.title.beats?.[0] ?? s.title.cue) + 6 - (s.title.cardLead ?? 0), 14);
   return (
     <AbsoluteFill>
       <Box top={214} style={popIn(Math.max(0.5, t0), 0.6)}>
@@ -636,7 +636,7 @@ const Recap: React.FC = () => {
           {s.recap.rows.map((r, i) => (
             <React.Fragment key={i}>
               {i > 0 && <div style={{ borderTop: "5px dashed #F3DFD0" }} />}
-              <RecapRow n={i + 1} at={cue(r.cue) - (r.lead ?? 0)} jp={r.jp} id={r.id} size={r.size} />
+              <RecapRow n={i + 1} at={cue(r.cue) - (r.lead ?? 0)} jp={r.jp} id={r.id} size={r.size} numbersFirst={s.recap.numbersFirst} />
             </React.Fragment>
           ))}
         </Card>
@@ -644,12 +644,12 @@ const Recap: React.FC = () => {
     </AbsoluteFill>
   );
 };
-const RecapRow: React.FC<{ n: number; at: number; jp: string; id: string; size?: number }> = ({ n, at, jp, id, size = 46 }) => {
+const RecapRow: React.FC<{ n: number; at: number; jp: string; id: string; size?: number; numbersFirst?: boolean }> = ({ n, at, jp, id, size = 46, numbersFirst }) => {
   const t = useSpringAt(at - 3);
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 22, ...rise(t, 0, -70) }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 22, ...(numbersFirst ? {} : rise(t, 0, -70)) }}>
       <NumBadge n={n} size={68} bg={n % 2 === 0 ? OD : O} />
-      <div style={{ textAlign: "left" }}>
+      <div style={{ textAlign: "left", ...(numbersFirst ? rise(t, 0, -70) : {}) }}>
         <div style={{ fontSize: size, fontWeight: 900, color: INK, lineHeight: 1.55, whiteSpace: "nowrap" }}>
           <Jp text={jp} kanaColor={INK} />
         </div>
@@ -739,9 +739,15 @@ const Quiz: React.FC = () => {
         <Option t={ta} letter="A" jp={q.A.jp} id={q.A.id} size={q.A.size} />
         <Option t={tb} letter="B" jp={q.B.jp} id={q.B.id} size={q.B.size} />
         <div style={{ ...popIn(comment, 0.5), textAlign: "center", marginTop: 4 }}>
-          <Tag bg={INK} size={46}>
-            Jawab di komentar! <span style={{ color: "#FFC078" }}>A</span> / <span style={{ color: "#FFC078" }}>B</span>
-          </Tag>
+          {s.closing === "site" ? (
+            <Tag bg={INK} size={46}>
+              Pilih <span style={{ color: "#FFC078" }}>A</span> atau <span style={{ color: "#FFC078" }}>B</span>?
+            </Tag>
+          ) : (
+            <Tag bg={INK} size={46}>
+              Jawab di komentar! <span style={{ color: "#FFC078" }}>A</span> / <span style={{ color: "#FFC078" }}>B</span>
+            </Tag>
+          )}
         </div>
       </div>
     </AbsoluteFill>
@@ -803,11 +809,13 @@ const Outro: React.FC = () => {
   const s = useSpec();
   const t = useSpringAt(T_FRAMES - 4, 12);
   const line = useSpringAt(T_FRAMES + 8);
+  const site = useSpringAt(T_FRAMES + 14, 200, 14);
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", fontFamily: FONT }}>
       <div style={{ marginTop: -180, display: "flex", flexDirection: "column", alignItems: "center", gap: 40 }}>
         <Img src={staticFile("TB_logo_horizontal.png")} style={{ width: 820, ...popIn(t, 0.7) }} />
         <div style={{ height: 12, width: 520 * line, borderRadius: 6, background: `linear-gradient(90deg, ${O}, ${OD})` }} />
+        {s.closing === "site" && <div style={{ fontSize: 76, fontWeight: 900, color: OD, letterSpacing: 1, whiteSpace: "nowrap", clipPath: `inset(0 ${(1 - site) * 100}% 0 0)` }}>temanbelajarjp.com</div>}
         {s.credit && <div style={{ fontSize: 24, fontWeight: 700, color: "#6B5E57", opacity: t, whiteSpace: "nowrap" }}>{s.credit}</div>}
       </div>
     </AbsoluteFill>

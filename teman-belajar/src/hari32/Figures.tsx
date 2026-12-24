@@ -1,7 +1,7 @@
 import React from "react";
 import { BRAND } from "../theme";
 
-// Flat cartoon stage for Hari 10 (drawn here, no photos): a plain room, Tanaka-san on a plain chair (sitting upright,
+// Flat cartoon stage for Hari 32 (drawn here, no photos): a plain room, Tanaka-san on a plain chair (sitting upright,
 // calm face), a small plain table. The care worker (same figure as Hari 02–09, plain shirt, no uniform/logo/ID card).
 // Hook: the worker stands a little away; then walks beside Tanaka-san (`near`, ~10 frames) and sits on a low stool
 // (eye level, `sit`, ~10 frames). Plain light-orange knee blanket (no text): folded on the table, then on his lap.
