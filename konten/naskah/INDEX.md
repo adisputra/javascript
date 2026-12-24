@@ -120,6 +120,7 @@ Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★�
 - Seri HARI (dari QA Hari 05): saat mengantar berjalan, petugas di samping/agak belakang pengguna, jangan di depan membelakangi. Siluet orang lain skala ≥0,8 supaya tidak tampak seperti anak kecil.
 - Seri HARI (dari Hari 09): ukur nada (F0) tiap klip tokoh sebelum render; usahakan satu tokoh satu model TTS. Balon kalimat kunci tetap tampil saat artinya dibacakan.
 - **Nomor seri HARI:** 01–30 dipakai seri "Nihongo Kaigo" di Drive, jadi seri ini lanjut dari **31**. Berikutnya **Hari 33**. (Hari 02–08 sudah disetujui dengan nomor lama dan belum diubah.)
+- **Seri HARI dijeda** (24 Des, permintaan Kang Adis: selesaikan video materi dulu). Urutan: ★★★ sampai video 79, lalu ★★ 80–107.
 - **Penutup (keputusan Kang Adis 24 Des):** semua video baru tanpa CTA; hanya logo TB + `temanbelajarjp.com`. Naskah lama yang masih memuat Simpan/Follow/komentar jangan dijadikan contoh untuk bagian itu. Di kode: `closing: "site"`.
 - **Jawaban kuis (keputusan Kang Adis 24 Des):** mulai video 77, setelah jeda berpikir ±2,5 dtk tampilkan jawaban ±3 dtk sebelum logo: pilihan yang benar disorot dengan ✓ hijau + alasan sangat singkat. Tanpa narasi tambahan, jadi tidak memakai kuota suara. Engine belum punya opsi ini; dibuat saat produksi video 77.
 - Suara (dari video 74–75): cek dengar tiap istilah Jepang SEBELUM mengerjakan layar. Bila satu istilah salah, rekam kalimat pendek dengan beberapa ejaan lalu sambung; ejaan yang berhasil: "Temanya, karei ni yoru", "kiritsu-sei tei-ke-tsu-atsu", "men-eki".
