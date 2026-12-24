@@ -111,6 +111,7 @@ const Step2: React.FC = () => {
         <At at={cue(["Kedua", "Misalnya"])} icon="people" jp="[次|つぎ]の[勤務|きんむ]の[人|ひと]へ" id="ke shift berikutnya" size={44} />
         <Stage
           h={470}
+          ground={st > 0.02}
           style={{ marginTop: 10 }}
           figs={[
             { x: 200, p: { ...S1, facing: 1, hand: "point" }, t: st },
@@ -135,13 +136,14 @@ const Step3: React.FC = () => {
         <At at={cue(["Ketiga", "Siapkan"])} icon="consult" jp="[自分|じぶん]の[考|かんが]えを[持|も]ってから" id="siapkan pikiranmu dulu" size={44} hl />
         <Stage
           h={450}
+          ground={st > 0.02}
           style={{ marginTop: 10 }}
           figs={[
             { x: 200, p: { ...S1, facing: 1, hand: "wave" }, t: st },
-            { x: 690, p: { ...LEAD, facing: -1 }, t: st },
+            { x: 770, p: { ...LEAD, facing: -1 }, t: st },
           ]}
         >
-          <Balloon t={say} x={230} y={-24} w={430} jp={"ドアを[広|ひろ]く[開|あ]けてから\n[通|とお]りたいです。どうでしょうか"} id="Buka pintu lebih lebar dulu, bagaimana?" size={30} />
+          <Balloon t={say} x={240} y={-24} w={420} jp={"ドアを[広|ひろ]く[開|あ]けてから\n[通|とお]ろうと[思|おも]います。いかがでしょうか"} id="Saya buka pintu lebih lebar dulu, bagaimana menurut Anda?" size={30} />
         </Stage>
         <At at={cue(["Ketiga", "ragu"])} icon="people" jp="[一人|ひとり]で[抱|かか]えこまない" id="jangan memendam sendirian" size={44} />
       </Cards>
@@ -162,7 +164,7 @@ const Hrs: React.FC = () => {
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <div style={{ position: "absolute", top: 370, left: 0, width: 1080 - 48, ...still({ opacity: Math.min(1, a * 1.6) }, a) }}>
-        <StepFlow steps={STEPS} active={active} height={86} fontSize={34} />
+        <StepFlow steps={STEPS} active={active} height={96} fontSize={42} />
       </div>
       <Fader from={b[0]} to={b[1]} first>
         <Step1 />
@@ -298,7 +300,7 @@ export const SPEC79: UnitSpec = {
     ask: "[電話|でんわ]を[受|う]けた[原田|はらだ]さんはどうしますか。",
     idLines: ['Penelepon tak dikenal: "Saya keponakannya. Bagaimana kondisi bibi saya?" Suaranya terdengar cemas.', "Apa yang dilakukan [原田|はらだ]さん?"],
     askCue: "Apa",
-    A: { jp: "[名前|なまえ]と[電話番号|でんわばんごう]を[聞|き]き、その[場|ば]では\n[何|なに]も[答|こた]えず、[上司|じょうし]に[報告|ほうこく]する", id: "mencatat nama dan nomornya, tidak memberi\ninformasi dulu, lalu lapor atasan", size: 31 },
+    A: { jp: "[名前|なまえ]と[電話番号|でんわばんごう]を[聞|き]き、その[場|ば]では\n[何|なに]も[答|こた]えず、[上司|じょうし]に[報告|ほうこく]する", id: "mencatat nama dan nomornya, tidak\nmemberi informasi dulu, lalu lapor atasan", size: 31 },
     B: { jp: "[家族|かぞく]なので、[今日|きょう]の[様子|ようす]だけ[短|みじか]く[伝|つた]える", id: "karena keluarga, memberi tahu\nkondisi hari ini saja", size: 31 },
     bEnd: "keluarga",
     size: 31,

@@ -779,8 +779,8 @@ const Quiz: React.FC = () => {
                 <Avatar size={130} />
               )}
               {q.avatarBadge && (
-                <div style={{ position: "absolute", right: -14, bottom: -8, width: 66, height: 66, borderRadius: 33, background: CLAY_BG, boxShadow: RAISED_SM, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <Icon15 kind={q.avatarBadge} size={50} bare />
+                <div style={{ position: "absolute", left: -22, bottom: -16, width: 58, height: 58, borderRadius: 29, background: CLAY_BG, boxShadow: RAISED_SM, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Icon15 kind={q.avatarBadge} size={44} bare />
                 </div>
               )}
               {q.card && (

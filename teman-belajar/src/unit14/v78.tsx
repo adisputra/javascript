@@ -345,7 +345,7 @@ const Step3: React.FC = () => {
           "yang dilihat dan diukur",
           <div style={{ display: "flex", alignSelf: "stretch", justifyContent: "space-around", marginTop: 4 }}>
             {[
-              { t: left, art: <Plate />, jp: "ご[飯|はん]1/2", id: "nasi sisa separuh" },
+              { t: left, art: <Plate />, jp: "ご[飯|はん]1/2", id: "dimakan setengah" },
               { t: temp, art: <Thermo />, jp: "[体温|たいおん]36.8℃", id: "suhu 36,8℃" },
             ].map((m, i) => (
               <div key={i} style={{ width: 190, display: "flex", flexDirection: "column", alignItems: "center" }}>
