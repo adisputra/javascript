@@ -4,6 +4,7 @@
 // are cues = narration words (screen spelling, punctuation ignored, case-sensitive), searched
 // forward from the scene start, so re-recording the voice only needs a new vo.json.
 // Same timing model as src/video45/timeline.ts.
+import type { ClayPersonProps } from "../components/materi/ClayPerson";
 import { springTiming } from "@remotion/transitions";
 import type React from "react";
 import type { CalculateMetadataFunction } from "remotion";
@@ -19,6 +20,8 @@ export const END_HOLD = 2.2; // s after the last word
 /** closing "site": thinking pause after option B (s) and closing card length (s). */
 export const SITE_PAUSE = 2.5;
 export const SITE_CLOSE = 3.8;
+/** closing "site" + quiz.answer: answer card length (s), between the thinking pause and the closing card. */
+export const ANSWER_SEC = 3.2;
 export const TRANSITION = springTiming({ config: { damping: 200 }, durationInFrames: 16 });
 export const T_FRAMES = TRANSITION.getDurationInFrames({ fps: FPS });
 
@@ -96,13 +99,21 @@ export type UnitSpec = {
     size?: number;
     card?: { jp: string };
     avatar?: Icon15Kind;
+    /** Quiz person as a clay figure (head and shoulders), e.g. { role: "staff", sex: "f", hairColor, shirt }. Wins over `avatar`. */
+    person?: ClayPersonProps;
     /** extra frames before the "Jawab di komentar!" pill (default 0). */
     pillDelay?: number;
+    /** Answer card (videos from 77; only with closing "site"): after the 2.5 s thinking pause the right option gets a
+     * green frame + ✓, the other turns grey (no red/✕), the pill becomes 「答え：X」, and one short reason line
+     * (JP with furigana + Indonesian) sits in the subtitle area for ANSWER_SEC. No narration. */
+    answer?: { letter: "A" | "B"; why: string; whyId: string };
   };
   ctaCue: Cue;
   /** "site" (videos from 24 Dec): no CTA scene/narration; after option B a 2.5 s thinking pause with a neutral
    * "Pilih A atau B?" pill, then the closing card (logo + temanbelajarjp.com, ~3.8 s). vo.wav/vo.json end at option B. */
   closing?: "site";
+  /** "clay" (videos from 77): neumorphism surfaces + claymorphism objects. Without it the look is unchanged. */
+  look?: "clay";
   /** small credit line on the closing logo card (e.g. organ illustrations). */
   credit?: string;
 };
@@ -136,7 +147,7 @@ export const buildTimeline = (spec: UnitSpec, captions: WordCaption[]): Timeline
   push("quiz", spec.quiz.cue);
   if (spec.closing === "site") {
     const endSec = finder.lastEnd();
-    const outro = endSec + SITE_PAUSE;
+    const outro = endSec + SITE_PAUSE + (spec.quiz.answer ? ANSWER_SEC : 0);
     starts.push({ id: "outro", sec: outro });
     return { starts, endSec, total: Math.ceil((outro + SITE_CLOSE) * FPS) };
   }

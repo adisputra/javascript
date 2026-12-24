@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { BRAND, FONT } from "../../theme";
+import { CLAY_BG, CLAY_RADIUS, CLAY_SHADOW, RAISED, clayFill, clayTint, useLook } from "./look";
 
 // Content box for vertical materi videos: below the header, above the subtitle band,
 // 120 px clear of the right edge.
@@ -28,8 +29,10 @@ export const slide = (t: number, dx = 0, dy = 50): React.CSSProperties => ({
 });
 
 /** Scene background. `instant` = no entrance (for frame 0 / cover). */
-export const MateriBg: React.FC<{ variant?: "cream" | "dark" }> = ({ variant = "cream" }) =>
-  variant === "dark" ? (
+export const MateriBg: React.FC<{ variant?: "cream" | "dark" }> = ({ variant = "cream" }) => {
+  const look = useLook();
+  if (look === "clay" && variant === "cream") return <AbsoluteFill style={{ background: `linear-gradient(180deg, ${CLAY_BG} 0%, #EFE3D6 100%)` }} />;
+  return variant === "dark" ? (
     <AbsoluteFill style={{ background: "linear-gradient(165deg, #24215A 0%, #3B2A78 60%, #5A2E86 100%)" }}>
       <Blob x={880} y={260} r={260} color="rgba(255,255,255,0.05)" />
       <Blob x={120} y={1500} r={320} color="rgba(194,65,12,0.16)" />
@@ -40,6 +43,7 @@ export const MateriBg: React.FC<{ variant?: "cream" | "dark" }> = ({ variant = "
       <Blob x={90} y={1280} r={300} color="rgba(194,65,12,0.06)" />
     </AbsoluteFill>
   );
+};
 
 const Blob: React.FC<{ x: number; y: number; r: number; color: string }> = ({ x, y, r, color }) => (
   <div
@@ -59,20 +63,27 @@ export const Card: React.FC<{
   children: React.ReactNode;
   style?: React.CSSProperties;
   accent?: string;
-}> = ({ children, style, accent }) => (
-  <div
-    style={{
-      background: BRAND.card,
-      borderRadius: 44,
-      border: `5px solid ${accent ?? "#F3DFD0"}`,
-      boxShadow: "0 14px 0 rgba(120,60,20,0.08), 0 24px 50px rgba(120,60,20,0.10)",
-      fontFamily: FONT,
-      ...style,
-    }}
-  >
-    {children}
-  </div>
-);
+}> = ({ children, style, accent }) => {
+  const look = useLook();
+  return (
+    <div
+      style={
+        look === "clay"
+          ? { borderRadius: CLAY_RADIUS, border: `3px solid ${accent ?? "#DCC8B4"}`, boxShadow: RAISED, fontFamily: FONT, ...style, background: clayTint(style?.background) }
+          : {
+              background: BRAND.card,
+              borderRadius: 44,
+              border: `5px solid ${accent ?? "#F3DFD0"}`,
+              boxShadow: "0 14px 0 rgba(120,60,20,0.08), 0 24px 50px rgba(120,60,20,0.10)",
+              fontFamily: FONT,
+              ...style,
+            }
+      }
+    >
+      {children}
+    </div>
+  );
+};
 
 /** Round number badge (drawn, so it does not depend on ①…⑦ glyphs). */
 export const NumBadge: React.FC<{
@@ -81,13 +92,16 @@ export const NumBadge: React.FC<{
   bg?: string;
   color?: string;
   border?: string;
-}> = ({ n, size = 100, bg = BRAND.orange, color = "#FFFFFF", border }) => (
+}> = ({ n, size = 100, bg = BRAND.orange, color = "#FFFFFF", border }) => {
+  const clay = useLook() === "clay";
+  return (
   <div
     style={{
       width: size,
       height: size,
       borderRadius: size / 2,
-      background: bg,
+      background: clay ? clayFill(bg) : bg,
+      ...(clay ? { boxShadow: CLAY_SHADOW, textShadow: "0 2px 2px rgba(70,30,8,0.25)" } : {}),
       color,
       border: border ? `5px solid ${border}` : undefined,
       boxSizing: "border-box",
@@ -103,7 +117,8 @@ export const NumBadge: React.FC<{
   >
     {n}
   </div>
-);
+  );
+};
 
 /** Drawn ✓ / ✗ in a circle. */
 export const Mark: React.FC<{ ok: boolean; size?: number }> = ({ ok, size = 84 }) => (
@@ -123,11 +138,14 @@ export const Tag: React.FC<{
   color?: string;
   size?: number;
   style?: React.CSSProperties;
-}> = ({ children, bg = BRAND.orangeDeep, color = "#FFFFFF", size = 44, style }) => (
+}> = ({ children, bg = BRAND.orangeDeep, color = "#FFFFFF", size = 44, style }) => {
+  const clay = useLook() === "clay";
+  return (
   <div
     style={{
       display: "inline-block",
-      background: bg,
+      background: clay ? clayFill(bg) : bg,
+      ...(clay ? { boxShadow: CLAY_SHADOW } : {}),
       color,
       borderRadius: 999,
       padding: `${size * 0.22}px ${size * 0.62}px ${size * 0.28}px`,
@@ -140,4 +158,5 @@ export const Tag: React.FC<{
   >
     {children}
   </div>
-);
+  );
+};

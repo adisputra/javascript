@@ -7,7 +7,9 @@ import { FONT } from "../theme";
 import type { UnitProps, UnitSpec } from "../unit15/engine";
 import { makeMetadata } from "../unit15/engine";
 import { Icon15, type Icon15Kind } from "../unit15/Icons15";
-import { GREY, Head, INK, O, OD, TextPair, makeUnitVideo, useCue } from "../unit15/Unit15";
+import { GREY, Head, INK, O, OD, TextPair, makeUnitVideo, useCue, useTone } from "../unit15/Unit15";
+import { CLAY_BG, CLAY_EMPH, CLAY_MUTED, CLAY_SHADOW, RAISED_SM, SUNKEN, clayFill, useLook } from "../components/materi/look";
+import { ClayPerson } from "../components/materi/ClayPerson";
 
 // Video 76 · 介護過程① · 4つの段階 (★★★, kuis B). Unit 15 engine (registered with Unit 14 videos).
 // One scene per step (アセスメント / 計画 / 実施 / 評価) so the 4-step bar stays still inside a step; sub-beats swap
@@ -78,6 +80,7 @@ const StepBar: React.FC<{ active: number; fold?: number; back?: number }> = ({ a
   const x0 = pillX(0) + PILL_W[0] / 2;
   const x3 = pillX(3) + PILL_W[3] / 2;
   const len = 900;
+  const clay = useLook() === "clay";
   return (
     <div style={{ position: "absolute", top: BAR_TOP, left: 0, width: 1080, height: 140, scale: `1 ${1 - fold}`, transformOrigin: "50% 0%", fontFamily: FONT }}>
       {STEPS.map((s, i) => {
@@ -92,12 +95,14 @@ const StepBar: React.FC<{ active: number; fold?: number; back?: number }> = ({ a
                 width: PILL_W[i],
                 height: 86,
                 borderRadius: 43,
-                background: on ? O : PALE,
-                color: on ? "#FFFFFF" : DIM,
+                background: clay ? (on ? clayFill(O) : CLAY_BG) : on ? O : PALE,
+                ...(clay ? { boxShadow: on ? CLAY_SHADOW : SUNKEN } : {}),
+                color: on ? "#FFFFFF" : clay ? CLAY_MUTED : DIM,
                 display: "flex",
-                alignItems: "flex-end",
+                // clay: a label without furigana is centred vertically; labels with furigana sit on the bottom line
+                alignItems: clay && !s.includes("[") ? "center" : "flex-end",
                 justifyContent: "center",
-                paddingBottom: 12,
+                paddingBottom: clay && !s.includes("[") ? 4 : 12,
                 boxSizing: "border-box",
                 fontSize: i === 0 ? 30 : 38,
                 fontWeight: 900,
@@ -105,7 +110,7 @@ const StepBar: React.FC<{ active: number; fold?: number; back?: number }> = ({ a
                 whiteSpace: "nowrap",
               }}
             >
-              <Jp text={s} kanaColor={on ? "#FFFFFF" : DIM} />
+              <Jp text={s} kanaColor={on ? "#FFFFFF" : clay ? CLAY_MUTED : DIM} />
             </div>
             {i < 3 && (
               <svg style={{ position: "absolute", left: pillX(i) + PILL_W[i], top: 25, width: ARROW_W, height: 36 }} viewBox="0 0 44 36">
@@ -287,18 +292,32 @@ const Stage: React.FC<StageProps & { t: number }> = ({ t, pos = 0, walking, smil
   const step = walking ? frame / 4.2 : 0;
   const max = ruler?.max ?? 20;
   const mx = RX0 + ((RX1 - RX0) * pos) / max;
+  const clay = useLook() === "clay";
   return (
     <div style={{ position: "relative", height: STAGE_H, ...still(popIn(t, 0.9), t) }}>
       <svg width={W} height={STAGE_H + SVG_PAD} viewBox={`0 ${-SVG_PAD} ${W} ${STAGE_H + SVG_PAD}`} style={{ position: "absolute", left: 0, top: -SVG_PAD }}>
         <line x1={20} x2={W - 20} y1={GROUND} y2={GROUND} stroke={LINE} strokeWidth={8} strokeLinecap="round" />
         {flowers && <Flowers x={W - 70} />}
         {ruler && <Ruler x0={RX0} x1={RX1} max={ruler.max} goal={ruler.goal} />}
-        <g transform={`translate(${mx - 92} ${GROUND})`}>
-          <Worker step={step} />
-        </g>
-        <g transform={`translate(${mx} ${GROUND})`}>
-          <Morita step={step} smile={smile} />
-        </g>
+        {clay ? (
+          <>
+            <g transform={`translate(${Math.max(84, mx - 112)} ${GROUND})`}>
+              <ClayPerson role="staff" sex="m" hand="support" step={walking ? step + 1.5 : undefined} />
+            </g>
+            <g transform={`translate(${mx} ${GROUND})`}>
+              <ClayPerson role="elder" sex="f" glasses step={walking ? step : undefined} smile={Math.min(1, smile * 0.7)} />
+            </g>
+          </>
+        ) : (
+          <>
+            <g transform={`translate(${mx - 92} ${GROUND})`}>
+              <Worker step={step} />
+            </g>
+            <g transform={`translate(${mx} ${GROUND})`}>
+              <Morita step={step} smile={smile} />
+            </g>
+          </>
+        )}
       </svg>
       {labels.map((l, i) => (
         <div key={i} style={{ position: "absolute", left: l.x, top: l.y, translate: "-50% 0", ...still({ scale: String(Math.max(0, l.t)) }, l.t), opacity: l.t > 0.02 ? 1 : 0, whiteSpace: "nowrap" }}>
@@ -307,11 +326,11 @@ const Stage: React.FC<StageProps & { t: number }> = ({ t, pos = 0, walking, smil
       ))}
       {balloon && (
         <div style={{ position: "absolute", left: balloon.x ?? 300, top: -6, width: balloon.w ?? 540, ...still({ scale: String(Math.max(0, balloon.t)) }, balloon.t), opacity: balloon.t > 0.02 ? 1 : 0, transformOrigin: "0% 80%" }}>
-          <div style={{ background: "#FFFFFF", border: `5px solid ${O}`, borderRadius: 34, padding: "8px 18px 10px", textAlign: "center" }}>
+          <div style={{ background: "#FFFFFF", border: `${clay ? 3 : 5}px solid ${O}`, borderRadius: clay ? 40 : 34, ...(clay ? { boxShadow: RAISED_SM } : {}), padding: "8px 18px 10px", textAlign: "center" }}>
             <TextPair jp={balloon.jp} id={balloon.id} size={balloon.size ?? 40} idSize={26} align="center" />
           </div>
           <svg width={60} height={40} style={{ position: "absolute", left: -2, bottom: -30 }} viewBox="0 0 60 40">
-            <path d="M40 0 L4 36 L56 4" fill="#FFFFFF" stroke={O} strokeWidth={5} strokeLinejoin="round" />
+            <path d="M40 0 L4 36 L56 4" fill="#FFFFFF" stroke={O} strokeWidth={clay ? 3 : 5} strokeLinejoin="round" />
             <rect x={36} y={-6} width={24} height={10} fill="#FFFFFF" />
           </svg>
         </div>
@@ -321,9 +340,14 @@ const Stage: React.FC<StageProps & { t: number }> = ({ t, pos = 0, walking, smil
 };
 
 /** Metre tag on the stage (no kanji). */
-const Tag: React.FC<{ text: string; hl?: boolean }> = ({ text, hl }) => (
-  <div style={{ background: hl ? O : "#FFFFFF", color: hl ? "#FFFFFF" : OD, border: `4px solid ${O}`, borderRadius: 20, padding: "2px 14px 4px", fontSize: 30, fontWeight: 900 }}>{text}</div>
-);
+const Tag: React.FC<{ text: string; hl?: boolean }> = ({ text, hl }) => {
+  const { clay, od } = useTone();
+  return clay ? (
+    <div style={{ background: hl ? clayFill(O) : CLAY_BG, color: hl ? "#FFFFFF" : od, boxShadow: hl ? CLAY_SHADOW : RAISED_SM, borderRadius: 22, padding: "4px 16px 6px", fontSize: 30, fontWeight: 900 }}>{text}</div>
+  ) : (
+    <div style={{ background: hl ? O : "#FFFFFF", color: hl ? "#FFFFFF" : OD, border: `4px solid ${O}`, borderRadius: 20, padding: "2px 14px 4px", fontSize: 30, fontWeight: 900 }}>{text}</div>
+  );
+};
 const rulerX = (m: number, max: number) => RX0 + ((RX1 - RX0) * m) / max;
 
 // ---------- scenes ----------
@@ -373,6 +397,7 @@ const Asesu: React.FC = () => {
   const pos = interpolate(frame, [walkFrom - 6, walkTo], [0, 10], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const ten = useSpringAt(walkTo - 4, 12);
   const wish = useSpringAt(cue(["Hubungkan", "Morita-san"]) - 4, 12);
+  const { clay } = useTone();
   return (
     <StepScene
       step={0}
@@ -395,7 +420,7 @@ const Asesu: React.FC = () => {
               </Card>
               <div style={{ display: "flex", justifyContent: "center", gap: 26, ...rise(dua, 0, 30) }}>
                 {["[主観的情報|しゅかんてきじょうほう]", "[客観的情報|きゃっかんてきじょうほう]"].map((s, i) => (
-                  <div key={i} style={{ background: "#FFF0E6", border: `4px solid ${O}`, borderRadius: 26, padding: "4px 22px 8px", fontSize: 44, fontWeight: 900, color: INK, lineHeight: 1.6 }}>
+                  <div key={i} style={{ background: clay ? CLAY_EMPH : "#FFF0E6", border: `${clay ? 3 : 4}px solid ${O}`, ...(clay ? { boxShadow: RAISED_SM, borderRadius: 34 } : { borderRadius: 26 }), padding: "4px 22px 8px", fontSize: 44, fontWeight: 900, color: INK, lineHeight: 1.6 }}>
                     <Jp text={s} kanaColor={INK} />
                   </div>
                 ))}
@@ -573,6 +598,7 @@ const Cycle: React.FC<{ t: number; back: number; spin: number }> = ({ t, back, s
     return <path d={`M${x - 22 * tx + 14 * nx} ${y - 22 * ty + 14 * ny} L${x} ${y} L${x - 22 * tx - 14 * nx} ${y - 22 * ty - 14 * ny}`} fill="none" stroke={col} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />;
   };
   const dotA = (-90 + spin * 360) * (Math.PI / 180);
+  const { clay, od } = useTone();
   return (
     <div style={{ position: "relative", width: S, height: S, margin: "0 auto", scale: String(0.4 + 0.6 * t) }}>
       <svg width={S} height={S} style={{ position: "absolute", left: 0, top: 0 }}>
@@ -605,9 +631,9 @@ const Cycle: React.FC<{ t: number; back: number; spin: number }> = ({ t, back, s
             left: pos[i][0],
             top: pos[i][1],
             translate: "-50% -50%",
-            background: i === 0 || i === 3 ? O : "#FFFFFF",
+            background: clay ? (i === 0 || i === 3 ? clayFill(O) : CLAY_BG) : i === 0 || i === 3 ? O : "#FFFFFF",
             color: i === 0 || i === 3 ? "#FFFFFF" : INK,
-            border: `5px solid ${O}`,
+            ...(clay ? { boxShadow: i === 0 || i === 3 ? CLAY_SHADOW : RAISED_SM, border: i === 0 || i === 3 ? "none" : `3px solid ${O}` } : { border: `5px solid ${O}` }),
             borderRadius: 40,
             padding: i === 0 ? "10px 20px 12px" : "4px 26px 10px",
             fontSize: i === 0 ? 32 : 42,
@@ -619,7 +645,7 @@ const Cycle: React.FC<{ t: number; back: number; spin: number }> = ({ t, back, s
           <Jp text={s} kanaColor={i === 0 || i === 3 ? "#FFFFFF" : INK} />
         </div>
       ))}
-      <div style={{ position: "absolute", left: c, top: c, translate: "-50% -50%", fontSize: 32, fontWeight: 900, color: OD, textAlign: "center", lineHeight: 1.2 }}>
+      <div style={{ position: "absolute", left: c, top: c, translate: "-50% -50%", fontSize: 32, fontWeight: 900, color: od, textAlign: "center", lineHeight: 1.2 }}>
         siklus yang
         <br />
         berputar
@@ -647,8 +673,9 @@ const Hyouka: React.FC = () => {
   const down = useSpringAt(sampai - 4, 200, 16);
   const ber = cue("berputar");
   const spin = interpolate(frame, [ber - 6, ber + 34], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const { clay } = useTone();
   const cell = (jp: string, id: string, hl: boolean) => (
-    <div style={{ flex: 1, background: hl ? "#FFF0E6" : "#FFFFFF", border: `5px solid ${O}`, borderRadius: 30, padding: "4px 12px 10px", textAlign: "center" }}>
+    <div style={{ flex: 1, background: clay ? (hl ? CLAY_EMPH : CLAY_BG) : hl ? "#FFF0E6" : "#FFFFFF", border: `${clay ? 3 : 5}px solid ${O}`, ...(clay ? { boxShadow: RAISED_SM } : {}), borderRadius: clay ? 36 : 30, padding: "4px 12px 10px", textAlign: "center" }}>
       <TextPair jp={jp} id={id} size={44} idSize={28} align="center" />
     </div>
   );

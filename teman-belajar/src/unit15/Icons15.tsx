@@ -1,4 +1,5 @@
 import React from "react";
+import { useLook } from "../components/materi/look";
 import { BRAND } from "../theme";
 
 // Flat, simple icons for Unit 15 (障害者総合支援法). Own drawings, orange palette only
@@ -498,8 +499,44 @@ const shapes: Record<Icon15Kind, React.ReactNode> = {
   ),
 };
 
-export const Icon15: React.FC<{ kind: Icon15Kind; size?: number; dim?: boolean; style?: React.CSSProperties }> = ({ kind, size = 100, dim, style }) => (
-  <svg width={size} height={size} viewBox="0 0 100 100" style={{ overflow: "visible", flexShrink: 0, filter: dim ? "grayscale(1)" : undefined, opacity: dim ? 0.45 : 1, ...style }}>
-    {shapes[kind]}
-  </svg>
-);
+export const Icon15: React.FC<{ kind: Icon15Kind; size?: number; dim?: boolean; style?: React.CSSProperties; bare?: boolean }> = ({ kind, size = 100, dim, style, bare }) => {
+  const clay = useLook() === "clay";
+  if (clay) {
+    // clay: small card icons sit bigger on a round clay base; big icons get a contact shadow. No filter, nothing drawn outside the box.
+    const chip = !bare && size < 100;
+    const S = chip ? Math.round(Math.min(110, Math.max(100, size * 1.3))) : size;
+    const svg = (
+      <svg width={chip ? S * 0.76 : size} height={chip ? S * 0.76 : size} viewBox="0 -2 100 104" style={{ flexShrink: 0, ...(chip ? {} : { opacity: dim ? 0.45 : 1, ...style }) }}>
+        {!chip && <ellipse cx={50} cy={97} rx={34} ry={4} fill="rgba(120,80,50,0.22)" />}
+        {shapes[kind]}
+      </svg>
+    );
+    if (!chip) return svg;
+    return (
+      <div
+        style={{
+          width: S,
+          height: S,
+          borderRadius: S * 0.32,
+          flexShrink: 0,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: CHIP_BG,
+          boxShadow: CHIP_SHADOW,
+          opacity: dim ? 0.45 : 1,
+          ...style,
+        }}
+      >
+        {svg}
+      </div>
+    );
+  }
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" style={{ overflow: "visible", flexShrink: 0, filter: dim ? "grayscale(1)" : undefined, opacity: dim ? 0.45 : 1, ...style }}>
+      {shapes[kind]}
+    </svg>
+  );
+};
+const CHIP_BG = "radial-gradient(circle at 30% 24%, #FFFDF6 0%, #F7ECD6 55%, #E9D7BC 100%)";
+const CHIP_SHADOW = "inset -4px -6px 10px rgba(120,80,50,0.16), inset 4px 5px 8px rgba(255,255,255,0.8), 6px 8px 16px rgba(120,80,50,0.28), -4px -4px 10px rgba(255,255,255,0.8)";

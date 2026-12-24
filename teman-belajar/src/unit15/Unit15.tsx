@@ -12,9 +12,12 @@ import { Card, MateriBg, NumBadge, SAFE, SAFE_WIDTH, Tag } from "../components/m
 import { Avatar, CtaIcon } from "../components/materi/Icons";
 import { popIn, rise, useSpringAt } from "../components/materi/motion";
 import { makeFinder } from "../components/materi/wordCaptions";
+import { CLAY_BG, CLAY_EMPH, CLAY_SHADOW, CLAY_TXT_O, ClayDefs, LookCtx, RAISED, SUNKEN, clayFill, useLook } from "../components/materi/look";
+import { ClayAvatar } from "../components/materi/ClayPerson";
 import { Icon15, type Icon15Kind } from "./Icons15";
 import {
   FPS,
+  SITE_PAUSE,
   TRANSITION,
   T_FRAMES,
   VO_OFFSET,
@@ -35,6 +38,19 @@ export const OD = BRAND.orangeDeep;
 export const INK = BRAND.ink;
 export const CREAM = "#FFF3EA";
 export const GREY = "#B9ADA5";
+/** Colours that depend on the look: small orange text darker in clay (contrast ≥ 4.5:1 on cream), pale surfaces
+ *  yellow-cream instead of the flat pale orange (which reads pink on cream). Flat values unchanged. */
+export const useTone = () => {
+  const clay = useLook() === "clay";
+  return {
+    clay,
+    /** orange for text < 44 px */
+    od: clay ? CLAY_TXT_O : OD,
+    /** big orange (≥ 44 px) stays O; below 44 px in clay → od */
+    o: (size: number) => (clay && size < 44 ? CLAY_TXT_O : O),
+    cream: clay ? CLAY_EMPH : CREAM,
+  };
+};
 
 // ---------- scene context: cue → local frame ----------
 type Ctx = { finder: Finder; sec: number; from: number; spec: UnitSpec };
@@ -102,11 +118,13 @@ export const Head: React.FC<{ head: HeadSpec; top?: number }> = ({ head, top = 1
 const headH = (h?: HeadSpec) => (h ? (h.id ? 210 + (h.id.includes("[") ? 30 : 0) : 150) : 0);
 
 /** Jp with "{…}" parts underlined in deep orange (e.g. 同行 vs 行動). */
-export const JpU: React.FC<{ text: string; kanaColor?: string }> = ({ text, kanaColor = INK }) => (
+export const JpU: React.FC<{ text: string; kanaColor?: string }> = ({ text, kanaColor = INK }) => {
+  const { od } = useTone();
+  return (
   <>
     {text.split(/(\{[^}]*\})/).map((p, i) =>
       p.startsWith("{") ? (
-        <span key={i} style={{ textDecoration: `underline ${OD}`, textDecorationThickness: "0.12em", textUnderlineOffset: "0.12em", color: OD }}>
+        <span key={i} style={{ textDecoration: `underline ${od}`, textDecorationThickness: "0.12em", textUnderlineOffset: "0.12em", color: od }}>
           <Jp text={p.slice(1, -1)} kanaColor={kanaColor} />
         </span>
       ) : (
@@ -114,7 +132,8 @@ export const JpU: React.FC<{ text: string; kanaColor?: string }> = ({ text, kana
       ),
     )}
   </>
-);
+  );
+};
 
 /** JP line + Indonesian line (used in cards). */
 export const TextPair: React.FC<{ jp?: string; id?: string; size?: number; idSize?: number; color?: string; align?: "left" | "center" }> = ({
@@ -124,20 +143,23 @@ export const TextPair: React.FC<{ jp?: string; id?: string; size?: number; idSiz
   idSize = 34,
   color = INK,
   align = "left",
-}) => (
+}) => {
+  const tone = useTone();
+  return (
   <div style={{ textAlign: align }}>
     {jp && (
-      <div style={{ fontSize: size, fontWeight: 900, color, lineHeight: 1.55, whiteSpace: "nowrap" }}>
+      <div style={{ fontSize: size, fontWeight: 900, color: color === O ? tone.o(size) : color, lineHeight: 1.55, whiteSpace: "nowrap" }}>
         <JpU text={jp} />
       </div>
     )}
     {id && (
-      <div style={{ fontSize: idSize, fontWeight: 900, color: OD, lineHeight: id.includes("[") ? 1.5 : 1.22 }}>
+      <div style={{ fontSize: idSize, fontWeight: 900, color: tone.od, lineHeight: id.includes("[") ? 1.5 : 1.22 }}>
         <Jp text={id} kanaColor={INK} />
       </div>
     )}
   </div>
-);
+  );
+};
 
 // ---------- block: list of cards ----------
 const ListCard: React.FC<{ item: Item; at: number; until: number; focus?: boolean; compactDone?: boolean }> = ({ item, at, until, focus, compactDone }) => {
@@ -152,6 +174,7 @@ const ListCard: React.FC<{ item: Item; at: number; until: number; focus?: boolea
   const strikeAt = item.strike ? cue(item.strike.cue) : 1e9;
   const strike = useSpringAt(strikeAt - 2, 200, 14);
   const lit = focus ? active : !compactDone || !done;
+  const { od } = useTone();
   return (
     <Card
       accent={lit ? O : undefined}
@@ -180,7 +203,7 @@ const ListCard: React.FC<{ item: Item; at: number; until: number; focus?: boolea
           </div>
         )}
         {item.boxed && (
-          <div style={{ display: "inline-block", marginTop: 8, border: `5px solid ${OD}`, borderRadius: 18, padding: "2px 14px 6px", fontSize: 40, fontWeight: 900, color: OD, lineHeight: 1.55, whiteSpace: "nowrap", opacity: detailT }}>
+          <div style={{ display: "inline-block", marginTop: 8, border: `5px solid ${od}`, borderRadius: 18, padding: "2px 14px 6px", fontSize: 40, fontWeight: 900, color: od, lineHeight: 1.55, whiteSpace: "nowrap", opacity: detailT }}>
             <JpU text={item.boxed} kanaColor={INK} />
           </div>
         )}
@@ -208,13 +231,14 @@ const ListCard: React.FC<{ item: Item; at: number; until: number; focus?: boolea
 
 const StrikeIcon: React.FC<{ s: { icon: Icon15Kind; jp: string; id: string }; at: number }> = ({ s, at }) => {
   const t = useSpringAt(at - 3, 12);
+  const { od, cream } = useTone();
   return (
-    <div style={{ ...popIn(t, 0.5), width: 150, textAlign: "center", background: CREAM, borderRadius: 22, padding: "6px 0 6px" }}>
+    <div style={{ ...popIn(t, 0.5), width: 150, textAlign: "center", background: cream, borderRadius: 22, padding: "6px 0 6px" }}>
       <Icon15 kind={s.icon} size={70} />
       <div style={{ fontSize: 34, fontWeight: 900, color: INK, lineHeight: 1.5 }}>
         <Jp text={s.jp} kanaColor={INK} />
       </div>
-      <div style={{ fontSize: 24, fontWeight: 900, color: OD, lineHeight: 1.1 }}>{s.id}</div>
+      <div style={{ fontSize: 24, fontWeight: 900, color: od, lineHeight: 1.1 }}>{s.id}</div>
     </div>
   );
 };
@@ -326,8 +350,9 @@ const SplitCol: React.FC<{ c: Extract<SceneSpec, { kind: "split" }>["cols"][numb
 };
 const SplitLine: React.FC<{ l: Item; at: number }> = ({ l, at }) => {
   const t = useSpringAt(at - 4, 14);
+  const { cream } = useTone();
   return (
-    <div style={{ ...rise(t, 20), background: CREAM, borderRadius: 22, padding: "6px 14px 10px", display: "flex", alignItems: "center", gap: 10 }}>
+    <div style={{ ...rise(t, 20), background: cream, borderRadius: 22, padding: "6px 14px 10px", display: "flex", alignItems: "center", gap: 10 }}>
       {l.icon && <Icon15 kind={l.icon} size={76} />}
       <TextPair jp={l.jp} id={l.id} size={l.size ?? 42} idSize={28} />
     </div>
@@ -364,22 +389,23 @@ const IconCell: React.FC<{ it: Extract<SceneSpec, { kind: "iconRow" }>["items"][
   const cue = useCue();
   const t = useSpringAt(at - 6, 12);
   const subT = useSpringAt(it.sub?.cue ? cue(it.sub.cue) - 4 : at + 6, 14);
+  const { od, cream, clay } = useTone();
   return (
     <div style={{ ...popIn(t, 0.5), width: w, display: "flex", flexDirection: "column", alignItems: "center", position: "relative" }}>
-      {it.plus && <div style={{ position: "absolute", left: -40, top: w / 2 - 38, fontSize: 40, fontWeight: 900, color: OD }}>＋</div>}
-      <div style={{ width: w - 8, height: w - 8, borderRadius: (w - 8) / 2, background: it.plus ? "#FFE6D3" : "#FFFFFF", border: `6px solid ${O}`, display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>
+      {it.plus && <div style={{ position: "absolute", left: -40, top: w / 2 - 38, fontSize: 40, fontWeight: 900, color: od }}>＋</div>}
+      <div style={{ width: w - 8, height: w - 8, borderRadius: (w - 8) / 2, background: clay ? (it.plus ? CLAY_EMPH : CLAY_BG) : it.plus ? "#FFE6D3" : "#FFFFFF", border: `${clay ? 3 : 6}px solid ${O}`, ...(clay ? { boxShadow: RAISED } : {}), display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>
         {it.icon && <Icon15 kind={it.icon} size={(w - 8) * 0.6} />}
       </div>
       <div style={{ fontSize: it.size ?? 54, fontWeight: 900, color: INK, lineHeight: 1.55, marginTop: 8, whiteSpace: "nowrap" }}>
         <Jp text={it.jp} kanaColor={INK} />
       </div>
-      <div style={{ fontSize: 32, fontWeight: 900, color: OD, lineHeight: 1.15, textAlign: "center" }}>{it.id}</div>
+      <div style={{ fontSize: 32, fontWeight: 900, color: od, lineHeight: 1.15, textAlign: "center" }}>{it.id}</div>
       {it.sub && (
-        <div style={{ ...rise(subT, 16), marginTop: 10, background: CREAM, borderRadius: 18, padding: "4px 10px 8px", textAlign: "center" }}>
+        <div style={{ ...rise(subT, 16), marginTop: 10, background: cream, borderRadius: 18, padding: "4px 10px 8px", textAlign: "center" }}>
           <div style={{ fontSize: 32, fontWeight: 900, color: INK, lineHeight: 1.55, whiteSpace: "nowrap" }}>
             <Jp text={it.sub.jp ?? ""} kanaColor={INK} />
           </div>
-          <div style={{ fontSize: 26, fontWeight: 900, color: OD, lineHeight: 1.15 }}>{it.sub.id}</div>
+          <div style={{ fontSize: 26, fontWeight: 900, color: od, lineHeight: 1.15 }}>{it.sub.id}</div>
         </div>
       )}
     </div>
@@ -464,11 +490,12 @@ const FlowStep: React.FC<{ s: Item; at: number; active: boolean; h: number; arro
 };
 const FlowNote: React.FC<{ lines: { jp?: string; id?: string }[]; at: number; y: number; x0: number }> = ({ lines, at, y, x0 }) => {
   const t = useSpringAt(at + 2, 14);
+  const { cream } = useTone();
   return (
     <div style={{ position: "absolute", left: x0, top: y - 40, width: SAFE.left + SAFE_WIDTH - x0, fontFamily: FONT, ...rise(t, 0, -30) }}>
       <Card accent={OD} style={{ padding: "8px 14px 12px", display: "flex", flexDirection: "column", gap: 8 }}>
         {lines.map((l, i) => (
-          <div key={i} style={{ background: i % 2 ? CREAM : "transparent", borderRadius: 16, padding: "2px 6px" }}>
+          <div key={i} style={{ background: i % 2 ? cream : "transparent", borderRadius: 16, padding: "2px 6px" }}>
             <TextPair jp={l.jp} id={l.id} size={30} idSize={22} />
           </div>
         ))}
@@ -619,6 +646,7 @@ const Recap: React.FC = () => {
   const s = useSpec();
   const cue = useCue();
   const head = useSpringAt(cue() - 6, 12);
+  const clay = useLook() === "clay";
   return (
     <AbsoluteFill>
       <Box top={200} style={popIn(head, 0.7)}>
@@ -632,10 +660,10 @@ const Recap: React.FC = () => {
         </Row>
       </Box>
       <Box top={430}>
-        <Card accent={O} style={{ padding: "24px 28px", display: "flex", flexDirection: "column", gap: 16 }}>
+        <Card accent={O} style={{ padding: "24px 28px", display: "flex", flexDirection: "column", gap: clay ? 20 : 16 }}>
           {s.recap.rows.map((r, i) => (
             <React.Fragment key={i}>
-              {i > 0 && <div style={{ borderTop: "5px dashed #F3DFD0" }} />}
+              {i > 0 && !clay && <div style={{ borderTop: "5px dashed #F3DFD0" }} />}
               <RecapRow n={i + 1} at={cue(r.cue) - (r.lead ?? 0)} jp={r.jp} id={r.id} size={r.size} numbersFirst={s.recap.numbersFirst} />
             </React.Fragment>
           ))}
@@ -646,14 +674,15 @@ const Recap: React.FC = () => {
 };
 const RecapRow: React.FC<{ n: number; at: number; jp: string; id: string; size?: number; numbersFirst?: boolean }> = ({ n, at, jp, id, size = 46, numbersFirst }) => {
   const t = useSpringAt(at - 3);
+  const clay = useLook() === "clay";
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 22, ...(numbersFirst ? {} : rise(t, 0, -70)) }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 22, ...(numbersFirst ? {} : rise(t, 0, -70)), ...(clay ? { background: CLAY_BG, boxShadow: SUNKEN, borderRadius: 30, padding: "8px 16px 10px" } : {}) }}>
       <NumBadge n={n} size={68} bg={n % 2 === 0 ? OD : O} />
       <div style={{ textAlign: "left", ...(numbersFirst ? rise(t, 0, -70) : {}) }}>
         <div style={{ fontSize: size, fontWeight: 900, color: INK, lineHeight: 1.55, whiteSpace: "nowrap" }}>
           <Jp text={jp} kanaColor={INK} />
         </div>
-        <div style={{ fontSize: 30, fontWeight: 900, color: OD, lineHeight: 1.45, marginTop: 2 }}>
+        <div style={{ fontSize: 30, fontWeight: 900, color: clay ? CLAY_TXT_O : OD, lineHeight: 1.45, marginTop: 2 }}>
           <Jp text={id} kanaColor={INK} />
         </div>
       </div>
@@ -661,21 +690,39 @@ const RecapRow: React.FC<{ n: number; at: number; jp: string; id: string; size?:
   );
 };
 
-const Option: React.FC<{ t: number; letter: string; jp: string; id?: string; size?: number }> = ({ t, letter, jp, id, size = 56 }) => (
-  <Card accent={O} style={{ ...rise(t, 0, 90), padding: "8px 26px 14px", display: "flex", alignItems: "center", gap: 20, textAlign: "left" }}>
-    <NumBadge n={letter} size={76} bg={O} />
+/** Answer state of an option: "right" = green frame + ✓; "dim" = grey colours (no red, no ✕, no opacity/filter). */
+const GREEN = "#2F9E44";
+const GREY_TXT = "#8F847C";
+const Option: React.FC<{ t: number; letter: string; jp: string; id?: string; size?: number; state?: "right" | "dim" }> = ({ t, letter, jp, id, size = 56, state }) => {
+  const { od } = useTone();
+  return (
+  <Card
+    accent={state === "right" ? GREEN : state === "dim" ? "#DDD3CA" : O}
+    style={{ ...rise(t, 0, 90), padding: "8px 26px 14px", display: "flex", alignItems: "center", gap: 20, textAlign: "left", ...(state ? { position: "relative" } : {}), ...(state === "right" ? { borderWidth: 9, margin: -4 } : {}) }}
+  >
+    <NumBadge n={letter} size={76} bg={state === "dim" ? GREY : state === "right" ? GREEN : O} />
+    {state === "right" && <CheckBadge />}
     <div>
-      <div style={{ fontSize: size, fontWeight: 900, color: INK, lineHeight: 1.5, whiteSpace: "nowrap" }}>
-        <JpU text={jp} />
+      <div style={{ fontSize: size, fontWeight: 900, color: state === "dim" ? GREY_TXT : INK, lineHeight: 1.5, whiteSpace: "nowrap" }}>
+        <JpU text={jp} kanaColor={state === "dim" ? GREY_TXT : INK} />
       </div>
       {id && (
-        <div style={{ fontSize: 32, fontWeight: 900, color: OD, lineHeight: id.includes("[") ? 1.5 : 1.15 }}>
-          <Jp text={id} kanaColor={INK} />
+        <div style={{ fontSize: 32, fontWeight: 900, color: state === "dim" ? GREY_TXT : od, lineHeight: id.includes("[") ? 1.5 : 1.15 }}>
+          <Jp text={id} kanaColor={state === "dim" ? GREY_TXT : INK} />
         </div>
       )}
     </div>
   </Card>
-);
+  );
+};
+const CheckBadge: React.FC = () => {
+  const clay = useLook() === "clay";
+  return (
+    <div style={{ position: "absolute", right: -14, top: -24, width: 84, height: 84, borderRadius: 42, background: clay ? clayFill(GREEN) : GREEN, ...(clay ? { boxShadow: CLAY_SHADOW } : {}), color: "#FFFFFF", fontSize: 56, fontWeight: 900, display: "flex", alignItems: "center", justifyContent: "center", lineHeight: 1 }}>
+      ✓
+    </div>
+  );
+};
 
 const Quiz: React.FC = () => {
   const s = useSpec();
@@ -691,8 +738,16 @@ const Quiz: React.FC = () => {
   const tb = useSpringAt(cue("B", aSec) - 2, 14);
   const fBEnd = cue(q.bEnd, bSec);
   const comment = useSpringAt(fBEnd + 16 + (q.pillDelay ?? 0), 10);
+  // Answer card: from the end of the thinking pause after the last narration word (same moment as buildTimeline).
+  const frame = useCurrentFrame();
+  const ctx = useContext(SceneCtx)!;
+  const ansAt = q.answer && s.closing === "site" ? Math.round((ctx.finder.lastEnd() + SITE_PAUSE) * FPS) - ctx.from : 1e9;
+  const ans = frame >= ansAt && !!q.answer;
+  const ansPop = useSpringAt(ansAt, 200, 8);
+  const stateOf = (l: "A" | "B") => (ans ? (q.answer!.letter === l ? "right" : "dim") : undefined);
   const jpLine: React.CSSProperties = { fontSize: q.size ?? 40, fontWeight: 900, color: INK, lineHeight: 1.6, whiteSpace: "nowrap", textAlign: "left" };
   const idLine: React.CSSProperties = { fontSize: 29, fontWeight: 900, color: INK, lineHeight: 1.35 };
+  const tone = useTone();
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", top: 186, left: SAFE.left, width: SAFE_WIDTH, display: "flex", flexDirection: "column", gap: 16, fontFamily: FONT }}>
@@ -704,9 +759,11 @@ const Quiz: React.FC = () => {
         <Card style={{ ...rise(scene, 40), padding: "14px 22px 18px", display: "flex", flexDirection: "column", gap: 2 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <div style={{ ...popIn(scene, 0.6), position: "relative", marginBottom: q.card ? 26 : 0 }}>
-              {q.avatar ? (
-                <div style={{ width: 130, height: 130, borderRadius: 65, background: "#FFE8DA", border: `6px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>
-                  <Icon15 kind={q.avatar} size={92} />
+              {q.person ? (
+                <ClayAvatar size={130} person={q.person} />
+              ) : q.avatar ? (
+                <div style={{ width: 130, height: 130, borderRadius: 65, ...(tone.clay ? { background: CLAY_BG, boxShadow: SUNKEN } : { background: "#FFE8DA", border: `6px solid ${INK}` }), display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>
+                  <Icon15 kind={q.avatar} size={92} bare />
                 </div>
               ) : (
                 <Avatar size={130} />
@@ -720,15 +777,15 @@ const Quiz: React.FC = () => {
             <div>
               {q.lines.map((l, i) => (
                 <div key={i} style={jpLine}>
-                  <Jp text={l} kanaColor={OD} />
+                  <Jp text={l} kanaColor={tone.od} />
                 </div>
               ))}
             </div>
           </div>
-          <div style={{ ...jpLine, ...rise(ask, 12), textAlign: "center", marginTop: 4, color: O }}>
+          <div style={{ ...jpLine, ...rise(ask, 12), textAlign: "center", marginTop: 4, color: tone.o(q.size ?? 40) }}>
             <Jp text={q.ask} kanaColor={INK} />
           </div>
-          <div style={{ ...rise(scene, 12), alignSelf: "stretch", marginTop: 6, background: CREAM, borderRadius: 20, padding: "8px 18px 10px", textAlign: "left" }}>
+          <div style={{ ...rise(scene, 12), alignSelf: "stretch", marginTop: 6, background: tone.clay ? CLAY_BG : CREAM, ...(tone.clay ? { boxShadow: SUNKEN } : {}), borderRadius: tone.clay ? 26 : 20, padding: "8px 18px 10px", textAlign: "left" }}>
             {q.idLines.map((l, i) => (
               <div key={i} style={{ ...idLine, ...(i === q.idLines.length - 1 ? rise(ask, 6) : {}) }}>
                 <Jp text={l} kanaColor={INK} />
@@ -736,10 +793,17 @@ const Quiz: React.FC = () => {
             ))}
           </div>
         </Card>
-        <Option t={ta} letter="A" jp={q.A.jp} id={q.A.id} size={q.A.size} />
-        <Option t={tb} letter="B" jp={q.B.jp} id={q.B.id} size={q.B.size} />
+        <Option t={ta} letter="A" jp={q.A.jp} id={q.A.id} size={q.A.size} state={stateOf("A")} />
+        <Option t={tb} letter="B" jp={q.B.jp} id={q.B.id} size={q.B.size} state={stateOf("B")} />
         <div style={{ ...popIn(comment, 0.5), textAlign: "center", marginTop: 4 }}>
-          {s.closing === "site" ? (
+          {ans ? (
+            <div style={{ display: "inline-block", ...(ansPop < 0.995 ? { scale: String(0.85 + 0.15 * ansPop) } : {}) }}>
+              <Tag bg={GREEN} size={46}>
+                <Jp text={`[答|こた]え：${q.answer!.letter}`} kanaColor="#FFFFFF" />
+                <span style={{ marginLeft: 18 }}>Jawaban: {q.answer!.letter}</span>
+              </Tag>
+            </div>
+          ) : s.closing === "site" ? (
             <Tag bg={INK} size={46}>
               Pilih <span style={{ color: "#FFC078" }}>A</span> atau <span style={{ color: "#FFC078" }}>B</span>?
             </Tag>
@@ -750,6 +814,16 @@ const Quiz: React.FC = () => {
           )}
         </div>
       </div>
+      {ans && (
+        <div style={{ position: "absolute", top: 1440, left: SAFE.left, right: 132, display: "flex", justifyContent: "center", fontFamily: FONT, ...(ansPop < 0.995 ? { scale: String(0.9 + 0.1 * ansPop) } : {}) }}>
+          <div style={{ background: "rgba(30,18,12,0.88)", borderRadius: 26, padding: "8px 26px 12px", textAlign: "center", color: "#FFFFFF", fontWeight: 900 }}>
+            <div style={{ fontSize: 40, lineHeight: 1.55 }}>
+              <Jp text={q.answer!.why} kanaColor="#FFFFFF" />
+            </div>
+            <div style={{ fontSize: 30, lineHeight: 1.25, color: "#FFC078" }}>{q.answer!.whyId}</div>
+          </div>
+        </div>
+      )}
     </AbsoluteFill>
   );
 };
@@ -859,7 +933,9 @@ export const makeUnitVideo = (spec: UnitSpec): React.FC<UnitProps> => {
     const layout = useMemo(() => sequenceLayout(tl), [tl]);
     const outroAt = Math.round(tl.starts[tl.starts.length - 1].sec * FPS);
     return (
-      <AbsoluteFill style={{ backgroundColor: BRAND.bg, fontFamily: FONT }}>
+      <LookCtx.Provider value={spec.look ?? "flat"}>
+      <AbsoluteFill className={spec.look === "clay" ? "clay" : undefined} style={{ backgroundColor: BRAND.bg, fontFamily: FONT }}>
+        {spec.look === "clay" && <ClayDefs />}
         <MateriBg />
         <TransitionSeries name="Adegan">
           {layout.map((seq, i) => {
@@ -890,6 +966,7 @@ export const makeUnitVideo = (spec: UnitSpec): React.FC<UnitProps> => {
         <Audio name="Narasi" src={staticFile(`${spec.dir}/vo.wav`)} from={VO_OFFSET * fps} />
         <Music src={`${spec.dir}/music.wav`} sec={spec.musicSec} />
       </AbsoluteFill>
+      </LookCtx.Provider>
     );
   };
   return Comp;
