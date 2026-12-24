@@ -1,17 +1,17 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Card, SAFE, SAFE_WIDTH } from "../components/materi/ui";
 import { useSpringAt } from "../components/materi/motion";
 import { Jp } from "../components/Furigana";
 import { FONT } from "../theme";
-import type { UnitProps, UnitSpec } from "../unit15/engine";
+import type { Cue, UnitProps, UnitSpec } from "../unit15/engine";
 import { makeMetadata } from "../unit15/engine";
 import { Icon15 } from "../unit15/Icons15";
 import { Head, INK, O, TextPair, makeUnitVideo, useCue, useTone } from "../unit15/Unit15";
 import { CLAY_BG, CLAY_EMPH, CLAY_SHADOW, RAISED, RAISED_SM, clayFill } from "../components/materi/look";
 import type { ClayPersonProps } from "../components/materi/ClayPerson";
 import { StepFlow } from "../components/materi/StepPills";
-import { At, Balloon, PCard, Pages, Stage, enter, still } from "./v77";
+import { At, PCard, Pages, Stage, enter, still } from "./v77";
 
 // Video 78 · 記録① · 記録の書き方 (★★★, kuis B, jawaban di layar). Unit 15 engine, look "clay", closing "site".
 // One paper sheet (後藤さん's lunch record, own design, not a facility form) stays in the same place from scene 3b to 7
@@ -31,16 +31,18 @@ const ENDOU: ClayPersonProps = { role: "staff", sex: "m", hair: "side", hairColo
 
 // ---------- the record sheet ----------
 const SHEET_TOP = 400;
-const RED = "#D9480F"; // strike-through = "wrong" (red only for wrong)
 type SheetState = {
   meta?: number;
   bad?: number;
+  /** △ mark on the vague line (no strike-through, so it is not copied as a correction method) */
   strike?: number;
   good?: number;
   quote?: number;
   temp?: number;
   /** SOAP layout: progress per row (S, O, A, P) */
   soap?: [number, number, number, number];
+  /** SOAP text progress per row (the letter slot shows first) */
+  soapText?: [number, number, number, number];
   /** highlighted SOAP rows */
   hl?: string;
 };
@@ -86,7 +88,7 @@ const Sheet: React.FC<{ s: SheetState; top?: number }> = ({ s, top = SHEET_TOP }
     soap && (
       <Row key={l} t={soap[i]} h={64}>
         <Letter l={l} on={!!s.hl?.includes(l)} />
-        <div style={{ ...txt, background: s.hl?.includes(l) ? CLAY_EMPH : undefined, borderRadius: 14, padding: "0 8px" }}>
+        <div style={{ ...txt, background: s.hl?.includes(l) ? CLAY_EMPH : undefined, borderRadius: 14, padding: "0 8px", opacity: Math.min(1, (s.soapText?.[i] ?? 1) * 1.6) }}>
           <Jp text={jp} kanaColor={INK} />
         </div>
       </Row>
@@ -119,9 +121,11 @@ const Sheet: React.FC<{ s: SheetState; top?: number }> = ({ s, top = SHEET_TOP }
         {!soap && (
           <>
             <Row t={s.bad ?? 0}>
-              <div style={{ ...txt, position: "relative", color: (s.strike ?? 0) > 0.5 ? "#8F847C" : INK }}>
+              <div style={{ ...txt, display: "flex", alignItems: "flex-end", color: (s.strike ?? 0) > 0.5 ? "#8F847C" : INK }}>
+                {(s.strike ?? 0) > 0.01 && (
+                  <span style={{ color: "#C2410C", marginRight: 10, ...still({ opacity: Math.min(1, (s.strike ?? 0) * 1.6), scale: String(0.5 + 0.5 * (s.strike ?? 0)) }, s.strike ?? 0) }}>△</span>
+                )}
                 <Jp text="[少|すこ]し[食|た]べた" kanaColor={(s.strike ?? 0) > 0.5 ? "#8F847C" : INK} />
-                {(s.strike ?? 0) > 0.01 && <div style={{ position: "absolute", left: -6, top: "62%", height: 6, width: `${(s.strike ?? 0) * 104}%`, background: RED, borderRadius: 3 }} />}
               </div>
             </Row>
             <Row t={s.good ?? 0}>
@@ -202,72 +206,110 @@ const Tujuan: React.FC = () => {
   );
 };
 
-/** 3b: 後藤さん's lunch; the sheet appears. */
-const Contoh: React.FC = () => {
-  const cue = useCue();
-  const a = useSpringAt(cue() - 4, 14);
-  return (
-    <Scene jp="[後藤|ごとう]さんの[昼食|ちゅうしょく]の[記録|きろく]" id="catatan makan siang [後藤|ごとう]さん" size={66}>
-      <div style={enter(a, 60)}>
-        <Sheet s={{}} />
-      </div>
-      <div style={{ position: "absolute", top: 640, left: L, width: W }}>
-        <Stage h={560} scale={1.2} figs={[{ x: 330, p: { ...GOTOU, facing: 1, pose: "sit", smile: 0.9 } }]} back={<Table x={600 / 1.2} />} />
-      </div>
-    </Scene>
-  );
+// ---------- 3b–7g: one scene, the sheet stays put; headings/cards of each step fade out before the next fade in ----------
+/** Window of one step: fades in at `from` (not for the first), fades out completely before `to`. */
+const Fader: React.FC<{ from: number; to?: number; first?: boolean; children: React.ReactNode }> = ({ from, to, first, children }) => {
+  const frame = useCurrentFrame();
+  const fin = first ? 1 : interpolate(frame, [from - 4, from + 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const fout = to === undefined ? 1 : interpolate(frame, [to - 14, to - 5], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const o = Math.min(fin, fout);
+  if (o <= 0) return null;
+  return <AbsoluteFill style={o < 1 ? { opacity: o } : undefined}>{children}</AbsoluteFill>;
 };
+const SubHead: React.FC<{ jp: string; id: string; cue: Cue; size?: number }> = ({ jp, id, cue, size = 72 }) => <Head head={{ jp, id, cue, size }} />;
+
+/** 3b: 後藤さん's lunch. */
+const Contoh: React.FC = () => (
+  <>
+    <SubHead jp="[後藤|ごとう]さんの[昼食|ちゅうしょく]の[記録|きろく]" id="catatan makan siang [後藤|ごとう]さん" cue="Kita" size={66} />
+    <div style={{ position: "absolute", top: 640, left: L, width: W }}>
+      <Stage h={560} scale={1.2} figs={[{ x: 330, p: { ...GOTOU, facing: 1, pose: "sit", smile: 0.9 } }]} back={<Table x={600 / 1.2} />} />
+    </div>
+  </>
+);
 
 /** 4a–4c: ① write on the same day. */
 const Step1: React.FC = () => {
   const cue = useCue();
-  const meta = useSpringAt(cue("Cantumkan") - 4, 200, 12);
   return (
-    <Scene jp="① その[日|ひ]のうちに[書|か]く" id="tulis di hari itu juga" size={72}>
-      <Sheet s={{ meta }} />
+    <>
+      <SubHead jp="① その[日|ひ]のうちに[書|か]く" id="tulis di hari itu juga" cue="Pertama" />
       <Cards top={720}>
-        <At at={cue() + 6} icon="calendar" jp="その[日|ひ]のうちに" id="selagi masih ingat dengan jelas" size={44} />
+        <At at={cue("Pertama") + 6} icon="calendar" jp="その[日|ひ]のうちに" id="selagi masih ingat dengan jelas" size={44} />
         <At at={cue("Cantumkan")} icon="clipboard" jp="[日付|ひづけ]・[時刻|じこく]・[記録者|きろくしゃ]の[名前|なまえ]" id="tanggal, jam, nama pencatat" size={40} hl />
         <At at={cue("Di")} icon="pen" jp="[紙|かみ]なら、ボールペンで" id="di kertas: pulpen, bukan pensil" size={44} />
       </Cards>
-    </Scene>
+    </>
   );
 };
 
 /** 5a–5c: ② write concretely. */
 const Step2: React.FC = () => {
   const cue = useCue();
-  const bad = useSpringAt(cue() + 4, 200, 12);
-  const strike = useSpringAt(cue("Hindari") + 6, 200, 14);
-  const good = useSpringAt(cue("Pukul") - 4, 200, 12);
   return (
-    <Scene jp="② [具体的|ぐたいてき]に[書|か]く" id="tulis dengan konkret" size={72}>
-      <Sheet s={{ meta: 1, bad, strike, good }} />
+    <>
+      <SubHead jp="② [具体的|ぐたいてき]に[書|か]く" id="tulis dengan konkret" cue="Kedua" />
       <Cards top={810}>
         <At at={cue("Hindari")} icon="question" jp="△「[少|すこ]し」「[長|なが]い[時間|じかん]」" id={'hindari "sedikit", "lama"'} size={40} />
         <At at={cue("Pukul")} icon="clipboard" jp="12[時|じ]　ご[飯|はん]1/2、[汁物|しるもの][全部|ぜんぶ]" id="pukul 12: nasi setengah, sup habis semua" size={40} hl />
         <At at={cue("Singkatan")} icon="contractOk" jp="[略語|りゃくご]は、チームで[決|き]めたものだけ" id="singkatan: hanya yang sudah disepakati tim" size={38} />
       </Cards>
-    </Scene>
+    </>
   );
 };
+
+/** Small balloon beside a seated figure, tail pointing left (to the speaker's head). */
+const SideBalloon: React.FC<{ t: number; x: number; y: number; w: number; jp: string; id: string }> = ({ t, x, y, w, jp, id }) => {
+  if (t <= 0.02) return null;
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: w, ...still({ scale: String(0.4 + 0.6 * t), opacity: Math.min(1, t * 2) }, t), transformOrigin: "0% 30%" }}>
+      <div style={{ background: "#FFFFFF", border: `3px solid ${O}`, borderRadius: 30, boxShadow: RAISED_SM, padding: "4px 12px 8px", textAlign: "center" }}>
+        <TextPair jp={jp} id={id} size={25} idSize={21} align="center" />
+      </div>
+      <svg width={30} height={40} viewBox="0 0 30 40" style={{ position: "absolute", left: -24, top: 30 }}>
+        <path d="M28 4 L2 20 L28 34" fill="#FFFFFF" stroke={O} strokeWidth={3} strokeLinejoin="round" />
+        <rect x={26} y={2} width={6} height={36} fill="#FFFFFF" />
+      </svg>
+    </div>
+  );
+};
+/** plate with half the rice left (in a 110×84 box) */
+const Plate: React.FC = () => (
+  <g>
+    <ellipse cx={55} cy={60} rx={50} ry={16} fill="#FFFFFF" stroke="#D8C8B8" strokeWidth={3} />
+    <path d="M30 58 Q32 38 52 38 Q64 38 66 48 L70 58 Z" fill="#FFFDF5" stroke="#E3D3C2" strokeWidth={3} />
+    <path d="M74 58 Q78 50 86 56" fill="none" stroke="#E3D3C2" strokeWidth={3} strokeLinecap="round" />
+  </g>
+);
+/** thermometer (in a 110×84 box) */
+const Thermo: React.FC = () => (
+  <g transform="rotate(-30 55 42)">
+    <rect x={47} y={4} width={16} height={60} rx={8} fill="#FFFFFF" stroke="#B9ADA5" strokeWidth={3} />
+    <rect x={51} y={30} width={8} height={36} rx={4} fill={O} />
+    <circle cx={55} cy={68} r={12} fill={O} />
+  </g>
+);
 
 /** 6a–6c: ③ two kinds of information. */
 const Step3: React.FC = () => {
   const cue = useCue();
-  const quote = useSpringAt(cue("Gotou-san") - 4, 200, 12);
-  const temp = useSpringAt(cue("suhu") - 4, 200, 12);
-  const sub = useSpringAt(cue("Shukanteki") - 4, 14);
-  const obj = useSpringAt(cue("Kyakkanteki") - 4, 14);
-  const say = useSpringAt(cue("Gotou-san") - 4, 12);
   const frame = useCurrentFrame();
-  const subOn = frame >= cue("Shukanteki") - 4 && frame < cue("Kyakkanteki") - 4;
-  const objOn = frame >= cue("Kyakkanteki") - 4;
+  const kSub = cue("Shukanteki");
+  const kObj = cue("Kyakkanteki");
+  const sub = useSpringAt(kSub - 4, 14);
+  const obj = useSpringAt(kObj - 4, 14);
+  const say = useSpringAt(cue(["Ketiga", "Gotou-san"]) - 4, 12);
+  const temp = useSpringAt(cue("suhu") - 4, 200, 12);
+  const left = useSpringAt(cue("sisa") - 4, 200, 12);
+  const subOn = frame >= kSub - 4 && frame < kObj - 4;
+  const objOn = frame >= kObj - 4;
   const { od } = useTone();
   const col = (t: number, on: boolean, icon: "thought" | "magnifier", jp: string, id: string, l1: string, l1id: string, extra: React.ReactNode) => (
-    <Card accent={on ? O : undefined} style={{ ...enter(t, 0), flex: 1, padding: "12px 16px 14px", display: "flex", flexDirection: "column", alignItems: "center", gap: 6, opacity: t > 0.02 ? undefined : 0 }}>
-      <Icon15 kind={icon} size={88} />
-      <TextPair jp={jp} id={id} size={36} idSize={28} align="center" />
+    <Card accent={on ? O : undefined} style={{ ...enter(t, 0), flex: 1, padding: "12px 14px 14px", display: "flex", flexDirection: "column", alignItems: "center", gap: 6, opacity: t > 0.02 ? undefined : 0 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <Icon15 kind={icon} size={56} bare />
+        <TextPair jp={jp} id={id} size={36} idSize={28} align="center" />
+      </div>
       <div style={{ background: CLAY_EMPH, borderRadius: 20, padding: "2px 10px 6px", textAlign: "center", alignSelf: "stretch" }}>
         <div style={{ fontSize: 30, fontWeight: 900, color: INK, lineHeight: 1.6, whiteSpace: "nowrap" }}>
           <Jp text={l1} kanaColor={INK} />
@@ -278,9 +320,9 @@ const Step3: React.FC = () => {
     </Card>
   );
   return (
-    <Scene jp="③ 2つの[情報|じょうほう]を[分|わ]ける" id="bedakan dua informasi" size={72}>
-      <Sheet s={{ meta: 1, bad: 1, strike: 1, good: 1, quote, temp }} />
-      <div style={{ position: "absolute", top: 860, left: L, width: W, display: "flex", gap: 20, alignItems: "stretch" }}>
+    <>
+      <SubHead jp="③ 2つの[情報|じょうほう]を[分|わ]ける" id="bedakan dua informasi" cue="Ketiga" />
+      <div style={{ position: "absolute", top: 890, left: L, width: W, display: "flex", gap: 20, alignItems: "stretch" }}>
         {col(
           sub,
           subOn,
@@ -289,11 +331,9 @@ const Step3: React.FC = () => {
           "subjektif",
           "[本人|ほんにん]の[訴|うった]え・[気持|きも]ち",
           "keluhan dan perasaan beliau",
-          <div style={{ position: "relative", height: 140, alignSelf: "stretch" }}>
-            <Stage w={W / 2 - 50} h={140} scale={0.42} ground={false} figs={[{ x: 70, p: { ...GOTOU, facing: 1, pose: "sit", smile: 0.3 } }]}>
-              <Balloon t={say} x={120} y={-6} w={250} jp="「おなかの[調子|ちょうし]が\nよくない」" id={'"Perut saya tidak enak"'} size={26} />
-            </Stage>
-          </div>,
+          <Stage w={W / 2 - 60} h={170} scale={0.44} ground={false} figs={[{ x: 52, p: { ...GOTOU, facing: 1, pose: "sit", smile: 0.3 } }]}>
+            <SideBalloon t={say} x={112} y={6} w={256} jp={"「おなかの[調子|ちょうし]が\nよくない」"} id={'"Perut saya\ntidak enak"'} />
+          </Stage>,
         )}
         {col(
           obj,
@@ -303,30 +343,39 @@ const Step3: React.FC = () => {
           "objektif",
           "[見|み]たこと・[測|はか]ったこと",
           "yang dilihat dan diukur",
-          <div style={{ ...txt, fontSize: 40, ...still({ opacity: Math.min(1, temp * 1.6) }, temp), opacity: temp > 0.02 ? undefined : 0, marginTop: 14, textAlign: "center" }}>
-            <Jp text="[体温|たいおん]36.8℃" kanaColor={INK} />
-            <div style={{ fontSize: 24, color: od, lineHeight: 1.1 }}>suhu 36,8℃</div>
+          <div style={{ display: "flex", alignSelf: "stretch", justifyContent: "space-around", marginTop: 4 }}>
+            {[
+              { t: left, art: <Plate />, jp: "ご[飯|はん]1/2", id: "nasi sisa separuh" },
+              { t: temp, art: <Thermo />, jp: "[体温|たいおん]36.8℃", id: "suhu 36,8℃" },
+            ].map((m, i) => (
+              <div key={i} style={{ width: 190, display: "flex", flexDirection: "column", alignItems: "center" }}>
+                <svg width={110} height={84} viewBox="0 0 110 84">
+                  {m.art}
+                </svg>
+                <div style={{ textAlign: "center", ...still({ opacity: Math.min(1, m.t * 1.6) }, m.t), opacity: m.t > 0.02 ? undefined : 0 }}>
+                  <div style={{ ...txt, fontSize: 30 }}>
+                    <Jp text={m.jp} kanaColor={INK} />
+                  </div>
+                  <div style={{ fontSize: 22, fontWeight: 900, color: od, lineHeight: 1.1 }}>{m.id}</div>
+                </div>
+              </div>
+            ))}
           </div>,
         )}
       </div>
-    </Scene>
+    </>
   );
 };
 
-/** 7a–7g: SOAP. */
+/** 7a–7g: SOAP (bar + explanation pages; the sheet rows are drawn by the parent). */
 const LETTERS = ["S", "O", "A", "P"];
-const Soap: React.FC = () => {
+const useSoap = () => {
   const cue = useCue();
   const frame = useCurrentFrame();
-  const a = useSpringAt(cue() - 4, 14);
   const enumAt = [cue(["huruf", "S"]), cue(["huruf", "O"]), cue(["huruf", "A"]), cue(["huruf", "P"])];
   const at = [cue(["huruf", "P", "S"]), cue(["huruf", "P", "S", "O"]), cue(["huruf", "P", "S", "O", "A"]), cue(["huruf", "P", "S", "O", "A", "P"])];
-  const ter = cue("Yang");
-  const min = cue("Beliau");
-  const s0 = useSpringAt(at[0] - 4, 200, 12);
-  const s1 = useSpringAt(at[1] - 4, 200, 12);
-  const s2 = useSpringAt(at[2] - 4, 200, 12);
-  const s3 = useSpringAt(at[3] - 4, 200, 12);
+  const ter = cue(["Semua", "Yang"]);
+  const min = cue(["Semua", "Beliau"]);
   let active = -1;
   enumAt.forEach((f, i) => {
     if (frame >= f - 3 && frame < at[0] - 4) active = i;
@@ -336,26 +385,29 @@ const Soap: React.FC = () => {
   });
   const inTer = frame >= ter - 4 && frame < min - 4;
   if (frame >= ter - 4) active = -1;
-  const hl = inTer ? "OA" : active >= 0 ? LETTERS[active] : "";
+  return { at, enumAt, ter, min, active, inTer, hl: inTer ? "OA" : active >= 0 ? LETTERS[active] : "" };
+};
+const Soap: React.FC = () => {
+  const cue = useCue();
+  const { at, ter, min, active, inTer } = useSoap();
+  const a = useSpringAt(cue("Semua") - 4, 14);
   const k = [useSpringAt(at[0] - 2, 14), useSpringAt(at[1] - 2, 14), useSpringAt(at[2] - 2, 14), useSpringAt(at[3] - 2, 14)];
   const kt = useSpringAt(ter - 2, 14);
   const km = useSpringAt(min - 2, 14);
-  const look = useSpringAt(cue(["Yang", "lihat"]) - 4, 14);
+  const look = useSpringAt(cue(["Semua", "Yang", "lihat"]) - 4, 14);
   const think = useSpringAt(cue("perkirakan") - 4, 14);
-  const explain = (t: number, l: string, jp: string, id: string, icon: "thought" | "magnifier" | "bulb" | "plan") => (
-    <PCard t={t} icon={icon} jp={`${l} ＝ ${jp}`} id={id} size={44} idSize={30} hl />
-  );
+  const explain = (t: number, l: string, jp: string, id: string, icon: "thought" | "magnifier" | "bulb" | "plan") => <PCard t={t} icon={icon} jp={`${l} ＝ ${jp}`} id={id} size={44} idSize={30} hl />;
   const chip = (t: number, jp: string, id: string) => (
     <div style={{ flex: 1, ...still({ opacity: Math.min(1, t * 1.6), scale: String(0.7 + 0.3 * t) }, t), opacity: t > 0.02 ? undefined : 0, background: CLAY_EMPH, boxShadow: RAISED_SM, borderRadius: 30, padding: "6px 10px 10px", textAlign: "center" }}>
       <TextPair jp={jp} id={id} size={44} idSize={28} align="center" />
     </div>
   );
   return (
-    <Scene jp="SOAPで[整理|せいり]する" id="menyusun dengan SOAP" size={72}>
+    <>
+      <SubHead jp="SOAPで[整理|せいり]する" id="menyusun dengan SOAP" cue="Semua" />
       <div style={{ position: "absolute", top: 380, left: 0, width: 1080 - 48, ...still({ opacity: Math.min(1, a * 1.6) }, a) }}>
         <StepFlow steps={LETTERS} active={inTer ? -1 : active} height={64} fontSize={38} />
       </div>
-      <Sheet top={480} s={{ meta: 1, soap: [s0, s1, s2, s3], hl }} />
       <Pages
         top={1010}
         pages={[
@@ -380,7 +432,53 @@ const Soap: React.FC = () => {
           { at: min, el: <PCard t={km} icon="dignity" jp={"[本人|ほんにん]が[記録|きろく]を[見|み]ることもある\n→ [敬意|けいい]をもって[書|か]く"} id="beliau bisa meminta melihatnya → tulis dengan hormat" size={40} idSize={28} hl /> },
         ]}
       />
-    </Scene>
+    </>
+  );
+};
+
+const Lembar: React.FC = () => {
+  const cue = useCue();
+  const frame = useCurrentFrame();
+  const b = [0, cue("Pertama"), cue("Kedua"), cue("Ketiga"), cue("Semua")];
+  const a = useSpringAt(-4, 14);
+  const meta = useSpringAt(cue("Cantumkan") - 4, 200, 12);
+  const bad = useSpringAt(b[2] + 4, 200, 12);
+  const badOut = useSpringAt(b[3] - 8, 200, 12);
+  const strike = useSpringAt(cue("Hindari") + 6, 200, 14);
+  const good = useSpringAt(cue("Pukul") - 4, 200, 12);
+  const quote = useSpringAt(cue(["Ketiga", "Gotou-san"]) - 4, 200, 12);
+  const temp = useSpringAt(cue("suhu") - 4, 200, 12);
+  const fold = useSpringAt(b[4] - 12, 200, 12);
+  const { at, enumAt, hl } = useSoap();
+  const r = [useSpringAt(enumAt[0] - 4, 200, 12), useSpringAt(enumAt[1] - 4, 200, 12), useSpringAt(enumAt[2] - 4, 200, 12), useSpringAt(enumAt[3] - 4, 200, 12)];
+  const tx = [useSpringAt(at[0] - 4, 200, 12), useSpringAt(at[1] - 4, 200, 12), useSpringAt(at[2] - 4, 200, 12), useSpringAt(at[3] - 4, 200, 12)];
+  const move = useSpringAt(b[4] - 2, 200, 14);
+  const soapMode = fold > 0.99;
+  const keep = 1 - fold;
+  const state: SheetState = soapMode
+    ? { meta: 1, soap: [r[0], r[1], r[2], r[3]], soapText: [tx[0], tx[1], tx[2], tx[3]], hl }
+    : { meta, bad: bad * (1 - badOut) * keep, strike, good: good * keep, quote: quote * keep, temp: temp * keep };
+  return (
+    <AbsoluteFill style={{ fontFamily: FONT }}>
+      <div style={frame < 30 ? enter(a, 60) : undefined}>
+        <Sheet s={state} top={400 + 80 * move} />
+      </div>
+      <Fader from={b[0]} to={b[1]} first>
+        <Contoh />
+      </Fader>
+      <Fader from={b[1]} to={b[2]}>
+        <Step1 />
+      </Fader>
+      <Fader from={b[2]} to={b[3]}>
+        <Step2 />
+      </Fader>
+      <Fader from={b[3]} to={b[4]}>
+        <Step3 />
+      </Fader>
+      <Fader from={b[4]}>
+        <Soap />
+      </Fader>
+    </AbsoluteFill>
   );
 };
 
@@ -406,11 +504,7 @@ export const SPEC78: UnitSpec = {
   title: { cue: "Temanya", jp: "[記録|きろく]の[書|か]き[方|かた]", id: "Cara menulis catatan", icons: ["pen"], size: 86, cardLead: 30 },
   scenes: [
     { id: "tujuan", cue: "Gunanya", spec: { kind: "custom", C: Tujuan } },
-    { id: "contoh", cue: "Kita", spec: { kind: "custom", C: Contoh }, enter: "slide" },
-    { id: "step1", cue: "Pertama", spec: { kind: "custom", C: Step1 }, enter: "fade" },
-    { id: "step2", cue: "Kedua", spec: { kind: "custom", C: Step2 }, enter: "fade" },
-    { id: "step3", cue: "Ketiga", spec: { kind: "custom", C: Step3 }, enter: "fade" },
-    { id: "soap", cue: "Semua", spec: { kind: "custom", C: Soap }, enter: "fade" },
+    { id: "lembar", cue: "Kita", spec: { kind: "custom", C: Lembar }, enter: "slide" },
   ],
   recap: {
     cue: "Ingat",
@@ -436,8 +530,8 @@ export const SPEC78: UnitSpec = {
     ask: "O には[何|なに]を[書|か]きますか。",
     idLines: ["Pukul 3 dini hari, beliau duduk di lantai di samping tempat tidur. Beliau sudah diperiksa dan sudah dilaporkan.", "Apa yang ditulis di O?"],
     askCue: "Apa",
-    A: { jp: "トイレに[行|い]こうとしてベッドから[落|お]ち、\n[床|ゆか]に[座|すわ]っていた", id: "beliau jatuh dari tempat tidur\nsaat hendak ke toilet, lalu duduk di lantai", size: 31 },
-    B: { jp: "ベッドの[横|よこ]の[床|ゆか]に[座|すわ]っていた。\n[左|ひだり]の[靴|くつ]だけはいていた", id: "beliau duduk di lantai di samping tempat tidur,\nhanya memakai sepatu kiri", size: 31 },
+    A: { jp: "トイレに[行|い]こうとしてベッドから[落|お]ち、\n[床|ゆか]に[座|すわ]っていた", id: "jatuh dari tempat tidur saat hendak\nke toilet, lalu duduk di lantai", size: 31 },
+    B: { jp: "ベッドの[横|よこ]の[床|ゆか]に[座|すわ]っていた。\n[左|ひだり]の[靴|くつ]だけはいていた", id: "duduk di lantai di samping tempat tidur,\nhanya memakai sepatu kiri", size: 31 },
     bEnd: "kiri",
     pillDelay: 14,
     size: 31,

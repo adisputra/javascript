@@ -12,12 +12,12 @@ import { Card, MateriBg, NumBadge, SAFE, SAFE_WIDTH, Tag } from "../components/m
 import { Avatar, CtaIcon } from "../components/materi/Icons";
 import { popIn, rise, useSpringAt } from "../components/materi/motion";
 import { makeFinder } from "../components/materi/wordCaptions";
-import { CLAY_BG, CLAY_EMPH, CLAY_SHADOW, CLAY_TXT_O, ClayDefs, LookCtx, RAISED, SUNKEN, clayFill, useLook } from "../components/materi/look";
+import { CLAY_BG, CLAY_EMPH, CLAY_SHADOW, CLAY_TXT_O, ClayDefs, LookCtx, RAISED, RAISED_SM, SUNKEN, clayFill, useLook } from "../components/materi/look";
 import { ClayAvatar } from "../components/materi/ClayPerson";
 import { Icon15, type Icon15Kind } from "./Icons15";
 import {
   FPS,
-  SITE_PAUSE,
+  sitePause,
   TRANSITION,
   T_FRAMES,
   VO_OFFSET,
@@ -95,6 +95,14 @@ const PlainFade: React.FC<TransitionPresentationComponentProps<Record<string, ne
   <AbsoluteFill style={{ opacity: presentationDirection === "entering" ? p : 1 - p }}>{children}</AbsoluteFill>
 );
 const plainFade = (): TransitionPresentation<Record<string, never>> => ({ component: PlainFade, props: {} });
+/** Clay look: the old scene fades out completely before the new one fades in (no overlapping headings). */
+const SeqFade: React.FC<TransitionPresentationComponentProps<Record<string, never>>> = ({ children, presentationDirection, presentationProgress: p }) => {
+  const k = presentationDirection === "entering" ? Math.min(1, Math.max(0, (p - 0.5) * 2)) : Math.min(1, Math.max(0, 1 - 2 * p));
+  return (
+    <AbsoluteFill style={presentationDirection === "entering" ? { opacity: k, translate: `0px ${(1 - k) * 40}px` } : { opacity: k }}>{children}</AbsoluteFill>
+  );
+};
+const seqFade = (): TransitionPresentation<Record<string, never>> => ({ component: SeqFade, props: {} });
 
 /** Scene heading: big JP + Indonesian under it. */
 export const Head: React.FC<{ head: HeadSpec; top?: number }> = ({ head, top = 196 }) => {
@@ -737,11 +745,13 @@ const Quiz: React.FC = () => {
   const ta = useSpringAt(cue("A") - 2, 14);
   const tb = useSpringAt(cue("B", aSec) - 2, 14);
   const fBEnd = cue(q.bEnd, bSec);
-  const comment = useSpringAt(fBEnd + 16 + (q.pillDelay ?? 0), 10);
+  const ctx0 = useContext(SceneCtx)!;
+  // clay (from video 78): the pill comes ±0.5 s after the last narration word ends, so it stays longer
+  const comment = useSpringAt(s.look === "clay" && s.closing === "site" ? Math.round((ctx0.finder.lastEnd() + 0.5) * FPS) - ctx0.from - 4 : fBEnd + 16 + (q.pillDelay ?? 0), 10);
   // Answer card: from the end of the thinking pause after the last narration word (same moment as buildTimeline).
   const frame = useCurrentFrame();
   const ctx = useContext(SceneCtx)!;
-  const ansAt = q.answer && s.closing === "site" ? Math.round((ctx.finder.lastEnd() + SITE_PAUSE) * FPS) - ctx.from : 1e9;
+  const ansAt = q.answer && s.closing === "site" ? Math.round((ctx.finder.lastEnd() + sitePause(s)) * FPS) - ctx.from : 1e9;
   const ans = frame >= ansAt && !!q.answer;
   const ansPop = useSpringAt(ansAt, 200, 8);
   const stateOf = (l: "A" | "B") => (ans ? (q.answer!.letter === l ? "right" : "dim") : undefined);
@@ -767,6 +777,11 @@ const Quiz: React.FC = () => {
                 </div>
               ) : (
                 <Avatar size={130} />
+              )}
+              {q.avatarBadge && (
+                <div style={{ position: "absolute", right: -14, bottom: -8, width: 66, height: 66, borderRadius: 33, background: CLAY_BG, boxShadow: RAISED_SM, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Icon15 kind={q.avatarBadge} size={50} bare />
+                </div>
               )}
               {q.card && (
                 <div style={{ position: "absolute", left: 65, top: 122, translate: "-50% 0", background: O, color: "#FFFFFF", borderRadius: 12, padding: "0 8px 3px", fontSize: 19, fontWeight: 900, whiteSpace: "nowrap", lineHeight: 1.5 }}>
@@ -813,8 +828,20 @@ const Quiz: React.FC = () => {
             </Tag>
           )}
         </div>
+        {ans && tone.clay && (
+          <div style={{ display: "flex", justifyContent: "center", marginTop: 2, ...(ansPop < 0.995 ? { scale: String(0.9 + 0.1 * ansPop) } : {}) }}>
+            <div style={{ background: "rgba(30,18,12,0.88)", borderRadius: 26, padding: "8px 26px 12px", textAlign: "center", color: "#FFFFFF", fontWeight: 900 }}>
+              <div style={{ fontSize: 40, lineHeight: 1.55 }}>
+                <Jp text={q.answer!.why} kanaColor="#FFFFFF" />
+              </div>
+              <div style={{ fontSize: 30, lineHeight: q.answer!.whyId.includes("[") ? 1.5 : 1.25, color: "#FFC078" }}>
+                <Jp text={q.answer!.whyId} kanaColor="#FFC078" />
+              </div>
+            </div>
+          </div>
+        )}
       </div>
-      {ans && (
+      {ans && !tone.clay && (
         <div style={{ position: "absolute", top: 1440, left: SAFE.left, right: 132, display: "flex", justifyContent: "center", fontFamily: FONT, ...(ansPop < 0.995 ? { scale: String(0.9 + 0.1 * ansPop) } : {}) }}>
           <div style={{ background: "rgba(30,18,12,0.88)", borderRadius: 26, padding: "8px 26px 12px", textAlign: "center", color: "#FFFFFF", fontWeight: 900 }}>
             <div style={{ fontSize: 40, lineHeight: 1.55 }}>
@@ -912,9 +939,11 @@ const Music: React.FC<{ src: string; sec: number }> = ({ src, sec }) => {
   );
 };
 
-const Header: React.FC<{ outroAt: number; series: string; stars: number }> = ({ outroAt, series, stars }) => {
+const Header: React.FC<{ outroAt: number; series: string; stars: number; coverEnd?: number }> = ({ outroAt, series, stars, coverEnd }) => {
   const frame = useCurrentFrame();
-  const hide = interpolate(frame, [outroAt - T_FRAMES, outroAt - T_FRAMES / 2], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  // clay: hidden on the cover (the cover already shows the series label and stars), fades in with the hook
+  const show = coverEnd === undefined ? 1 : interpolate(frame, [coverEnd, coverEnd + T_FRAMES], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const hide = Math.min(show, interpolate(frame, [outroAt - T_FRAMES, outroAt - T_FRAMES / 2], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
   if (hide <= 0) return null;
   return (
     <AbsoluteFill style={{ opacity: hide }}>
@@ -949,9 +978,9 @@ export const makeUnitVideo = (spec: UnitSpec): React.FC<UnitProps> => {
                 slideIn ? (
                   <TransitionSeries.Transition key={`t-${seq.id}`} presentation={slide({ direction: "from-right" })} timing={TRANSITION} />
                 ) : content[seq.id]?.enter === "fade" ? (
-                  <TransitionSeries.Transition key={`t-${seq.id}`} presentation={plainFade()} timing={TRANSITION} />
+                  <TransitionSeries.Transition key={`t-${seq.id}`} presentation={spec.look === "clay" ? seqFade() : plainFade()} timing={TRANSITION} />
                 ) : (
-                  <TransitionSeries.Transition key={`t-${seq.id}`} presentation={riseFade()} timing={TRANSITION} />
+                  <TransitionSeries.Transition key={`t-${seq.id}`} presentation={spec.look === "clay" ? seqFade() : riseFade()} timing={TRANSITION} />
                 ),
               );
             }
@@ -963,7 +992,7 @@ export const makeUnitVideo = (spec: UnitSpec): React.FC<UnitProps> => {
             return items;
           })}
         </TransitionSeries>
-        <Header outroAt={outroAt} series={spec.series} stars={spec.stars} />
+        <Header outroAt={outroAt} series={spec.series} stars={spec.stars} coverEnd={spec.look === "clay" ? layout[1].from : undefined} />
         <WordSubtitle pages={pages} terms={spec.terms} />
         <Audio name="Narasi" src={staticFile(`${spec.dir}/vo.wav`)} from={VO_OFFSET * fps} />
         <Music src={`${spec.dir}/music.wav`} sec={spec.musicSec} />

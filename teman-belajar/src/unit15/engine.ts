@@ -19,6 +19,9 @@ export const VO_OFFSET = 1.0; // s
 export const END_HOLD = 2.2; // s after the last word
 /** closing "site": thinking pause after option B (s) and closing card length (s). */
 export const SITE_PAUSE = 2.5;
+/** clay look (from video 79): longer thinking time before the answer card (answer ±3 s after the last word). */
+export const SITE_PAUSE_CLAY = 3.2;
+export const sitePause = (spec: { look?: string }) => (spec.look === "clay" ? SITE_PAUSE_CLAY : SITE_PAUSE);
 export const SITE_CLOSE = 3.8;
 /** closing "site" + quiz.answer: answer card length (s), between the thinking pause and the closing card. */
 export const ANSWER_SEC = 3.2;
@@ -101,6 +104,8 @@ export type UnitSpec = {
     avatar?: Icon15Kind;
     /** Quiz person as a clay figure (head and shoulders), e.g. { role: "staff", sex: "f", hairColor, shirt }. Wins over `avatar`. */
     person?: ClayPersonProps;
+    /** small icon badge on the quiz avatar (e.g. "phone"); optional, nothing changes without it. */
+    avatarBadge?: Icon15Kind;
     /** extra frames before the "Jawab di komentar!" pill (default 0). */
     pillDelay?: number;
     /** Answer card (videos from 77; only with closing "site"): after the 2.5 s thinking pause the right option gets a
@@ -147,7 +152,7 @@ export const buildTimeline = (spec: UnitSpec, captions: WordCaption[]): Timeline
   push("quiz", spec.quiz.cue);
   if (spec.closing === "site") {
     const endSec = finder.lastEnd();
-    const outro = endSec + SITE_PAUSE + (spec.quiz.answer ? ANSWER_SEC : 0);
+    const outro = endSec + sitePause(spec) + (spec.quiz.answer ? ANSWER_SEC : 0);
     starts.push({ id: "outro", sec: outro });
     return { starts, endSec, total: Math.ceil((outro + SITE_CLOSE) * FPS) };
   }
@@ -205,9 +210,19 @@ const mergeWords = (caps: WordCaption[], merge: [string, string][] = []): WordCa
   return out;
 };
 
-/** "A." → "A)" so the letter stays with its option on one subtitle page. */
-const joinOptionLetters = (caps: WordCaption[]): WordCaption[] =>
-  caps.map((c, i) => (/^ [AB]\.$/.test(c.text) && caps[i + 1]?.segment === c.segment ? { ...c, text: c.text.replace(".", ")") } : c));
+/** "A." → "A)" so the letter stays with its option on one subtitle page — only in the quiz (after "Sekarang, kuis."),
+ * so a sentence ending in "A." earlier in the video (e.g. "O dan A.") keeps its full stop. */
+const joinOptionLetters = (caps: WordCaption[]): WordCaption[] => {
+  const w = (c?: WordCaption) => (c ? c.text.trim().toLowerCase() : "");
+  let quiz = -1;
+  caps.forEach((c, i) => {
+    if (w(c) !== "kuis.") return;
+    let k = i - 1;
+    while (k >= 0 && !w(caps[k])) k--;
+    if (/^sekarang,?$/.test(w(caps[k]))) quiz = i;
+  });
+  return caps.map((c, i) => (i > quiz && /^ [AB]\.$/.test(c.text) && caps[i + 1]?.segment === c.segment ? { ...c, text: c.text.replace(".", ")") } : c));
+};
 
 const loadFonts = async () => {
   try {

@@ -66,7 +66,8 @@ export type Icon15Kind =
   | "pen"
   | "check"
   | "refund"
-  | "stairs";
+  | "stairs"
+  | "phone";
 
 const Person: React.FC<{ x: number; y: number; s?: number; c?: string }> = ({ x, y, s = 1, c = O }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -362,6 +363,13 @@ const shapes: Record<Icon15Kind, React.ReactNode> = {
       <Person x={78} y={50} s={0.8} c={OD} />
       <path d="M8 66 L92 66 L84 76 L16 76 Z" fill={O} />
       <path d="M24 76 L24 92 M76 76 L76 92" stroke={OD} strokeWidth={6} strokeLinecap="round" />
+    </g>
+  ),
+  phone: (
+    <g>
+      <path d="M14 34 Q14 16 50 16 Q86 16 86 34 L86 40 Q86 46 78 46 L66 46 Q60 46 60 40 L60 32 Q50 28 40 32 L40 40 Q40 46 34 46 L22 46 Q14 46 14 40 Z" fill={OD} />
+      <path d="M28 50 L72 50 Q82 50 84 60 L88 82 Q90 90 80 90 L20 90 Q10 90 12 82 L16 60 Q18 50 28 50 Z" fill={O} />
+      <circle cx={50} cy={70} r={11} fill={W} />
     </g>
   ),
   envelope: (
