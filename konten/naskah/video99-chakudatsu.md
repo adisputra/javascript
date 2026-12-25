@@ -2,9 +2,9 @@
 **Judul layar:** 着脱（ちゃくだつ）の介護（かいご） Bantuan Ganti Pakaian
 **Prioritas:** ★★ (label dari koordinator, Unit 49; naskah tidak menyebut "sering keluar di ujian")
 **Jawaban kuis:** B (98 = A, pola selang-seling)
-**Panjang suara:** Bagian 1 = 700–749, Bagian 2 = 750–799 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
+**Panjang suara:** Bagian 1 = 700–799, Bagian 2 = 800–899 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
 **Perkiraan durasi:** ±155–170 dtk termasuk kartu jawaban dan penutup
-**Status:** naskah selesai 25 Des, menunggu QA `pemeriksa-konten`
+**Status:** naskah lolos QA 25 Des, menunggu suara
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★ di intro card, exam pill, label atas; label seri 着脱（ちゃくだつ）の介護（かいご）; jeda berpikir 2,5 dtk setelah pilihan B, lalu kartu JAWABAN ±3 dtk tanpa suara, lalu penutup logo TB + temanbelajarjp.com. Tanpa kalimat ajakan. Frame pertama = teks adegan 1 (sampul). Gaya clay (`look: "clay"`: neumorphism + claymorphism), oranye (#E8590C / #C2410C) atau abu-abu; tanpa gambar organ, tanpa foto, tanpa seragam, tanpa pink. Arti kartu dipecah di tanda " / "._
@@ -25,7 +25,7 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | 6a | "Contohnya" | 前開（まえあ）きの服（ふく） kemeja berkancing depan ／ 患側（かんそく）の腕（うで）を肩（かた）まで通（とお）す lengan yang lumpuh / masuk sampai ke bahu | `body` |
 | 6b | "Beliau duduk" | 座（すわ）った姿勢（しせい）が安定（あんてい） duduk dengan stabil ／ 介護職（かいごしょく）は患側（かんそく）に立（た）つ petugas di sisi yang lumpuh | `body` |
 | 6c | "Jangan menarik" | 引（ひ）っぱらない jangan ditarik ／ 痛（いた）いとき→止（と）めて報告（ほうこく） sakit: berhenti, laporkan | `alert` |
-| 7a | "Pilih juga" | マグネットボタン kancing magnet / untuk jari yang sulit bergerak ／ ペースメーカーの人（ひと）→看護師（かんごし）に確認（かくにん） memakai alat pacu jantung: / tanya perawat dulu | `box` |
+| 7a | "Pilih juga" | マグネットボタン kancing magnet / untuk jari yang sulit bergerak ／ ペースメーカーの人（ひと）→医師（いし）・看護師（かんごし）に確認（かくにん） memakai alat pacu jantung: / tanya dokter atau perawat dulu | `box` |
 | 7b | "Bila dingin" | うすい服（ふく）を重（かさ）ねる baju tipis berlapis / supaya hangat | `box` |
 | 8 (INGAT) | "Ingat." | 覚（おぼ）えよう — 脱健着患（だっけんちゃっかん） hafalkan empat hurufnya／できることは自分（じぶん）で yang bisa dilakukan sendiri, / beliau lakukan sendiri | `check` |
 | 9 (kuis) | "Sekarang, kuis." | クイズ — 右片麻痺（みぎかたまひ）の千葉（ちば）さんが、座（すわ）ってズボンをはきます。先（さき）に通（とお）す足（あし）はどちらですか。 Tubuh 千葉（ちば）さん lumpuh di sisi kanan. / Sambil duduk, / beliau mau memakai celana. / Kaki mana yang masuk dulu? | `question` |
@@ -38,11 +38,11 @@ _Pemicu dipakai pada kemunculan **pertama** setelah adegan sebelumnya. Adegan 6a
 
 ### Kartu jawaban (adegan 11, ±3 dtk, tanpa suara)
 - **Huruf:** B ✓
-- **Jepang:** 着（き）る→患側（かんそく）の右（みぎ）から
+- **Jepang:** はくとき→患側（かんそく）の右（みぎ）から
 - **Indonesia:** Memakai: mulai dari sisi kanan yang lumpuh
 
 ### Naskah suara — Bagian 1 (≤ 950 karakter)
-Lengan mana yang masuk dulu saat memakai baju? Bila urutannya terbalik, bahu yang lumpuh bisa tertarik dan sakit.
+Lengan mana yang masuk dulu saat memakai baju? Bila urutannya terbalik, lengan yang lumpuh harus lebih banyak ditarik, dan bisa sakit.
 
 Temanya, chakudatsu no kaigo, bantuan melepas dan memakai baju.
 Sebelum mulai, jelaskan dulu dan minta persetujuan. Hangatkan ruangan, tutup tirai, dan ajak beliau memilih bajunya sendiri.
@@ -58,7 +58,7 @@ Contohnya, kemeja berkancing depan. Saat memakai, masukkan lengan yang lumpuh sa
 Beliau duduk dengan stabil, dan petugas berada di sisi yang lumpuh, karena tubuh mudah miring ke sana.
 Jangan menarik lengannya. Bila terasa sakit, berhenti dan laporkan.
 
-Pilih juga baju yang memudahkan. Bila jari sulit bergerak, ada kancing magnet. Untuk yang memakai alat pacu jantung, tanya perawat dulu.
+Pilih juga baju yang memudahkan. Bila jari sulit bergerak, ada kancing magnet. Untuk yang memakai alat pacu jantung, tanya dokter atau perawat dulu.
 Bila dingin, pakai beberapa baju tipis berlapis, supaya hangat.
 
 Ingat.
@@ -101,9 +101,8 @@ Melepas dari sisi mana, memakai dari sisi mana? Video ini membahas 着脱（ち�
 
 **Perlu dicek**
 - **[PERLU CEK] 1.** Kancing magnet dan baju tipis berlapis hanya berdasar arahan koordinator (buku); tidak ada sumber resmi yang terbuka.
-- **[PERLU CEK] 2.** Kalimat alat pacu jantung ditambahkan demi keselamatan; mohon QA menilai apakah "tanya perawat dulu" sudah cukup.
-- **[PERLU CEK] 3.** "Bahu yang lumpuh bisa tertarik dan sakit": sumber hanya menyebut beban sisi lumpuh berkurang.
-- **[PERLU CEK] 4.** Label ★★.
+- **[PERLU CEK] 2.** Label ★★.
+- Sudah dijawab QA 25 Des: kalimat alat pacu jantung menjadi "tanya dokter atau perawat dulu"; kalimat hook tentang lengan yang lumpuh diganti.
 
 **Keputusan isi**
 - Posisi petugas hanya untuk keadaan duduk. Saat berbaring telentang, buku teks MHLW menaruh petugas di 健側; ini tidak dibahas supaya tidak membingungkan.

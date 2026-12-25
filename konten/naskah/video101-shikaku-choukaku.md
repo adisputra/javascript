@@ -2,9 +2,9 @@
 **Judul layar:** 視覚（しかく）・聴覚障害（ちょうかくしょうがい） Gangguan Penglihatan & Pendengaran
 **Prioritas:** ★★ (label dari koordinator, Unit 53; naskah tidak menyebut "sering keluar di ujian")
 **Jawaban kuis:** B (100 = A, pola selang-seling)
-**Panjang suara:** Bagian 1 = 700–749, Bagian 2 = 850–899 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
+**Panjang suara:** Bagian 1 = 700–749, Bagian 2 = 900–950 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
 **Perkiraan durasi:** ±155–170 dtk termasuk kartu jawaban dan penutup
-**Status:** naskah selesai 25 Des, menunggu QA `pemeriksa-konten`
+**Status:** naskah lolos QA 25 Des, menunggu suara
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★ di intro card, exam pill, label atas; label seri 視覚（しかく）・聴覚障害（ちょうかくしょうがい）; jeda berpikir 2,5 dtk setelah pilihan B, lalu kartu JAWABAN ±3 dtk tanpa suara, lalu penutup logo TB + temanbelajarjp.com. Tanpa kalimat ajakan. Frame pertama = teks adegan 1 (sampul). Gaya clay (`look: "clay"`: neumorphism + claymorphism), oranye (#E8590C / #C2410C) atau abu-abu; gambar telinga hanya di adegan 6a sampai 6c, tanpa foto, tanpa seragam, tanpa pink. Arti kartu dipecah di tanda " / "._
@@ -21,8 +21,8 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | 4a | "Saat berjalan" | ひじか肩（かた）を持（も）ってもらう beliau memegang siku atau bahu kita ／ 少（すこ）し前（まえ）を歩（ある）く kita sedikit di depan ／ 白杖（はくじょう）を引（ひ）っぱらない tongkat putih jangan ditarik | `eyeWalk` |
 | 4b | "Di depan tangga" | 階段（かいだん）の前（まえ）で止（と）まって伝（つた）える berhenti sebelum tangga, / lalu beri tahu ／ 離（はな）れるときも声（こえ）をかける pergi pun beri tahu | `stairs` |
 | 5 | "Saat makan" | クロックポジション posisi seperti jam ／ 本人（ほんにん）から見（み）た向（む）き dilihat dari tempat duduk beliau ／ 熱（あつ）い物（もの）も伝（つた）える beri tahu juga yang panas | gambar meja jam (lihat catatan) |
-| 6a | "Den-ong nanchou" | 伝音難聴（でんおんなんちょう） suara terhambat ／ 外耳（がいじ）・中耳（ちゅうじ） telinga luar, telinga tengah | gambar telinga: luar + tengah disorot |
-| 6b | "Kang-ong nanchou" | 感音難聴（かんおんなんちょう） suara terdengar, / kata-katanya tidak jelas ／ 内耳（ないじ）・神経（しんけい） telinga dalam, saraf | gambar telinga: dalam disorot |
+| 6a | "Den-ongsei nanchou" | 伝音性難聴（でんおんせいなんちょう） suara terhambat ／ 外耳（がいじ）・中耳（ちゅうじ） telinga luar, telinga tengah | gambar telinga: luar + tengah disorot |
+| 6b | "Kang-ongsei nanchou" | 感音性難聴（かんおんせいなんちょう） suara terdengar, / kata-katanya tidak jelas ／ 内耳（ないじ）・神経（しんけい） telinga dalam, saraf ／ 老人性難聴（ろうじんせいなんちょう） 高（たか）い音（おと）から karena usia: / mulai dari nada tinggi + catatan kecil: ＝加齢性難聴（かれいせいなんちょう） istilah lain, artinya sama | gambar telinga: dalam disorot |
 | 6c | "Bila keduanya" | 混合性難聴（こんごうせいなんちょう） gabungan keduanya | gambar telinga: semua disorot |
 | 7a | "Bicaralah" | 正面（しょうめん）から、ゆっくり、はっきり dari depan, pelan, jelas ／ 大声（おおごえ）は逆効果（ぎゃくこうか） berteriak malah tidak membantu | `people` |
 | 7b | "Bisa juga" | 筆談（ひつだん） tulisan ／ 手話（しゅわ） bahasa isyarat ／ 本人（ほんにん）に合（あ）う方法（ほうほう） cara yang cocok untuk beliau | `handSign` |
@@ -46,7 +46,7 @@ Warna alami, tidak diwarnai ulang; sorotan dan label oranye. Kredit kecil di pen
 
 ### Kartu jawaban (adegan 11, ±3 dtk, tanpa suara)
 - **Huruf:** B ✓
-- **Jepang:** 本人（ほんにん）から見（み）て右（みぎ）＝3時（じ）
+- **Jepang:** 3時（じ）に熱（あつ）いお茶（ちゃ）
 - **Indonesia:** Dari tempat duduk beliau: kanan, jam tiga
 
 ### Naskah suara — Bagian 1 (≤ 950 karakter)
@@ -64,8 +64,8 @@ Bila kita mau pergi sebentar, katakan juga, supaya beliau tidak berbicara sendir
 Saat makan, pakai kurokku pojishong. Meja dianggap seperti jam, dilihat dari tempat duduk beliau. Misalnya, sup ada di arah jam dua belas, paling jauh. Sebutkan juga mana yang panas.
 
 Kedua, pendengaran.
-Den-ong nanchou, suara terhambat di telinga luar atau tengah.
-Kang-ong nanchou, masalahnya di telinga dalam atau saraf. Suara terdengar, tetapi kata-katanya tidak jelas.
+Den-ongsei nanchou, suara terhambat di telinga luar atau tengah.
+Kang-ongsei nanchou, masalahnya di telinga dalam atau saraf. Suara terdengar, tetapi kata-katanya tidak jelas. Gangguan dengar karena usia termasuk jenis ini, mulai dari nada tinggi.
 Bila keduanya ada, namanya konggousei nanchou.
 
 Bicaralah dari depan, pelan dan jelas. Berteriak malah tidak membantu.
@@ -87,8 +87,8 @@ B. Teh di arah jam tiga.
 | choukaku shougai | choukaku shougai (聴覚障害) |
 | hakujou | hakujou (白杖) |
 | kurokku pojishong | kurokku pojishon (クロックポジション) |
-| Den-ong nanchou | Den'on nanchou (伝音難聴) |
-| Kang-ong nanchou | Kan'on nanchou (感音難聴) |
+| Den-ongsei nanchou | Den'onsei nanchou (伝音性難聴) |
+| Kang-ongsei nanchou | Kan'onsei nanchou (感音性難聴) |
 | konggousei nanchou | kongousei nanchou (混合性難聴) |
 
 _Tulisan Jepang di dalam kurung hanya rujukan, jangan ditampilkan di subtitle._
@@ -96,13 +96,13 @@ _Tulisan Jepang di dalam kurung hanya rujukan, jangan ditampilkan di subtitle._
 Catatan TTS: cek dengar tiap istilah **sebelum** mengerjakan layar. Ejaan cadangan (belum diuji):
 | Istilah | Risiko | Cadangan 1 | Cadangan 2 |
 |---|---|---|---|
-| Den-ong / Kang-ong | menyambung jadi "denong" atau "kangong" | Deng, ong / Kang, ong | Den ong / Kan ong |
+| Den-ongsei / Kang-ongsei | menyambung jadi "denongsei" atau "kangongsei" | Deng, ongsei / Kang, ongsei | Den ongsei / Kan ongsei |
 | konggousei | "gou" terdengar "go" | kong-gou-sei | konggoo-sei |
 | shikaku / choukaku | terdengar mirip | shi-kaku / chou-kaku | shikaku / choo-kaku |
 | kurokku pojishong | terlalu cepat | kurok-ku, pojishong | kurokku, poji-shong |
 
 ### Caption (draf)
-Menuntun bukan berarti menarik. Video ini membahas 視覚障害（しかくしょうがい） dan 聴覚障害（ちょうかくしょうがい）: cara menuntun, クロックポジション, beda 伝音難聴（でんおんなんちょう） dan 感音難聴（かんおんなんちょう）, serta cara berbicara yang mudah dipahami.
+Menuntun bukan berarti menarik. Video ini membahas 視覚障害（しかくしょうがい） dan 聴覚障害（ちょうかくしょうがい）: cara menuntun, クロックポジション, beda 伝音性難聴（でんおんせいなんちょう） dan 感音性難聴（かんおんせいなんちょう）, serta cara berbicara yang mudah dipahami.
 Gambar organ: Servier Medical Art, CC BY-SA 3.0 (samakan dengan `kredit-gambar-organ.md`)
 
 #介護福祉士 #kaigo #kaigofukushishi #belajarbahasajepang #kerjadijepang #tokuteiginou #視覚障害 #聴覚障害 #TemanBelajar
@@ -122,8 +122,8 @@ Gambar organ: Servier Medical Art, CC BY-SA 3.0 (samakan dengan `kredit-gambar-o
 **Perlu dicek**
 - **[PERLU CEK] 1.** Jarak di depan: sumber menulis "selangkah" dan ada juga yang menulis "setengah langkah". Narasi memakai "sedikit di depan"; mohon dicocokkan dengan buku.
 - **[PERLU CEK] 2.** Jam dilihat dari tempat duduk orangnya: sesuai gambar di sumber, tetapi kalimat tegasnya tidak ditemukan. Ini dasar jawaban kuis.
-- **[PERLU CEK] 3.** Istilah di buku: 混合性難聴 atau 混合難聴.
-- **[PERLU CEK] 4.** Label ★★.
+- **[PERLU CEK] 3.** Label ★★.
+- Sudah dijawab QA 25 Des: ketiga jenis memakai 性 (伝音性難聴, 感音性難聴, 混合性難聴); 老人性難聴 sama dengan 加齢性難聴 di video 45.
 
 **Keputusan isi**
 - Memakai "orang tunanetra", "sulit melihat", dan "sulit mendengar"; tidak memakai kata "penderita" atau "cacat".
