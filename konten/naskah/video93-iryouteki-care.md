@@ -4,7 +4,7 @@
 **Jawaban kuis:** B (92 = A, pola selang-seling)
 **Panjang suara:** Bagian 1 = 750–799, Bagian 2 = 850–899 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
 **Perkiraan durasi:** ±155–170 dtk termasuk kartu jawaban dan penutup
-**Status:** naskah selesai 25 Des, menunggu QA `pemeriksa-konten`
+**Status:** naskah lolos QA 25 Des, menunggu suara
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★ di intro card, exam pill, label atas; label seri 喀痰吸引（かくたんきゅういん）①; jeda berpikir 2,5 dtk setelah pilihan B, lalu kartu JAWABAN ±3 dtk tanpa suara, lalu penutup logo TB + temanbelajarjp.com. Tanpa kalimat ajakan. Frame pertama = teks adegan 1 (sampul). Gaya clay (`look: "clay"`: neumorphism + claymorphism), oranye (#E8590C / #C2410C) atau abu-abu; tanpa foto, tanpa seragam, tanpa pink. Arti kartu dipecah di tanda " / "._
@@ -112,9 +112,9 @@ Gambar organ: Servier Medical Art, CC BY-SA 3.0 (samakan dengan `kredit-gambar-o
 - MHLW, 介護職員等によるたんの吸引等の実施のための制度について, https://www.mhlw.go.jp/content/000464962.pdf (hlm. 1–2): 医行為, daftar tindakan, siapa yang boleh, pendaftaran.
 
 **Perlu dicek**
-- **[PERLU CEK] 1.** Bahan Unit 39 tidak ada di folder kerja; mohon dicocokkan dengan buku.
-- **[PERLU CEK] 2.** Video 12 (医行為) naskahnya di Drive, tidak bisa dibuka dari sini; mohon dicek agar tidak terlalu tumpang tindih. Naskah ini tidak membahas daftar tindakan yang bukan 医行為.
-- **[PERLU CEK] 3.** Label ★★.
+- Isi cocok dengan buku dan lolos QA 25 Des (menurut laporan koordinator).
+- **[PERLU CEK] 1.** Video 12 (医行為) naskahnya di Drive, tidak bisa dibuka dari sini; mohon dicek agar tidak terlalu tumpang tindih. Naskah ini tidak membahas daftar tindakan yang bukan 医行為.
+- **[PERLU CEK] 2.** Label ★★.
 
 **Keputusan isi**
 - **Penyederhanaan:** petugas selain 介護福祉士 juga perlu 認定証 dari prefektur, dan pelatihan punya tiga jenis. Tidak dibahas supaya tetap singkat.

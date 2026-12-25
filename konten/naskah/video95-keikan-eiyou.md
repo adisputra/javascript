@@ -2,14 +2,14 @@
 **Judul layar:** 経管栄養（けいかんえいよう） Nutrisi Lewat Selang
 **Prioritas:** ★★ (label dari koordinator, Unit 40; naskah tidak menyebut "sering keluar di ujian")
 **Jawaban kuis:** B (94 = A, pola selang-seling)
-**Panjang suara:** Bagian 1 = 700–749, Bagian 2 = 850–899 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
+**Panjang suara:** Bagian 1 = 700–749, Bagian 2 = 900–950 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
 **Perkiraan durasi:** ±155–170 dtk termasuk kartu jawaban dan penutup
-**Status:** naskah selesai 25 Des, menunggu QA `pemeriksa-konten`
+**Status:** naskah lolos QA 25 Des, menunggu suara
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★ di intro card, exam pill, label atas; label seri 経管栄養（けいかんえいよう）; jeda berpikir 2,5 dtk setelah pilihan B, lalu kartu JAWABAN ±3 dtk tanpa suara, lalu penutup logo TB + temanbelajarjp.com. Tanpa kalimat ajakan. Frame pertama = teks adegan 1 (sampul). Gaya clay (`look: "clay"`: neumorphism + claymorphism), oranye (#E8590C / #C2410C) atau abu-abu; tanpa foto, tanpa seragam, tanpa pink. Arti kartu dipecah di tanda " / "._
-_Visual utama: tiga jalur menuju lambung atau usus (garis oranye di atas gambar organ, lihat usulan di bawah). Adegan 6b: tokoh clay duduk bersandar di tempat tidur; jangan menulis angka sudut._
-_Teks kecil 学習用（がくしゅうよう） untuk belajar ujian, bukan panduan praktik: tampil di adegan 3 dan 6a sampai 7a._
+_Visual utama: tiga jalur menuju lambung atau usus (garis oranye di atas gambar organ, lihat usulan di bawah). Adegan 6b: tokoh clay duduk bersandar di tempat tidur._
+_Teks kecil 学習用（がくしゅうよう） untuk belajar ujian, bukan panduan praktik: tampil terus dari adegan 3 sampai 7a._
 _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, `medical`, `shield`, `alert`, `clipboard`, `body`, `heart`, `consult`, `check` (hanya di INGAT)._
 
 | Adegan | Kata pemicu di narasi | Teks layar | Ikon |
@@ -21,8 +21,8 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | 4b | "Kedua, irou" | 胃（い）ろう lubang kecil di perut → lambung ／ 腸（ちょう）ろう lubang kecil di perut → usus | — (gambar organ) |
 | 5 | "Karena itu" | 確認（かくにん）は医師（いし）・看護職員（かんごしょくいん） yang memastikan: dokter atau perawat ／ 経鼻（けいび）：管（くだ）が胃（い）に入（はい）っているか selang benar di lambung ／ 胃（い）ろう・腸（ちょう）ろうの状態（じょうたい） kondisi lubang | `consult` |
 | 6a | "Sebelum mulai" | 発熱（はつねつ）・嘔吐（おうと）・下痢（げり）・お腹（なか）の張（は）り demam, muntah, diare, kembung → 始（はじ）めないで相談（そうだん） jangan mulai, hubungi perawat ／ 種類（しゅるい）・量（りょう）・温度（おんど） jenis, jumlah, suhu | `clipboard` |
-| 6b | "Naikkan tubuh" | 上半身（じょうはんしん）を起（お）こす naikkan tubuh atas ／ 逆流（ぎゃくりゅう）→誤嚥性肺炎（ごえんせいはいえん）を防（ふせ）ぐ mencegah cairan naik / dan radang paru | `body` |
-| 7a | "Alirkan pelan" | ゆっくり注入（ちゅうにゅう）・観察（かんさつ） pelan, sambil diamati ／ 終（お）わったら白湯（さゆ）を流（なが）す bilas dengan air matang hangat ／ しばらく起（お）きたまま tetap bersandar sebentar | `alert` |
+| 6b | "Naikkan tubuh" | 上半身（じょうはんしん）を30〜60度（ど）くらい起（お）こす（指示（しじ）どおり） naikkan tubuh atas 30–60 derajat, / sesuai instruksi ／ 逆流（ぎゃくりゅう）→誤嚥性肺炎（ごえんせいはいえん）を防（ふせ）ぐ mencegah cairan naik / dan radang paru | `body` |
+| 7a | "Alirkan pelan" | ゆっくり注入（ちゅうにゅう）・観察（かんさつ） pelan, sambil diamati ／ せき・嘔吐（おうと）・息苦（いきぐる）しさ→中止（ちゅうし）して連絡（れんらく） batuk, muntah, sesak: / hentikan, hubungi perawat ／ 終（お）わったら白湯（さゆ）を流（なが）す bilas dengan air matang hangat ／ しばらく起（お）きたまま tetap bersandar sebentar | `alert` |
 | 7b | "Dan jawaban" | 食（た）べなくても口腔（こうくう）ケアは必要（ひつよう） mulut tetap perlu dibersihkan | `heart` |
 | 8 (INGAT) | "Ingat." | 覚（おぼ）えよう — 鼻（はな）・胃（い）ろう・腸（ちょう）ろう hidung, lambung, usus／上半身（じょうはんしん）を起（お）こす：注入中（ちゅうにゅうちゅう）も後（あと）も tubuh atas naik, juga sesudahnya／口腔（こうくう）ケアも rawat mulut | `check` |
 | 9 (kuis) | "Sekarang, kuis." | クイズ — 中野（なかの）さんは経鼻経管栄養（けいびけいかんえいよう）です。始（はじ）める前（まえ）に見（み）ると、管（くだ）の印（しるし）が少（すこ）し外（そと）にずれていました。せきや苦（くる）しさはありません。どうしますか。 中野（なかの）さん memakai selang hidung. / Sebelum mulai, tanda di selangnya / bergeser sedikit ke luar. / Beliau tidak batuk dan tidak sesak. / Apa yang dilakukan petugas? | `question` |
@@ -62,9 +62,9 @@ Karena itu, dokter atau perawat yang memastikan posisi selang hidung. Kondisi ir
 Sebelum mulai, lihat kondisi beliau. Bila demam, muntah, diare, atau perutnya kembung, jangan mulai dulu. Hubungi perawat.
 Cek jenis dan jumlah cairannya. Jangan memakai yang masih dingin dari kulkas.
 
-Naikkan tubuh bagian atas, sesuai instruksi. Ini mencegah gyakuryuu, cairan naik dari lambung, yang bisa menyebabkan radang paru.
+Naikkan tubuh bagian atas, tiga puluh sampai enam puluh derajat, sesuai instruksi. Ini mencegah gyakuryuu, cairan naik dari lambung, yang bisa menyebabkan radang paru.
 
-Alirkan pelan, sambil diamati. Setelah selesai, bilas selang dengan air matang hangat. Beliau tetap bersandar dulu, jangan langsung berbaring.
+Alirkan pelan, sambil diamati. Bila beliau batuk, muntah, atau sesak, hentikan dan hubungi perawat. Setelah selesai, bilas selang dengan air matang hangat. Beliau tetap bersandar dulu.
 Dan jawaban tadi, mulut tetap perlu dibersihkan.
 
 Ingat.
@@ -85,6 +85,7 @@ B. Tidak memulai, dan segera menghubungi perawat.
 | irou | irou (胃ろう) |
 | chourou | chourou (腸ろう) |
 | gyakuryuu | gyakuryuu (逆流) |
+| tiga puluh sampai enam puluh derajat | 30–60 derajat |
 
 _Tulisan Jepang di dalam kurung hanya rujukan, jangan ditampilkan di subtitle._
 
@@ -115,10 +116,11 @@ Gambar organ: Servier Medical Art, CC BY-SA 3.0 (samakan dengan `kredit-gambar-o
 - 社会福祉振興・試験センター, soal resmi ujian ke-38 (sore, soal 105): topik perawatan 胃ろう. Tidak disalin dan tidak dibahas di video.
 
 **Perlu dicek**
-- **[PERLU CEK] 1.** Bahan Unit 40 tidak ada di folder kerja; mohon dicocokkan dengan buku.
-- **[PERLU CEK] 2.** Sudut posisi, lama bersandar, dan suhu tidak ditulis angkanya. Teks MHLW: suhu ruang sebagai prinsip, tetapi mengikuti kebiasaan di rumah; lama bersandar hanya "beberapa waktu".
-- **[PERLU CEK] 3.** Pada 半固形栄養剤 dan pada 腸ろう, posisi dan kecepatan bisa berbeda; naskah menulis "sesuai instruksi".
-- **[PERLU CEK] 4.** Label ★★.
+- Isi cocok dengan buku dan lolos QA 25 Des (menurut laporan koordinator).
+- Sudut 30–60 derajat: angka dari QA; juga ada di cuplikan bahan pelatihan MHLW (頭部を30～60度アップ, hasil pencarian 25 Des, halamannya belum dibuka langsung). Tetap "sesuai instruksi".
+- Lama bersandar dan suhu tidak ditulis angkanya. Teks MHLW: suhu ruang sebagai prinsip, tetapi mengikuti kebiasaan di rumah; lama bersandar hanya "beberapa waktu".
+- Pada 半固形栄養剤 dan pada 腸ろう, posisi dan kecepatan bisa berbeda; naskah menulis "sesuai instruksi".
+- **[PERLU CEK]** Label ★★.
 
 **Keputusan isi**
 - **Kuis:** jawaban **B**. A memancing karena pergeserannya kecil dan beliau tampak baik-baik saja. INGAT tidak memuat jawabannya.

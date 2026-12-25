@@ -2,9 +2,9 @@
 **Judul layar:** 喀痰吸引（かくたんきゅういん）の手順（てじゅん） Langkah Menyedot Dahak
 **Prioritas:** ★★ (label dari koordinator, Unit 39; naskah tidak menyebut "sering keluar di ujian")
 **Jawaban kuis:** A (93 = B, pola selang-seling)
-**Panjang suara:** Bagian 1 = 750–799, Bagian 2 = 850–899 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
+**Panjang suara:** Bagian 1 = 750–799, Bagian 2 = 900–950 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
 **Perkiraan durasi:** ±155–170 dtk termasuk kartu jawaban dan penutup
-**Status:** naskah selesai 25 Des, menunggu QA `pemeriksa-konten`
+**Status:** naskah lolos QA 25 Des, menunggu suara
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★ di intro card, exam pill, label atas; label seri 喀痰吸引（かくたんきゅういん）②; jeda berpikir 2,5 dtk setelah pilihan B, lalu kartu JAWABAN ±3 dtk tanpa suara, lalu penutup logo TB + temanbelajarjp.com. Tanpa kalimat ajakan. Frame pertama = teks adegan 1 (sampul). Gaya clay (`look: "clay"`: neumorphism + claymorphism), oranye (#E8590C / #C2410C) atau abu-abu; tanpa gambar organ, tanpa foto, tanpa seragam, tanpa pink. Arti kartu dipecah di tanda " / "._
@@ -21,12 +21,12 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | 4b | "Atur posisi" | 姿勢（しせい）を整（ととの）える atur posisi ／ 出血（しゅっけつ）・腫（は）れ・傷（きず）がないか観察（かんさつ） amati darah, bengkak, luka | `magnifier` |
 | 4c | "Dahak disedot" | 必要（ひつよう）なときだけ hanya bila perlu ／ 清潔（せいけつ）に扱（あつか）う alat tetap bersih ／ 吸引圧（きゅういんあつ）・時間（じかん）は指示（しじ）どおり tekanan dan waktu / sesuai instruksi | `alert` |
 | 5a | "Kedua, menyedot" | ② 吸引（きゅういん） menyedot ／ 「吸引（きゅういん）しますね」 beri tahu dulu ／ 口（くち）：ほおの内側（うちがわ）・舌（した）の上下（うえした） bagian dalam pipi, atas dan bawah lidah | `consult` |
-| 5b | "Di hidung" | 鼻（はな）：入（い）れるときは吸（す）わない masuk tanpa menyedot ／ 回（まわ）しながらゆっくり引（ひ）き抜（ぬ）いて吸（す）う tarik pelan sambil diputar / dan menyedot | `medical` |
+| 5b | "Di hidung" | 鼻（はな）：入（い）れるときは吸（す）わない masuk tanpa menyedot ／ 咽頭（いんとう）の手前（てまえ）まで hanya sampai sebelum tenggorokan ／ 回（まわ）しながらゆっくり引（ひ）き抜（ぬ）いて吸（す）う tarik pelan sambil diputar / dan menyedot ／ 出血（しゅっけつ）→中止（ちゅうし）して連絡（れんらく） ada darah: hentikan, hubungi perawat | `medical` |
 | 6a | "Ketiga, sesudahnya" | ③ 後片（あとかた）づけ sesudahnya ／ 外側（そとがわ）をふく→内側（うちがわ）を水（みず）で洗（あら）い流（なが）す lap bagian luar, / lalu bilas bagian dalam | `box` |
 | 6b | "Perhatikan wajah" | 顔色（かおいろ）・呼吸（こきゅう） warna wajah, napas ／ 痰（たん）の量（りょう）・色（いろ）・粘（ねば）り jumlah, warna, kekentalan ／ 記録（きろく） catat | `eyeWalk` |
 | 7 (INGAT) | "Ingat." | 覚（おぼ）えよう — 入（い）れる：吸（す）わない masuk, tidak menyedot／引（ひ）き抜（ぬ）く：吸（す）う ditarik, menyedot／外側（そとがわ）→内側（うちがわ） lap luar, bilas dalam | `check` |
 | 8 (kuis) | "Sekarang, kuis." | クイズ — 石田（いしだ）さんは口（くち）の吸引（きゅういん）が終（お）わりました。「まだ痰（たん）がある」と言（い）いますが、顔色（かおいろ）が悪（わる）く、呼吸（こきゅう）が速（はや）いです。どうしますか。 Dahak 石田（いしだ）さん baru disedot dari mulut. / Beliau berkata, "Masih ada dahak." / Tetapi wajahnya pucat dan napasnya cepat. / Apa yang dilakukan petugas? | `question` |
-| 9 (pilihan) | "A." / "B." | A. 吸引（きゅういん）をやめて、すぐ看護師（かんごし）に知（し）らせる berhenti, / dan segera memberi tahu perawat ／ B. 本人（ほんにん）の希望（きぼう）なので、すぐもう一度（いちど）吸引（きゅういん）する langsung menyedot lagi, / karena beliau yang meminta | — |
+| 9 (pilihan) | "A." / "B." | A. もう吸引（きゅういん）しないで、すぐ看護師（かんごし）に知（し）らせる tidak menyedot lagi, / dan segera memberi tahu perawat ／ B. 本人（ほんにん）の希望（きぼう）なので、すぐもう一度（いちど）吸引（きゅういん）する langsung menyedot lagi, / karena beliau yang meminta | — |
 | 10 (JAWABAN, tanpa suara, ±3 dtk) | 2,5 dtk setelah pilihan B selesai | lihat "Kartu jawaban" | ✓ hijau |
 | 11 (penutup, tanpa suara) | — | logo TB + temanbelajarjp.com | — |
 
@@ -36,7 +36,7 @@ _Pemicu dipakai pada kemunculan **pertama** setelah adegan sebelumnya. Adegan 5a
 ### Kartu jawaban (adegan 10, ±3 dtk, tanpa suara)
 - **Huruf:** A ✓
 - **Jepang:** 顔色（かおいろ）と呼吸（こきゅう）の異常（いじょう）→報告（ほうこく）
-- **Indonesia:** Wajah pucat, napas cepat: berhenti dan laporkan
+- **Indonesia:** Wajah pucat, napas cepat: jangan lanjut, laporkan
 
 ### Naskah suara — Bagian 1 (≤ 950 karakter)
 Saat selang masuk ke hidung, sambil menyedot, atau tidak? Kalau salah, bagian dalam hidung bisa terluka.
@@ -54,7 +54,7 @@ Siapkan alat dengan bersih, dan jangan sampai ujung selang menyentuh benda lain.
 ### Naskah suara — Bagian 2 (≤ 950 karakter)
 Kedua, menyedot. Beri tahu dulu, saya sedot dahaknya, ya.
 Di mulut, sedot bagian dalam pipi, serta atas dan bawah lidah. Jangan terlalu dalam, karena beliau bisa mual.
-Di hidung, masukkan selang tanpa menyedot. Lalu, tarik pelan sambil diputar, dan sambil menyedot. Lakukan sesingkat mungkin, supaya beliau tidak sesak.
+Di hidung, masukkan selang tanpa menyedot, dan hanya sampai sebelum tenggorokan. Lalu, tarik pelan sambil diputar, dan sambil menyedot. Lakukan sesingkat mungkin, supaya beliau tidak sesak. Bila ada darah, hentikan dan hubungi perawat.
 
 Ketiga, sesudahnya. Lap dulu bagian luar selang, lalu bilas bagian dalamnya dengan air.
 Perhatikan wajah dan napas beliau. Lihat jumlah, warna, dan kekentalan dahaknya, lalu catat.
@@ -65,7 +65,7 @@ Lap bagian luar, bilas bagian dalam.
 
 Sekarang, kuis.
 Dahak Ishida-sang baru disedot dari mulut. Beliau berkata, masih ada dahak. Tetapi, wajahnya pucat dan napasnya cepat. Apa yang dilakukan petugas?
-A. Berhenti, dan segera memberi tahu perawat.
+A. Tidak menyedot lagi, dan segera memberi tahu perawat.
 B. Langsung menyedot lagi, karena beliau yang meminta.
 
 ### Subtitle (ejaan TTS → ejaan normal)
@@ -99,10 +99,10 @@ Selang masuk ke hidung: sambil menyedot, atau tidak? Video ini membahas urutan �
 - 喀痰吸引等指導者マニュアル (MHLW): rangsangan di bagian belakang tenggorokan memicu refleks muntah; tekanan mendadak dapat melukai selaput lendir; menyedot terlalu lama dapat menurunkan oksigen.
 
 **Perlu dicek**
-- **[PERLU CEK] 1.** Bahan Unit 39 tidak ada di folder kerja; mohon dicocokkan dengan buku.
-- **[PERLU CEK] 2.** Angka tekanan dan durasi sengaja tidak dipakai. Sumber MHLW menulis durasi 10 detik dan juga 15 detik; tekanan mulut/hidung 20 kPa ke bawah, sedangkan di dalam 気管カニューレ berbeda. Naskah menulis "sesuai instruksi".
-- **[PERLU CEK] 3.** Urutan "lap luar, bilas dalam" berlaku untuk selang yang dipakai ulang; selang sekali pakai langsung dibuang. Teks sumber juga berasal dari tahun 2012 dan sudah ada revisinya.
-- **[PERLU CEK] 4.** Label ★★.
+- Isi cocok dengan buku dan lolos QA 25 Des (menurut laporan koordinator); batas sebelum tenggorokan, darah, dan pilihan A diperbaiki sesuai saran QA.
+- Angka tekanan dan durasi sengaja tidak dipakai. Sumber MHLW menulis durasi 10 detik dan juga 15 detik; tekanan mulut/hidung 20 kPa ke bawah, sedangkan di dalam 気管カニューレ berbeda. Naskah menulis "sesuai instruksi".
+- Urutan "lap luar, bilas dalam" berlaku untuk selang yang dipakai ulang; selang sekali pakai langsung dibuang. Teks sumber juga berasal dari tahun 2012 dan sudah ada revisinya.
+- **[PERLU CEK]** Label ★★.
 
 **Keputusan isi**
 - Penyedotan di dalam 気管カニューレ tidak dijelaskan langkahnya, supaya tidak terbaca sebagai panduan praktik.

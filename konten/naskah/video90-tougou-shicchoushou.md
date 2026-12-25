@@ -33,6 +33,7 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | 10 (JAWABAN, tanpa suara, ±3 dtk) | 2,5 dtk setelah pilihan B selesai | lihat "Kartu jawaban" | ✓ hijau |
 | 11 (penutup, tanpa suara) | — | logo TB + temanbelajarjp.com | — |
 
+_Adegan 6a: tiga baris teks muncul satu per satu mengikuti narasi, tidak sekaligus._
 _Kuis: selama adegan 8–9 dan jeda berpikir, tanpa ✓/✕, tanpa sorotan, dan tanpa tanda ＋/−. ✓ hijau baru muncul di adegan 10._
 _Pemicu dipakai pada kemunculan **pertama** setelah adegan sebelumnya. "Contohnya" muncul dua kali; pakai frasa lengkapnya. "Inseishoujou" muncul lagi di pilihan A; untuk 5a pakai yang pertama. Adegan 5a ada di awal Bagian 2._
 
