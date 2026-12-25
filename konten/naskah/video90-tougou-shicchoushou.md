@@ -2,9 +2,9 @@
 **Judul layar:** 精神疾患（せいしんしっかん）① 統合失調症（とうごうしっちょうしょう） Gangguan Jiwa ①: Skizofrenia
 **Prioritas:** ★★ (label dari koordinator, Unit 35; naskah tidak menyebut "sering keluar di ujian")
 **Jawaban kuis:** A (89 = B)
-**Panjang suara:** Bagian 1 = 800–849, Bagian 2 = 850–899 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
+**Panjang suara:** Bagian 1 = 800–849, Bagian 2 = 900–950 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
 **Perkiraan durasi:** ±155–170 dtk termasuk kartu jawaban dan penutup
-**Status:** naskah selesai 25 Des, menunggu QA `pemeriksa-konten`
+**Status:** naskah lolos QA 25 Des, menunggu suara
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★ di intro card, exam pill, label atas; label seri 精神疾患（せいしんしっかん）①; jeda berpikir 2,5 dtk setelah pilihan B, lalu kartu JAWABAN ±3 dtk tanpa suara, lalu penutup logo TB + temanbelajarjp.com. Tanpa kalimat ajakan. Frame pertama = teks adegan 1 (sampul). Gaya clay (`look: "clay"`: neumorphism + claymorphism), oranye (#E8590C / #C2410C) atau abu-abu; tanpa gambar organ, tanpa foto, tanpa seragam, tanpa pink. Arti kartu dipecah di tanda " / "._
@@ -25,7 +25,7 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | 5a | "Inseishoujou" | 陰性症状（いんせいしょうじょう） あったものが減（へ）る berkurang hal yang tadinya ada | `heart` |
 | 5b | "Contohnya, semangat" | 意欲（いよく）の低下（ていか） semangat menurun ／ 感情（かんじょう）が乏（とぼ）しい ekspresi berkurang ／ 閉（と）じこもる mengurung diri | `house` |
 | 5c | "Ini bukan malas" | なまけではない。症状（しょうじょう）です Bukan malas, tetapi gejala | `heart` |
-| 6a | "Bagaimana bila" | 否定（ひてい）も肯定（こうてい）もしない jangan membantah, / jangan mengiyakan ／ 「それはつらいですね」 "Itu pasti berat, ya" | `consult` |
+| 6a | "Bagaimana bila" | 否定（ひてい）も肯定（こうてい）もしない jangan membantah, / jangan mengiyakan ／ 「それはつらいですね」 "Itu pasti berat, ya" ／ 危険（きけん）な命令（めいれい）の声（こえ）→すぐ報告（ほうこく） suara menyuruh hal berbahaya, / segera laporkan | `consult` |
 | 6b | "Soal obat" | 自己判断（じこはんだん）で薬（くすり）をやめない jangan berhenti minum obat sendiri ／ 再発（さいはつ）の危険（きけん） bisa kambuh | `pill` |
 | 7 (INGAT) | "Ingat." | 覚（おぼ）えよう — 陽性（ようせい）：現（あらわ）れる muncul／陰性（いんせい）：減（へ）る berkurang／気持（きも）ちに寄（よ）り添（そ）う・薬（くすり）は続（つづ）ける dampingi perasaannya, / obat tetap diminum | `check` |
 | 8 (kuis) | "Sekarang, kuis." | クイズ — 統合失調症（とうごうしっちょうしょう）の野口（のぐち）さんは、薬（くすり）で声（こえ）が聞（き）こえなくなりました。でも最近（さいきん）、部屋（へや）から出（で）ず、大好（だいす）きな読書（どくしょ）もしません。何（なに）が考（かんが）えられますか。 Dengan obat, 野口（のぐち）さん tidak mendengar suara lagi. / Tetapi akhir-akhir ini beliau diam di kamar / dan tidak lagi membaca, padahal itu hobinya. / Kemungkinannya apa? | `question` |
@@ -49,7 +49,7 @@ Penyakit ini tidak langka. Sekitar satu dari seratus orang mengalaminya. Dengan 
 
 Gejalanya dibagi menjadi dua kelompok besar, yousei dan insei.
 Youseishoujou, artinya muncul hal yang tadinya tidak ada.
-Contohnya, genchou, mendengar suara yang tidak didengar orang lain. Sering kali, isinya mengejek atau memerintah.
+Contohnya, genchou, mendengar suara yang tidak didengar orang lain. Isinya bisa berupa ejekan, atau perintah.
 Lalu, mousou, yakin pada hal yang tidak nyata. Misalnya, saya diawasi, atau makanan saya diberi racun. Walaupun dijelaskan orang lain, keyakinannya sulit berubah. Pikirannya juga bisa kacau, sehingga pembicaraannya melompat-lompat.
 
 Kata yousei di sini bukan berarti bagus. Artinya, ada sesuatu yang bertambah.
@@ -59,7 +59,7 @@ Inseishoujou, kebalikannya. Hal yang tadinya ada, menjadi berkurang.
 Contohnya, semangat menurun, ekspresi wajah berkurang, dan beliau mengurung diri.
 Ini bukan malas. Ini gejala penyakit.
 
-Bagaimana bila beliau bercerita tentang suara itu? Jangan membantah, dan jangan ikut mengiyakan. Terima perasaannya. Misalnya, itu pasti berat, ya. Lalu, laporkan kepada tim.
+Bagaimana bila beliau bercerita tentang suara itu? Jangan membantah, dan jangan ikut mengiyakan. Terima perasaannya. Misalnya, itu pasti berat, ya. Lalu, laporkan kepada tim. Bila suara itu menyuruh hal berbahaya, laporkan saat itu juga.
 Soal obat, jangan sampai beliau berhenti minum sendiri karena merasa sudah sehat. Penyakitnya bisa kambuh.
 
 Ingat.
@@ -107,9 +107,8 @@ Gejala 統合失調症（とうごうしっちょうしょう） terbagi dua: ad
 - Cara menanggapi (jangan membantah, jangan mengiyakan, terima perasaannya, dukung sebagai tim): buku teks pelatihan proyek MHLW 2015, https://www.mhlw.go.jp/file/06-Seisakujouhou-12200000-Shakaiengokyokushougaihokenfukushibu/seika03.pdf .
 
 **Perlu dicek**
-- **[PERLU CEK] 1.** Bahan Unit 35 tidak ada di folder kerja; mohon dicocokkan dengan buku (termasuk istilah 陽性症状／陰性症状).
-- **[PERLU CEK] 2.** "Isinya mengejek atau memerintah": pengetahuan umum, belum ada sumber yang dibuka.
-- **[PERLU CEK] 3.** Label ★★.
+- Isi lolos QA 25 Des; kalimat tentang isi suara diperbaiki sesuai saran QA.
+- **[PERLU CEK]** Label ★★.
 
 **Keputusan isi**
 - **Kuis:** jawaban **A**. B memancing karena "diam di kamar" tampak seperti perilaku baru; padahal yang berubah adalah semangat dan minat yang berkurang. Soal memakai "kemungkinannya" karena petugas tidak mendiagnosis; karena itu pilihan A memuat "sampaikan kepada tim".

@@ -2,9 +2,9 @@
 **Judul layar:** 発達障害（はったつしょうがい） ASD・ADHD・LD Gangguan Perkembangan: ASD, ADHD, LD
 **Prioritas:** ★★ (label dari koordinator, Unit 36; naskah tidak menyebut "sering keluar di ujian")
 **Jawaban kuis:** A (91 = B, pola selang-seling)
-**Panjang suara:** Bagian 1 = 800–849, Bagian 2 = 800–849 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
+**Panjang suara:** Bagian 1 = 800–849, Bagian 2 = 850–899 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
 **Perkiraan durasi:** ±155–170 dtk termasuk kartu jawaban dan penutup
-**Status:** naskah selesai 25 Des, menunggu QA `pemeriksa-konten`
+**Status:** naskah lolos QA 25 Des, menunggu suara
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★ di intro card, exam pill, label atas; label seri 発達障害（はったつしょうがい）; jeda berpikir 2,5 dtk setelah pilihan B, lalu kartu JAWABAN ±3 dtk tanpa suara, lalu penutup logo TB + temanbelajarjp.com. Tanpa kalimat ajakan. Frame pertama = teks adegan 1 (sampul). Gaya clay (`look: "clay"`: neumorphism + claymorphism), oranye (#E8590C / #C2410C) atau abu-abu; tanpa gambar organ, tanpa foto, tanpa seragam, tanpa pink. Arti kartu dipecah di tanda " / "._
@@ -18,15 +18,15 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | 2 (judul) | "Temanya" | 発達障害（はったつしょうがい） ASD・ADHD・LD + ★★ + exam pill | `bulb` |
 | 3a | "Ini perbedaan" | 脳機能（のうきのう）の障害（しょうがい） cara kerja otak berbeda ／ 低年齢（ていねんれい）で現（あらわ）れる tampak sejak kecil | `child` |
 | 3b | "Penyebabnya" | 育（そだ）て方（かた）のせいではない bukan karena cara mengasuh | `heart` |
-| 4a | "Pertama, jihei" | 自閉（じへい）スペクトラム症（しょう） ASD | `people` |
+| 4a | "Pertama, jihei" | 自閉（じへい）スペクトラム症（しょう） ASD ／ kecil: ＝自閉症（じへいしょう）スペクトラム障害（しょうがい） nama lain, dipakai juga di soal ujian | `people` |
 | 4b | "Sulit membaca" | 気持（きも）ちを読（よ）み取（と）りにくい sulit membaca perasaan orang ／ こだわりが強（つよ）い sangat terpaku pada kebiasaan / atau minat tertentu | `people` |
 | 4c | "Ucapan bisa" | 言葉（ことば）どおりに受（う）け取（と）る memahami ucapan secara harfiah ／ 急（きゅう）な変化（へんか）が不安（ふあん） cemas bila ada perubahan mendadak | `alert` |
-| 5a | "Kedua, ei" | 注意欠如（ちゅういけつじょ）・多動症（たどうしょう） ADHD ／ 不注意（ふちゅうい） sulit fokus ／ 多動性（たどうせい） sulit diam ／ 衝動性（しょうどうせい） bertindak sebelum berpikir | `clipboard` |
+| 5a | "Kedua, ei" | 注意欠如（ちゅういけつじょ）・多動症（たどうしょう） ADHD ／ kecil: ＝注意欠陥（ちゅういけっかん）・多動性障害（たどうせいしょうがい） nama lama ／ 不注意（ふちゅうい） sulit fokus ／ 多動性（たどうせい） sulit diam ／ 衝動性（しょうどうせい） bertindak sebelum berpikir | `clipboard` |
 | 5b | "Ketiga, gakushuu" | 学習障害（がくしゅうしょうがい） LD（限局性学習症（げんきょくせいがくしゅうしょう）） ／ 読（よ）む・書（か）く・計算（けいさん）の一部（いちぶ）が苦手（にがて） sulit membaca, menulis, / atau berhitung | `doc` |
 | 5c | "Jebakannya" | LD：全体的（ぜんたいてき）な知的発達（ちてきはったつ）の遅（おく）れはない kecerdasan umumnya tidak tertinggal | `bulb` |
 | 6 | "Cara membantu" | 具体的（ぐたいてき）で短（みじか）い言葉（ことば） kalimat pendek dan jelas ／ 見（み）てわかる方法（ほうほう） bisa dilihat ／ 静（しず）かな環境（かんきょう） tempat yang tenang | `handSign` |
 | 7 (INGAT) | "Ingat." | 覚（おぼ）えよう — ASD：対人関係（たいじんかんけい）・こだわり hubungan sosial, terpaku／ADHD：不注意（ふちゅうい）・多動（たどう）・衝動（しょうどう） fokus, diam, menahan diri／LD：読（よ）む・書（か）く・計算（けいさん） membaca, menulis, berhitung | `check` |
-| 8 (kuis) | "Sekarang, kuis." | クイズ — 自閉（じへい）スペクトラム症（しょう）の松田（まつだ）さんは、毎日（まいにち）2時（じ）に散歩（さんぽ）します。今日（きょう）は4時（じ）に変（か）わりました。松田（まつだ）さんは不安（ふあん）そうです。どう伝（つた）えますか。 松田（まつだ）さん punya ASD. / Setiap hari beliau jalan-jalan jam dua. / Hari ini diubah ke jam empat, / dan beliau tampak cemas. / Bagaimana cara menyampaikannya? | `question` |
+| 8 (kuis) | "Sekarang, kuis." | クイズ — 自閉（じへい）スペクトラム症（しょう）の松田（まつだ）さんは、毎日（まいにち）2時（じ）に散歩（さんぽ）します。今日（きょう）は4時（じ）に変（か）わりました。松田（まつだ）さんは不安（ふあん）そうです。どう伝（つた）えますか。 松田（まつだ）さん adalah orang dengan ASD. / Setiap hari beliau jalan-jalan jam dua. / Hari ini diubah ke jam empat, / dan beliau tampak cemas. / Bagaimana cara menyampaikannya? | `question` |
 | 9 (pilihan) | "A." / "B." | A. 予定表（よていひょう）に「4時（じ） 散歩（さんぽ）」と書（か）いて見（み）せる menulis "jam empat, jalan-jalan" di jadwal, / lalu menunjukkannya ／ B. 「あとで行（い）くから大丈夫（だいじょうぶ）」と何度（なんど）も言（い）う berkali-kali berkata, / "Tenang, nanti kita jalan-jalan" | — |
 | 10 (JAWABAN, tanpa suara, ±3 dtk) | 2,5 dtk setelah pilihan B selesai | lihat "Kartu jawaban" | ✓ hijau |
 | 11 (penutup, tanpa suara) | — | logo TB + temanbelajarjp.com | — |
@@ -66,7 +66,7 @@ Ei di eichi di, fokus, diam, dan menahan diri.
 Eru di, membaca, menulis, berhitung.
 
 Sekarang, kuis.
-Matsuda-sang punya ei esu di. Setiap hari, beliau jalan-jalan jam dua. Hari ini diubah ke jam empat, dan beliau tampak cemas. Bagaimana cara menyampaikannya?
+Matsuda-sang adalah orang dengan ei esu di. Setiap hari, beliau jalan-jalan jam dua. Hari ini diubah ke jam empat, dan beliau tampak cemas. Bagaimana cara menyampaikannya?
 A. Menulis jam empat di jadwalnya, lalu menunjukkannya.
 B. Berkali-kali berkata, tenang, nanti kita jalan-jalan.
 
@@ -75,7 +75,7 @@ B. Berkali-kali berkata, tenang, nanti kita jalan-jalan.
 |---|---|
 | Matsuda-sang | Matsuda-san |
 | hattatsu shougai | hattatsu shougai (発達障害) |
-| jihei supekutoramu shou | jihei spectrum shou (自閉スペクトラム症) |
+| jihei supekutoramu shou | jihei supekutoramu shou (自閉スペクトラム症) |
 | ei esu di | ASD |
 | ei di eichi di | ADHD |
 | gakushuu shougai | gakushuu shougai (学習障害) |
@@ -110,9 +110,9 @@ Catatan TTS: cek dengar tiap istilah **sebelum** mengerjakan layar. Ejaan cadang
 - Bukan karena cara mengasuh, tetapi bawaan fungsi otak: bahan pelatihan MHLW lainnya.
 
 **Perlu dicek**
-- **[PERLU CEK] 1.** Bahan Unit 36 tidak ada di folder kerja; mohon dicocokkan dengan buku, terutama istilah yang dipakai (自閉症スペクトラム障害 atau 自閉スペクトラム症; 注意欠陥多動性障害 atau 注意欠如・多動症). Layar memakai istilah baru; soal ke-38 masih memakai 自閉症スペクトラム障害.
-- **[PERLU CEK] 2.** "Sebelum menyentuh beliau, beri tahu dulu": saran praktik dari ciri kepekaan indra, bukan kutipan sumber.
-- **[PERLU CEK] 3.** Label ★★.
+- Isi lolos QA 25 Des. Istilah: layar memakai nama baru, dengan nama lain yang juga dipakai di soal ujian ditulis kecil.
+- "Sebelum menyentuh beliau, beri tahu dulu" adalah saran praktik dari ciri kepekaan indra, bukan kutipan sumber.
+- **[PERLU CEK]** Label ★★.
 
 **Keputusan isi**
 - **Kuis:** jawaban **A**. B memancing karena terdengar ramah dan menenangkan; "nanti" tidak memberi kepastian. INGAT hanya memuat ciri, tanpa cara membantu.

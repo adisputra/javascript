@@ -2,9 +2,9 @@
 **Judul layar:** 精神疾患（せいしんしっかん）② うつ病（びょう）・双極性障害（そうきょくせいしょうがい）・依存症（いぞんしょう） Gangguan Jiwa ②: Depresi, Bipolar, Ketergantungan
 **Prioritas:** ★★ (label dari koordinator, Unit 35; naskah tidak menyebut "sering keluar di ujian")
 **Jawaban kuis:** B (90 = A, pola selang-seling)
-**Panjang suara:** Bagian 1 = 850–899, Bagian 2 = 850–899 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
+**Panjang suara:** Bagian 1 = 900–950, Bagian 2 = 850–899 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
 **Perkiraan durasi:** ±155–170 dtk termasuk kartu jawaban dan penutup
-**Status:** naskah selesai 25 Des, menunggu QA `pemeriksa-konten`
+**Status:** naskah lolos QA 25 Des, menunggu suara
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★ di intro card, exam pill, label atas; label seri 精神疾患（せいしんしっかん）②; jeda berpikir 2,5 dtk setelah pilihan B, lalu kartu JAWABAN ±3 dtk tanpa suara, lalu penutup logo TB + temanbelajarjp.com. Tanpa kalimat ajakan. Frame pertama = teks adegan 1 (sampul). Gaya clay (`look: "clay"`: neumorphism + claymorphism), oranye (#E8590C / #C2410C) atau abu-abu; tanpa gambar organ, tanpa foto, tanpa seragam, tanpa pink. Arti kartu dipecah di tanda " / "._
@@ -21,8 +21,8 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | 3b | "Ada pola" | 朝（あさ）がつらく、夕方（ゆうがた）に楽（らく）になることが多（おお）い sering berat di pagi hari, / lebih ringan di sore hari | `sun` |
 | 3c | "Pada lansia" | 高齢者（こうれいしゃ） lansia ／ 体（からだ）の不調（ふちょう）・物忘（ものわす）れの訴（うった）え mengeluh sakit badan atau sering lupa ／ 見逃（みのが）されやすい mudah terlewat | `body` |
 | 4a | "Cara mendampingi" | 励（はげ）まさない jangan menyuruh semangat ／ 本人（ほんにん）のペースで ikuti kecepatan beliau ／ 休養（きゅうよう） istirahat | `consult` |
-| 4b | "Bila beliau" | 「消（き）えてしまいたい」 "Ingin menghilang saja" ／ すぐ報告（ほうこく）・一人（ひとり）で抱（かか）えない segera laporkan, / jangan dipendam sendiri | `alert` |
-| 5 | "Kedua, soukyokusei" | 双極性障害（そうきょくせいしょうがい） gangguan bipolar | `scale` |
+| 4b | "Bila beliau" | 「消（き）えてしまいたい」 "Ingin menghilang saja" ／ 落（お）ち着（つ）いて聴（き）く・そばにいる dengarkan dengan tenang, temani ／ すぐ報告（ほうこく）・一人（ひとり）で抱（かか）えない segera laporkan, / jangan dipendam sendiri | `alert` |
+| 5 | "Kedua, soukyokusei" | 双極性障害（そうきょくせいしょうがい） gangguan bipolar ／ kecil: 双極症（そうきょくしょう）ともいう disebut juga 双極症（そうきょくしょう） | `scale` |
 | 6a | "Suasana hati" | 躁（そう） terlalu tinggi ⇔ うつ sangat rendah ／ 繰（く）り返（かえ）す berulang | `scale` |
 | 6b | "Saat soujoutai" | 躁状態（そうじょうたい） 寝（ね）なくても元気（げんき） kurang tidur, tetap bertenaga ／ よくしゃべる banyak bicara ／ お金（かね）を使（つか）いすぎる boros | `coin` |
 | 7a | "Ketiga, arukooru" | アルコール依存症（いぞんしょう） ketergantungan alkohol ／ 意志（いし）の弱（よわ）さではなく病気（びょうき） penyakit, bukan lemah kemauan | `people` |
@@ -51,7 +51,7 @@ Ada pola yang sering terlihat. Pagi hari terasa paling berat, lalu sore hari aga
 Pada lansia, depresi mudah terlewat. Yang dikeluhkan sering kali badan yang sakit, atau mudah lupa.
 
 Cara mendampingi, jangan mendesak beliau untuk bersemangat. Dengarkan, ikuti kecepatannya, dan beri waktu untuk istirahat.
-Bila beliau berkata ingin menghilang, atau ingin mati, jangan dianggap bercanda. Temani beliau, dan segera laporkan kepada atasan atau perawat. Jangan memendamnya sendirian, walaupun beliau memintamu merahasiakannya.
+Bila beliau berkata ingin menghilang, atau tidak ingin hidup lagi, jangan dianggap bercanda. Dengarkan dengan tenang, temani beliau, dan segera laporkan kepada perawat atau atasan. Jangan memendamnya sendirian, walaupun beliau memintamu merahasiakannya.
 
 ### Naskah suara — Bagian 2 (≤ 950 karakter)
 Kedua, soukyokusei shougai, atau bipolar.
@@ -59,7 +59,7 @@ Suasana hati naik terlalu tinggi, lalu turun sangat rendah, berulang kali.
 Saat soujoutai, yaitu saat naik, beliau kurang tidur tetapi tetap bertenaga. Bicaranya banyak, dan uangnya cepat habis.
 
 Ketiga, arukooru izongshou, ketergantungan alkohol. Ini penyakit, bukan karena kemauannya lemah.
-Saat alkohol habis dari tubuh, muncul ridatsu shoujou. Tangan gemetar, berkeringat, dan susah tidur. Setelah berhenti pun, satu gelas saja bisa membuatnya kambuh.
+Saat alkohol mulai keluar dari tubuh, muncul ridatsu shoujou. Tangan gemetar, berkeringat, dan susah tidur. Setelah berhenti pun, satu gelas saja bisa membuatnya kambuh.
 
 Ingat.
 Depresi, jangan didesak, ikuti kecepatannya.
@@ -110,12 +110,11 @@ Bila kamu sendiri sedang berat, bicaralah kepada orang yang kamu percaya atau te
 - 依存症 bukan karena lemah kemauan: brosur Prefektur Chiba.
 
 **Perlu dicek**
-- **[PERLU CEK] 1.** Bahan Unit 35 tidak ada di folder kerja; mohon dicocokkan dengan buku.
-- **[PERLU CEK] 2.** Kalimat tentang "ingin mati" (temani, laporkan, jangan merahasiakan): prinsip umum, belum ada sumber yang dibuka. Mohon QA menilai isi dan nadanya, termasuk aturan platform.
-- **[PERLU CEK] 3.** Label ★★.
+- Isi lolos QA 25 Des; kalimat tentang tidak ingin hidup lagi dan 離脱症状 diperbaiki sesuai saran QA.
+- **[PERLU CEK]** Label ★★.
 
 **Keputusan isi**
 - **Kuis:** jawaban **B**. A memancing karena beliau tampak pulih. INGAT sengaja tidak menyebut bipolar supaya tidak membocorkan. Pilihan memakai "mungkin" karena petugas tidak mendiagnosis.
-- Kalimat dukungan di caption bukan ajakan (CTA); boleh dihapus bila koordinator tidak setuju.
+- Kalimat dukungan di caption bukan ajakan (CTA); dipertahankan (keputusan koordinator 25 Des).
 - Tidak mengulang video 20 (認知症／うつ／せん妄) dan 34 (ストレス).
 - **Tokoh 武田さん:** dicek dengan Grep di `konten/`, belum dipakai. Skenario fiktif; kalimat sendiri.
