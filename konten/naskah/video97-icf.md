@@ -2,9 +2,9 @@
 **Judul layar:** ICF 国際生活機能分類（こくさいせいかつきのうぶんるい） Melihat Kehidupan Secara Utuh
 **Prioritas:** ★★ (label dari koordinator, Unit 44; naskah tidak menyebut "sering keluar di ujian")
 **Jawaban kuis:** B (96 = A, pola selang-seling)
-**Panjang suara:** Bagian 1 = 750–799, Bagian 2 = 750–799 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
+**Panjang suara:** Bagian 1 = 850–950, Bagian 2 = 800–849 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
 **Perkiraan durasi:** ±155–170 dtk termasuk kartu jawaban dan penutup
-**Status:** naskah selesai 25 Des, menunggu QA `pemeriksa-konten`
+**Status:** naskah lolos QA 25 Des (saran diterapkan), menunggu suara
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★ di intro card, exam pill, label atas; label seri ICF; jeda berpikir 2,5 dtk setelah pilihan B, lalu kartu JAWABAN ±3 dtk tanpa suara, lalu penutup logo TB + temanbelajarjp.com. Tanpa kalimat ajakan. Frame pertama = teks adegan 1 (sampul). Gaya clay (`look: "clay"`: neumorphism + claymorphism), oranye (#E8590C / #C2410C) atau abu-abu; tanpa gambar organ, tanpa foto, tanpa seragam, tanpa pink. Arti kartu dipecah di tanda " / "._
@@ -16,7 +16,7 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | Adegan | Kata pemicu di narasi | Teks layar | Ikon |
 |---|---|---|---|
 | 1 (hook, sampul) | "Fujiwara-sang pernah" (awal) | 「左手（ひだりて）が動（うご）きにくい人（ひと）」…それだけ？ "Orang yang tangan kirinya lemah." / Hanya itu? | `question` |
-| 2 (judul) | "Temanya" | ICF 国際生活機能分類（こくさいせいかつきのうぶんるい） melihat kehidupan secara utuh + ★★ + exam pill | `bulb` |
+| 2 (judul) | "Temanya" | ICF 国際生活機能分類（こくさいせいかつきのうぶんるい） melihat kehidupan secara utuh + ★★ + exam pill ／ kecil, menyala saat "Dulu": ICIDH（マイナス面（めん）） kekurangan → ICF（プラス面（めん）も） kemampuan juga ・ 2001年（ねん）・WHO | `bulb` |
 | 3 | "Pertama, shinshing" | 心身機能（しんしんきのう）・身体構造（しんたいこうぞう） fungsi dan susunan tubuh ／ 例（れい）：左手（ひだりて）が動（うご）きにくい・記憶（きおく）は良（よ）い tangan kiri lemah, ingatan baik | `body` |
 | 4a | "Kedua, katsudou" | 活動（かつどう） kegiatan yang dilakukan ／ 例（れい）：片手（かたて）で野菜（やさい）を切（き）る memotong sayur dengan satu tangan | `handSign` |
 | 4b | "Ketiga, sanka" | 参加（さんか） peran dan keterlibatan ／ 例（れい）：料理（りょうり）クラブで教（おし）える mengajar di klub memasak | `people` |
@@ -25,7 +25,7 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | 6 | "Jebakannya" | 家族（かぞく）＝環境因子（かんきょういんし） keluarga: faktor lingkungan, / bukan faktor pribadi | `family` |
 | 7 (INGAT) | "Ingat." | 覚（おぼ）えよう — 心身機能（しんしんきのう）・活動（かつどう）・参加（さんか） tubuh, kegiatan, partisipasi／環境因子（かんきょういんし） di luar diri／個人因子（こじんいんし） ciri dirinya | `check` |
 | 8 (kuis) | "Sekarang, kuis." | クイズ — 藤原（ふじわら）さんはクラブへ行（い）くのが大変（たいへん）でした。今（いま）は市（し）の無料（むりょう）バスで、また通（かよ）っています。この無料（むりょう）バスはどれですか。 Dulu 藤原（ふじわら）さん sulit pergi ke klub. / Sekarang ada bus gratis dari kota, / dan beliau bisa datang lagi. / Bus gratis itu termasuk apa? | `question` |
-| 9 (pilihan) | "A." / "B." | A. 参加（さんか） partisipasi ／ B. 環境因子（かんきょういんし） faktor lingkungan | — |
+| 9 (pilihan) | "A." / "B." | A. 参加（さんか）。また通（かよ）えるようになったから partisipasi, / karena beliau datang lagi ／ B. 環境因子（かんきょういんし）。市（し）が用意（ようい）したものだから faktor lingkungan, / karena disediakan kota | — |
 | 10 (JAWABAN, tanpa suara, ±3 dtk) | 2,5 dtk setelah pilihan B selesai | lihat "Kartu jawaban" | ✓ hijau |
 | 11 (penutup, tanpa suara) | — | logo TB + temanbelajarjp.com | — |
 
@@ -41,6 +41,7 @@ _Pemicu dipakai pada kemunculan **pertama** setelah adegan sebelumnya. Adegan 5a
 Fujiwara-sang pernah terkena stroke, dan tangan kirinya lemah. Apakah hanya itu yang perlu kita ketahui?
 
 Temanya, ai shii efu. Cara melihat kehidupan seseorang secara utuh, bukan hanya kekurangannya.
+Dulu, yang dilihat terutama kekurangannya. Sejak tahun dua ribu satu, we ha o memakai cara yang juga melihat kemampuannya.
 Kita pakai satu contoh, yaitu Fujiwara-sang.
 
 Kehidupan beliau dilihat dari tiga sisi.
@@ -67,14 +68,16 @@ Di luar diri, lingkungan. Ciri dirinya, pribadi.
 
 Sekarang, kuis.
 Dulu, Fujiwara-sang sulit pergi ke klub. Sekarang, ada bus gratis dari kota, dan beliau bisa datang lagi. Bus gratis itu termasuk apa?
-A. Sanka, partisipasi.
-B. Kankyou inshi, faktor lingkungan.
+A. Sanka, partisipasi, karena beliau datang lagi.
+B. Kankyou inshi, faktor lingkungan, karena disediakan kota.
 
 ### Subtitle (ejaan TTS → ejaan normal)
 | Naskah suara (TTS) | Subtitle |
 |---|---|
 | Fujiwara-sang | Fujiwara-san |
 | ai shii efu | ICF |
+| we ha o | WHO |
+| dua ribu satu | 2001 |
 | shinshing kinou | shinshin kinou (心身機能) |
 | shintai kouzou | shintai kouzou (身体構造) |
 | katsudou | katsudou (活動) |
@@ -89,6 +92,7 @@ Catatan TTS: cek dengar tiap istilah **sebelum** mengerjakan layar. Ejaan cadang
 | Istilah | Risiko | Cadangan 1 | Cadangan 2 |
 |---|---|---|---|
 | ai shii efu | dibaca sebagai kata Indonesia | ai-shii-efu | I-C-F |
+| we ha o | dibaca menyatu "wehao" | we, ha, o | WHO |
 | shinshing kinou | terlalu cepat | shing-shing kinou | shinshing, ki-nou |
 | kankyou inshi | dua kata menyatu | kang-kyou, ing-shi | kankyoo, inshi |
 | kojing inshi | terdengar "kojingin" | ko-jing, ing-shi | kojing, inshi |
@@ -106,8 +110,8 @@ Catatan TTS: cek dengar tiap istilah **sebelum** mengerjakan layar. Ejaan cadang
 - 社会福祉振興・試験センター, soal resmi ujian ke-38 (pagi, soal 41): topik 心身機能・身体構造 di ICF. Tidak disalin.
 
 **Perlu dicek**
-- **[PERLU CEK] 1.** Bahan Unit 44; mohon dicocokkan dengan buku, termasuk apakah buku menekankan perbandingan dengan ICIDH atau tahun 2001. Naskah tidak menyebut keduanya.
-- **[PERLU CEK] 2.** Label ★★.
+- Ditutup 25 Des: bahan Unit 44 cocok dengan buku (koordinator) dan lolos QA. Perbandingan dengan ICIDH, tahun 2001, dan WHO ditambahkan atas saran QA; nama ICIDH hanya tampil di layar.
+- Label ★★ berasal dari koordinator, tanpa dasar resmi.
 
 **Keputusan isi**
 - **Penyederhanaan:** dalam ICF, daftar 活動 dan 参加 disusun bersama, jadi batas keduanya bisa bertumpuk. Contoh dipilih yang jelas berbeda.
