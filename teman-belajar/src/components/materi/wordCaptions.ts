@@ -55,6 +55,8 @@ export const paginate = (
   style: SubtitleStyle,
   softChars = 30,
   keepTogether: string[] = KEEP_TOGETHER,
+  /** words that never end a line or page (e.g. Indonesian prepositions "di", "ke"); off unless given (videos from 81). */
+  noBreakAfter: string[] = [],
 ): PagedCaption[] => {
   const out: PagedCaption[] = caps.map((c) => ({ ...c, pageBreakAfter: false, lineBreakAfter: false }));
   const font = {
@@ -84,6 +86,13 @@ export const paginate = (
         for (let k = 0; k < parts.length - 1; k++) noBreak.add(i + k);
     });
   });
+  // A preposition stays with the word after it ("ke / fasilitas" → next page starts with "ke").
+  if (noBreakAfter.length) {
+    const set = new Set(noBreakAfter.map((w) => w.toLowerCase()));
+    out.forEach((c, i) => {
+      if (set.has(c.text.trim().toLowerCase()) && out[i + 1] && out[i + 1].segment === c.segment) noBreak.add(i);
+    });
+  }
 
   // 1) Greedy pass.
   let page: WordCaption[] = [];

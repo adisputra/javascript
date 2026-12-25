@@ -224,6 +224,9 @@ const joinOptionLetters = (caps: WordCaption[]): WordCaption[] => {
   return caps.map((c, i) => (i > quiz && /^ [AB]\.$/.test(c.text) && caps[i + 1]?.segment === c.segment ? { ...c, text: c.text.replace(".", ")") } : c));
 };
 
+/** Indonesian prepositions that never end a subtitle line/page (videos from 81, QA note 25 Dec). */
+export const PREPOSITIONS = ["di", "ke", "dari", "pada", "kepada", "untuk", "bagi", "dengan", "oleh", "terhadap", "dalam", "tentang", "sejak", "antara", "seperti"];
+
 const loadFonts = async () => {
   try {
     await document.fonts.load(`${SUBTITLE_FONT_WEIGHT} ${SUBTITLE_FONT_SIZE}px "Noto Sans JP"`, "Aa");
@@ -244,6 +247,7 @@ export const makeMetadata =
       { fontFamily: FONT, fontSize: SUBTITLE_FONT_SIZE, fontWeight: SUBTITLE_FONT_WEIGHT, maxWidth: SUBTITLE_TEXT_WIDTH },
       30,
       [...KEEP_TOGETHER, "Teman Belajar", "video ini", "sebelum ujian", "video berikutnya", ...spec.keep],
+      spec.look === "clay" && spec.num >= 81 ? PREPOSITIONS : [],
     );
     const tl = buildTimeline(spec, captions);
     return { durationInFrames: tl.total, props: { captions, pages: toPages(captions) } };
