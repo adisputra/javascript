@@ -17,7 +17,6 @@ import { At, PCard, Pages, Stage, still } from "./v77";
 // the layer being discussed is orange, the others grey. The same stack returns small in scene 6 (公助 lit).
 // Scene "hoken" (5a–5f): five equal rows (same chip, same colour); the one being spoken gets an orange frame.
 // Quiz: 岡本さん (staff, own hair/colour). Furigana ≥ 18 px (RT_MIN). No purple/pink. Content above y 1350.
-// NOTE: public/v80/vo.json + vo.wav are TEMPORARY (estimated from the text, silent) until the real voice exists.
 
 const L = SAFE.left;
 const W = SAFE_WIDTH;
@@ -285,21 +284,26 @@ const HOKEN: { cue: Cue; icon: Icon15Kind; jp: string; id: string }[] = [
   { cue: "Koyou", icon: "briefcase", jp: "[雇用保険|こようほけん]", id: "misalnya kehilangan pekerjaan" },
   { cue: "Rousai", icon: "walkPair", jp: "[労災保険|ろうさいほけん]", id: "sakit atau cedera karena pekerjaan" },
 ];
-const HokenRow: React.FC<{ t: number; on: boolean; icon: Icon15Kind; jp: string; id: string }> = ({ t, on, icon, jp, id }) => (
+/** Row: all five are there (dimmed) from the start of the scene; each comes to full strength at its cue. */
+const HokenRow: React.FC<{ base: number; t: number; on: boolean; icon: Icon15Kind; jp: string; id: string }> = ({ base, t, on, icon, jp, id }) => {
+  const o = base * (0.32 + 0.68 * t);
+  return (
   <Card
     accent={on ? O : undefined}
-    style={{ height: 118, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 16, padding: "0 20px", ...still({ opacity: Math.min(1, t * 1.6), translate: `${(1 - t) * 40}px 0px` }, t), opacity: t > 0.02 ? undefined : 0 }}
+    style={{ height: 118, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 16, padding: "0 20px 12px", ...(o < 0.995 ? { opacity: o } : {}), ...still({ translate: `${(1 - base) * 40}px 0px` }, base) }}
   >
     <Icon15 kind={icon} size={76} />
     <div style={{ minWidth: 0 }}>
       <TextPair jp={jp} id={id} size={36} idSize={id.length > 40 ? 23 : 26} />
     </div>
   </Card>
-);
+  );
+};
 const Hoken: React.FC = () => {
   const cue = useCue();
   const frame = useCurrentFrame();
   const at = HOKEN.map((h) => cue(h.cue));
+  const base = useSpringAt(cue() + 2, 14);
   const t = [useSpringAt(at[0] - 4, 14), useSpringAt(at[1] - 4, 14), useSpringAt(at[2] - 4, 14), useSpringAt(at[3] - 4, 14), useSpringAt(at[4] - 4, 14)];
   let on = -1;
   at.forEach((f, i) => {
@@ -310,7 +314,7 @@ const Hoken: React.FC = () => {
       <SubHead jp="[社会保険|しゃかいほけん]は5つ" id="asuransi sosial ada lima" />
       <div style={{ position: "absolute", top: 392, left: L, width: W, display: "flex", flexDirection: "column", gap: 10 }}>
         {HOKEN.map((h, i) => (
-          <HokenRow key={i} t={t[i]} on={on === i} icon={h.icon} jp={h.jp} id={h.id} />
+          <HokenRow key={i} base={base} t={t[i]} on={on === i} icon={h.icon} jp={h.jp} id={h.id} />
         ))}
       </div>
       <div style={{ position: "absolute", top: 1036, left: L, width: W, display: "flex", flexDirection: "column", gap: 12 }}>
@@ -350,6 +354,7 @@ export const SPEC80: UnitSpec = {
   terms: ["shakai", "hoshou", "jijo", "gojo", "kyoujo", "koujo", "seikatsu", "hogo", "hoken", "iryou", "nenkin", "kaigo", "koyou", "rousai", "fujo", "Okamoto-san"],
   spelling: [
     [/^hokeng/, "hoken"],
+    [/^koo-jo/, "koujo"],
     [/^Nenking/, "Nenkin"],
     [/^nenking/, "nenkin"],
   ],
