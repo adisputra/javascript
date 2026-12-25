@@ -4,7 +4,7 @@
 **Jawaban kuis:** A (105 = B, pola selang-seling)
 **Panjang suara:** Bagian 1 = 700–799, Bagian 2 = 800–899 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
 **Perkiraan durasi:** ±155–170 dtk termasuk kartu jawaban dan penutup
-**Status:** naskah selesai 25 Des, menunggu QA `pemeriksa-konten`
+**Status:** naskah lolos QA 25 Des, menunggu suara
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★ di intro card, exam pill, label atas; label seri チームマネジメント; jeda berpikir 2,5 dtk setelah pilihan B, lalu kartu JAWABAN ±3 dtk tanpa suara, lalu penutup logo TB + temanbelajarjp.com. Tanpa kalimat ajakan. Frame pertama = teks adegan 1 (sampul). Gaya clay (`look: "clay"`: neumorphism + claymorphism), oranye (#E8590C / #C2410C) atau abu-abu; tanpa gambar organ, tanpa foto, tanpa seragam, tanpa pink. Arti kartu dipecah di tanda " / "._
@@ -48,7 +48,7 @@ Forowaashippu, mendukung pemimpin dan tim. Ini bukan hanya menunggu perintah. Me
 Jadi, tim memerlukan keduanya.
 
 Kedua, PDCA, putaran untuk memperbaiki pekerjaan.
-Plan, buat rencana. Do, jalankan. Check, periksa hasilnya. Act, perbaiki. Setelah itu, kembali membuat rencana.
+Plan, buat rencana. Do, jalankan. Check, periksa hasilnya. Action, perbaiki. Setelah itu, kembali membuat rencana.
 Contohnya, tim mencoba cara baru supaya beliau lebih banyak minum. Setelah satu minggu, catatannya diperiksa dulu. Dari situ baru terlihat, apa yang perlu diperbaiki.
 Jebakannya, langsung mengganti cara tanpa memeriksa hasilnya.
 
@@ -107,9 +107,9 @@ Tim yang baik bukan hanya soal pemimpin. Video ini membahas チームマネジ�
 - リーダーシップ, フォロワーシップ, PDCA, スーパービジョン, コンサルテーション, カンファレンス.
 
 **Perlu dicek**
-- **[PERLU CEK] 1.** Keenam istilah di atas terhadap buku Unit 60, terutama definisi フォロワーシップ dan beda スーパービジョン dengan コンサルテーション.
-- **[PERLU CEK] 2.** Apakah buku memuat SDS. Bila tidak, kuis harus diganti karena jawabannya SDS.
-- **[PERLU CEK] 3.** Label ★★.
+- **[SELESAI] 1.** Cocok dengan buku (25 Des).
+- **[SELESAI] 2.** Buku memuat SDS sebagai dukungan untuk belajar mandiri (25 Des).
+- Label ★★ Unit 60 sudah sesuai buku (koordinator, 25 Des).
 
 **Keputusan isi**
 - スーパービジョン hanya satu kalimat, karena sudah muncul di video 34; ketiga fungsinya tidak dibahas.

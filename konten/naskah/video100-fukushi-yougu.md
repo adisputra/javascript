@@ -100,7 +100,7 @@ Sewa atau beli? Video ini membahas 福祉用具（ふくしようぐ）: beda �
 - **[PERLU CEK] 2.** プラットホームクラッチ untuk 関節リウマチ berasal dari arahan koordinator (buku); sumber MHLW menyebut perubahan bentuk sendi, bukan nama penyakitnya.
 - **[PERLU CEK] 3.** Bacaan 単点杖（たんてんつえ） belum ada sumbernya. Bacaan 多点杖（たてんつえ） sudah dipastikan QA dari furigana resmi MHLW.
 - **[PERLU CEK] 4.** "Beliau tetap membayar sebagian" (自己負担 1–3割) tidak dibuka ulang sumbernya di sesi ini.
-- **[PERLU CEK] 5.** Label ★★.
+- Label ★★ Unit 51 sudah sesuai buku (koordinator, 25 Des).
 
 **Keputusan isi**
 - Kursi roda tidak disebut di materi supaya kuis tidak bocor. "Tidak bisa berjalan" dipakai supaya batasan 車いす untuk 要支援 dan 要介護1 tidak mengganggu jawaban; batasan itu sendiri tidak dibahas.

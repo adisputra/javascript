@@ -4,7 +4,7 @@
 **Jawaban kuis:** B (106 = A, pola selang-seling)
 **Panjang suara:** Bagian 1 = 700–799, Bagian 2 = 800–899 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
 **Perkiraan durasi:** ±155–170 dtk termasuk kartu jawaban dan penutup
-**Status:** naskah selesai 25 Des, menunggu QA `pemeriksa-konten`
+**Status:** naskah lolos QA 25 Des, menunggu suara
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★ di intro card, exam pill, label atas; label seri チームアプローチ; jeda berpikir 2,5 dtk setelah pilihan B, lalu kartu JAWABAN ±3 dtk tanpa suara, lalu penutup logo TB + temanbelajarjp.com. Tanpa kalimat ajakan. Frame pertama = teks adegan 1 (sampul). Gaya clay (`look: "clay"`: neumorphism + claymorphism), oranye (#E8590C / #C2410C) atau abu-abu; tanpa gambar organ, tanpa foto, tanpa seragam, tanpa pink. Arti kartu dipecah di tanda " / "._
@@ -32,7 +32,7 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | 11 (penutup, tanpa suara) | — | logo TB + temanbelajarjp.com | — |
 
 _Kuis: selama adegan 8–9 dan jeda berpikir, tanpa ✓/✕ dan tanpa sorotan. ✓ hijau baru muncul di adegan 10._
-_Pemicu dipakai pada kemunculan **pertama** setelah adegan sebelumnya. Kalimat pembuka tiap kelompok ("Pertama, lisensi ada dua jenis.", "Kedua, di bidang medis.", "Ketiga, ahli rehabilitasi.") memakai latar adegan berikutnya yang masih redup. Adegan 5a ada di awal Bagian 2._
+_Pemicu dipakai pada kemunculan **pertama** setelah adegan sebelumnya. Kalimat pembuka tiap kelompok ("Pertama, ada dua jenis pembatasan.", "Kedua, di bidang medis.", "Ketiga, ahli rehabilitasi.") memakai latar adegan berikutnya yang masih redup. Adegan 5a ada di awal Bagian 2._
 
 ### Kartu jawaban (adegan 10, ±3 dtk, tanpa suara)
 - **Huruf:** B ✓
@@ -44,7 +44,7 @@ Latihan berjalan, latihan makan, latihan bicara. Ahlinya orang yang sama? Bukan.
 
 Temanya, semmonshoku no yakuwari, peran tiap profesi.
 
-Pertama, lisensi ada dua jenis.
+Pertama, ada dua jenis pembatasan.
 Gyoumu dokuseng, pekerjaannya hanya boleh dilakukan pemegang lisensi. Contohnya, dokter, perawat, dan apoteker.
 Meishou dokuseng, yang dibatasi adalah namanya. Contohnya, shakai fukushishi, pekerja sosial, dan kaigo fukushishi.
 
@@ -117,9 +117,9 @@ PT, OT, dan ST: apa bedanya? Video ini membahas 業務独占（ぎょうむど�
 - 言語聴覚士法: bicara, bahasa, dan pendengaran.
 
 **Perlu dicek**
-- **[PERLU CEK] 1.** PT, OT, dan ST sengaja tidak dimasukkan ke salah satu kelompok. Bahan rapat MHLW 2005 menyebut PT dan OT punya keduanya, dengan syarat (業務独占 hanya untuk 診療の補助). Bila buku menaruhnya di 名称独占, boleh ditambahkan di layar.
-- **[PERLU CEK] 2.** Peran 薬剤師, 社会福祉士, dan ケアマネジャー ditulis dari pengetahuan umum; mohon dicocokkan dengan buku.
-- **[PERLU CEK] 3.** Label ★★.
+- **[SELESAI] 1.** QA 25 Des: tidak digolongkan pun cukup. Fungsi PT, OT, dan ST cocok dengan buku.
+- **[SELESAI] 2.** Cocok dengan buku (25 Des).
+- Label ★★ Unit 62 sudah sesuai buku (koordinator, 25 Des).
 
 **Keputusan isi**
 - Tidak mengulang video 96 (denda dan syarat pendaftaran 介護福祉士); di sini 名称独占 hanya sebagai lawan 業務独占.

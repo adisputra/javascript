@@ -4,7 +4,7 @@
 **Jawaban kuis:** B (104 = A, pola selang-seling)
 **Panjang suara:** Bagian 1 = 700–799, Bagian 2 = 800–899 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
 **Perkiraan durasi:** ±155–170 dtk termasuk kartu jawaban dan penutup
-**Status:** naskah selesai 25 Des, menunggu QA `pemeriksa-konten`
+**Status:** naskah lolos QA 25 Des, menunggu suara
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★ di intro card, exam pill, label atas; label seri 住生活（じゅうせいかつ）; jeda berpikir 2,5 dtk setelah pilihan B, lalu kartu JAWABAN ±3 dtk tanpa suara, lalu penutup logo TB + temanbelajarjp.com. Tanpa kalimat ajakan. Frame pertama = teks adegan 1 (sampul). Gaya clay (`look: "clay"`: neumorphism + claymorphism), oranye (#E8590C / #C2410C) atau abu-abu; tanpa gambar organ, tanpa foto, tanpa seragam, tanpa pink. Arti kartu dipecah di tanda " / "._
@@ -22,7 +22,7 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | 4 | "Kedua, pintu" | 引（ひ）き戸（ど） pintu geser ／ 外開（そとびら）き戸（ど） pintu dibuka ke luar ／ レバーハンドル gagang tuas | gambar pintu (lihat catatan) |
 | 5a | "Ketiga, tesuri" | 手（て）すり：75〜80センチ pegangan: tinggi 75–80 cm ／ 階段（かいだん）は両側（りょうがわ） tangga: di kedua sisi ／ 片側（かたがわ）だけ→降（お）りるときの利（き）くほうの手（て） hanya satu: / sisi tangan yang kuat saat turun | `stairs` |
 | 5b | "Lorong untuk" | 廊下（ろうか）の幅（はば）：80センチ以上（いじょう） lebar lorong untuk kursi roda: / minimal 80 cm | `wheelchair` |
-| 6a | "Keempat, juutaku" | 住宅改修（じゅうたくかいしゅう） renovasi dengan asuransi kaigo ／ 手（て）すり・段差（だんさ）・床（ゆか）・扉（とびら）・便器（べんき） pegangan, beda tinggi, / lantai, pintu, kloset ／ 20万円（まんえん）まで batas 200.000 yen | `coin` |
+| 6a | "Keempat, juutaku" | 住宅改修（じゅうたくかいしゅう） renovasi dengan asuransi kaigo ／ 手（て）すり・段差（だんさ）・床（ゆか）・扉（とびら）・便器（べんき） pegangan, beda tinggi, / lantai, pintu, kloset ／ 20万円（まんえん）まで batas 200.000 yen, / bukan per tahun | `coin` |
 | 6b | "Pengajuannya ke" | 工事（こうじ）の前（まえ）に申請（しんせい） ajukan sebelum pekerjaan dimulai ／ ケアマネジャーに相談（そうだん） bicarakan dengan care manager | `cityHall` |
 | 7 (INGAT) | "Ingat." | 覚（おぼ）えよう — 風（かぜ）が通（とお）る udara mengalir／開（あ）けやすいドア pintu mudah dibuka／改修（かいしゅう）は先（さき）に申請（しんせい） renovasi diajukan dulu | `check` |
 | 8 (kuis) | "Sekarang, kuis." | クイズ — 小野（おの）さんは左片麻痺（ひだりかたまひ）です。階段（かいだん）の手（て）すりは片側（かたがわ）にしか付（つ）けられません。降（お）りるとき、どちら側（がわ）にあるとよいですか。 Tubuh 小野（おの）さん lumpuh di sisi kiri. / Di tangga hanya bisa dipasang / satu pegangan. / Saat beliau turun, / pegangan itu sebaiknya di sisi mana? | `question` |
@@ -55,7 +55,7 @@ Ketiga, tesuri, pegangan. Tingginya sekitar tujuh puluh lima sampai delapan pulu
 Di tangga, sebaiknya ada di kedua sisi. Bila hanya bisa satu, utamakan sisi tangan yang kuat saat turun.
 Lorong untuk kursi roda, lebarnya minimal delapan puluh sentimeter.
 
-Keempat, juutaku kaishuu. Asuransi kaigo membantu biaya untuk pegangan, beda tinggi lantai, bahan lantai, pintu, dan kloset. Batasnya dua ratus ribu yen.
+Keempat, juutaku kaishuu. Asuransi kaigo membantu biaya untuk pegangan, beda tinggi lantai, bahan lantai, pintu, dan kloset. Batasnya dua ratus ribu yen, bukan per tahun.
 Pengajuannya ke kantor kota, sebelum pekerjaan dimulai. Jadi, bicarakan dulu dengan kea manejaa.
 
 Ingat.
@@ -105,9 +105,9 @@ Kenapa pintu toilet sebaiknya tidak dibuka ke dalam? Video ini membahas 湿度�
 - MHLW, https://www.mhlw.go.jp/content/12300000/001016043.pdf dan https://www.mhlw.go.jp/content/12300000/000669221.pdf : batas 20万円; pengajuan ke 市町村 sebelum pekerjaan, kecuali ada alasan yang tidak bisa dihindari.
 
 **Perlu dicek**
-- **[PERLU CEK] 1.** Kalimat "saat sangat panas, utamakan mencegah gangguan akibat panas" saya tambahkan demi keselamatan, karena beda maksimal 5℃ bisa membuat ruangan tetap terlalu panas. Tidak ada di data buku.
-- **[PERLU CEK] 2.** Batas 20万円 dan pengajuan sebelum pekerjaan masih berlaku saat tayang.
-- **[PERLU CEK] 3.** Label ★★.
+- **[SELESAI] 1.** Dinilai QA 25 Des: pertahankan, kalimat ini aman.
+- **[SELESAI] 2.** Dicek QA 25 Des di dokumen MHLW: 20万円 berlaku 生涯, pengajuan sebelum pekerjaan. Cek ulang bila tayang setelah revisi aturan 2027.
+- Label ★★ Unit 58 sudah sesuai buku (koordinator, 25 Des).
 
 **Keputusan isi**
 - Ukuran tebal pegangan, anak tangga, letak pegangan toilet, dan tinggi bak mandi tidak dimasukkan supaya angkanya tidak terlalu banyak. Suhu air mandi sudah ada di video 57.

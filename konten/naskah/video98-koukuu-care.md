@@ -100,7 +100,7 @@ Berkumur saja belum cukup. Video ini membahas 口腔（こうくう）ケア: po
 
 **Perlu dicek**
 - Ditutup 25 Des: bahan Unit 46 cocok dengan buku (koordinator). Atas permintaan QA, 健側を下 dibatasi pada keadaan ketika petugas yang membersihkan mulut, dan kalimat "pipi yang sehat" diganti "pipi bawah".
-- Label ★★ berasal dari koordinator, tanpa dasar resmi.
+- Label ★★ Unit 46 sudah sesuai buku (koordinator, 25 Des).
 
 **Keputusan isi**
 - Tidak mengulang video 55 (posisi dan pencegahan 誤嚥 saat makan) dan 95 (perawatan mulut pada 経管栄養, hanya satu kalimat).

@@ -2,9 +2,9 @@
 **Judul layar:** 繊維（せんい）と洗濯表示（せんたくひょうじ） Serat Kain & Tanda Cuci
 **Prioritas:** ★★ (label dari koordinator, Unit 57; naskah tidak menyebut "sering keluar di ujian")
 **Jawaban kuis:** A (101 = B, pola selang-seling)
-**Panjang suara:** Bagian 1 = 700–799, Bagian 2 = 800–899 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
+**Panjang suara:** Bagian 1 = 700–799, Bagian 2 = 900–950 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
 **Perkiraan durasi:** ±155–170 dtk termasuk kartu jawaban dan penutup
-**Status:** naskah selesai 25 Des, menunggu QA `pemeriksa-konten`
+**Status:** naskah lolos QA 25 Des, menunggu suara
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★ di intro card, exam pill, label atas; label seri 被服（ひふく）・洗濯（せんたく）; jeda berpikir 2,5 dtk setelah pilihan B, lalu kartu JAWABAN ±3 dtk tanpa suara, lalu penutup logo TB + temanbelajarjp.com. Tanpa kalimat ajakan. Frame pertama = teks adegan 1 (sampul). Gaya clay (`look: "clay"`: neumorphism + claymorphism), oranye (#E8590C / #C2410C) atau abu-abu; tanpa gambar organ, tanpa foto, tanpa seragam, tanpa pink. Arti kartu dipecah di tanda " / "._
@@ -23,11 +23,11 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | 4d | "Kinu, sutra" | 絹（きぬ） sutra: halus, / bisa menguning kena matahari ／ 毛（け）・絹（きぬ）→中性洗剤（ちゅうせいせんざい） wol dan sutra: deterjen netral | gambar kain mengilap |
 | 4e | "Dari serat kimia" | ポリエステル kuat, tidak mudah kusut ／ ナイロン kuat, tidak tahan panas ／ レーヨン lemah saat basah, mudah kusut | gambar tiga gulungan benang |
 | 5 | "Cara mencucinya" | 洗濯表示（せんたくひょうじ） tanda cuci: / lima bentuk dasar | lima simbol dasar berjajar: S1, S4, S7, S11, S12 |
-| 6a | "Ember, untuk" | 洗濯（せんたく） mencuci ／ 数字（すうじ）＝水温（すいおん）の上限（じょうげん） angka: suhu air paling tinggi ／ 手洗（てあら）い cuci dengan tangan | S2, S3 |
+| 6a | "Ember, untuk" | 洗濯（せんたく） mencuci ／ 数字（すうじ）＝水温（すいおん）の上限（じょうげん） angka: suhu air paling tinggi ／ 下（した）の線（せん）＝弱（よわ）く洗（あら）う garis di bawah: cuci dengan lembut ／ 手洗（てあら）い cuci dengan tangan | S2, S2 + satu garis, S3 |
 | 6b | "Segitiga, untuk" | 漂白（ひょうはく） memutihkan ／ 何（なに）もない＝すべてOK kosong: semua pemutih boleh ／ 斜（なな）め線（せん）2本（ほん）＝酸素系（さんそけい）だけ dua garis miring: hanya pemutih oksigen | S4, S5 |
 | 6c | "Persegi, untuk" | 乾燥（かんそう） mengeringkan ／ つり干（ぼ）し digantung ／ 平干（ひらぼ）し dibaringkan ／ タンブル乾燥（かんそう） mesin pengering | S8, S9, S10 |
 | 6d | "Setrika, makin" | アイロン setrika ／ 点（てん）が多（おお）い＝高温（こうおん） titik makin banyak, makin panas | S11 |
-| 6e | "Lingkaran saja" | クリーニング penatu ／ ドライクリーニング＝溶剤（ようざい） memakai pelarut, bukan air: / wol, sutra, kotoran berminyak ／ ×（ばつ）＝できない tanda silang: tidak boleh | S12, S6 |
+| 6e | "Lingkaran saja" | クリーニング penatu ／ ドライクリーニング＝溶剤（ようざい） memakai pelarut, bukan air: / kotoran berminyak, wol, sutra / (bila labelnya membolehkan) ／ ×（ばつ）＝できない tanda silang: tidak boleh | S12, S6 |
 | 7 (INGAT) | "Ingat." | 覚（おぼ）えよう — 繊維（せんい）を知（し）る kenali seratnya／表示（ひょうじ）を見（み）てから洗（あら）う baca label sebelum mencuci | `check` |
 | 8 (kuis) | "Sekarang, kuis." | クイズ — 高田（たかだ）さんの綿（めん）のシャツ。洗濯表示（せんたくひょうじ）は、おけに「40」です。今（いま）の水温（すいおん）は30度（ど）です。どうしますか。 Kemeja katun 高田（たかだ）さん, / labelnya ember dengan angka 40. / Suhu air sekarang 30 derajat. / Bagaimana? | S1 dengan angka 40 |
 | 9 (pilihan) | "A." / "B." | A. このまま洗（あら）う langsung dicuci ／ B. 40度（ど）に温（あたた）めてから洗（あら）う airnya dipanaskan dulu / sampai 40 derajat | — |
@@ -38,22 +38,22 @@ _Kuis: selama adegan 8–9 dan jeda berpikir, tanpa ✓/✕ dan tanpa sorotan. �
 _Pemicu dipakai pada kemunculan **pertama** setelah adegan sebelumnya. Adegan 5 ada di awal Bagian 2._
 
 ### Bentuk simbol (untuk editor)
-_Acuan: tanda cuci 消費者庁（しょうひしゃちょう） sejak 20 Agustus 2024 (JIS L 0001:2024). **Sebelum menggambar, cocokkan setiap bentuk dengan halaman resmi di "Catatan & sumber"**; halaman itu tidak bisa dibuka dari sesi penulisan._
+_Bentuk sudah dicocokkan koordinator dengan buku (25 Des). Editor menggambar ulang sendiri; **jangan menyalin gambar buku**. Kolom "Varian" hanya rujukan dan tidak ditampilkan, kecuali disebut di tabel adegan. Suhu mesin pengering dan setrika tidak ditulis di layar._
 
-| Kode | Bentuk | Arti |
-|---|---|---|
-| S1 | Ember tampak samping: trapesium, sisi atas lebih lebar, dengan garis air bergelombang di bagian atas | mencuci di rumah |
-| S2 | S1 dengan angka **50** di tengah (jangan 40, karena itu angka kuis), tanpa garis di bawah ember | suhu air paling tinggi 50 derajat |
-| S3 | S1 tanpa angka; satu tangan masuk ke ember dari atas | cuci dengan tangan |
-| S4 | Segitiga sama sisi, puncak di atas, kosong | pemutih klorin dan oksigen boleh |
-| S5 | S4 dengan **dua garis miring sejajar** di dalamnya | hanya pemutih oksigen |
-| S6 | S4 dengan tanda silang besar menutupi segitiga | tidak boleh diputihkan |
-| S7 | Persegi kosong (hanya bentuk dasar, dipakai di adegan 5) | kelompok mengeringkan |
-| S8 | Persegi dengan **satu garis tegak** di tengah | digantung |
-| S9 | Persegi dengan **satu garis mendatar** di tengah | dibaringkan mendatar |
-| S10 | Persegi berisi satu lingkaran; di dalam lingkaran satu atau dua titik | boleh mesin pengering |
-| S11 | Setrika tampak samping, alas rata. Di adegan 6d tampilkan tiga setrika: satu, dua, tiga titik | suhu rendah, sedang, tinggi |
-| S12 | Lingkaran; di adegan 6e boleh berisi huruf P | dibersihkan oleh penatu |
+| Kode | Bentuk | Arti | Varian (rujukan) |
+|---|---|---|---|
+| S1 | Ember melebar ke atas, tepi atas bergelombang; angka di tengah | mencuci di rumah | bersilang = tidak boleh dicuci di rumah |
+| S2 | S1 dengan angka **50** (jangan 40, karena itu angka kuis), tanpa garis di bawah ember | suhu air paling tinggi 50 derajat, cuci biasa | satu garis mendatar di bawah ember = lembut (弱い); dua garis = sangat lembut (非常に弱い) |
+| S3 | Ember tanpa angka, satu tangan masuk dari atas | cuci dengan tangan | batas 40℃ (jangan ditampilkan) |
+| S4 | Segitiga, puncak di atas, kosong | semua pemutih boleh | — |
+| S5 | S4 dengan **dua garis condong seperti "/"**, sejajar dengan sisi kiri segitiga | 酸素系 boleh, 塩素系 tidak boleh | — |
+| S6 | S4 dengan tanda silang besar menutupi segitiga | tidak boleh diputihkan | — |
+| S7 | Persegi kosong (hanya bentuk dasar, dipakai di adegan 5) | kelompok mengeringkan | — |
+| S8 | Persegi dengan **satu garis tegak lurus** di tengah; garisnya lurus, jangan melengkung | digantung | dua garis tegak = digantung basah; garis miring kecil di sudut kiri atas = di tempat teduh |
+| S9 | Persegi dengan **tepat satu garis mendatar** di tengah | dibaringkan mendatar | dua garis mendatar = dibaringkan basah; garis miring kecil di sudut kiri atas = di tempat teduh |
+| S10 | Persegi berisi satu lingkaran, dengan dua titik di dalam lingkaran | boleh mesin pengering | dua titik = sampai 80℃; satu titik = sampai 60℃; bersilang = tidak boleh |
+| S11 | Setrika tampak samping, alas rata. Di adegan 6d tampilkan tiga setrika: satu, dua, tiga titik | makin banyak titik, makin panas | satu titik 120℃ (tanpa uap); dua titik 160℃; tiga titik 210℃ |
+| S12 | Lingkaran; di adegan 6e berisi huruf P | dry cleaning oleh penatu | P dan F = dry cleaning; W = wet cleaning |
 
 ### Kartu jawaban (adegan 10, ±3 dtk, tanpa suara)
 - **Huruf:** A ✓
@@ -82,12 +82,12 @@ Reeyong, menyerap air, tetapi lemah saat basah dan mudah kusut.
 ### Naskah suara — Bagian 2 (≤ 950 karakter)
 Cara mencucinya ada di label. Bentuk dasarnya lima.
 
-Ember, untuk mencuci. Angka di dalamnya adalah suhu air paling tinggi. Gambar tangan, artinya cuci dengan tangan.
+Ember, untuk mencuci. Angkanya, suhu air paling tinggi. Garis di bawahnya, cuci dengan lembut. Gambar tangan, cuci dengan tangan.
 Segitiga, untuk pemutih. Kosong, semua pemutih boleh. Dua garis miring, hanya sangsokei, pemutih oksigen.
 Persegi, untuk mengeringkan. Garis tegak, digantung. Garis mendatar, dibaringkan. Ada lingkaran di dalamnya, boleh mesin pengering.
-Setrika, makin banyak titiknya, makin panas suhunya.
-Lingkaran saja, untuk penatu. Dorai kuriiningu memakai pelarut, bukan air. Cocok untuk wol, sutra, dan kotoran berminyak.
-Bila ada tanda silang, artinya tidak boleh.
+Setrika, makin banyak titiknya, makin panas.
+Lingkaran saja, untuk penatu. Dorai kuriiningu memakai pelarut, bukan air. Cocok untuk kotoran berminyak, juga wol dan sutra, bila labelnya membolehkan.
+Tanda silang, artinya tidak boleh.
 
 Ingat.
 Kenali seratnya, lalu baca labelnya sebelum mencuci.
@@ -142,12 +142,11 @@ Sebelum mencuci pakaian pengguna, kenali seratnya dan baca labelnya. Video ini m
 - Sifat serat (綿, 麻, 毛, 絹, ポリエステル, ナイロン, レーヨン): beberapa situs umum tentang mencuci; bukan sumber resmi.
 
 **Perlu dicek**
-- **[PERLU CEK] 1.** Bentuk S1–S12 terhadap gambar resmi 消費者庁. Situs itu tidak bisa dibuka dari sesi ini. Yang paling perlu: arah dan letak dua garis miring S5 (bentuknya dari pengetahuan umum, bukan dari teks resmi) serta titik S10.
-- **[PERLU CEK] 2.** Label ★★.
+- Tidak ada yang tersisa. Bentuk S1–S12 dan label ★★ Unit 57 sudah dicocokkan koordinator dengan buku (25 Des).
 - Sudah dicocokkan koordinator dengan buku 25 Des: sifat serat, istilah, dan ドライクリーニング.
 
 **Keputusan isi**
-- 合成繊維 / 再生繊維, 陰干し, ぬれ干し, dan garis di bawah ember tidak dibahas supaya materinya tidak terlalu padat.
+- 合成繊維 / 再生繊維, 陰干し, dan ぬれ干し tidak dibahas supaya materinya tidak terlalu padat.
 - Simbol lama masih bisa ditemukan pada pakaian lama. Tidak dibahas di video.
 - **Kuis:** jawaban **A**. B memancing karena angka 40 mudah dikira suhu yang diwajibkan. Contoh angka di materi memakai 50, dan INGAT tidak menyebut suhu.
 - **Tokoh 高田さん:** dicek dengan Grep di `konten/`, belum dipakai. Skenario fiktif; kalimat sendiri.

@@ -120,7 +120,7 @@ Gambar organ: Servier Medical Art, CC BY-SA 3.0 (samakan dengan `kredit-gambar-o
 - Sudut 30–60 derajat: angka dari QA; juga ada di cuplikan bahan pelatihan MHLW (頭部を30～60度アップ, hasil pencarian 25 Des, halamannya belum dibuka langsung). Tetap "sesuai instruksi".
 - Lama bersandar dan suhu tidak ditulis angkanya. Teks MHLW: suhu ruang sebagai prinsip, tetapi mengikuti kebiasaan di rumah; lama bersandar hanya "beberapa waktu".
 - Pada 半固形栄養剤 dan pada 腸ろう, posisi dan kecepatan bisa berbeda; naskah menulis "sesuai instruksi".
-- **[PERLU CEK]** Label ★★.
+- Label ★★ Unit 40 sudah sesuai buku (koordinator, 25 Des).
 
 **Keputusan isi**
 - **Kuis:** jawaban **B**. A memancing karena pergeserannya kecil dan beliau tampak baik-baik saja. INGAT tidak memuat jawabannya.

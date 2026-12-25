@@ -2,9 +2,9 @@
 **Judul layar:** 高齢者（こうれいしゃ）の住環境（じゅうかんきょう） Lingkungan Rumah untuk Lansia
 **Prioritas:** ★★ (label dari koordinator, Unit 58; naskah tidak menyebut "sering keluar di ujian")
 **Jawaban kuis:** A (103 = B, pola selang-seling)
-**Panjang suara:** Bagian 1 = 800–899, Bagian 2 = 700–799 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
+**Panjang suara:** Bagian 1 = 800–899, Bagian 2 = 800–899 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
 **Perkiraan durasi:** ±155–170 dtk termasuk kartu jawaban dan penutup
-**Status:** naskah selesai 25 Des, menunggu QA `pemeriksa-konten`
+**Status:** naskah lolos QA 25 Des, menunggu suara
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★★ di intro card, exam pill, label atas; label seri 住生活（じゅうせいかつ）; jeda berpikir 2,5 dtk setelah pilihan B, lalu kartu JAWABAN ±3 dtk tanpa suara, lalu penutup logo TB + temanbelajarjp.com. Tanpa kalimat ajakan. Frame pertama = teks adegan 1 (sampul). Gaya clay (`look: "clay"`: neumorphism + claymorphism), oranye (#E8590C / #C2410C) atau abu-abu; tanpa gambar organ, tanpa foto, tanpa seragam, tanpa pink. Arti kartu dipecah di tanda " / "._
@@ -14,7 +14,7 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 
 | Adegan | Kata pemicu di narasi | Teks layar | Ikon |
 |---|---|---|---|
-| 1 (hook, sampul) | "Beda tinggi" (awal) | たった2センチの段差（だんさ） Beda tinggi hanya 2 cm: / tidak berbahaya? | `question` |
+| 1 (hook, sampul) | "Beda tinggi" (awal) | たった数（すう）センチの段差（だんさ） Beda tinggi hanya beberapa cm: / tidak berbahaya? | `question` |
 | 2 (judul) | "Temanya" | 高齢者（こうれいしゃ）の住環境（じゅうかんきょう） lingkungan rumah untuk lansia + ★★ + exam pill | `house` |
 | 3a | "Satu, dansa" | ①段差（だんさ） beda tinggi lantai ／ なくす ratakan ／ 色（いろ）で目立（めだ）たせる beri tanda warna yang jelas | `stairs` |
 | 3b | "Karpet yang" | めくれたカーペット karpet terlipat ／ 床（ゆか）のコード kabel di lantai ／ 本人（ほんにん）に確認（かくにん）して片（かた）づける rapikan setelah minta izin | `barrier` |
@@ -22,7 +22,7 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | 4b | "Bila perlu memasang" | ケアマネジャーに相談（そうだん） konsultasikan dengan care manager | `consult` |
 | 5a | "Tiga, shoumei" | ③照明（しょうめい） cahaya ／ 明（あか）るく、まぶしくなく terang, tetapi tidak silau | `bulb` |
 | 5b | "Untuk malam hari" | 足元照明（あしもとしょうめい） lampu kecil dekat lantai ／ 寝室（しんしつ）からトイレまで dari kamar tidur sampai toilet | `moon` |
-| 6a | "Empat, shitsuong" | ④室温（しつおん） suhu ruangan ／ 急（きゅう）な温度差（おんどさ）→ヒートショック beda suhu mendadak ／ 20〜24度（ど）ぐらい sekitar 20–24 derajat | `heart` |
+| 6a | "Empat, shitsuong" | ④室温（しつおん） suhu ruangan ／ 急（きゅう）な温度差（おんどさ）→ヒートショック beda suhu mendadak ／ 冬（ふゆ）は20〜24度（ど）ぐらい musim dingin: sekitar 20–24 derajat | `heart` |
 | 6b | "Di musim panas" | 熱中症（ねっちゅうしょう） gangguan akibat panas ／ 温度計（おんどけい）で確認（かくにん） lihat termometer | `sun` |
 | 7 (INGAT) | "Ingat." | 覚（おぼ）えよう — 段差（だんさ）・手（て）すり・照明（しょうめい）・室温（しつおん） beda tinggi, pegangan, / cahaya, suhu | `check` |
 | 8 (kuis) | "Sekarang, kuis." | クイズ — 冬（ふゆ）、大塚（おおつか）さんの居間（いま）は暖（あたた）かいですが、トイレはとても寒（さむ）いです。どうしますか。 Musim dingin. / Ruang duduk 大塚（おおつか）さん hangat, / tetapi toiletnya sangat dingin. / Apa yang tepat? | `question` |
@@ -39,7 +39,7 @@ _Pemicu dipakai pada kemunculan **pertama** setelah adegan sebelumnya. Adegan 5a
 - **Indonesia:** Perkecil beda suhu antarruangan
 
 ### Naskah suara — Bagian 1 (≤ 950 karakter)
-Beda tinggi lantai hanya dua sentimeter. Tidak berbahaya? Bagi lansia, itu bisa membuat jatuh.
+Beda tinggi lantai hanya beberapa sentimeter. Tidak berbahaya? Bagi lansia, itu bisa membuat jatuh.
 
 Temanya, koureisha no juukankyou, lingkungan rumah untuk lansia. Ada empat hal.
 
@@ -53,7 +53,7 @@ Bila perlu memasang pegangan, jangan memutuskan sendiri. Bicarakan dengan beliau
 Tiga, shoumei, cahaya. Mata lansia perlu cahaya yang cukup terang, tetapi juga mudah silau. Jadi, jangan sampai lampu langsung mengenai mata.
 Untuk malam hari, pasang ashimoto shoumei, lampu kecil di dekat lantai, dari kamar tidur sampai toilet.
 
-Empat, shitsuong, suhu ruangan. Beda suhu yang mendadak membuat tekanan darah naik turun. Namanya hiito shokku. Jaga suhu ruangan sekitar dua puluh sampai dua puluh empat derajat.
+Empat, shitsuong, suhu ruangan. Beda suhu yang mendadak membuat tekanan darah naik turun. Namanya hiito shokku. Di musim dingin, jaga suhu ruangan sekitar dua puluh sampai dua puluh empat derajat.
 Di musim panas, waspadai necchuushou, gangguan akibat panas. Lansia kadang tidak merasa kepanasan. Jadi, lihat termometer.
 
 Ingat.
@@ -89,7 +89,7 @@ Catatan TTS: cek dengar tiap istilah **sebelum** mengerjakan layar. Ejaan cadang
 | ashimoto shoumei | terlalu cepat | ashimoto, shoumei | ashi-moto shoomei |
 
 ### Caption (draf)
-Beda tinggi 2 cm pun bisa membuat lansia tersandung. Video ini membahas empat hal di rumah: 段差（だんさ）, 手（て）すり, 照明（しょうめい）, dan 室温（しつおん）.
+Beda tinggi beberapa sentimeter pun bisa membuat lansia tersandung. Video ini membahas empat hal di rumah: 段差（だんさ）, 手（て）すり, 照明（しょうめい）, dan 室温（しつおん）.
 
 #介護福祉士 #kaigo #kaigofukushishi #belajarbahasajepang #kerjadijepang #tokuteiginou #住環境 #転倒予防 #TemanBelajar
 
@@ -105,9 +105,7 @@ Beda tinggi 2 cm pun bisa membuat lansia tersandung. Video ini membahas empat ha
 - MHLW, https://www.mhlw.go.jp/topics/kaigo/kentou/tp0814-1.html : pencahayaan malam hari disesuaikan dengan keadaan orangnya.
 
 **Perlu dicek**
-- **[PERLU CEK] 1.** Angka 2 cm di hook dan sampul: hanya dari cuplikan 事例集 (2–3 cm).
-- **[PERLU CEK] 2.** "Mata lansia perlu lebih terang tetapi mudah silau" dan "kadang tidak merasa kepanasan": tidak dibuka ulang sumbernya di sesi ini.
-- **[PERLU CEK] 3.** Label ★★.
+- Tidak ada yang tersisa. Sudah lolos QA 25 Des: angka 2 cm dihapus dari hook, sampul, dan caption; 20–24 derajat dibatasi untuk musim dingin. Label ★★ Unit 58 sudah sesuai buku (koordinator).
 - Sudah dicocokkan koordinator dengan buku 25 Des: suhu 22±2℃ (20–24), istilah 足元照明, dan warna hangat lebih mudah dilihat. Anjuran WHO 18 derajat tidak dipakai di video.
 
 **Keputusan isi**
