@@ -54,7 +54,7 @@ const HERO = { padding: "72px 28px 74px" };
 type Tile = { icon: Icon15Kind; jp: string; id: string };
 const STAGES: Tile[] = [
   { icon: "alert", jp: "ショック", id: "syok" },
-  { icon: "barrier", jp: "[否認|ひにん]", id: "menyangkal" },
+  { icon: "barrier", jp: "[否認|ひにん]", id: "sangkal" },
   { icon: "thought", jp: "[混乱|こんらん]", id: "kacau" },
   { icon: "stairs", jp: "[努力|どりょく]", id: "berusaha" },
   { icon: "sun", jp: "[受容|じゅよう]", id: "menerima" },
@@ -62,15 +62,15 @@ const STAGES: Tile[] = [
 const MECHS: Tile[] = [
   { icon: "choose", jp: "[合理化|ごうりか]", id: "alasan" },
   { icon: "box", jp: "[抑圧|よくあつ]", id: "menekan" },
-  { icon: "child", jp: "[退行|たいこう]", id: "kanak-kanak" },
-  { icon: "people", jp: "[置|お]き[換|か]え", id: "pelampiasan" },
+  { icon: "child", jp: "[退行|たいこう]", id: "kekanakan" },
+  { icon: "people", jp: "[置|お]き[換|か]え", id: "dialihkan" },
   { icon: "bulb", jp: "[昇華|しょうか]", id: "disalurkan" },
 ];
 const TILE_TOP = 380;
 const Tiles: React.FC<{ items: Tile[]; active: number[]; round?: boolean; numbered?: boolean }> = ({ items, active, round, numbered }) => {
   const { od } = useTone();
   return (
-    <div style={{ position: "absolute", left: L, top: TILE_TOP, width: W, display: "flex", gap: 12 }}>
+    <div style={{ position: "absolute", left: 60, top: TILE_TOP, width: 900, display: "flex", gap: 6 }}>
       {items.map((t, i) => {
         const on = active.includes(i + 1);
         return (
@@ -79,24 +79,28 @@ const Tiles: React.FC<{ items: Tile[]; active: number[]; round?: boolean; number
             style={{
               flex: 1,
               height: 236,
-              borderRadius: round ? "50% 50% 44% 44% / 40% 40% 34% 34%" : 26,
+              borderRadius: round ? "44% 44% 22% 22% / 30% 30% 15% 15%" : 26,
               background: on ? CLAY_EMPH : CLAY_BG,
               boxShadow: RAISED_SM,
               outline: on ? `6px solid ${O}` : "none",
               outlineOffset: -6,
+              padding: "12px 12px 18px",
+              boxSizing: "border-box",
+              minWidth: 0,
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",
               gap: 2,
+              textAlign: "center",
             }}
           >
-            <Icon15 kind={t.icon} size={70} />
-            <div style={{ fontSize: 32, fontWeight: 900, color: INK, lineHeight: 1.5, whiteSpace: "nowrap" }}>
+            <Icon15 kind={t.icon} size={60} />
+            <div style={{ fontSize: numbered ? 27 : 30, fontWeight: 900, color: INK, lineHeight: 1.5, whiteSpace: "nowrap" }}>
               {numbered ? `${"①②③④⑤"[i]}` : ""}
               <Jp text={t.jp} kanaColor={INK} />
             </div>
-            <div style={{ fontSize: 24, fontWeight: 900, color: od, lineHeight: 1.1, whiteSpace: "nowrap", paddingBottom: 12 }}>{t.id}</div>
+            <div style={{ fontSize: 25, fontWeight: 900, color: od, lineHeight: 1.1, whiteSpace: "nowrap" }}>{t.id}</div>
           </div>
         );
       })}
@@ -120,6 +124,21 @@ const BackForth: React.FC<{ at: number }> = ({ at }) => {
         <path d="M76 52 L60 66 L76 80" />
       </g>
     </svg>
+  );
+};
+/** 戻ることもある — a plain turn-back arrow (QA 86: the refund icon carried a ¥ sign) */
+const BackCard: React.FC<{ at: number }> = ({ at }) => {
+  const o = useLit(at);
+  return (
+    <div style={{ position: "relative", ...op(o) }}>
+      <PCard t={1} idSize={30} jp="[戻|もど]ることもある" id="bisa maju, lalu mundur lagi" size={48} hl style={{ padding: "26px 28px 28px 124px" }} />
+      <svg width={78} height={78} viewBox="0 0 100 100" style={{ position: "absolute", left: 30, top: "50%", marginTop: -39 }}>
+        <g fill="none" stroke={O} strokeWidth={11} strokeLinecap="round" strokeLinejoin="round">
+          <path d="M14 30 H60 A22 22 0 0 1 60 74 H28" />
+          <path d="M44 58 L26 74 L44 90" />
+        </g>
+      </svg>
+    </div>
   );
 };
 /** a soft clay shield in front of a heart (4a) */
@@ -186,7 +205,7 @@ const Tahap: React.FC = () => {
       <Fader from={b[5]}>
         <SubHead jp="[順番|じゅんばん]どおりとは[限|かぎ]らない" id="tidak selalu berurutan" cue="Tetapi" size={58} />
         <Col top={DETAIL + 70} gap={20}>
-          <Dim at={cue("maju")} icon="refund" jp="[戻|もど]ることもある" id="bisa maju, lalu mundur lagi" size={48} hl />
+          <BackCard at={cue("maju")} />
           <Dim at={cue("Jadi")} icon="alert" jp="[急|いそ]がせない" id="jangan mendesak untuk cepat menerima" size={48} />
           <Dim at={cue("Keluarga")} icon="family" jp="[家族|かぞく]にも[似|に]た[過程|かてい]" id="keluarga pun bisa mengalami hal mirip" size={48} />
         </Col>
@@ -263,9 +282,9 @@ const Kisei: React.FC = () => {
       </Fader>
 
       <Fader from={b[6]}>
-        <SubHead jp="どれも[自然|しぜん]なこと" id="semua ini wajar" cue="Semua" />
+        <SubHead jp="どれも[自然|しぜん]なこと" id="semua ini alami" cue="Semua" />
         <Col>
-          <Dim at={b[6]} icon="dignity" jp="こころを[守|まも]る[自然|しぜん]な[働|はたら]き" id="semua ini wajar" size={48} style={BIG} />
+          <Dim at={b[6]} icon="dignity" jp="こころを[守|まも]る[自然|しぜん]な[働|はたら]き" id="cara alami hati melindungi diri" size={48} style={BIG} />
           <Dim at={cue("Jangan")} icon="consult" jp="[責|せ]めない・[急|いそ]がせない・[聴|き]く" id={"jangan menyalahkan,\njangan mendesak, dengarkan"} size={46} hl style={BIG} />
         </Col>
       </Fader>
@@ -293,7 +312,7 @@ export const SPEC86: UnitSpec = {
     ["doryoku ki", "doryokuki"],
     ["juyou ki", "juyouki"],
   ],
-  keep: ["shougai juyou", "tekiou kisei", "kaiketsu e no doryokuki", "Sakai-san", "kursi roda", "lima tahap", "orang lain", "diri sendiri", "anak kecil", "sasaran lain", "lima contohnya"],
+  keep: ["shougai juyou", "tekiou kisei", "kaiketsu e no doryokuki", "Sakai-san", "kursi roda", "lima tahap", "orang lain", "diri sendiri", "anak kecil", "sasaran lain", "lima contohnya", "dihargai masyarakat"],
   cover: {
     jp: "[昨日|きのう]まで[歩|ある]けた。\n[今日|きょう]からは[車|くるま]いす",
     id: "Kemarin masih berjalan.\nHari ini memakai kursi roda",
@@ -310,7 +329,7 @@ export const SPEC86: UnitSpec = {
     numbersFirst: true,
     rows: [
       { cue: "Terkejut", jp: "ショック→[否認|ひにん]→[混乱|こんらん]→[努力|どりょく]→[受容|じゅよう]", id: "lima tahap, bisa maju dan mundur", size: 36 },
-      { cue: "Bisa", jp: "[適応機制|てきおうきせい]＝こころを[守|まも]る[働|はたら]き", id: "cara hati melindungi diri", size: 40 },
+      { cue: "Terkejut", jp: "[適応機制|てきおうきせい]＝こころを[守|まも]る[働|はたら]き", id: "cara hati melindungi diri", size: 40 },
     ],
   },
   quiz: {

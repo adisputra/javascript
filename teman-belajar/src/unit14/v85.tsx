@@ -42,7 +42,7 @@ const Dim: React.FC<{ at: number } & Omit<React.ComponentProps<typeof PCard>, "t
   const o = useLit(at);
   return <PCard t={1} idSize={30} {...p} style={{ padding: "18px 28px 20px", ...style, ...op(o) }} />;
 };
-const DETAIL = 630;
+const DETAIL = 650;
 const Col: React.FC<{ top?: number; gap?: number; children: React.ReactNode }> = ({ top = DETAIL, gap = 18, children }) => (
   <div style={{ position: "absolute", top, left: L, width: W, display: "flex", flexDirection: "column", gap }}>{children}</div>
 );
@@ -52,13 +52,13 @@ const TYPES: { icon: Icon15Kind; jp: string; id: string }[] = [
   { icon: "sun", jp: "[円熟型|えんじゅくがた]", id: "matang" },
   { icon: "house", jp: "[依存型|いぞんがた]", id: "bergantung" },
   { icon: "shield", jp: "[防衛型|ぼうえいがた]", id: "bertahan" },
-  { icon: "people", jp: "[外罰型|がいばつがた]", id: "salahkan lain" },
-  { icon: "heart", jp: "[内罰型|ないばつがた]", id: "salahkan diri" },
+  { icon: "people", jp: "[外罰型|がいばつがた]", id: "orang\nlain" },
+  { icon: "heart", jp: "[内罰型|ないばつがた]", id: "diri\nsendiri" },
 ];
-const Tiles: React.FC<{ active: number[] }> = ({ active }) => {
+const Tiles: React.FC<{ active: number[]; fade?: number }> = ({ active, fade = 1 }) => {
   const { od } = useTone();
   return (
-    <div style={{ position: "absolute", left: L, top: 372, width: W, display: "flex", gap: 10 }}>
+    <div style={{ position: "absolute", left: 60, top: 372, width: 900, display: "flex", gap: 6, ...(fade < 1 ? { opacity: fade } : {}) }}>
       {TYPES.map((t, i) => {
         const on = active.includes(i + 1);
         return (
@@ -66,24 +66,28 @@ const Tiles: React.FC<{ active: number[] }> = ({ active }) => {
             key={i}
             style={{
               flex: 1,
-              height: 226,
+              height: 254,
               borderRadius: 26,
               background: on ? CLAY_EMPH : CLAY_BG,
               boxShadow: RAISED_SM,
               outline: on ? `6px solid ${O}` : "none",
               outlineOffset: -6,
+              padding: "12px 12px 16px",
+              boxSizing: "border-box",
+              minWidth: 0,
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",
               gap: 2,
+              textAlign: "center",
             }}
           >
-            <Icon15 kind={t.icon} size={70} />
+            <Icon15 kind={t.icon} size={54} />
             <div style={{ fontSize: 32, fontWeight: 900, color: INK, lineHeight: 1.5, whiteSpace: "nowrap" }}>
               <Jp text={t.jp} kanaColor={INK} />
             </div>
-            <div style={{ fontSize: 22, fontWeight: 900, color: od, lineHeight: 1.1, whiteSpace: "nowrap", paddingBottom: 12 }}>{t.id}</div>
+            <div style={{ fontSize: 25, fontWeight: 900, color: od, lineHeight: 1.1, whiteSpace: "pre-line", letterSpacing: -0.5 }}>{t.id}</div>
           </div>
         );
       })}
@@ -136,9 +140,11 @@ const Tipe: React.FC = () => {
   if (frame >= cue("Kelima") - 4) active = [5];
   if (frame >= cue("Lihat") - 4) active = [4, 5];
   if (frame >= b[5] - 4) active = [];
+  /** QA 85: the five tiles step back (dimmed) during エイジズム and サクセスフル・エイジング */
+  const fade = interpolate(frame, [b[5] - 12, b[5]], [1, DIM], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
-      <Tiles active={active} />
+      <Tiles active={active} fade={fade} />
 
       <Fader from={b[0]} to={b[1]} first>
         <SubHead jp="ライチャードの5[類型|るいけい]" id="lima tipe kepribadian lansia" size={60} />
@@ -171,7 +177,7 @@ const Tipe: React.FC = () => {
           <Dim at={cue("cemas")} icon="thought" jp="[老|お]いが[不安|ふあん]" id="cemas menghadapi masa tua" size={44} />
           <Dim at={cue("Rasa")} icon="shield" jp="[不安|ふあん]を[活動|かつどう]で[抑|おさ]える" id="rasa cemas ditahan dengan terus sibuk" size={44} hl />
           <Dim at={cue("perisai")} icon="shield" jp="[別名|べつめい]：[装甲型|そうこうがた]" id="seperti memakai perisai" size={44} />
-          <Dim at={cue("Contohnya")} icon="alert" jp="[例|れい]：[手助|てだす]けを[断|ことわ]る" id="menolak saat ditawari bantuan" size={44} />
+          <Dim at={cue("Contohnya")} icon="people" jp="[例|れい]：[手助|てだす]けを[断|ことわ]る" id="menolak saat ditawari bantuan" size={44} />
         </Col>
       </Fader>
 
@@ -182,7 +188,7 @@ const Tipe: React.FC = () => {
             <Blame at={b[4]} out title="[外罰型|がいばつがた]" alias="（[憤慨型|ふんがいがた]）" quote="「あの[人|ひと]のせいだ」" id={"menyalahkan\norang lain"} />
             <Blame at={cue("Kelima")} out={false} title="[内罰型|ないばつがた]" alias="（[自責型|じせきがた]）" quote="「[私|わたし]が[悪|わる]い」" id={"menyalahkan\ndiri sendiri"} />
           </div>
-          <Dim at={cue("Lihat")} icon="scale" jp="[外|がい]＝そと　[内|ない]＝うち" id="gai berarti luar, nai berarti dalam" size={48} hl />
+          <Dim at={cue("Lihat")} icon="scale" jp="[外|がい]＝そと　[内|ない]＝うち" id="luar  /  dalam" size={48} hl />
         </Col>
       </Fader>
 
@@ -238,8 +244,8 @@ export const SPEC85: UnitSpec = {
     numbersFirst: true,
     rows: [
       { cue: "Matang", jp: "[円熟|えんじゅく]・[依存|いぞん]・[防衛|ぼうえい]", id: "matang, bergantung, bertahan", size: 44 },
-      { cue: "menyalahkan", jp: "[外罰|がいばつ]・[内罰|ないばつ]", id: "menyalahkan orang lain / diri sendiri", size: 44 },
-      { cue: "diri", jp: "[理論|りろん]で[決|き]めつけない", id: "jangan menilai orang dari tipenya", size: 44 },
+      { cue: "Lalu", jp: "[外罰|がいばつ]・[内罰|ないばつ]", id: "menyalahkan orang lain / diri sendiri", size: 44 },
+      { cue: "Ingat", jp: "[理論|りろん]で[決|き]めつけない", id: "jangan menilai orang dari tipenya", size: 44 },
     ],
   },
   quiz: {
