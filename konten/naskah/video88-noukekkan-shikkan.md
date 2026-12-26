@@ -107,7 +107,7 @@ Catatan TTS: cek dengar tiap istilah **sebelum** mengerjakan layar. Ejaan cadang
 
 ### Caption (draf)
 Wajah turun sebelah, lengan lemas, ucapan tidak jelas: bila satu saja muncul mendadak, segera panggil ambulans. Video ini membahas tiga jenis 脳血管疾患（のうけっかんしっかん） dan gejala sisanya, dari 片麻痺（かたまひ） sampai 半側空間無視（はんそくくうかんむし）.
-Gambar organ: Servier Medical Art (lisensi disesuaikan dengan berkas yang dipakai).
+Ilustrasi organ: Servier Medical Art (smart.servier.com) via Wikimedia Commons, CC BY-SA 3.0 (creativecommons.org/licenses/by-sa/3.0), dimodifikasi.
 
 #介護福祉士 #kaigo #kaigofukushishi #belajarbahasajepang #kerjadijepang #tokuteiginou #脳血管疾患 #脳梗塞 #失語症 #TemanBelajar
 

@@ -1,4 +1,4 @@
-# Kredit gambar organ (video 42–45, 74, 75)
+# Kredit gambar organ (video 42–45, 74, 75, 88)
 
 Keputusan Kang Adis (5 Des): organ tubuh memakai **ilustrasi medis berlisensi** dengan **warna alami organ**. Ini pengecualian dari aturan warna oranye, dan hanya berlaku untuk gambar organ. Teks, label, dan sorotan tetap oranye.
 
@@ -10,7 +10,7 @@ Keputusan Kang Adis (5 Des): organ tubuh memakai **ilustrasi medis berlisensi** 
 - File gambar beserta daftar asalnya ada di `teman-belajar/public/organ/` (lihat `KREDIT.md` di folder itu).
 
 ## Teks kredit untuk caption
-Wajib ditempel di akhir caption TikTok dan deskripsi YouTube untuk video 42, 43, 44, 45, 74, dan 75:
+Wajib ditempel di akhir caption TikTok dan deskripsi YouTube untuk video 42, 43, 44, 45, 74, 75, dan 88:
 ```
 Ilustrasi organ: Servier Medical Art (smart.servier.com) via Wikimedia Commons, CC BY-SA 3.0 (creativecommons.org/licenses/by-sa/3.0), dimodifikasi.
 ```
@@ -35,3 +35,4 @@ Di layar, kredit kecil juga dicantumkan pada kartu penutup.
 | 75 | Batuk & menelan (kepala–faring) | Digestive system - Mouth |
 | 75 | Usus besar (便秘) | Digestive system - Complete digestive apparatus 4 |
 | 75 | Kandung kemih (頻尿) | Urinary system - Bladder |
+| 88 | Permukaan otak (くも膜下出血); otak kiri (失語症, gambar dibalik horizontal) | Nervous system - Brain 2 |
