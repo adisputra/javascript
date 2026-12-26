@@ -25,6 +25,8 @@ export const sitePause = (spec: { look?: string }) => (spec.look === "clay" ? SI
 export const SITE_CLOSE = 3.8;
 /** closing "site" + quiz.answer: answer card length (s), between the thinking pause and the closing card. */
 export const ANSWER_SEC = 3.2;
+/** videos from 82: the answer card stays ±3 s on screen after the closing transition starts (QA 82). */
+export const answerSec = (spec: { num: number }) => (spec.num >= 82 ? 3.7 : ANSWER_SEC);
 export const TRANSITION = springTiming({ config: { damping: 200 }, durationInFrames: 16 });
 export const T_FRAMES = TRANSITION.getDurationInFrames({ fps: FPS });
 
@@ -82,7 +84,7 @@ export type UnitSpec = {
   keep: string[];
   /** spoken numbers → digits in the subtitle, e.g. ["dua ribu sebelas", "2011"] (words merged into one). */
   merge?: [string, string][];
-  cover: { jp: string; id: string; icons: Icon15Kind[]; size?: number };
+  cover: { jp: string; id: string; icons: Icon15Kind[]; size?: number; /** small grey line under the JP text (e.g. data year), optional */ note?: string };
   hookCue: Cue;
   title: { cue: Cue; jp: string; id: string; icons: Icon15Kind[]; size?: number; beats?: Cue[]; /** frames earlier for the title card (full when the scene enters) */ cardLead?: number };
   scenes: Scene[];
@@ -152,7 +154,7 @@ export const buildTimeline = (spec: UnitSpec, captions: WordCaption[]): Timeline
   push("quiz", spec.quiz.cue);
   if (spec.closing === "site") {
     const endSec = finder.lastEnd();
-    const outro = endSec + sitePause(spec) + (spec.quiz.answer ? ANSWER_SEC : 0);
+    const outro = endSec + sitePause(spec) + (spec.quiz.answer ? answerSec(spec) : 0);
     starts.push({ id: "outro", sec: outro });
     return { starts, endSec, total: Math.ceil((outro + SITE_CLOSE) * FPS) };
   }

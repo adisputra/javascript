@@ -584,6 +584,7 @@ const Cover: React.FC = () => {
       </Box>
       <Box top={470} style={{ fontSize: s.cover.size ?? 74, fontWeight: 900, color: INK, lineHeight: 1.5, whiteSpace: "nowrap" }}>
         <Jp text={s.cover.jp} kanaColor={O} />
+        {s.cover.note && <CoverNote text={s.cover.note} />}
       </Box>
       <Box top={860}>
         <IconStrip icons={s.cover.icons} size={190} />
@@ -595,6 +596,13 @@ const Cover: React.FC = () => {
   );
 };
 
+/** optional small data line under the cover text (videos from 82) */
+const CoverNote: React.FC<{ text: string }> = ({ text }) => (
+  <div style={{ fontSize: 30, fontWeight: 800, color: "#6B5E57", lineHeight: 1.6, marginTop: 4 }}>
+    <Jp text={text} kanaColor="#6B5E57" />
+  </div>
+);
+
 const Hook: React.FC = () => {
   const s = useSpec();
   const t = useSpringAt(T_FRAMES - 4, 12);
@@ -603,6 +611,7 @@ const Hook: React.FC = () => {
     <AbsoluteFill>
       <Box top={250} style={{ fontSize: s.cover.size ?? 74, fontWeight: 900, color: INK, lineHeight: 1.5, whiteSpace: "nowrap", ...popIn(Math.max(0.4, t), 0.85) }}>
         <Jp text={s.cover.jp} kanaColor={O} />
+        {s.cover.note && <CoverNote text={s.cover.note} />}
       </Box>
       <Box top={640}>
         <IconStrip icons={s.cover.icons} size={210} t={q} />

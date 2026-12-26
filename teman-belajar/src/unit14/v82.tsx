@@ -8,7 +8,7 @@ import type { Cue, UnitProps, UnitSpec } from "../unit15/engine";
 import { makeMetadata } from "../unit15/engine";
 import { Icon15, type Icon15Kind } from "../unit15/Icons15";
 import { Head, INK, O, TextPair, makeUnitVideo, useCue, useTone } from "../unit15/Unit15";
-import { CLAY_EMPH, CLAY_MUTED, CLAY_SHADOW, SUNKEN, clayFill } from "../components/materi/look";
+import { CLAY_MUTED, CLAY_SHADOW, SUNKEN, clayFill } from "../components/materi/look";
 import { ClayAvatar, type ClayPersonProps } from "../components/materi/ClayPerson";
 import { PCard } from "./v77";
 
@@ -45,24 +45,25 @@ const Dim: React.FC<{ at: number } & Omit<React.ComponentProps<typeof PCard>, "t
   const o = useLit(at);
   return <PCard t={1} {...p} style={{ ...style, ...op(o) }} />;
 };
-const DETAIL = 584;
+const DETAIL = 598;
 const Col: React.FC<{ top?: number; gap?: number; children: React.ReactNode }> = ({ top = DETAIL, gap = 14, children }) => (
   <div style={{ position: "absolute", top, left: L, width: W, display: "flex", flexDirection: "column", gap }}>{children}</div>
 );
 const DataNote: React.FC<{ extra?: string }> = ({ extra }) => (
   <div style={{ fontSize: 22, fontWeight: 800, color: CLAY_MUTED, lineHeight: 1.6, textAlign: "right" }}>
-    {extra && (
-      <div>
-        <Jp text={extra} kanaColor={CLAY_MUTED} />
-      </div>
-    )}
+    {extra &&
+      extra.split("\n").map((l) => (
+        <div key={l} className="tight" style={{ fontSize: 26 }}>
+          <Jp text={l} kanaColor={CLAY_MUTED} />
+        </div>
+      ))}
     <Jp text="2026[年度|ねんど][予算|よさん]ベース・[厚生労働省|こうせいろうどうしょう]" kanaColor={CLAY_MUTED} />
   </div>
 );
 
 // ---------- wallet with in / out arrows ----------
 const WALLET_X = 540;
-const ARROW_Y = 500;
+const ARROW_Y = 514;
 const WalletArt: React.FC = () => (
   <svg width={200} height={150} viewBox="0 0 200 150" style={{ overflow: "visible" }}>
     <ellipse cx={100} cy={146} rx={86} ry={8} fill="rgba(120,80,50,0.18)" />
@@ -90,11 +91,11 @@ const Arrow: React.FC<{ x1: number; x2: number; on: boolean }> = ({ x1, x2, on }
         <div
           style={{
             position: "absolute",
-            left: x1 + p * (len - 70),
-            top: ARROW_Y - 54,
-            width: 32,
-            height: 32,
-            borderRadius: 16,
+            left: x1 + 6 + p * (len - 90),
+            top: ARROW_Y - 18,
+            width: 36,
+            height: 36,
+            borderRadius: 18,
             background: "#F7C863",
             boxShadow: "inset -3px -4px 6px rgba(150,90,20,0.35)",
             opacity: p < 0.15 ? p / 0.15 : p > 0.85 ? (1 - p) / 0.15 : 1,
@@ -115,10 +116,10 @@ const WalletBar: React.FC<{ inOn: boolean; outOn: boolean }> = ({ inOn, outOn })
   );
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 580 }}>
-      <div style={{ position: "absolute", left: L, width: 300, top: 362 }}>{label(inOn, "[入|はい]る＝[財源|ざいげん]", "uang masuk", "left")}</div>
-      <div style={{ position: "absolute", left: L + W - 300, width: 300, top: 362 }}>{label(outOn, "[出|で]る＝[給付|きゅうふ]", "uang keluar", "right")}</div>
+      <div style={{ position: "absolute", left: L, width: 300, top: 374 }}>{label(inOn, "[入|はい]る＝[財源|ざいげん]", "uang masuk", "left")}</div>
+      <div style={{ position: "absolute", left: L + W - 300, width: 300, top: 374 }}>{label(outOn, "[出|で]る＝[給付|きゅうふ]", "uang keluar", "right")}</div>
       <Arrow x1={L + 10} x2={WALLET_X - 96} on={inOn} />
-      <div style={{ position: "absolute", left: WALLET_X - 100, top: 404 }}>
+      <div style={{ position: "absolute", left: WALLET_X - 100, top: 418 }}>
         <WalletArt />
       </div>
       <Arrow x1={WALLET_X + 104} x2={L + W - 10} on={outOn} />
@@ -131,9 +132,8 @@ type BarRow = { rank: number; jp: string; id: string; pct: number; at: number; s
 const Bar: React.FC<{ r: BarRow; max: number; big: boolean; seg?: { pct: number; on: number } }> = ({ r, max, big, seg }) => {
   const { od } = useTone();
   const o = useLit(r.at);
-  const grow = useSpringAt(r.at - 4, 16);
   const so = useLit(r.sub ? r.sub.at : 0);
-  const frac = (r.pct / max) * (0.4 + 0.6 * grow);
+  const frac = r.pct / max;
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 14, ...op(o) }}>
       <div style={{ width: 262, flexShrink: 0 }}>
@@ -143,12 +143,17 @@ const Bar: React.FC<{ r: BarRow; max: number; big: boolean; seg?: { pct: number;
         <div style={{ fontSize: 24, fontWeight: 900, color: od, lineHeight: 1.15 }}>{r.id}</div>
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ position: "relative", height: 58, borderRadius: 29, boxShadow: SUNKEN }}>
+        <div style={{ position: "relative", height: 50, borderRadius: 25, boxShadow: SUNKEN }}>
           <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${frac * 100}%`, borderRadius: 29, background: big ? clayFill(O) : clayFill(GREY_BAR), boxShadow: CLAY_SHADOW }} />
           {seg && seg.on > 0 && (
             <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${(seg.pct / max) * 100}%`, borderRadius: 29, background: clayFill(O), boxShadow: CLAY_SHADOW, opacity: seg.on }} />
           )}
-          <div style={{ position: "absolute", left: `calc(${frac * 100}% + 12px)`, top: -6, fontSize: 38, fontWeight: 900, color: big ? "#C2410C" : INK, whiteSpace: "nowrap", lineHeight: 1.5 }}>
+          {seg && seg.on > 0 && (
+            <div style={{ position: "absolute", left: 4, top: 52, fontSize: 26, fontWeight: 900, color: "#C2410C", lineHeight: 1.5, whiteSpace: "nowrap", opacity: seg.on }}>
+              <Jp text="↑[介護|かいご]" kanaColor={INK} />
+            </div>
+          )}
+          <div style={{ position: "absolute", left: `calc(${frac * 100}% + 12px)`, top: -10, fontSize: 38, fontWeight: 900, color: big ? "#C2410C" : INK, whiteSpace: "nowrap", lineHeight: 1.5 }}>
             <Jp text={`[約|やく]${r.pct}%`} kanaColor={INK} />
           </div>
         </div>
@@ -164,7 +169,7 @@ const Bar: React.FC<{ r: BarRow; max: number; big: boolean; seg?: { pct: number;
 const Chart: React.FC<{ rows: BarRow[]; note?: string; seg?: { pct: number; on: number } }> = ({ rows, note, seg }) => {
   const max = Math.max(...rows.map((r) => r.pct)) / 0.66; // room for the % label
   return (
-    <Card accent={O} style={{ padding: "14px 22px 8px 32px", display: "flex", flexDirection: "column", gap: 12 }}>
+    <Card accent={O} style={{ padding: "8px 22px 18px 32px", display: "flex", flexDirection: "column", gap: 6 }}>
       {rows.map((r, i) => (
         <Bar key={i} r={r} max={max} big={i === 0} seg={i === rows.length - 1 ? seg : undefined} />
       ))}
@@ -179,7 +184,7 @@ const Chip: React.FC<{ at: number; icon: Icon15Kind; jp: string; id: string }> =
   const { od } = useTone();
   return (
     <div style={{ flex: 1, display: "flex", alignItems: "center", gap: 6, ...op(o) }}>
-      <Icon15 kind={icon} size={52} />
+      <Icon15 kind={icon} size={44} />
       <div>
         <div style={{ fontSize: 28, fontWeight: 900, color: INK, lineHeight: 1.5 }}>
           <Jp text={jp} kanaColor={INK} />
@@ -195,11 +200,11 @@ const PersonCard: React.FC<{ at: number; chips: number[]; all: number }> = ({ at
   return (
     <Card accent={O} style={{ padding: "8px 18px 10px 26px", display: "flex", alignItems: "center", gap: 14 }}>
       <div style={op(o)}>
-        <ClayAvatar size={112} person={NENEK} />
+        <ClayAvatar size={84} person={NENEK} />
       </div>
       <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 4 }}>
         <div style={op(a)}>
-          <TextPair jp="[一人|ひとり]の[生活|せいかつ]に[三|みっ]つとも" id="ketiganya ada dalam hidup satu orang" size={34} idSize={22} />
+          <TextPair jp="[一人|ひとり]の[生活|せいかつ]に[三|みっ]つとも" id="ketiganya ada dalam hidup satu orang" size={32} idSize={22} />
         </div>
         <div style={{ display: "flex", gap: 8 }}>
           <Chip at={chips[0]} icon="coin" jp="[年金|ねんきん]" id="pensiun" />
@@ -226,6 +231,23 @@ const Pair: React.FC<{ at: number; head: string; first: string; id: string }> = 
   );
 };
 
+const Big: React.FC<{ at: number; icon: Icon15Kind; head: string; eq: string; id: string }> = ({ at, icon, head, eq, id }) => {
+  const o = useLit(at);
+  const { od } = useTone();
+  return (
+    <Card accent={O} style={{ flex: 1, padding: "14px 14px 18px", display: "flex", flexDirection: "column", alignItems: "center", gap: 4, textAlign: "center", ...op(o) }}>
+      <Icon15 kind={icon} size={104} />
+      <div style={{ fontSize: 64, fontWeight: 900, color: O, lineHeight: 1.45 }}>
+        <Jp text={head} kanaColor={INK} />
+      </div>
+      <div style={{ fontSize: 42, fontWeight: 900, color: INK, lineHeight: 1.5 }}>
+        <Jp text={eq} kanaColor={INK} />
+      </div>
+      <div style={{ fontSize: 26, fontWeight: 900, color: od, lineHeight: 1.25, whiteSpace: "pre-line" }}>{id}</div>
+    </Card>
+  );
+};
+
 // ---------- the scene ----------
 const Dompet: React.FC = () => {
   const cue = useCue();
@@ -236,7 +258,7 @@ const Dompet: React.FC = () => {
   const kyuufu: BarRow[] = [
     { rank: 1, jp: "[年金|ねんきん]", id: "pensiun", pct: 44, at: cue("Terbesar") },
     { rank: 2, jp: "[医療|いりょう]", id: "layanan kesehatan", pct: 31, at: cue("Urutan") },
-    { rank: 3, jp: "[福祉|ふくし]その[他|た]", id: "kesejahteraan & lainnya", pct: 25, at: cue(["kedua", "Urutan"]) },
+    { rank: 3, jp: "[福祉|ふくし]その[他|た]", id: "kesejahteraan dll.", pct: 25, at: cue(["kedua", "Urutan"]) },
   ];
   const segOn = interpolate(frame, [cue("Jawabannya") - 4, cue("Jawabannya") + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const zaigen: BarRow[] = [
@@ -258,8 +280,11 @@ const Dompet: React.FC = () => {
       <Fader from={b[0]} to={b[1]} first>
         <SubHead jp="みんなの[財布|さいふ]" id="dompet besar milik bersama" />
         <Col>
-          <Dim at={cue("Kyuufu")} icon="coin" jp="[給付|きゅうふ]＝[出|で]るお[金|かね]" id="uang yang keluar untuk masyarakat" size={44} />
-          <Dim at={cue("Zaigen")} icon="wallet" jp="[財源|ざいげん]＝[入|はい]るお[金|かね]" id="uang yang masuk untuk mengisi dompet" size={44} />
+          <Dim at={b[0]} icon="wallet" jp="[社会保障|しゃかいほしょう]のお[金|かね]＝[大|おお]きな[財布|さいふ]" id="uang jaminan sosial = satu dompet besar" size={38} />
+          <div style={{ display: "flex", gap: 14 }}>
+            <Big at={cue("Kyuufu")} icon="coin" head="[給付|きゅうふ]" eq="＝[出|で]るお[金|かね]" id={"uang yang keluar\nuntuk masyarakat"} />
+            <Big at={cue("Zaigen")} icon="wallet" head="[財源|ざいげん]" eq="＝[入|はい]るお[金|かね]" id={"uang yang masuk\nuntuk mengisi dompet"} />
+          </div>
         </Col>
       </Fader>
 
@@ -270,13 +295,13 @@ const Dompet: React.FC = () => {
           <Chart rows={kyuufu} seg={{ pct: 10, on: segOn }} />
         </Col>
         <Fader from={b[1]} to={b[2]} first>
-          <Col top={1000}>
+          <Col top={1004}>
             <Dim at={b[1]} icon="coin" jp="[合計|ごうけい] [約|やく]144[兆円|ちょうえん]（1[年|ねん]）" id="total ±144 triliun yen setahun" size={40} hl />
           </Col>
         </Fader>
         <Fader from={b[2]}>
-          <Col top={1000} gap={12}>
-            <Dim at={cue("Jawabannya")} icon="question" jp="[介護|かいご]は「[福祉|ふくし]その[他|た]」の[中|なか]" id={"\u00b110% dari seluruh manfaat"} size={36} hl style={{ padding: "6px 24px 8px" }} />
+          <Col top={1004} gap={8}>
+            <Dim at={cue("Jawabannya")} icon="question" jp="[介護|かいご]は「[福祉|ふくし]その[他|た]」の[中|なか]" id={"\u00b110% dari seluruh manfaat"} size={34} hl style={{ padding: "2px 24px 4px" }} />
             <PersonCard at={cue("Lihat")} chips={[cue(["Lihat", "pensiun"]), cue(["Lihat", "berobat"]), cue(["Lihat", "memakai"])]} all={cue("Ketiganya")} />
           </Col>
         </Fader>
@@ -286,7 +311,7 @@ const Dompet: React.FC = () => {
       <Fader from={b[3]} to={b[4]}>
         <SubHead jp="[財源|ざいげん]：どこから[入|はい]る？" id="uang masuk: dari mana?" cue="Sekarang" size={62} />
         <Col>
-          <Chart rows={zaigen} note="[積立金|つみたてきん]の[運用収入|うんようしゅうにゅう]などを[除|のぞ]く[割合|わりあい]" />
+          <Chart rows={zaigen} note={"[積立金|つみたてきん]の[運用収入|うんようしゅうにゅう]など\nを[除|のぞ]く[割合|わりあい]"} />
           <Dim at={cue("Iuran")} icon="wallet" jp="[給料|きゅうりょう]から[引|ひ]かれる[保険料|ほけんりょう]もここ" id="iuran yang dipotong dari gajimu ada di sini" size={34} />
           <Dim at={cue("Artinya")} icon="people" jp="あなたも[高齢者|こうれいしゃ]を[支|ささ]えている" id="kamu pun ikut menopang para lansia" size={36} />
         </Col>
@@ -339,6 +364,7 @@ export const SPEC82: UnitSpec = {
     jp: "1[年|ねん]で[約|やく]144[兆円|ちょうえん]。\n[何|なに]に[一番|いちばん][多|おお]く[使|つか]う？",
     id: "\u00b1144 triliun yen setahun.\nPaling banyak untuk apa?",
     icons: ["coin"],
+    note: "2026[年度|ねんど][予算|よさん]ベース",
   },
   hookCue: "144",
   title: { cue: "Temanya", jp: "[社会保障|しゃかいほしょう]③ [財源|ざいげん]と[給付|きゅうふ]", id: "uang masuk dan uang keluar", icons: ["wallet"], size: 66, cardLead: 30 },
@@ -347,7 +373,7 @@ export const SPEC82: UnitSpec = {
     cue: "Ingat",
     numbersFirst: true,
     rows: [
-      { cue: "Uang", jp: "[出|で]る：[年金|ねんきん]→[医療|いりょう]→[福祉|ふくし]その[他|た]", id: "pensiun → kesehatan → kesejahteraan & lainnya", size: 36 },
+      { cue: "Uang", jp: "[出|で]る：[年金|ねんきん]→[医療|いりょう]→[福祉|ふくし]その[他|た]", id: "pensiun → kesehatan → kesejahteraan dll.", size: 36 },
       { cue: "masuk", jp: "[入|はい]る：[社会保険料|しゃかいほけんりょう]→[公費|こうひ]", id: "iuran → uang publik", size: 38 },
     ],
   },
@@ -376,6 +402,7 @@ const RT_MIN = [
   "@property --rb { syntax: '<length>'; inherits: true; initial-value: 0px; }",
   "ruby { --rb: 1em; }",
   "rt { font-size: max(calc(var(--rb) * 0.36), 18px) !important; letter-spacing: clamp(-4px, calc((var(--rb) - 50px) * 0.16), 1px) !important; }",
+  ".tight rt { letter-spacing: -5px !important; }",
 ].join("\n");
 export const Video82: React.FC<UnitProps> = (p) => (
   <>
