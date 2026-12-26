@@ -28,11 +28,21 @@ const DIM = 0.32;
 const SHIBATA: ClayPersonProps = { role: "staff", sex: "m", hair: "side", hairColor: "#8A8580", glasses: true, shirt: "#7C9A6E" };
 /** 太田さん at each step (1–8): child → adult → elder */
 const OOTA = (step: number): ClayPersonProps =>
-  step >= 7
+  step >= 8
     ? { role: "elder", sex: "f", hair: "bun", hairColor: "#D9D5D0", smile: 1, shirt: "#C7AE8A" }
-    : step >= 5
-      ? { role: "staff", sex: "f", hair: "bob", hairColor: step === 6 ? "#5A4A42" : "#3A2A21", shirt: "#E2CFAE" }
-      : { role: "staff", sex: "f", hair: "bob", hairColor: "#3A2A21", shirt: "#F2C14E", smile: 1 };
+    : step === 7
+      ? { role: "staff", sex: "f", hair: "bun", hairColor: "#6E5A4E", shirt: "#C9B48F" }
+      : step >= 5
+        ? { role: "staff", sex: "f", hair: "bob", hairColor: step === 6 ? "#4A372C" : "#3A2A21", shirt: "#E2CFAE" }
+        : step === 1
+          ? { role: "staff", sex: "f", hair: "short", hairColor: "#7A5A44", shirt: "#F7E3A1", smile: 1 }
+          : step === 2
+            ? { role: "staff", sex: "f", hair: "short", hairColor: "#3A2A21", shirt: "#F2C14E", smile: 1 }
+            : step === 3
+              ? { role: "staff", sex: "f", hair: "bob", hairColor: "#3A2A21", shirt: "#F2C14E", smile: 1 }
+              : { role: "staff", sex: "f", hair: "side", hairColor: "#3A2A21", shirt: "#9DB4C8", smile: 1 };
+/** avatar size per step: baby small → school child → adult */
+const OOTA_SIZE = [0, 56, 66, 76, 84, 90, 92, 92, 92];
 
 // ---------- helpers ----------
 const Fader: React.FC<{ from: number; to?: number; first?: boolean; children: React.ReactNode }> = ({ from, to, first, children }) => {
@@ -89,13 +99,13 @@ const Stairs: React.FC<{ active: number }> = ({ active }) => {
               color: star || on ? "#FFFFFF" : CLAY_MUTED,
             }}
           >
-            {star ? "★" : i}
+            {star ? <span style={{ display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1 }}><span>{i}</span><span style={{ fontSize: 24 }}>★</span></span> : i}
           </div>
         );
       })}
       {active >= 1 && (
-        <div style={{ position: "absolute", left: L + (active - 1) * STEP_W + STEP_W / 2 - 44, top: STAIR_BASE - stepH(active) - 92 }}>
-          <ClayAvatar size={88} person={OOTA(active)} />
+        <div style={{ position: "absolute", left: L + (active - 1) * STEP_W + STEP_W / 2 - OOTA_SIZE[active] / 2, top: STAIR_BASE - stepH(active) - OOTA_SIZE[active] - 4 }}>
+          <ClayAvatar size={OOTA_SIZE[active]} person={OOTA(active)} />
         </div>
       )}
     </div>
@@ -110,20 +120,20 @@ const Stage: React.FC<{ at: number; n: number; period: string; pid: string; task
   return (
     <Card accent={O} style={{ display: "flex", alignItems: "center", gap: 14, padding: big ? "22px 24px 24px" : "12px 22px 14px", ...(hl ? { background: CLAY_EMPH } : {}), ...op(o) }}>
       <div style={{ width: 44 * s, height: 44 * s, borderRadius: 22 * s, background: STAR.includes(n) ? clayFill(O) : clayFill("#9C928B"), color: "#FFFFFF", fontSize: 26 * s, fontWeight: 900, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-        {STAR.includes(n) ? "★" : n}
+        {STAR.includes(n) ? <span style={{ display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 0.9 }}><span>{n}</span><span style={{ fontSize: 15 * s }}>★</span></span> : n}
       </div>
       <div style={{ width: big ? 300 : 300, flexShrink: 0 }}>
         <div style={{ fontSize: 34 * s, fontWeight: 900, color: INK, lineHeight: 1.5, whiteSpace: "nowrap" }}>
           <Jp text={period} kanaColor={INK} />
         </div>
-        <div style={{ fontSize: 24 * s, fontWeight: 900, color: od, lineHeight: 1.15 }}>{pid}</div>
+        <div style={{ fontSize: big ? 30 : 28, fontWeight: 900, color: od, lineHeight: 1.15 }}>{pid}</div>
       </div>
       <div style={{ fontSize: 40 * s, fontWeight: 900, color: O }}>→</div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 36 * s, fontWeight: 900, color: O, lineHeight: 1.5, whiteSpace: "nowrap" }}>
           <Jp text={task} kanaColor={INK} />
         </div>
-        <div style={{ fontSize: 24 * s, fontWeight: 900, color: od, lineHeight: 1.15 }}>{tid}</div>
+        <div style={{ fontSize: big ? 30 : 28, fontWeight: 900, color: od, lineHeight: 1.15, whiteSpace: "pre-line" }}>{tid}</div>
       </div>
     </Card>
   );
@@ -132,13 +142,13 @@ const Equal: React.FC<{ at: number; name: string; jp: string; id: string; icon: 
   const o = useLit(at);
   const { od } = useTone();
   return (
-    <Card accent={O} style={{ flex: 1, padding: "22px 14px 26px", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, textAlign: "center", ...op(o) }}>
-      <Icon15 kind={icon} size={100} />
-      <div style={{ fontSize: 52, fontWeight: 900, color: O, lineHeight: 1.3 }}>{name}</div>
-      <div style={{ fontSize: 40, fontWeight: 900, color: INK, lineHeight: 1.5, whiteSpace: "pre-line" }}>
+    <Card accent={O} style={{ flex: 1, padding: "34px 14px 40px", display: "flex", flexDirection: "column", alignItems: "center", gap: 12, textAlign: "center", ...op(o) }}>
+      <Icon15 kind={icon} size={130} />
+      <div style={{ fontSize: 58, fontWeight: 900, color: O, lineHeight: 1.3 }}>{name}</div>
+      <div style={{ fontSize: 46, fontWeight: 900, color: INK, lineHeight: 1.5, whiteSpace: "pre-line" }}>
         <Jp text={jp} kanaColor={INK} />
       </div>
-      <div style={{ fontSize: 28, fontWeight: 900, color: od, lineHeight: 1.25, whiteSpace: "pre-line" }}>{id}</div>
+      <div style={{ fontSize: 30, fontWeight: 900, color: od, lineHeight: 1.25, whiteSpace: "pre-line" }}>{id}</div>
     </Card>
   );
 };
@@ -165,7 +175,7 @@ const Tangga: React.FC = () => {
         <SubHead jp="8つの[段階|だんかい]" id="delapan tahap kehidupan" />
         <Col>
           <Dim at={cue("Setiap")} icon="heart" jp="[段階|だんかい]ごとにこころの[課題|かだい]" id="setiap tahap punya tugas bagi hati" size={52} style={{ padding: "30px 28px 32px" }} />
-          <Dim at={cue("Kita")} icon="stairs" jp="[太田|おおた]さんの[人生|じんせい]" id="kita ikuti perjalanan hidup Oota-san" size={56} hl style={{ padding: "30px 28px 32px" }} />
+          <Dim at={cue("Kita")} icon="stairs" jp="[太田|おおた]さんの[人生|じんせい]" id="kita ikuti perjalanan hidup beliau" size={56} hl style={{ padding: "30px 28px 32px" }} />
         </Col>
       </Fader>
 
@@ -190,8 +200,8 @@ const Tangga: React.FC = () => {
 
       <Fader from={b[3]} to={b[4]}>
         <SubHead jp="[成人前期|せいじんぜんき]" id="dewasa muda" cue="Saat" />
-        <Col>
-          <Dim at={cue("menjalin")} icon="people" jp="[人|ひと]と[深|ふか]くつながる" id={"menjalin hubungan dekat\ndengan orang lain"} size={54} style={{ padding: "30px 28px 32px" }} />
+        <Col gap={30}>
+          <Dim at={cue("menjalin")} icon="people" jp="[人|ひと]と[深|ふか]くつながる" id={"menjalin hubungan dekat\ndengan orang lain"} size={58} style={{ padding: "44px 28px 46px" }} />
           <Stage at={cue(["Saat", "Itu"])} n={6} period="[成人前期|せいじんぜんき]" pid="dewasa muda" task="[親密性|しんみつせい]" tid="kedekatan" big hl />
         </Col>
       </Fader>
@@ -200,7 +210,7 @@ const Tangga: React.FC = () => {
         <SubHead jp="★ [成人期|せいじんき]" id="usia dewasa" cue="Berikutnya" />
         <Col>
           <Dim at={cue("membesarkan")} icon="family" jp="[子育|こそだ]て" id="membesarkan anak" size={48} />
-          <Stage at={cue(["Berikutnya", "Inilah"])} n={7} period="[成人期|せいじんき]" pid="dewasa" task="[生殖性|せいしょくせい]" tid="peduli pada generasi berikutnya" big hl />
+          <Stage at={cue(["Berikutnya", "Inilah"])} n={7} period="[成人期|せいじんき]" pid="dewasa" task="[生殖性|せいしょくせい]" tid={"peduli pada\ngenerasi berikutnya"} big hl />
           <Dim at={cue("Jebakannya")} icon="bulb" jp="「[子|こ]どもを[産|う]む」だけではない" id="bukan hanya soal punya anak" size={44} />
         </Col>
       </Fader>
@@ -256,7 +266,7 @@ export const SPEC84: UnitSpec = {
     icons: ["question"],
   },
   hookCue: "Saat",
-  title: { cue: "Temanya", jp: "こころの[発達|はったつ]① エリクソンの8[段階|だんかい]", id: "delapan tahap perkembangan hati", icons: ["stairs"], size: 58, cardLead: 30 },
+  title: { cue: "Temanya", jp: "エリクソンの8[段階|だんかい]", id: "delapan tahap\nperkembangan hati", icons: ["stairs"], size: 76, cardLead: 30 },
   scenes: [{ id: "tangga", cue: "Menurut", spec: { kind: "custom", C: Tangga }, enter: "slide" }],
   recap: {
     cue: "Ingat",

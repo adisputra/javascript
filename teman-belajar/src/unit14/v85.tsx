@@ -143,25 +143,25 @@ const Tipe: React.FC = () => {
       <Fader from={b[0]} to={b[1]} first>
         <SubHead jp="ライチャードの5[類型|るいけい]" id="lima tipe kepribadian lansia" size={60} />
         <Col>
-          <Dim at={cue("meneliti")} icon="clipboard" jp="[高齢|こうれい]の[男性|だんせい]を[研究|けんきゅう]" id="meneliti para pria lanjut usia" size={46} />
-          <Dim at={cue("Ini")} icon="bulb" jp={"[理論|りろん]です。\nレッテルではありません"} id={"teori, bukan cap untuk\norang yang kamu rawat"} size={54} hl style={{ padding: "26px 28px 28px" }} />
+          <Dim at={cue("meneliti")} icon="clipboard" jp="[高齢|こうれい]の[男性|だんせい]を[研究|けんきゅう]" id="meneliti para pria lanjut usia" size={48} style={{ padding: "30px 28px 32px" }} />
+          <Dim at={cue("Ini")} icon="bulb" jp={"[理論|りろん]です。\nレッテルではありません"} id={"teori, bukan cap untuk\norang yang kamu rawat"} size={56} hl style={{ padding: "40px 28px 42px" }} />
         </Col>
       </Fader>
 
       <Fader from={b[1]} to={b[2]}>
         <SubHead jp="① [円熟型|えんじゅくがた]" id="tipe matang" cue="Pertama" />
         <Col>
-          <Dim at={cue("menerima")} icon="sun" jp="[受|う]け[入|い]れる＋[活動的|かつどうてき]" id="menerima masa tua dan tetap aktif" size={54} hl style={{ padding: "34px 28px 36px" }} />
-          <Dim at={cue("Misalnya")} icon="people" jp="[例|れい]：[趣味|しゅみ]、[友人|ゆうじん]と[会|あ]う" id={"misalnya menikmati hobi,\nsenang bertemu teman"} size={50} style={{ padding: "34px 28px 36px" }} />
+          <Dim at={cue("menerima")} icon="sun" jp="[受|う]け[入|い]れる＋[活動的|かつどうてき]" id="menerima masa tua dan tetap aktif" size={58} hl style={{ padding: "54px 28px 56px" }} />
+          <Dim at={cue("Misalnya")} icon="people" jp="[例|れい]：[趣味|しゅみ]、[友人|ゆうじん]と[会|あ]う" id={"misalnya menikmati hobi,\nsenang bertemu teman"} size={54} style={{ padding: "54px 28px 56px" }} />
         </Col>
       </Fader>
 
       <Fader from={b[2]} to={b[3]}>
         <SubHead jp="② [依存型|いぞんがた]" id="tipe bergantung" cue="Kedua" />
         <Col>
-          <Dim at={cue("pasif")} icon="house" jp="[受|う]け[入|い]れる＋[受|う]け[身|み]" id="menerima, tetapi pasif" size={48} hl />
-          <Dim at={cue(["Kedua", "Misalnya"])} icon="people" jp="[家|いえ]のことは[家族|かぞく]に[任|まか]せる" id="urusan rumah diserahkan kepada keluarga" size={42} />
-          <Dim at={cue("Karena")} icon="house" jp="[別名|べつめい]：[安楽|あんらく]いす[型|がた]" id="disebut juga tipe kursi santai" size={46} />
+          <Dim at={cue("pasif")} icon="house" jp="[受|う]け[入|い]れる＋[受|う]け[身|み]" id="menerima, tetapi pasif" size={52} hl style={{ padding: "32px 28px 34px" }} />
+          <Dim at={cue(["Kedua", "Misalnya"])} icon="people" jp="[家|いえ]のことは[家族|かぞく]に[任|まか]せる" id={"urusan rumah diserahkan\nkepada keluarga"} size={46} style={{ padding: "32px 28px 34px" }} />
+          <Dim at={cue("Karena")} icon="house" jp="[別名|べつめい]：[安楽|あんらく]いす[型|がた]" id="disebut juga tipe kursi santai" size={50} style={{ padding: "32px 28px 34px" }} />
         </Col>
       </Fader>
 
@@ -188,9 +188,9 @@ const Tipe: React.FC = () => {
 
       <Fader from={b[5]} to={b[6]}>
         <SubHead jp="エイジズム" id="prasangka karena usia" cue="Lalu" />
-        <Col>
-          <Dim at={b[5]} icon="alert" jp="[年齢|ねんれい]による[偏見|へんけん]・[差別|さべつ]" id={"prasangka atau diskriminasi\nkarena usia"} size={52} style={{ padding: "34px 28px 36px" }} />
-          <Dim at={cue(["Lalu", "Contohnya"])} icon="alert" jp="✕「[高齢|こうれい]だからできない」" id={"\u201csudah tua, pasti tidak bisa\u201d"} size={52} hl style={{ padding: "34px 28px 36px" }} />
+        <Col gap={28}>
+          <Dim at={b[5]} icon="alert" jp="[年齢|ねんれい]による[偏見|へんけん]・[差別|さべつ]" id={"prasangka atau diskriminasi\nkarena usia"} size={56} style={{ padding: "56px 28px 58px" }} />
+          <Dim at={cue(["Lalu", "Contohnya"])} icon="alert" jp="✕「[高齢|こうれい]だからできない」" id={"\u201csudah tua, pasti tidak bisa\u201d"} size={56} hl style={{ padding: "56px 28px 58px" }} />
         </Col>
       </Fader>
 
@@ -231,7 +231,7 @@ export const SPEC85: UnitSpec = {
     icons: ["question"],
   },
   hookCue: "Sama-sama",
-  title: { cue: "Temanya", jp: "こころの[発達|はったつ]② [老年期|ろうねんき]の[心理|しんり]", id: "keadaan hati di masa lansia", icons: ["thought"], size: 60, cardLead: 30 },
+  title: { cue: "Temanya", jp: "[老年期|ろうねんき]の[心理|しんり]", id: "keadaan hati di masa lansia", icons: ["thought"], size: 76, cardLead: 30 },
   scenes: [{ id: "tipe", cue: "Seorang", spec: { kind: "custom", C: Tipe }, enter: "slide" }],
   recap: {
     cue: "Ingat",
