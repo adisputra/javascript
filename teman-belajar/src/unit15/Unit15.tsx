@@ -649,7 +649,7 @@ const Title: React.FC = () => {
           <div style={{ fontSize: s.title.size ?? 92, fontWeight: 900, color: O, lineHeight: 1.45, whiteSpace: "nowrap" }}>
             <Jp text={s.title.jp} kanaColor={INK} />
           </div>
-          <div style={{ fontSize: 46, fontWeight: 900, color: INK }}>{s.title.id}</div>
+          <div style={{ fontSize: 46, fontWeight: 900, color: INK, whiteSpace: "pre-line" }}>{s.title.id}</div>
           <div style={{ marginTop: 14 }}>
             <IconStrip icons={s.title.icons} size={120} t={card} />
           </div>

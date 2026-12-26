@@ -136,9 +136,9 @@ const Who: React.FC<{ at: number; icon: Icon15Kind; jp: string; id: string }> = 
   const o = useLit(at);
   const { od } = useTone();
   return (
-    <Card accent={O} style={{ flex: 1, padding: "16px 14px 20px", display: "flex", flexDirection: "column", alignItems: "center", gap: 6, textAlign: "center", ...op(o) }}>
-      <Icon15 kind={icon} size={110} />
-      <div style={{ fontSize: 50, fontWeight: 900, color: INK, lineHeight: 1.45, whiteSpace: "pre-line" }}>
+    <Card accent={O} style={{ flex: 1, padding: "28px 14px 32px", display: "flex", flexDirection: "column", alignItems: "center", gap: 10, textAlign: "center", ...op(o) }}>
+      <Icon15 kind={icon} size={140} />
+      <div style={{ fontSize: 56, fontWeight: 900, color: INK, lineHeight: 1.45, whiteSpace: "pre-line" }}>
         <Jp text={jp} kanaColor={INK} />
       </div>
       <div style={{ fontSize: 28, fontWeight: 900, color: od, lineHeight: 1.25, whiteSpace: "pre-line" }}>{id}</div>
@@ -161,8 +161,8 @@ const Gedung: React.FC = () => {
       <Fader from={b[0]} to={b[1]} first>
         <SubHead jp="① [老人福祉法|ろうじんふくしほう]" id="UU kesejahteraan lansia" />
         <Col top={DETAIL_A}>
-          <Dim at={cue("1963")} icon="calendar" jp="1963[年|ねん]にできた" id="lahir tahun 1963" size={56} hl style={{ padding: "26px 28px 28px" }} />
-          <Dim at={cue("Isinya")} icon="clipboard" jp={"[高齢者|こうれいしゃ]の[施設|しせつ]などを\n[決|き]める"} id="antara lain mengatur fasilitas untuk lansia" size={50} />
+          <Dim at={cue("1963")} icon="calendar" jp="1963[年|ねん]にできた" id="lahir tahun 1963" size={56} hl style={{ padding: "40px 28px 42px" }} />
+          <Dim at={cue("Isinya")} icon="clipboard" jp={"[高齢者|こうれいしゃ]の[施設|しせつ]などを\n[決|き]める"} id="antara lain mengatur fasilitas untuk lansia" size={50} style={{ padding: "34px 28px 36px" }} />
         </Col>
       </Fader>
 
@@ -176,7 +176,7 @@ const Gedung: React.FC = () => {
       </Fader>
 
       <Fader from={b[2]} to={b[3]}>
-        <SubHead jp="もう一つの[名前|なまえ]は？" id="dari mana nama keduanya?" cue="Lalu" />
+        <SubHead jp="もう[一|ひと]つの[名前|なまえ]は？" id="dari mana nama keduanya?" cue="Lalu" />
         <Col top={DETAIL_A}>
           <Dim at={cue("2000")} icon="calendar" jp="2000[年|ねん] [介護保険|かいごほけん]スタート" id="asuransi kaigo dimulai" size={46} />
           <Dim at={cue("Tokuyou")} icon="shield" jp={"[介護保険法|かいごほけんほう]の[指定|してい]を\n[受|う]けた[特養|とくよう]"} id="tokuyou yang ditunjuk dalam sistem itu" size={44} />
@@ -193,16 +193,28 @@ const Gedung: React.FC = () => {
       </Fader>
 
       <Fader from={b[4]}>
-        <SubHead jp="[入|はい]り[方|かた]も二つ" id="cara masuknya juga ada dua" cue="Cara" />
+        <SubHead jp="[入|はい]り[方|かた]も[二|ふた]つ" id="cara masuknya juga ada dua" cue="Cara" />
         <Col top={DETAIL_A}>
           <div style={{ display: "flex", gap: 16 }}>
             <Equal at={cue("Umumnya")} on={frame >= cue("Umumnya") - 4 && frame < cue("Namun") - 4} icon="contractOk" title="[契約|けいやく]" sub="ふつうはこちら" id={"umumnya: kontrak\ndengan asuransi kaigo"} />
-            <Equal at={cue("Namun")} on={frame >= cue("Namun") - 4} icon="cityHall" title="[措置|そち]" sub="[市|し]が[決|き]める" id={"keadaan memaksa:\npemerintah kota memutuskan"} />
+            <Equal at={cue("Namun")} on={frame >= cue("Namun") - 4} icon="cityHall" title="[措置|そち]" sub="[市町村|しちょうそん]が[決|き]める" id={"keadaan memaksa:\npemerintah kota memutuskan"} />
           </div>
-          <Dim at={cue("Contohnya")} icon="shield" jp="[例|れい]：[虐待|ぎゃくたい]から[守|まも]るとき" id="contoh: saat beliau perlu dilindungi dari kekerasan" size={44} />
+          <Dim at={cue("Contohnya")} icon="shield" jp="[例|れい]：[虐待|ぎゃくたい]から[守|まも]るとき" id="contoh: perlu dilindungi dari kekerasan" size={44} />
         </Col>
       </Fader>
     </AbsoluteFill>
+  );
+};
+
+/** small note under the "pelapor" card, lit together with it */
+const Note: React.FC<{ at: number }> = ({ at }) => {
+  const o = useLit(at);
+  const { od } = useTone();
+  return (
+    <div className="tight" style={{ fontSize: 29, fontWeight: 800, color: CLAY_MUTED, textAlign: "right", lineHeight: 1.5, paddingBottom: 8, ...op(o) }}>
+      <Jp text="※うその[通報|つうほう]などは[除|のぞ]く" kanaColor={CLAY_MUTED} />
+      <div style={{ color: od, fontSize: 28 }}>kecuali laporan palsu dan sejenisnya</div>
+    </div>
   );
 };
 
@@ -211,13 +223,12 @@ const DETAIL_B = 400;
 const Hou2: React.FC = () => {
   const cue = useCue();
   const b = [cue(), cue("Jenisnya"), cue("Bagaimana")];
-  const { od } = useTone();
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <Fader from={b[0]} to={b[1]} first>
         <SubHead jp="② [高齢者虐待防止法|こうれいしゃぎゃくたいぼうしほう]" id="UU pencegahan kekerasan terhadap lansia" size={54} />
         <Col top={DETAIL_B + 20}>
-          <Dim at={cue("Tujuannya")} icon="shield" jp="65[歳|さい][以上|いじょう]の[人|ひと]を[守|まも]る" id="mencegah kekerasan terhadap lansia 65+" size={50} hl />
+          <Dim at={cue("Tujuannya")} icon="shield" jp="65[歳|さい][以上|いじょう]の[人|ひと]を[守|まも]る" id="mencegah kekerasan terhadap lansia 65+" size={50} hl style={{ padding: "28px 28px 30px" }} />
           <div style={{ fontSize: 34, fontWeight: 900, color: CLAY_MUTED, padding: "4px 8px 0" }}>Pelakunya bisa:</div>
           <div style={{ display: "flex", gap: 16 }}>
             <Who at={cue("keluarga")} icon="family" jp="[養護者|ようごしゃ]" id={"keluarga atau\norang yang merawat"} />
@@ -230,7 +241,7 @@ const Hou2: React.FC = () => {
         <SubHead jp="[虐待|ぎゃくたい]は5[種類|しゅるい]" id="lima jenis kekerasan" cue="Jenisnya" />
         <Col top={DETAIL_B} gap={16}>
           <KindRow at={cue("Shintaiteki")} icon="body" jp="[身体的虐待|しんたいてきぎゃくたい]" id="menyakiti tubuh" />
-          <KindRow at={cue("Houki")} icon="alert" jp="[介護|かいご]・[世話|せわ]の[放棄|ほうき]・[放任|ほうにん]" id="menelantarkan, mis. tidak memberi cukup makan" />
+          <KindRow at={cue("Houki")} icon="alert" jp="[介護|かいご]・[世話|せわ]の[放棄|ほうき]・[放任|ほうにん]" id="menelantarkan, mis. tidak cukup diberi makan" />
           <KindRow at={cue("Shinriteki")} icon="thought" jp="[心理的虐待|しんりてきぎゃくたい]" id="melukai perasaan, mis. menghina" />
           <KindRow at={cue("Seiteki")} icon="dignity" jp="[性的虐待|せいてきぎゃくたい]" id="pelecehan seksual" />
           <KindRow at={cue("Keizaiteki")} icon="wallet" jp="[経済的虐待|けいざいてきぎゃくたい]" id="memakai uang beliau tanpa izin" />
@@ -243,9 +254,7 @@ const Hou2: React.FC = () => {
           <Dim at={cue("wajib")} icon="cityHall" jp={"[市町村|しちょうそん]へすぐ\n[通報|つうほう]する[義務|ぎむ]"} id="wajib segera lapor ke pemerintah kota" size={52} hl />
           <Dim at={cue("Buktinya")} icon="magnifier" jp={"[確|たし]かな[証拠|しょうこ]が\nなくても[通報|つうほう]"} id="bukti tidak harus pasti" size={46} />
           <Dim at={cue("Pelapor")} icon="shield" jp={"[通報|つうほう]した[職員|しょくいん]は\n[守|まも]られる"} id="pelapor pun dilindungi" size={46} />
-          <div className="tight" style={{ fontSize: 26, fontWeight: 800, color: CLAY_MUTED, textAlign: "right", lineHeight: 1.6, paddingBottom: 8 }}>
-            <Jp text="※うその[通報|つうほう]などは[除|のぞ]く" kanaColor={CLAY_MUTED} /> <span style={{ color: od }}>kecuali laporan palsu dan sejenisnya</span>
-          </div>
+          <Note at={cue("Pelapor")} />
         </Col>
       </Fader>
     </AbsoluteFill>
@@ -278,7 +287,7 @@ export const SPEC83: UnitSpec = {
     icons: ["house24"],
   },
   hookCue: "Satu",
-  title: { cue: "Temanya", jp: "[高齢者福祉|こうれいしゃふくし] [二|ふた]つの[法律|ほうりつ]", id: "kesejahteraan lansia: dua undang-undang", icons: ["building"], size: 66, cardLead: 30 },
+  title: { cue: "Temanya", jp: "[高齢者福祉|こうれいしゃふくし] [二|ふた]つの[法律|ほうりつ]", id: "kesejahteraan lansia:\ndua undang-undang", icons: ["building"], size: 66, cardLead: 30 },
   scenes: [
     { id: "gedung", cue: "Mulai", spec: { kind: "custom", C: Gedung }, enter: "slide" },
     { id: "hou2", cue: "Undang-undang", spec: { kind: "custom", C: Hou2 }, enter: "slide" },
@@ -306,11 +315,11 @@ export const SPEC83: UnitSpec = {
     ask: "どの[虐待|ぎゃくたい]ですか。",
     idLines: ["[福田|ふくだ]さん demam tinggi tiga hari.", "Petugas tahu, tetapi tidak memberi tahu perawat", "dan tidak membawanya ke dokter.", "Jenis yang mana?"],
     askCue: "Jenis",
-    A: { jp: "[介護|かいご]・[世話|せわ]の[放棄|ほうき]・[放任|ほうにん]。[何|なに]もしなかったから", id: "menelantarkan, karena petugas tidak bertindak", size: 32 },
-    B: { jp: "[身体的虐待|しんたいてきぎゃくたい]。[体|からだ]の[具合|ぐあい]が[悪|わる]くなるから", id: "menyakiti tubuh, karena kondisi tubuhnya memburuk", size: 32 },
+    A: { jp: "[介護|かいご]・[世話|せわ]の[放棄|ほうき]・[放任|ほうにん]。[何|なに]もしなかったから", id: "menelantarkan,\nkarena petugas tidak bertindak", size: 32 },
+    B: { jp: "[身体的虐待|しんたいてきぎゃくたい]。[体|からだ]の[具合|ぐあい]が[悪|わる]くなるから", id: "menyakiti tubuh,\nkarena kondisi tubuhnya memburuk", size: 32 },
     bEnd: ["B", "memburuk"],
-    size: 30,
-    answer: { letter: "A", why: "[必要|ひつよう]な[世話|せわ]をしない＝[放棄|ほうき]", whyId: "Tidak memberi perawatan yang perlu berarti menelantarkan" },
+    size: 34,
+    answer: { letter: "A", why: "[必要|ひつよう]な[世話|せわ]をしない＝[放棄|ほうき]", whyId: "Tidak memberi perawatan yang perlu\nberarti menelantarkan" },
   },
   ctaCue: "Simpan",
   closing: "site",
