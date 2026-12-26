@@ -282,7 +282,7 @@ const Kisei: React.FC = () => {
       </Fader>
 
       <Fader from={b[6]}>
-        <SubHead jp="どれも[自然|しぜん]なこと" id="semua ini alami" cue="Semua" />
+        <SubHead jp="どれも[自然|しぜん]なこと" id="semua ini wajar" cue="Semua" />
         <Col>
           <Dim at={b[6]} icon="dignity" jp="こころを[守|まも]る[自然|しぜん]な[働|はたら]き" id="cara alami hati melindungi diri" size={48} style={BIG} />
           <Dim at={cue("Jangan")} icon="consult" jp="[責|せ]めない・[急|いそ]がせない・[聴|き]く" id={"jangan menyalahkan,\njangan mendesak, dengarkan"} size={46} hl style={BIG} />

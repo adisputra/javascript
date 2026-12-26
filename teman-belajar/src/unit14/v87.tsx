@@ -236,7 +236,7 @@ const CURVES: { key: string; jp: string; pts: Pt[]; label: Pt }[] = [
 ];
 const GX = L + 70;
 const GW = W - 110;
-const GY = 378;
+const GY = 396;
 const GH = 360;
 const px = (a: number) => GX + (a / 20) * GW;
 const py = (v: number) => GY + GH - (v / 200) * GH;
@@ -278,6 +278,9 @@ const Graph: React.FC<{ active: string | null }> = ({ active }) => {
           <Jp text={c.jp} kanaColor={INK} />
         </div>
       ))}
+      <div style={{ position: "absolute", left: GX + 18, top: GY - 22, fontSize: 24, fontWeight: 900, color: od, lineHeight: 1.6 }}>
+        <Jp text="[大|おお]きさ" kanaColor={od} />
+      </div>
       <div style={{ position: "absolute", left: GX - 30, top: GY + GH + 10, fontSize: 26, fontWeight: 900, color: od, lineHeight: 1.6 }}>
         <Jp text="[生|う]まれた[時|とき]" kanaColor={od} />
       </div>
@@ -337,7 +340,7 @@ const Kyokusen: React.FC = () => {
       <Fader from={b[4]}>
         <SubHead jp="[生殖型|せいしょくがた]" id="organ reproduksi" cue="Seishoku-gata" />
         <Col top={CARD}>
-          <Dim at={cue("Lama")} icon="adult" jp="[思春期|ししゅんき]から[急|きゅう]に" id={"lama tenang, lalu cepat tumbuh\nsejak pubertas"} size={54} hl style={{ padding: "76px 28px 78px" }} />
+          <Dim at={cue("Lama")} icon="adult" jp="[思春期|ししゅんき]から[急|きゅう]に[伸|の]びる" id={"lama tenang, lalu cepat tumbuh\nsejak pubertas"} size={54} hl style={{ padding: "76px 28px 78px" }} />
         </Col>
       </Fader>
     </AbsoluteFill>
@@ -395,7 +398,7 @@ export const SPEC87: UnitSpec = {
     person: KUBO,
     avatarBadge: "scale",
     who: "[久保|くぼ]さん",
-    lines: ["[久保|くぼ]さんの[孫|まご]は3kgで[生|う]まれ、[今|いま]は6kgです。", "[首|くび]はほぼすわりましたが、[寝返|ねがえ]りはまだです。"],
+    lines: ["[久保|くぼ]さんの[孫|まご]は3kgで[生|う]まれ、[今|いま]は6kgです。", "[首|くび]はほぼすわりましたが、", "[寝返|ねがえ]りはまだです。"],
     ask: "[今|いま]、[何|なん]か[月|げつ]くらいですか。",
     idLines: ["Cucu [久保|くぼ]さん lahir 3 kg, sekarang 6 kg.", "Lehernya sudah hampir tegak,", "tetapi belum bisa berguling.", "Kira-kira umur berapa?"],
     askCue: "Kira-kira",

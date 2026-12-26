@@ -79,7 +79,7 @@ const Vessel: React.FC<{ kind: "block" | "crack"; on: number }> = ({ kind, on })
           c.x > x0 + 20 && c.x < x1 - 20 ? <ellipse key={i} cx={c.x} cy={y + c.dy * 22} rx={22} ry={15} fill={DARK} opacity={0.85} /> : null,
         )}
         {kind === "block" && (
-          <g opacity={on}>
+          <g>
             <ellipse cx={stop} cy={y} rx={44} ry={50} fill="#7A6458" />
             <ellipse cx={stop - 12} cy={y - 16} rx={14} ry={10} fill="#9C887C" />
           </g>
@@ -149,7 +149,13 @@ const Jenis: React.FC = () => {
         <div style={{ position: "absolute", left: 290, top: 400 }}>
           <OrganImg name="brain_lobes" width={500} hl={{ cerebrum: surf }} />
         </div>
-        <Tag jp="[表面|ひょうめん]" style={{ left: 110, top: 440, opacity: surf }} />
+        <svg width={1080} height={900} style={{ position: "absolute", left: 0, top: 0, opacity: surf }}>
+          <g fill="none" stroke={O} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M262 488 Q300 450 352 440" />
+            <path d="M322 424 L356 439 L330 466" />
+          </g>
+        </svg>
+        <Tag jp="[表面|ひょうめん]" style={{ left: 100, top: 440, opacity: surf }} />
         <Col top={790} gap={18}>
           <Dim at={cue("permukaan")} icon="alert" jp="[脳|のう]の[表面|ひょうめん]の[血管|けっかん]が[破|やぶ]れる" id="pembuluh darah pecah di permukaan otak" size={44} hl style={BIG} />
           <Dim at={cue("khasnya")} icon="thought" jp="[突然|とつぜん]の[激|はげ]しい[頭痛|ずつう]" id="sakit kepala hebat yang datang mendadak" size={46} style={BIG} />
@@ -242,7 +248,7 @@ const Fast: React.FC = () => {
       </Fader>
 
       <Fader from={b[1]} to={b[2]}>
-        <SubHead jp="すぐ[救急車|きゅうきゅうしゃ]" id="segera panggil ambulans" cue={["keluar", "Satu"]} />
+        <SubHead jp="すぐ119[番|ばん]！" id="segera panggil ambulans (119)" cue={["keluar", "Satu"]} />
         <Col top={CARD} gap={20}>
           <Dim at={cue("segera")} icon="phone" jp="[一|ひと]つでも[急|きゅう]に[出|で]たら、すぐ[救急車|きゅうきゅうしゃ]" id={"satu tanda saja muncul mendadak,\nsegera panggil ambulans"} size={42} hl style={BIG} />
           <Dim at={cue("Minta")} icon="people" jp="[看護師|かんごし]に[知|し]らせる" id={"minta rekan memberi tahu perawat,\nsesuai aturan tempat kerja"} size={46} style={BIG} />
@@ -314,6 +320,37 @@ const BackView: React.FC<{ on: number }> = ({ on }) => {
   );
 };
 
+// ---------- 5d: a table seen from above, one half faded (no brain side, not the quiz's meal) ----------
+const Table: React.FC = () => {
+  const cx = 540;
+  const top = 400;
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 760 }}>
+      <svg width={1080} height={760} style={{ position: "absolute", left: 0, top: 0 }}>
+        <rect x={cx - 340} y={top} width={680} height={270} rx={40} fill="#E3C7A1" />
+        <rect x={cx - 320} y={top + 16} width={640} height={238} rx={30} fill="#EED8B8" />
+        {/* left: plate with bread, glasses */}
+        <circle cx={cx - 190} cy={top + 128} r={74} fill="#FFFFFF" stroke="#D8CCBF" strokeWidth={5} />
+        <ellipse cx={cx - 200} cy={top + 124} rx={36} ry={26} fill="#D99A5B" />
+        <g fill="none" stroke="#6E5A4E" strokeWidth={6}>
+          <circle cx={cx - 70} cy={top + 200} r={22} />
+          <circle cx={cx - 18} cy={top + 200} r={22} />
+          <path d={`M${cx - 48} ${top + 200} h8`} />
+        </g>
+        {/* right: cup, apple, book */}
+        <circle cx={cx + 90} cy={top + 90} r={38} fill="#FFFFFF" stroke="#D8CCBF" strokeWidth={5} />
+        <circle cx={cx + 90} cy={top + 90} r={24} fill="#B98B62" />
+        <circle cx={cx + 220} cy={top + 120} r={34} fill={O} />
+        <path d={`M${cx + 220} ${top + 88} q8 -14 18 -14`} stroke="#6E8B4E" strokeWidth={6} fill="none" strokeLinecap="round" />
+        <rect x={cx + 70} y={top + 160} width={130} height={72} rx={10} fill="#E8D3B0" stroke="#C2A47C" strokeWidth={4} />
+        {/* faded half */}
+        <rect x={cx - 360} y={top - 20} width={360} height={310} rx={30} fill={CLAY_BG} opacity={0.72} />
+        <line x1={cx} y1={top - 24} x2={cx} y2={top + 294} stroke="#B5A799" strokeWidth={5} strokeDasharray="14 12" />
+      </svg>
+    </div>
+  );
+};
+
 // ---------- scene 3: after-effects ----------
 const Kouishou: React.FC = () => {
   const cue = useCue();
@@ -324,8 +361,10 @@ const Kouishou: React.FC = () => {
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <Fader from={b[0]} to={b[1]} first>
         <SubHead jp="[後遺症|こういしょう]：[片麻痺|かたまひ]" id="gejala sisa: lumpuh satu sisi" />
-        <BackView on={on} />
-        <Col top={860} gap={18}>
+        <div style={{ position: "absolute", inset: 0, transform: "translateY(28px)" }}>
+          <BackView on={on} />
+        </div>
+        <Col top={884} gap={18}>
           <Dim at={cue("katamahi")} icon="body" jp="[片麻痺|かたまひ]" id="lumpuh satu sisi" size={50} />
           <Dim at={cue("berlawanan")} icon="alert" jp="[脳|のう]の[損傷|そんしょう]と[反対側|はんたいがわ]" id={"di sisi yang berlawanan\ndengan otak yang rusak"} size={46} hl />
         </Col>
@@ -348,19 +387,17 @@ const Kouishou: React.FC = () => {
         <Col top={390} gap={16}>
           <Dim at={cue("paham")} icon="consult" jp="[運動性失語|うんどうせいしつご]" id="paham, tetapi sulit berbicara" size={46} />
           <Dim at={cue("lancar")} icon="thought" jp="[感覚性失語|かんかくせいしつご]" id={"lancar berbicara,\ntetapi sulit memahami"} size={46} />
-          <Dim at={cue("Jadi")} icon="dignity" jp="[話|はな]せなくても、わかっていることがある" id="sulit bicara bukan berarti tidak mengerti" size={40} hl />
+          <Dim at={cue("Jadi")} icon="dignity" jp="[話|はな]せなくても、わかっていることがある" id="sulit bicara bukan berarti tidak mengerti" size={37} hl />
           <Dim at={cue("Pakailah")} icon="handSign" jp="[短|みじか]い[文|ぶん]・[絵|え]・ジェスチャー" id="kalimat pendek, gambar, gerakan tangan" size={44} />
         </Col>
       </Fader>
 
       <Fader from={b[3]}>
         <SubHead jp="[半側空間無視|はんそくくうかんむし]" id="satu sisi ruang tidak disadari" cue="Hansoku" size={60} />
-        <div style={{ position: "absolute", left: 540 - 130, top: 390, width: 260, height: 260, borderRadius: 130, background: CLAY_BG, boxShadow: CLAY_SHADOW, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <Icon15 kind="eyeWalk" size={170} />
-        </div>
+        <Table />
         <Col top={710} gap={20}>
-          <Dim at={b[3] + 30} icon="eyeWalk" jp="[片側|かたがわ]に[気|き]づかない" id="satu sisi ruang tidak disadari" size={48} style={BIG} />
-          <Dim at={cue("Matanya")} icon="eyeWalk" jp="[視力|しりょく]の[問題|もんだい]ではない" id={"matanya melihat, tetapi otaknya\ntidak memperhatikan sisi itu"} size={48} hl style={BIG} />
+          <Dim at={b[3] + 30} icon="thought" jp="[片側|かたがわ]に[気|き]づかない" id="satu sisi ruang tidak disadari" size={48} style={BIG} />
+          <Dim at={cue("Matanya")} icon="body" jp="[視力|しりょく]の[問題|もんだい]ではない" id={"matanya melihat, tetapi otaknya\ntidak memperhatikan sisi itu"} size={48} hl style={BIG} />
         </Col>
       </Fader>
     </AbsoluteFill>
@@ -403,7 +440,7 @@ export const SPEC88: UnitSpec = {
     rows: [
       { cue: "Tersumbat", jp: "[詰|つ]まる：[脳梗塞|のうこうそく]", id: "tersumbat", size: 46 },
       { cue: "Pecah", jp: "[破|やぶ]れる：[脳出血|のうしゅっけつ]・くも[膜下|まくか][出血|しゅっけつ]", id: "pecah", size: 38 },
-      { cue: "Wajah", jp: "[顔|かお]・[腕|うで]・[言葉|ことば] → [救急車|きゅうきゅうしゃ]", id: "wajah, lengan, ucapan → ambulans", size: 42 },
+      { cue: "Wajah", jp: "[顔|かお]・[腕|うで]・[言葉|ことば] → 119[番|ばん]", id: "wajah, lengan, ucapan → ambulans (119)", size: 42 },
     ],
   },
   quiz: {
