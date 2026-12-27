@@ -36,6 +36,8 @@ _Kuis: selama adegan 8–9 dan jeda berpikir, tanpa ✓/✕ dan tanpa sorotan. �
 _Pemicu dipakai pada kemunculan **pertama** setelah adegan sebelumnya. Adegan 4a ada di awal Bagian 2._
 
 ### Usulan gambar organ berlisensi
+_Status 27 Des: unduhan dari Commons masih ditolak (429). Video memakai gambar skema buatan sendiri, jadi caption tanpa kredit Servier. Bila gambar diganti ke Servier, tambahkan kredit dari `kredit-gambar-organ.md`._
+
 | Adegan | Gambar | Sumber | Status |
 |---|---|---|---|
 | 3a | Tulang normal dan tulang keropos | Servier Medical Art, "Severe osteoporosis" (kategori Rheumatology) | **perlu diunduh** |
@@ -103,7 +105,6 @@ Catatan TTS: cek dengar tiap istilah **sebelum** mengerjakan layar. Ejaan cadang
 
 ### Caption (draf)
 Tinggi badan berkurang dan punggung makin membungkuk bisa jadi tanda tulang yang patah. Video ini membahas 骨粗鬆症（こつそしょうしょう）, 関節（かんせつ）リウマチ, dan 変形性膝関節症（へんけいせいひざかんせつしょう）, lengkap dengan bedanya.
-Gambar organ: Servier Medical Art (lisensi disesuaikan dengan berkas yang dipakai).
 
 #介護福祉士 #kaigo #kaigofukushishi #belajarbahasajepang #kerjadijepang #tokuteiginou #骨粗鬆症 #関節リウマチ #変形性膝関節症 #TemanBelajar
 
