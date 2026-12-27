@@ -169,8 +169,9 @@ const Alir: React.FC = () => {
       </Fader>
       <Fader from={b[1]}>
         <SubHead jp="さっきの[答|こた]え" id="jawaban pertanyaan di awal" />
-        <Col top={460}>
-          <Dim at={cue("mulut")} icon="mouth" jp="[食|た]べなくても[口腔|こうくう]ケアは[必要|ひつよう]" id="mulut tetap perlu dibersihkan" size={46} hl style={{ padding: "110px 28px 112px" }} />
+        <Col top={440} gap={28}>
+          <Dim at={b[1]} icon="question" jp={"[口|くち]から[食|た]べない[人|ひと]に、\n[口腔|こうくう]ケアは[必要|ひつよう]？"} id="tidak makan lewat mulut: perlu dibersihkan?" size={46} style={{ padding: "56px 28px 58px" }} />
+          <Dim at={cue("mulut")} icon="mouth" jp="[食|た]べなくても[口腔|こうくう]ケアは[必要|ひつよう]" id="mulut tetap perlu dibersihkan" size={46} hl style={{ padding: "76px 28px 78px" }} />
         </Col>
       </Fader>
     </AbsoluteFill>
@@ -196,7 +197,7 @@ export const SPEC95: UnitSpec = {
   scenes: [
     { id: "syarat", cue: "Ini", spec: { kind: "custom", C: Syarat }, enter: "slide" },
     { id: "jalur", cue: "Ada", spec: { kind: "custom", C: Jalur }, enter: "slide" },
-    { id: "kakunin", cue: "Selang", spec: { kind: "custom", C: Kakunin }, enter: "slide" },
+    { id: "kakunin", cue: ["Ketiga", "Selang"], spec: { kind: "custom", C: Kakunin }, enter: "slide" },
     { id: "sebelum", cue: "Sebelum", spec: { kind: "custom", C: Sebelum }, enter: "slide" },
     { id: "posisi", cue: "Naikkan", spec: { kind: "custom", C: Posisi }, enter: "slide" },
     { id: "alir", cue: "Alirkan", spec: { kind: "custom", C: Alir }, enter: "slide" },
@@ -213,7 +214,7 @@ export const SPEC95: UnitSpec = {
     cue: "Sekarang",
     person: NAKANO,
     who: "[中野|なかの]さん",
-    lines: ["[中野|なかの]さんは[経鼻経管栄養|けいびけいかんえいよう]です。", "[始|はじ]める[前|まえ]、[管|くだ]の[印|しるし]が[少|すこ]し[外|そと]にずれていました。", "せきや[苦|くる]しさはありません。"],
+    lines: ["[中野|なかの]さんは[経鼻経管栄養|けいびけいかんえいよう]です。", "[開始前|かいしまえ]、[管|くだ]の[印|しるし]が[少|すこ]し[外|そと]にずれています。", "せきや[苦|くる]しさはありません。"],
     ask: "どうしますか。",
     idLines: ["[中野|なかの]さん memakai selang hidung. Sebelum mulai,", "tanda di selangnya bergeser sedikit ke luar.", "Beliau tidak batuk dan tidak sesak.", "Apa yang dilakukan petugas?"],
     askCue: "Apa",

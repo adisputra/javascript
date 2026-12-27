@@ -37,9 +37,9 @@ const Teigi: React.FC = () => {
       <Fader from={b[1]}>
         <SubHead jp="[合格|ごうかく]だけでは[名乗|なの]れない" id="lulus ujian saja belum cukup" cue="Jadi" />
         <TileRow
-          top={420}
-          height={300}
-          jpSize={40}
+          top={430}
+          height={330}
+          jpSize={42}
           active={flow}
           items={[
             { icon: "clipboard", jp: "[合格|ごうかく]", id: "lulus ujian" },
@@ -47,6 +47,9 @@ const Teigi: React.FC = () => {
             { icon: "card", jp: "[介護福祉士|かいごふくしし]", id: "baru memakai namanya" },
           ]}
         />
+        <Col top={810}>
+          <Dim at={cue("resmi")} icon="card" jp="[名乗|なの]れるのは[登録後|とうろくご]" id="nama ini boleh dipakai setelah terdaftar" size={50} hl style={{ padding: "70px 28px 72px" }} />
+        </Col>
       </Fader>
     </AbsoluteFill>
   );
@@ -60,7 +63,7 @@ const Meishou: React.FC = () => {
       <SubHead jp="[名称独占|めいしょうどくせん]" id="nama yang dilindungi" />
       <Col top={420} gap={30}>
         <Dim at={cue("Artinya")} icon="card" jp="「[介護福祉士|かいごふくしし]」は[登録者|とうろくしゃ]だけ" id={"nama ini hanya boleh dipakai\noleh orang yang terdaftar"} size={46} hl style={{ padding: "80px 28px 82px" }} />
-        <Dim at={cue("denda")} icon="gavel" jp="[違反|いはん]：30[万円|まんえん][以下|いか]の[罰金|ばっきん]" id="orang lain memakainya: denda paling banyak 300 ribu yen" size={44} style={{ padding: "80px 28px 82px" }} />
+        <Dim at={cue("denda")} icon="gavel" jp="[違反|いはん]：30[万円|まんえん][以下|いか]の[罰金|ばっきん]" id={"orang lain memakainya:\ndenda paling banyak 300 ribu yen"} size={44} style={{ padding: "80px 28px 82px" }} />
       </Col>
     </AbsoluteFill>
   );
@@ -73,7 +76,7 @@ const Gimu: React.FC = () => {
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <SubHead jp="5つの[義務|ぎむ]" id="lima kewajiban" />
       <Col top={400} gap={14}>
-        <Dim at={cue("Satu")} icon="people" jp="① [誠実義務|せいじつぎむ]" id="bekerja dengan tulus, demi martabat dan kemandirian" size={42} />
+        <Dim at={cue("Satu")} icon="people" jp="① [誠実義務|せいじつぎむ]" id={"bekerja dengan tulus,\ndemi martabat dan kemandirian beliau"} size={42} />
         <Dim at={cue("Dua")} icon="alert" jp="② [信用失墜行為|しんようしっついこうい]の[禁止|きんし]" id="jangan merusak nama baik profesi" size={42} />
         <Dim at={cue("Tiga")} icon="shield" jp="③ [秘密保持義務|ひみつほじぎむ]" id="menjaga rahasia, juga setelah berhenti" size={42} hl />
         <Dim at={cue("Empat")} icon="meeting" jp="④ [連携|れんけい]" id="bekerja sama dengan pihak lain" size={42} />
@@ -90,8 +93,8 @@ const Sanksi: React.FC = () => {
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <SubHead jp="[罰則|ばっそく]のちがい" id="sanksinya berbeda" />
       <Col top={420} gap={30}>
-        <Dim at={cue("Membocorkan")} icon="gavel" jp="③ [秘密|ひみつ]を[漏|も]らす：[拘禁刑|こうきんけい]または[罰金|ばっきん]" id={"membocorkan rahasia: penjara maksimal 1 tahun,\natau denda maksimal 300 ribu yen"} size={38} hl style={{ padding: "70px 28px 72px" }} />
-        <Dim at={cue("Merusak")} icon="card" jp="② [信用失墜行為|しんようしっついこうい]：[登録|とうろく]の[取消|とりけ]しなど" id={"merusak nama baik: tanpa penjara di undang-undang ini,\ntetapi pendaftaran bisa dicabut"} size={38} style={{ padding: "70px 28px 72px" }} />
+        <Dim at={cue("Membocorkan")} icon="gavel" jp="③ [秘密|ひみつ]を[漏|も]らす：[拘禁刑|こうきんけい]または[罰金|ばっきん]" id={"membocorkan rahasia:\npenjara maksimal 1 tahun,\natau denda maksimal 300 ribu yen"} size={40} hl style={{ padding: "90px 28px 92px" }} />
+        <Dim at={cue("Merusak")} icon="card" jp="② [信用失墜行為|しんようしっついこうい]：[登録|とうろく]の[取消|とりけ]しなど" id={"merusak nama baik:\ntanpa penjara di undang-undang ini,\ntetapi pendaftaran bisa dicabut"} size={40} style={{ padding: "90px 28px 92px" }} />
       </Col>
     </AbsoluteFill>
   );
@@ -132,7 +135,7 @@ export const SPEC96: UnitSpec = {
     cue: "Sekarang",
     person: KOUNO,
     who: "[河野|こうの]さん",
-    lines: ["[河野|こうの]さんは[資格|しかく]がありませんが、", "[長|なが]く[介護|かいご]の[仕事|しごと]をしています。", "[名刺|めいし]には「[介護|かいご]スタッフ」と[書|か]いてあります。"],
+    lines: ["[河野|こうの]さんは[資格|しかく]がありませんが、", "[長|なが]く[介護|かいご]の[仕事|しごと]をしています。", "[名刺|めいし]には「[介護|かいご]スタッフ」とあります。"],
     ask: "この[法律|ほうりつ]に[違反|いはん]しますか。",
     idLines: ["[河野|こうの]さん tidak punya lisensi,", "tetapi sudah lama bekerja merawat lansia.", "Di kartu namanya tertulis 「[介護|かいご]スタッフ」.", "Apakah melanggar undang-undang ini?"],
     askCue: "Apakah",
