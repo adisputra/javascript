@@ -67,7 +67,11 @@ export type Icon15Kind =
   | "check"
   | "refund"
   | "stairs"
-  | "phone";
+  | "phone"
+  | "eye"
+  | "batteryLow"
+  | "moodWave"
+  | "glass";
 
 const Person: React.FC<{ x: number; y: number; s?: number; c?: string }> = ({ x, y, s = 1, c = O }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -496,6 +500,35 @@ const shapes: Record<Icon15Kind, React.ReactNode> = {
       </text>
       <path d="M70 80 Q94 56 74 28 Q60 10 40 16" stroke={OD} strokeWidth={7} fill="none" strokeLinecap="round" />
       <path d="M48 6 L36 16 L50 24" stroke={OD} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  ),
+  eye: (
+    <g>
+      <path d="M6 50 Q50 8 94 50 Q50 92 6 50 Z" fill={W} stroke={OD} strokeWidth={6} strokeLinejoin="round" />
+      <circle cx={50} cy={50} r={19} fill={O} />
+      <circle cx={50} cy={50} r={8} fill={INK} />
+      <circle cx={56} cy={43} r={4} fill={W} />
+    </g>
+  ),
+  batteryLow: (
+    <g>
+      <rect x={10} y={28} width={72} height={44} rx={10} fill={W} stroke={OD} strokeWidth={6} />
+      <rect x={84} y={40} width={8} height={20} rx={3} fill={OD} />
+      <rect x={18} y={36} width={16} height={28} rx={4} fill={O} />
+    </g>
+  ),
+  moodWave: (
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M8 50 L92 50" stroke={G} strokeWidth={4} strokeDasharray="6 6" />
+      <path d="M8 50 Q22 8 36 50 Q50 92 64 50 Q78 8 92 50" stroke={O} strokeWidth={9} />
+      <path d="M22 12 L22 4 M17 9 L22 4 L27 9" stroke={OD} strokeWidth={5} />
+      <path d="M50 88 L50 96 M45 91 L50 96 L55 91" stroke={OD} strokeWidth={5} />
+    </g>
+  ),
+  glass: (
+    <g>
+      <path d="M24 14 L76 14 L68 88 Q67 94 61 94 L39 94 Q33 94 32 88 Z" fill={W} stroke={OD} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M29 46 L71 46 L68 88 Q67 94 61 94 L39 94 Q33 94 32 88 Z" fill={O} opacity={0.75} />
     </g>
   ),
   stairs: (

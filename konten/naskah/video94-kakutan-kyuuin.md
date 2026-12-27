@@ -10,7 +10,7 @@
 _Catatan editor: ★★ di intro card, exam pill, label atas; label seri 喀痰吸引（かくたんきゅういん）②; jeda berpikir 2,5 dtk setelah pilihan B, lalu kartu JAWABAN ±3 dtk tanpa suara, lalu penutup logo TB + temanbelajarjp.com. Tanpa kalimat ajakan. Frame pertama = teks adegan 1 (sampul). Gaya clay (`look: "clay"`: neumorphism + claymorphism), oranye (#E8590C / #C2410C) atau abu-abu; tanpa gambar organ, tanpa foto, tanpa seragam, tanpa pink. Arti kartu dipecah di tanda " / "._
 _Visual utama: garis tiga tahap (前（まえ） → 中（ちゅう） → 後（あと）). Adegan 5b: selang clay sederhana dengan dua panah, masuk (abu-abu, polos) dan keluar (oranye, berputar). Jangan menggambar wajah kesakitan atau dahak._
 _Teks kecil 学習用（がくしゅうよう） untuk belajar ujian, bukan panduan praktik: tampil di adegan 3 sampai 6b._
-_Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, `medical`, `shield`, `clipboard`, `magnifier`, `alert`, `consult`, `box`, `eyeWalk`, `check` (hanya di INGAT)._
+_Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, `medical`, `shield`, `clipboard`, `magnifier`, `alert`, `consult`, `box`, `eye`, `check` (hanya di INGAT)._
 
 | Adegan | Kata pemicu di narasi | Teks layar | Ikon |
 |---|---|---|---|
@@ -23,7 +23,7 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | 5a | "Kedua, menyedot" | ② 吸引（きゅういん） menyedot ／ 「吸引（きゅういん）しますね」 beri tahu dulu ／ 口（くち）：ほおの内側（うちがわ）・舌（した）の上下（うえした） bagian dalam pipi, atas dan bawah lidah | `consult` |
 | 5b | "Di hidung" | 鼻（はな）：入（い）れるときは吸（す）わない masuk tanpa menyedot ／ 咽頭（いんとう）の手前（てまえ）まで hanya sampai sebelum tenggorokan ／ 回（まわ）しながらゆっくり引（ひ）き抜（ぬ）いて吸（す）う tarik pelan sambil diputar / dan menyedot ／ 出血（しゅっけつ）→中止（ちゅうし）して連絡（れんらく） ada darah: hentikan, hubungi perawat | `medical` |
 | 6a | "Ketiga, sesudahnya" | ③ 後片（あとかた）づけ sesudahnya ／ 外側（そとがわ）をふく→内側（うちがわ）を水（みず）で洗（あら）い流（なが）す lap bagian luar, / lalu bilas bagian dalam | `box` |
-| 6b | "Perhatikan wajah" | 顔色（かおいろ）・呼吸（こきゅう） warna wajah, napas ／ 痰（たん）の量（りょう）・色（いろ）・粘（ねば）り jumlah, warna, kekentalan ／ 記録（きろく） catat | `eyeWalk` |
+| 6b | "Perhatikan wajah" | 顔色（かおいろ）・呼吸（こきゅう） warna wajah, napas ／ 痰（たん）の量（りょう）・色（いろ）・粘（ねば）り jumlah, warna, kekentalan ／ 記録（きろく） catat | `eye` |
 | 7 (INGAT) | "Ingat." | 覚（おぼ）えよう — 入（い）れる：吸（す）わない masuk, tidak menyedot／引（ひ）き抜（ぬ）く：吸（す）う ditarik, menyedot／外側（そとがわ）→内側（うちがわ） lap luar, bilas dalam | `check` |
 | 8 (kuis) | "Sekarang, kuis." | クイズ — 石田（いしだ）さんは口（くち）の吸引（きゅういん）が終（お）わりました。「まだ痰（たん）がある」と言（い）いますが、顔色（かおいろ）が悪（わる）く、呼吸（こきゅう）が速（はや）いです。どうしますか。 Dahak 石田（いしだ）さん baru disedot dari mulut. / Beliau berkata, "Masih ada dahak." / Tetapi wajahnya pucat dan napasnya cepat. / Apa yang dilakukan petugas? | `question` |
 | 9 (pilihan) | "A." / "B." | A. もう吸引（きゅういん）しないで、すぐ看護師（かんごし）に知（し）らせる tidak menyedot lagi, / dan segera memberi tahu perawat ／ B. 本人（ほんにん）の希望（きぼう）なので、すぐもう一度（いちど）吸引（きゅういん）する langsung menyedot lagi, / karena beliau yang meminta | — |

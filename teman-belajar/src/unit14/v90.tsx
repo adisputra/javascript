@@ -121,7 +121,7 @@ const Gejala: React.FC = () => {
         "both",
         <SubHead jp="2つのグループ" id="gejalanya dibagi dua kelompok besar" />,
         <Col top={CARD + 70}>
-          <Dim at={b[0] + 30} icon="question" jp="[陽性|ようせい]と[陰性|いんせい]" id="yousei dan insei" size={52} style={{ padding: "100px 28px 102px" }} />
+          <Dim at={b[0] + 30} icon="question" jp="[陽性|ようせい]と[陰性|いんせい]" id="gejala yang bertambah dan yang berkurang" size={52} style={{ padding: "100px 28px 102px" }} />
         </Col>,
       )}
       {step(
@@ -141,7 +141,7 @@ const Gejala: React.FC = () => {
         "plus",
         <SubHead jp="[幻聴|げんちょう]" id="mendengar suara" cue={["Contohnya", "genchou"]} />,
         <Col top={CARD} gap={18}>
-          <Dim at={b[2] + 10} icon="consult" jp="[他|ほか]の[人|ひと]に[聞|き]こえない[声|こえ]が[聞|き]こえる" id="mendengar suara yang tidak didengar orang lain" size={40} hl style={BIG} />
+          <Dim at={b[2] + 10} icon="consult" jp="[他|ほか]の[人|ひと]に[聞|き]こえない[声|こえ]が[聞|き]こえる" id={"mendengar suara\nyang tidak didengar orang lain"} size={40} hl style={BIG} />
           <Dim at={cue("ejekan")} icon="consult" jp="[悪口|わるぐち]や[命令|めいれい]のことも" id="isinya bisa ejekan atau perintah" size={44} style={BIG} />
         </Col>,
       )}
@@ -153,7 +153,7 @@ const Gejala: React.FC = () => {
         <SubHead jp="[妄想|もうそう]" id="yakin pada hal yang tidak nyata" cue={["Lalu", "mousou"]} />,
         <Col top={CARD} gap={14}>
           <Dim at={b[3] + 10} icon="thought" jp="[本当|ほんとう]ではないことを[信|しん]じる" id="yakin pada hal yang tidak nyata" size={42} hl />
-          <Dim at={cue("diawasi")} icon="eyeWalk" jp="「[見張|みは]られている」" id="“Saya diawasi”" size={44} />
+          <Dim at={cue("diawasi")} icon="eye" jp="「[見張|みは]られている」" id="“Saya diawasi”" size={44} />
           <Dim at={cue("Pikirannya")} icon="consult" jp="[話|はなし]がまとまらない" id="pembicaraannya melompat-lompat" size={44} />
         </Col>,
       )}
@@ -162,7 +162,7 @@ const Gejala: React.FC = () => {
         b[5],
         false,
         "plus",
-        <SubHead jp="＋は「[良|よ]い」ではない" id="yousei bukan berarti bagus" cue="Kata" />,
+        <SubHead jp="＋は「[良|よ]い」ではない" id="tanda ＋ bukan berarti bagus" cue="Kata" />,
         <Col top={CARD + 70}>
           <Dim at={b[4] + 20} icon="question" jp="＝[何|なに]かが[増|ふ]えている" id="artinya, ada sesuatu yang bertambah" size={50} hl style={{ padding: "100px 28px 102px" }} />
         </Col>,
@@ -174,7 +174,7 @@ const Gejala: React.FC = () => {
         "minus",
         <SubHead jp="[陰性症状|いんせいしょうじょう]" id="hal yang tadinya ada menjadi berkurang" cue="Insei" />,
         <Col top={CARD + 70}>
-          <Dim at={b[5] + 20} icon="heart" jp="あったものが[減|へ]る" id="hal yang tadinya ada menjadi berkurang" size={50} hl style={{ padding: "100px 28px 102px" }} />
+          <Dim at={b[5] + 20} icon="batteryLow" jp="あったものが[減|へ]る" id="hal yang tadinya ada menjadi berkurang" size={50} hl style={{ padding: "100px 28px 102px" }} />
         </Col>,
       )}
       {step(
@@ -184,7 +184,7 @@ const Gejala: React.FC = () => {
         "minus",
         <SubHead jp="[陰性症状|いんせいしょうじょう]の[例|れい]" id="contohnya" cue={["Contohnya", "semangat"]} />,
         <Col top={CARD} gap={14}>
-          <Dim at={b[6]} icon="heart" jp="[意欲|いよく]の[低下|ていか]" id="semangat menurun" size={46} />
+          <Dim at={b[6]} icon="batteryLow" jp="[意欲|いよく]の[低下|ていか]" id="semangat menurun" size={46} />
           <Dim at={cue("ekspresi")} icon="people" jp="[感情|かんじょう]が[乏|とぼ]しい" id="ekspresi wajah berkurang" size={46} />
           <Dim at={cue("mengurung")} icon="house" jp="[閉|と]じこもる" id="mengurung diri" size={46} />
         </Col>,
@@ -196,11 +196,18 @@ const Gejala: React.FC = () => {
         "minus",
         <SubHead jp="なまけではない" id="ini bukan malas" cue={["diri", "Ini"]} />,
         <Col top={CARD + 70}>
-          <Dim at={cue("gejala")} icon="heart" jp="[症状|しょうじょう]です" id="ini gejala penyakit" size={60} hl style={{ padding: "100px 28px 102px" }} />
+          <Dim at={cue("gejala")} icon="medical" jp="[症状|しょうじょう]です" id="ini gejala penyakit" size={60} hl style={{ padding: "100px 28px 102px" }} />
         </Col>,
       )}
     </AbsoluteFill>
   );
+};
+
+/** small note under the medicine cards */
+const ObatNote: React.FC<{ at: number }> = ({ at }) => {
+  const { od } = useTone();
+  const t = useSpringAt(at + 15, 12);
+  return <div style={{ fontSize: 30, fontWeight: 900, color: od, textAlign: "center", opacity: t }}>ada keluhan soal obat? laporkan ke perawat</div>;
 };
 
 // ---------- scene 3: how to respond ----------
@@ -224,6 +231,7 @@ const Taiou: React.FC = () => {
         <Col top={440} gap={30}>
           <Dim at={cue("berhenti")} icon="pill" jp="[自己判断|じこはんだん]で[薬|くすり]をやめない" id={"jangan berhenti minum obat sendiri,\nwalaupun merasa sudah sehat"} size={46} hl style={{ padding: "100px 28px 102px" }} />
           <Dim at={cue("kambuh")} icon="alert" jp="[再発|さいはつ]の[危険|きけん]" id="penyakitnya bisa kambuh" size={50} style={{ padding: "100px 28px 102px" }} />
+          <ObatNote at={cue("sehat")} />
         </Col>
       </Fader>
     </AbsoluteFill>
@@ -246,7 +254,7 @@ export const SPEC90: UnitSpec = {
   ],
   merge: [["satu dari seratus", "1 dari 100"]],
   keep: ["tougou shicchoushou", "Yousei shoujou", "Insei shoujou", "1 dari 100", "Noguchi-san", "itu pasti berat, ya"],
-  cover: { jp: "[誰|だれ]もいないのに、[声|こえ]が[聞|き]こえる", id: "Tidak ada orang,\ntetapi beliau mendengar suara", icons: ["question"] },
+  cover: { jp: "[誰|だれ]もいないのに、\n[声|こえ]が[聞|き]こえる", id: "Tidak ada orang,\ntetapi beliau mendengar suara", icons: ["question"] },
   hookCue: "Beliau",
   title: { cue: "Temanya", jp: "[統合失調症|とうごうしっちょうしょう]", id: "skizofrenia", icons: ["thought"], size: 76, cardLead: 30 },
   scenes: [
@@ -272,8 +280,8 @@ export const SPEC90: UnitSpec = {
     ask: "[何|なに]が[考|かんが]えられますか。",
     idLines: ["Dengan obat, [野口|のぐち]さん tidak mendengar suara lagi.", "Tetapi akhir-akhir ini beliau diam di kamar", "dan tidak lagi membaca, padahal itu hobinya.", "Kemungkinannya apa?"],
     askCue: "Kemungkinannya",
-    A: { jp: "[陰性症状|いんせいしょうじょう]。チームに[伝|つた]える", id: "sampaikan kepada tim", size: 38 },
-    B: { jp: "[陽性症状|ようせいしょうじょう]。[新|あたら]しい[行動|こうどう]が[現|あらわ]れたから", id: "karena muncul perilaku baru", size: 34 },
+    A: { jp: "[陰性症状|いんせいしょうじょう]。チームに[伝|つた]える", id: "gejala yang berkurang,\nsampaikan kepada tim", size: 38 },
+    B: { jp: "[陽性症状|ようせいしょうじょう]。[新|あたら]しい[行動|こうどう]が[現|あらわ]れたから", id: "gejala yang bertambah,\nkarena muncul perilaku baru", size: 34 },
     bEnd: ["B", "baru"],
     size: 34,
     answer: { letter: "A", why: "[意欲|いよく]が[減|へ]る＝[陰性症状|いんせいしょうじょう]", whyId: "Yang berkurang adalah\nsemangat dan minatnya" },

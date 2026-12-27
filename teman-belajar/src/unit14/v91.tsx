@@ -48,9 +48,9 @@ const DayCurve: React.FC<{ on: number }> = ({ on }) => {
 // ---------- 6a/6b: mood wave ----------
 const Wave: React.FC<{ on: number; manic: number }> = ({ on, manic }) => {
   const w = W;
-  const h = 330;
-  const mid = 170;
-  const amp = 105;
+  const h = 360;
+  const mid = 185;
+  const amp = 80;
   const x0 = 40;
   const x1 = w - 40;
   const pts: string[] = [];
@@ -62,14 +62,14 @@ const Wave: React.FC<{ on: number; manic: number }> = ({ on, manic }) => {
   const peakX = x0 + (x1 - x0) / 8;
   const troughX = x0 + ((x1 - x0) * 3) / 8;
   return (
-    <Panel>
+    <Panel height={h}>
       <svg width={w} height={h} style={{ position: "absolute", left: 0, top: 0 }}>
         <line x1={x0} y1={mid} x2={x1} y2={mid} stroke={CLAY_MUTED} strokeWidth={4} strokeDasharray="12 10" />
         <path d={pts.join(" ")} stroke={O} strokeWidth={14} strokeLinecap="round" fill="none" strokeDasharray={2200} strokeDashoffset={2200 * (1 - on)} />
         <circle cx={peakX} cy={mid - amp} r={30} fill="none" stroke={O} strokeWidth={7} opacity={manic} />
       </svg>
-      <Lbl jp="[躁|そう]" style={{ left: peakX + 40, top: mid - amp - 40 }} size={40} color={O} />
-      <Lbl jp="うつ" style={{ left: troughX + 40, top: mid + amp - 46 }} size={40} />
+      <Lbl jp="[躁|そう]" style={{ left: peakX + 56, top: mid - amp - 84 }} size={36} color={O} />
+      <Lbl jp="うつ" style={{ left: troughX, top: mid + amp + 14, transform: "translateX(-50%)" }} size={36} />
     </Panel>
   );
 };
@@ -95,7 +95,7 @@ const Utsu: React.FC = () => {
         <SubHead jp="うつ[病|びょう]" id="depresi" />
         <Col top={390} gap={16}>
           <Dim at={cue("murung")} icon="moon" jp="[気分|きぶん]が[落|お]ち[込|こ]む" id="sangat murung" size={46} />
-          <Dim at={cue("kehilangan")} icon="heart" jp="[興味|きょうみ]がなくなる" id="kehilangan minat pada hal yang disukai" size={46} />
+          <Dim at={cue("kehilangan")} icon="thought" jp="[興味|きょうみ]がなくなる" id="kehilangan minat pada hal yang disukai" size={46} />
           <Dim at={cue("Susah")} icon="moon" jp="[眠|ねむ]れない・[食|た]べられない" id="susah tidur, tidak nafsu makan" size={44} />
           <Dim at={cue("menyalahkan")} icon="consult" jp="[自分|じぶん]を[責|せ]める" id="sering menyalahkan diri sendiri" size={46} />
         </Col>
@@ -105,7 +105,7 @@ const Utsu: React.FC = () => {
         <SubHead jp="[一日|いちにち]の[波|なみ]" id="ada pola yang sering terlihat" cue="Ada" />
         <DayCurve on={curve} />
         <Col top={760}>
-          <Dim at={cue("Pagi")} icon="sun" jp="[朝|あさ]がつらく、[夕方|ゆうがた]に[楽|らく]になることが[多|おお]い" id={"sering berat di pagi hari,\nlebih ringan di sore hari"} size={40} hl style={{ padding: "50px 28px 52px" }} />
+          <Dim at={cue("Pagi")} icon="sun" jp={"[朝|あさ]がつらく、\n[夕方|ゆうがた]に[楽|らく]になることが[多|おお]い"} id={"sering berat di pagi hari,\nlebih ringan di sore hari"} size={40} hl style={{ padding: "50px 28px 52px" }} />
         </Col>
       </Fader>
 
@@ -139,7 +139,7 @@ const Dampingi: React.FC = () => {
         <SubHead jp="こんな[言葉|ことば]を[聞|き]いたら" id="bila beliau berkata seperti ini" cue={["istirahat", "Bila"]} size={58} />
         <Col top={420} gap={24}>
           <Dim at={cue("ingin")} icon="consult" jp="「[消|き]えてしまいたい」" id={"“Ingin menghilang saja”\njangan dianggap bercanda"} size={48} style={BIG} />
-          <Dim at={cue(["bercanda", "Dengarkan"])} icon="heart" jp="[落|お]ち[着|つ]いて[聴|き]く・そばにいる" id="dengarkan dengan tenang, temani beliau" size={44} style={BIG} />
+          <Dim at={cue(["bercanda", "Dengarkan"])} icon="heart" jp="[落|お]ち[着|つ]いて[聴|き]く・そばにいる" id={"dengarkan dengan tenang,\njangan tinggalkan beliau sendirian"} size={44} style={BIG} />
           <Dim at={cue("segera")} icon="people" jp="すぐ[報告|ほうこく]・[一人|ひとり]で[抱|かか]えない" id={"segera laporkan,\njangan dipendam sendiri"} size={44} hl style={BIG} />
         </Col>
       </Fader>
@@ -158,8 +158,8 @@ const Soukyoku: React.FC = () => {
       <Fader from={b[0]} to={b[1]} first>
         <SubHead jp="[双極性障害|そうきょくせいしょうがい]" id="gangguan bipolar" />
         <Col top={480} gap={30}>
-          <Dim at={b[0] + 20} icon="scale" jp="[双極性障害|そうきょくせいしょうがい]" id="gangguan bipolar" size={60} hl style={{ padding: "100px 28px 102px" }} />
-          <Dim at={b[0] + 40} icon="scale" jp="[双極症|そうきょくしょう]ともいう" id="nama lainnya" size={48} style={{ padding: "60px 28px 62px" }} />
+          <Dim at={b[0] + 20} icon="moodWave" jp="[気分|きぶん]の[上|あ]がり[下|さ]がりが[大|おお]きい" id="naik-turun suasana hati sangat besar" size={48} hl style={{ padding: "100px 28px 102px" }} />
+          <Dim at={b[0] + 40} icon="moodWave" jp="[双極症|そうきょくしょう]ともいう" id="nama lainnya" size={48} style={{ padding: "60px 28px 62px" }} />
         </Col>
       </Fader>
 
@@ -169,14 +169,14 @@ const Soukyoku: React.FC = () => {
 
       <Fader from={b[1]} to={b[2]}>
         <SubHead jp="[気分|きぶん]の[波|なみ]" id="suasana hati naik dan turun" cue="Suasana" />
-        <Col top={760}>
-          <Dim at={cue("berulang")} icon="scale" jp="[躁|そう]とうつを[繰|く]り[返|かえ]す" id={"terlalu tinggi, lalu sangat rendah,\nberulang kali"} size={46} hl style={{ padding: "50px 28px 52px" }} />
+        <Col top={790}>
+          <Dim at={cue("berulang")} icon="moodWave" jp="[躁|そう]とうつを[繰|く]り[返|かえ]す" id={"terlalu tinggi, lalu sangat rendah,\nberulang kali"} size={46} hl style={{ padding: "50px 28px 52px" }} />
         </Col>
       </Fader>
 
       <Fader from={b[2]}>
         <SubHead jp="[躁状態|そうじょうたい]" id="saat suasana hati naik" cue={["kali", "Saat"]} />
-        <Col top={750} gap={14}>
+        <Col top={790} gap={14}>
           <Dim at={cue("kurang")} icon="sun" jp="[寝|ね]なくても[元気|げんき]" id="kurang tidur, tetap bertenaga" size={44} />
           <Dim at={cue("Bicaranya")} icon="consult" jp="よくしゃべる" id="banyak bicara" size={44} />
           <Dim at={cue("uangnya")} icon="coin" jp="お[金|かね]を[使|つか]いすぎる" id="uangnya cepat habis" size={44} hl />
@@ -196,7 +196,7 @@ const Izon: React.FC = () => {
         <SubHead jp="アルコール[依存症|いぞんしょう]" id="ketergantungan alkohol" />
         <Glass />
         <Col top={740} gap={22}>
-          <Dim at={b[0] + 20} icon="people" jp="アルコール[依存症|いぞんしょう]" id="ketergantungan alkohol" size={50} style={BIG} />
+          <Dim at={b[0] + 20} icon="glass" jp="お[酒|さけ]をやめられない" id="tidak bisa berhenti minum alkohol" size={50} style={BIG} />
           <Dim at={cue("penyakit")} icon="heart" jp="[意志|いし]の[弱|よわ]さではなく[病気|びょうき]" id="penyakit, bukan karena kemauannya lemah" size={44} hl style={BIG} />
         </Col>
       </Fader>
@@ -215,7 +215,7 @@ const Izon: React.FC = () => {
 
 export const SPEC91: UnitSpec = {
   num: 91,
-  part: 1,
+  part: 2,
   series: "[精神疾患|せいしんしっかん]②",
   seriesId: "Gangguan Jiwa 2",
   stars: 2,
@@ -230,7 +230,7 @@ export const SPEC91: UnitSpec = {
   ],
   merge: [],
   keep: ["seishin shikkan", "soukyokusei shougai", "arukooru izonshou", "ridatsu shoujou", "Takeda-san", "ayo, semangat", "jangan didesak"],
-  cover: { jp: "「がんばって！」が、つらくさせることも", size: 52, id: "“Semangat!” bisa membuat\nbeliau makin tertekan", icons: ["question"] },
+  cover: { jp: "「がんばって！」が、\nつらくさせることも", size: 70, id: "“Semangat!” bisa membuat\nbeliau makin tertekan", icons: ["question"] },
   hookCue: "Ayo",
   title: { cue: "Temanya", jp: "うつ[病|びょう]・[双極性障害|そうきょくせいしょうがい]・[依存症|いぞんしょう]", id: "depresi, bipolar,\nketergantungan", icons: ["heart"], size: 46, cardLead: 30 },
   scenes: [
@@ -244,7 +244,7 @@ export const SPEC91: UnitSpec = {
     numbersFirst: true,
     rows: [
       { cue: "Depresi", jp: "うつ[病|びょう]：[励|はげ]まさず、ペースに[合|あ]わせる", id: "depresi: jangan didesak, ikuti kecepatannya", size: 38 },
-      { cue: "Ketergantungan", jp: "[依存症|いぞんしょう]：[意志|いし]ではなく[病気|びょうき]", id: "ketergantungan: penyakit, bukan soal kemauan", size: 40 },
+      { cue: "Ketergantungan", jp: "[依存症|いぞんしょう]：[意志|いし]ではなく[病気|びょうき]", id: "penyakit, bukan soal kemauan", size: 40 },
     ],
   },
   quiz: {

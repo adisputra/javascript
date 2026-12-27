@@ -10,7 +10,7 @@
 _Catatan editor: ★★ di intro card, exam pill, label atas; label seri チームアプローチ; jeda berpikir 2,5 dtk setelah pilihan B, lalu kartu JAWABAN ±3 dtk tanpa suara, lalu penutup logo TB + temanbelajarjp.com. Tanpa kalimat ajakan. Frame pertama = teks adegan 1 (sampul). Gaya clay (`look: "clay"`: neumorphism + claymorphism), oranye (#E8590C / #C2410C) atau abu-abu; tanpa gambar organ, tanpa foto, tanpa seragam, tanpa pink. Arti kartu dipecah di tanda " / "._
 _Kartu bergantian: semua kartu tampil redup sejak awal adegan, lalu menyala saat disebut. Berlaku untuk adegan 3a sampai 6b._
 _**OT (adegan 5b):** gambar sendok dan baju saja; jangan menggambar dapur, panci, atau pisau, karena itu bahan kuis. Tokoh profesi memakai baju biasa, tanpa seragam dan tanpa jas dokter. Singkatan PT, OT, dan ST boleh tampil karena dipakai juga di Jepang (bukan romaji)._
-_Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, `people`, `shield`, `card`, `medical`, `pill`, `eyeWalk`, `consult`, `meeting`, `check` (hanya di INGAT)._
+_Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, `people`, `shield`, `card`, `medical`, `pill`, `walkPair`, `consult`, `meeting`, `check` (hanya di INGAT)._
 
 | Adegan | Kata pemicu di narasi | Teks layar | Ikon |
 |---|---|---|---|
@@ -20,7 +20,7 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | 3b | "Meishou dokuseng" | 名称独占（めいしょうどくせん） namanya hanya untuk / pemegang lisensi ／ 社会福祉士（しゃかいふくしし）・介護福祉士（かいごふくしし） pekerja sosial, pekerja kaigo berlisensi | `card` |
 | 4a | "Ishi, dokter" | 医師（いし） dokter: / mendiagnosis, mengobati ／ 看護師（かんごし） perawat: / merawat, membantu tindakan medis | `medical` |
 | 4b | "Yakuzaishi, apoteker" | 薬剤師（やくざいし） apoteker: / menyiapkan dan menjelaskan obat | `pill` |
-| 5a | "Rigaku ryouhoushi, PT" | 理学療法士（りがくりょうほうし） PT ／ 起（お）きる・立（た）つ・歩（ある）く bangun, berdiri, berjalan | `eyeWalk` |
+| 5a | "Rigaku ryouhoushi, PT" | 理学療法士（りがくりょうほうし） PT ／ 起（お）きる・立（た）つ・歩（ある）く bangun, berdiri, berjalan | `walkPair` |
 | 5b | "Sagyou ryouhoushi, OT" | 作業療法士（さぎょうりょうほうし） OT ／ 食事（しょくじ）・着替（きが）え kegiatan sehari-hari: / makan, ganti baju | gambar sendok dan baju (lihat catatan) |
 | 5c | "Gengo choukakushi, ST" | 言語聴覚士（げんごちょうかくし） ST ／ 話（はな）す・聞（き）く・飲（の）み込（こ）む bicara, mendengar, menelan | gambar balon bicara |
 | 6a | "Keempat, profesi lain" | 管理栄養士（かんりえいようし） ahli gizi ／ 社会福祉士（しゃかいふくしし） konsultasi soal hidup dan bantuan sosial ／ ケアマネジャー membuat rencana, menghubungkan semua | `consult` |
