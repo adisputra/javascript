@@ -99,7 +99,7 @@ Catatan TTS: cek dengar tiap istilah **sebelum** mengerjakan layar. Ejaan cadang
 ### Caption (draf)
 Lulus 介護福祉士（かいごふくしし） belum tentu langsung boleh menyedot dahak. Video ini membahas dasar 医療的（いりょうてき）ケア: jenis tindakan, tiga syarat, dan batasnya. Untuk belajar ujian, bukan panduan praktik; di tempat kerja ikuti instruksi dokter dan perawat.
 
-Gambar organ: Servier Medical Art, CC BY-SA 3.0 (samakan dengan `kredit-gambar-organ.md`).
+Ilustrasi organ: Servier Medical Art (smart.servier.com) via Wikimedia Commons, CC BY-SA 3.0 (creativecommons.org/licenses/by-sa/3.0), dimodifikasi.
 
 #介護福祉士 #kaigo #kaigofukushishi #belajarbahasajepang #kerjadijepang #tokuteiginou #医療的ケア #喀痰吸引 #TemanBelajar
 
