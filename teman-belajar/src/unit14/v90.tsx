@@ -221,9 +221,9 @@ const Taiou: React.FC = () => {
 
       <Fader from={b[1]}>
         <SubHead jp="[薬|くすり]は[続|つづ]ける" id="soal obat" cue="Soal" />
-        <Col top={420} gap={24}>
-          <Dim at={cue("berhenti")} icon="pill" jp="[自己判断|じこはんだん]で[薬|くすり]をやめない" id={"jangan berhenti minum obat sendiri,\nwalaupun merasa sudah sehat"} size={46} hl style={{ padding: "54px 28px 56px" }} />
-          <Dim at={cue("kambuh")} icon="alert" jp="[再発|さいはつ]の[危険|きけん]" id="penyakitnya bisa kambuh" size={50} style={{ padding: "54px 28px 56px" }} />
+        <Col top={440} gap={30}>
+          <Dim at={cue("berhenti")} icon="pill" jp="[自己判断|じこはんだん]で[薬|くすり]をやめない" id={"jangan berhenti minum obat sendiri,\nwalaupun merasa sudah sehat"} size={46} hl style={{ padding: "100px 28px 102px" }} />
+          <Dim at={cue("kambuh")} icon="alert" jp="[再発|さいはつ]の[危険|きけん]" id="penyakitnya bisa kambuh" size={50} style={{ padding: "100px 28px 102px" }} />
         </Col>
       </Fader>
     </AbsoluteFill>
