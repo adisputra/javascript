@@ -6,7 +6,10 @@ Pakai:
       zona UI TikTok kanan). Teks yang terpotong di tepi layar juga tertangkap (piksel teks di x < 60 / x > x_max).
   python3 tools/covercheck.py cards still.png [jarak_min]
       Frame isi (skala 1): untuk setiap kartu bergaris oranye, teks gelap tidak boleh lebih dekat dari
-      jarak_min px (bawaan 16) ke garis tepi kanan kartu.
+      jarak_min px (bawaan 16) ke garis tepi kanan kartu, dan teks (gelap / oranye tua) tidak boleh lebih dekat
+      dari 10 px ke garis bawah kartu/ubin yang bergaris oranye.
+  python3 tools/covercheck.py answer still.png [y_max]
+      Frame kartu jawaban kuis (skala 1): kotak gelap alasan jawaban harus berakhir di y <= y_max (bawaan 1570).
 Keluar dengan kode 1 bila ada yang LEWAT."""
 import sys
 
@@ -68,9 +71,45 @@ def cards(path, gap):
                 seen.append((x, y0))
                 print(f"kartu tepi kanan x={x} y={y0}-{y1}: teks dalam {gap} px dari garis: LEWAT")
                 bad += 1
+    # bottom borders: long horizontal orange runs with no orange just below
+    deep = (abs(a[..., 0] - 194) < 25) & (abs(a[..., 1] - 65) < 30) & (a[..., 2] < 60)
+    textm = dark | deep
+    bseen = []
+    for y in range(400, h - 4):
+        row = o[y]
+        if row.sum() < 120:
+            continue
+        xs = np.where(row)[0]
+        runs = np.split(xs, np.where(np.diff(xs) > 2)[0] + 1)
+        for run in runs:
+            if len(run) < 120:
+                continue
+            x0, x1 = int(run[0]) + 30, int(run[-1]) - 30
+            if o[y + 2 : y + 4, x0:x1].mean() > 0.3:
+                continue  # not the lowest line of the border
+            if o[y - 10 : y - 8, x0:x1].mean() > 0.5:
+                continue  # thick solid bar (e.g. the line under the logo), not a card border
+            band = textm[y - 16 : y - 6, x0:x1]  # border is ~6 px thick; 10 px clear space above it
+            if band.sum() > 6 and not any(abs(y - sy) < 8 and abs(x0 - sx) < 40 for sx, sy in bseen):
+                bseen.append((x0, y))
+                print(f"kartu/ubin garis bawah y={y} x={x0 - 30}-{x1 + 30}: teks < 10 px dari garis: LEWAT")
+                bad += 1
     if not bad:
-        print(f"kartu: tidak ada teks yang menyentuh tepi kanan (jarak min {gap} px): OK")
+        print(f"kartu: tidak ada teks yang menyentuh tepi kanan (jarak min {gap} px) atau garis bawah (10 px): OK")
     return 1 if bad else 0
+
+
+def answer(path, ymax):
+    a = load(path)
+    box = (a[..., 0] < 80) & (a[..., 1] < 70) & (a[..., 2] < 65)
+    rows = np.where(box[1100:].sum(1) > 250)[0]
+    if not len(rows):
+        print("kotak jawaban tidak terdeteksi: CEK MANUAL")
+        return 1
+    y = int(rows.max()) + 1100
+    ok = y <= ymax
+    print(f"kotak jawaban berakhir di y={y} (batas {ymax}):", "OK" if ok else "LEWAT")
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
@@ -79,5 +118,7 @@ if __name__ == "__main__":
         sys.exit(cover(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 948))
     if mode == "cards":
         sys.exit(cards(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 16))
+    if mode == "answer":
+        sys.exit(answer(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 1570))
     print(__doc__)
     sys.exit(2)

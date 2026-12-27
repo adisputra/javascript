@@ -71,7 +71,12 @@ export type Icon15Kind =
   | "eye"
   | "batteryLow"
   | "moodWave"
-  | "glass";
+  | "glass"
+  | "run"
+  | "mouth"
+  | "nose"
+  | "neck"
+  | "belly";
 
 const Person: React.FC<{ x: number; y: number; s?: number; c?: string }> = ({ x, y, s = 1, c = O }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -529,6 +534,45 @@ const shapes: Record<Icon15Kind, React.ReactNode> = {
     <g>
       <path d="M24 14 L76 14 L68 88 Q67 94 61 94 L39 94 Q33 94 32 88 Z" fill={W} stroke={OD} strokeWidth={6} strokeLinejoin="round" />
       <path d="M29 46 L71 46 L68 88 Q67 94 61 94 L39 94 Q33 94 32 88 Z" fill={O} opacity={0.75} />
+    </g>
+  ),
+  run: (
+    <g fill="none" stroke={O} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx={60} cy={16} r={10} fill={O} stroke="none" />
+      <path d="M56 30 L46 58" strokeWidth={12} />
+      <path d="M52 38 L70 50 M52 38 L34 44" strokeWidth={8} />
+      <path d="M46 58 L62 72 L58 92 M46 58 L34 78 L18 80" strokeWidth={9} />
+      <path d="M8 36 L22 36 M4 50 L18 50 M10 64 L22 64" stroke={OD} strokeWidth={5} />
+    </g>
+  ),
+  mouth: (
+    <g>
+      <path d="M12 46 Q50 24 88 46 Q50 86 12 46 Z" fill={W} stroke={OD} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M26 50 Q50 70 74 50 Q50 58 26 50 Z" fill={O} />
+    </g>
+  ),
+  nose: (
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M48 10 Q44 40 30 62 Q22 76 36 80 Q44 82 50 76 Q56 82 64 80 Q78 76 70 62 Q56 40 52 10" stroke={OD} strokeWidth={6} fill={W} />
+      <ellipse cx={40} cy={72} rx={5} ry={4} fill={O} />
+      <ellipse cx={60} cy={72} rx={5} ry={4} fill={O} />
+    </g>
+  ),
+  neck: (
+    <g>
+      <circle cx={50} cy={24} r={18} fill={W} stroke={OD} strokeWidth={5} />
+      <rect x={38} y={40} width={24} height={30} fill={W} stroke={OD} strokeWidth={5} />
+      <path d="M14 94 Q16 70 38 68 L62 68 Q84 70 86 94" fill={W} stroke={OD} strokeWidth={5} />
+      <circle cx={50} cy={58} r={6} fill={O} />
+      <path d="M50 58 L84 46" stroke={O} strokeWidth={5} strokeLinecap="round" />
+    </g>
+  ),
+  belly: (
+    <g>
+      <path d="M26 10 L74 10 Q86 50 74 92 L26 92 Q14 50 26 10 Z" fill={W} stroke={OD} strokeWidth={5} strokeLinejoin="round" />
+      <circle cx={50} cy={58} r={4} fill={OD} />
+      <circle cx={64} cy={44} r={7} fill={O} />
+      <path d="M64 44 L94 30" stroke={O} strokeWidth={5} strokeLinecap="round" />
     </g>
   ),
   stairs: (

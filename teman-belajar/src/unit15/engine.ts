@@ -123,6 +123,8 @@ export type UnitSpec = {
   look?: "clay";
   /** small credit line on the closing logo card (e.g. organ illustrations). */
   credit?: string;
+  /** credit font size (default 24; 28 from video 93 revisions) */
+  creditSize?: number;
 };
 
 export type UnitProps = { captions: WordCaption[]; pages: CaptionPage[] };

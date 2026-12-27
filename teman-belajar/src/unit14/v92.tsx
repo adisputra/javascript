@@ -77,7 +77,7 @@ const Dasar: React.FC = () => {
         </Col>
       </Fader>
       <Fader from={b[1]}>
-        <SubHead jp="[原因|げんいん]" id="penyebabnya" cue="Penyebabnya" />
+        <SubHead jp="[原因|げんいん]と[気|き]づき" id="penyebab dan kapan disadari" cue="Penyebabnya" />
         <Col top={420} gap={30}>
           <Dim at={cue("mengasuh")} icon="family" jp="[育|そだ]て[方|かた]のせいではない" id={"bukan karena cara mengasuh,\nbukan karena anaknya nakal"} size={52} hl style={{ padding: "100px 28px 102px" }} />
           <Dim at={cue("dewasa")} icon="briefcase" jp="[大人|おとな]になって[気|き]づくことも" id={"ada yang baru menyadarinya\nsetelah dewasa dan bekerja"} size={50} style={{ padding: "100px 28px 102px" }} />
@@ -96,7 +96,7 @@ const Asd: React.FC = () => {
       <Fader from={b[0]}>
         <Trio active={0} />
       </Fader>
-      <SubHead jp="[自閉|じへい]スペクトラム[症|しょう]" id="satu orang bisa punya lebih dari satu ciri" size={58} />
+      <SubHead jp="[自閉|じへい]スペクトラム[症|しょう]" id="gangguan spektrum autisme" size={58} />
       <Fader from={b[0]} to={b[1]} first>
         <Col top={CARDS + 40}>
           <Dim at={cue("disebut")} icon="doc" jp="＝[自閉症|じへいしょう]スペクトラム[障害|しょうがい]" id={"nama lain,\ndipakai juga di soal ujian"} size={44} style={{ padding: "70px 28px 72px" }} />
@@ -131,27 +131,27 @@ const Adhd: React.FC = () => {
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <Trio active={1} />
-      <SubHead jp="[注意欠如|ちゅういけつじょ]・[多動症|たどうしょう]" id="tiga ciri utama" size={58} />
+      <SubHead jp="[注意欠如|ちゅういけつじょ]・[多動症|たどうしょう]" id="sulit fokus, sulit diam, impulsif" size={58} />
       <Fader from={b[0]} to={b[1]} first>
         <Col top={CARDS + 40}>
-          <Dim at={b[0] + 20} icon="doc" jp="＝[注意欠陥|ちゅういけっかん]・[多動性障害|たどうせいしょうがい]" id="nama lama, masih muncul di soal" size={42} style={{ padding: "70px 28px 72px" }} />
+          <Dim at={b[0] + 20} icon="doc" jp="＝[注意欠陥|ちゅういけっかん]・[多動性障害|たどうせいしょうがい]" id="nama lama" size={42} style={{ padding: "70px 28px 72px" }} />
         </Col>
       </Fader>
       <Fader from={b[1]}>
         <TileRow
           top={CARDS}
-          height={250}
+          height={280}
           jpSize={34}
           active={active}
           items={[
-            { icon: "magnifier", jp: "[不注意|ふちゅうい]", id: "sulit fokus" },
-            { icon: "walkPair", jp: "[多動性|たどうせい]", id: "sulit diam" },
+            { icon: "thought", jp: "[不注意|ふちゅうい]", id: "sulit fokus" },
+            { icon: "run", jp: "[多動性|たどうせい]", id: "sulit diam" },
             { icon: "alert", jp: "[衝動性|しょうどうせい]", id: "bertindak sebelum\nberpikir" },
           ]}
         />
       </Fader>
       <Fader from={b[2]}>
-        <Col top={CARDS + 290}>
+        <Col top={CARDS + 320}>
           <Dim at={b[2]} icon="box" jp="[忘|わす]れ[物|もの]・[話|はなし]をさえぎる" id="sering lupa barang, memotong pembicaraan" size={44} hl style={BIG} />
         </Col>
       </Fader>
@@ -246,7 +246,7 @@ export const SPEC92: UnitSpec = {
     B: { jp: "「あとで[行|い]くから[大丈夫|だいじょうぶ]」と[何度|なんど]も[言|い]う", id: "berkali-kali berkata,\n“Tenang, nanti kita jalan-jalan”", size: 34 },
     bEnd: ["B", "jalan-jalan"],
     size: 34,
-    answer: { letter: "A", why: "[時間|じかん]を[見|み]える[形|かたち]で[伝|つた]える", whyId: "Jam yang jelas dan terlihat\nmembuat tenang" },
+    answer: { letter: "A", why: "[時間|じかん]を[見|み]える[形|かたち]で[伝|つた]える", whyId: "Jam yang jelas dan terlihat\nmembantu beliau tenang" },
   },
   ctaCue: "Simpan",
   closing: "site",

@@ -715,7 +715,7 @@ const Option: React.FC<{ t: number; letter: string; jp: string; id?: string; siz
   return (
   <Card
     accent={state === "right" ? GREEN : state === "dim" ? "#DDD3CA" : O}
-    style={{ ...rise(t, 0, 90), padding: "8px 26px 14px", display: "flex", alignItems: "center", gap: 20, textAlign: "left", ...(state ? { position: "relative" } : {}), ...(state === "right" ? { borderWidth: 9, margin: -4 } : {}) }}
+    style={{ ...rise(t, 0, 90), padding: "4px 26px 20px", display: "flex", alignItems: "center", gap: 20, textAlign: "left", ...(state ? { position: "relative" } : {}), ...(state === "right" ? { borderWidth: 9, margin: -4 } : {}) }}
   >
     <NumBadge n={letter} size={76} bg={state === "dim" ? GREY : state === "right" ? GREEN : O} />
     {state === "right" && <CheckBadge />}
@@ -928,7 +928,7 @@ const Outro: React.FC = () => {
         <Img src={staticFile("TB_logo_horizontal.png")} style={{ width: 820, ...popIn(t, 0.7) }} />
         <div style={{ height: 12, width: 520 * line, borderRadius: 6, background: `linear-gradient(90deg, ${O}, ${OD})` }} />
         {s.closing === "site" && <div style={{ fontSize: 76, fontWeight: 900, color: OD, letterSpacing: 1, whiteSpace: "nowrap", clipPath: `inset(0 ${(1 - site) * 100}% 0 0)` }}>temanbelajarjp.com</div>}
-        {s.credit && <div style={{ fontSize: 24, fontWeight: 700, color: "#6B5E57", opacity: t, whiteSpace: "nowrap" }}>{s.credit}</div>}
+        {s.credit && <div style={{ fontSize: s.creditSize ?? 24, fontWeight: 700, color: "#6B5E57", opacity: t, whiteSpace: "nowrap" }}>{s.credit}</div>}
       </div>
     </AbsoluteFill>
   );
