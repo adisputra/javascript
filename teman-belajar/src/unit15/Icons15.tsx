@@ -76,7 +76,9 @@ export type Icon15Kind =
   | "mouth"
   | "nose"
   | "neck"
-  | "belly";
+  | "belly"
+  | "bellyLow"
+  | "recline";
 
 const Person: React.FC<{ x: number; y: number; s?: number; c?: string }> = ({ x, y, s = 1, c = O }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -573,6 +575,24 @@ const shapes: Record<Icon15Kind, React.ReactNode> = {
       <circle cx={50} cy={58} r={4} fill={OD} />
       <circle cx={64} cy={44} r={7} fill={O} />
       <path d="M64 44 L94 30" stroke={O} strokeWidth={5} strokeLinecap="round" />
+    </g>
+  ),
+  bellyLow: (
+    <g>
+      <path d="M26 10 L74 10 Q86 50 74 92 L26 92 Q14 50 26 10 Z" fill={W} stroke={OD} strokeWidth={5} strokeLinejoin="round" />
+      <circle cx={50} cy={46} r={4} fill={OD} />
+      <circle cx={60} cy={70} r={7} fill={O} />
+      <path d="M60 70 L94 58" stroke={O} strokeWidth={5} strokeLinecap="round" />
+    </g>
+  ),
+  recline: (
+    <g>
+      {/* backrest raised, person leaning back with legs forward */}
+      <path d="M14 86 L86 86" stroke={OD} strokeWidth={6} strokeLinecap="round" />
+      <path d="M20 84 L34 40" stroke={OD} strokeWidth={6} strokeLinecap="round" />
+      <circle cx={40} cy={26} r={11} fill={O} />
+      <path d="M38 40 L50 66 L80 66" stroke={O} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d="M80 66 L84 82" stroke={O} strokeWidth={10} strokeLinecap="round" />
     </g>
   ),
   stairs: (

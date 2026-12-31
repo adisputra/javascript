@@ -128,7 +128,7 @@ const Bagan: React.FC = () => {
       <SubHead jp="[藤原|ふじわら]さんで[見|み]る" id="melihat kehidupan Fujiwara-san" />
       {/* connectors */}
       <svg width={1080} height={1000} style={{ position: "absolute", left: 0, top: 0 }}>
-        <line x1={540} y1={ROW1 + 100} x2={540} y2={ROW2} stroke={CLAY_MUTED} strokeWidth={6} strokeLinecap="round" opacity={0.5} />
+        <line x1={540} y1={ROW1 + 112} x2={540} y2={ROW2} stroke={CLAY_MUTED} strokeWidth={6} strokeLinecap="round" opacity={0.5} />
         {[0, 1].map((i) => {
           const x1 = L + CW * (i + 1) + GAP * i + 8;
           const x2 = x1 + GAP - 16;
@@ -144,11 +144,11 @@ const Bagan: React.FC = () => {
         <line x1={L + 140} y1={ROW3 - 14} x2={L + W - 140} y2={ROW3 - 14} stroke={CLAY_MUTED} strokeWidth={6} strokeLinecap="round" opacity={0.5} />
       </svg>
       {/* row 1: health condition */}
-      <div style={{ position: "absolute", left: L + 168, top: ROW1, width: W - 336, height: 100, borderRadius: 50, background: focus === "health" ? CLAY_EMPH : CLAY_BG, boxShadow: RAISED_SM, outline: focus === "health" ? `6px solid ${O}` : "none", outlineOffset: -6, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+      <div style={{ position: "absolute", left: L + 168, top: ROW1, width: W - 336, height: 112, borderRadius: 54, background: focus === "health" ? CLAY_EMPH : CLAY_BG, boxShadow: RAISED_SM, outline: focus === "health" ? `6px solid ${O}` : "none", outlineOffset: -6, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
         <div style={{ fontSize: 32, fontWeight: 900, color: INK, lineHeight: 1.45 }}>
           <Jp text="[健康状態|けんこうじょうたい]：[脳卒中|のうそっちゅう]" kanaColor={INK} />
         </div>
-        <div style={{ fontSize: 24, fontWeight: 900, color: od, lineHeight: 1.1, paddingBottom: 8 }}>kondisi kesehatan: stroke</div>
+        <div style={{ fontSize: 24, fontWeight: 900, color: od, lineHeight: 1.1, paddingBottom: 12 }}>kondisi kesehatan: stroke</div>
       </div>
       {/* row 2: three functions */}
       <Box at={c.shin} on={focus === "shin" || linkOn} icon="body" jp={"[心身機能|しんしんきのう]\n[身体構造|しんたいこうぞう]"} id={"fungsi dan\nsusunan tubuh"} left={L} top={ROW2} width={CW} height={ROW2_H} size={34} />

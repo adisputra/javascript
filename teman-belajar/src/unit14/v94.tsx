@@ -7,6 +7,7 @@ import type { UnitSpec } from "../unit15/engine";
 import { makeMetadata } from "../unit15/engine";
 import { INK, O, makeUnitVideo, useCue, useTone } from "../unit15/Unit15";
 import { CLAY_BG, CLAY_EMPH, CLAY_MUTED, RAISED_SM } from "../components/materi/look";
+import { Icon15 } from "../unit15/Icons15";
 import type { ClayPersonProps } from "../components/materi/ClayPerson";
 import { Col, Dim, Fader, L, SubHead, W, op, withRtMin } from "./kit";
 
@@ -53,13 +54,15 @@ const Stages: React.FC<{ on: 0 | 1 | 2 }> = ({ on }) => {
               flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",
+              paddingBottom: 10,
+              boxSizing: "border-box",
               ...op(i === on ? 1 : 0.55),
             }}
           >
-            <div style={{ fontSize: 34, fontWeight: 900, color: i === on ? O : INK, lineHeight: 1.45 }}>
+            <div style={{ fontSize: 34, fontWeight: 900, color: i === on ? O : INK, lineHeight: 1.36 }}>
               <Jp text={`${"①②③"[i]} ${it.jp}`} kanaColor={INK} />
             </div>
-            <div style={{ fontSize: 25, fontWeight: 900, color: od, lineHeight: 1.1, paddingBottom: 6 }}>{it.id}</div>
+            <div style={{ fontSize: 25, fontWeight: 900, color: od, lineHeight: 1.1, paddingBottom: 12 }}>{it.id}</div>
           </div>
         </React.Fragment>
       ))}
@@ -72,26 +75,28 @@ const CARDS = STAGE_TOP + 128 + 30;
 const Tube: React.FC<{ inOn: number; outOn: number }> = ({ inOn, outOn }) => {
   const { od } = useTone();
   const w = W;
-  const h = 190;
+  const h = 165;
   return (
     <div style={{ position: "absolute", left: L, top: CARDS, width: w, height: h, borderRadius: 32, background: CLAY_BG, boxShadow: RAISED_SM }}>
       <svg width={w} height={h} style={{ position: "absolute", left: 0, top: 0 }}>
-        <rect x={90} y={86} width={w - 180} height={20} rx={10} fill="#F4EFE6" stroke="#BFB2A5" strokeWidth={4} />
+        <rect x={90} y={74} width={w - 236} height={20} rx={10} fill="#F4EFE6" stroke="#BFB2A5" strokeWidth={4} />
         {/* in: grey, plain arrow to the right */}
         <g opacity={0.25 + 0.75 * inOn} stroke={CLAY_MUTED} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" fill="none">
-          <path d={`M340 50 L600 50`} />
-          <path d="M578 32 L600 50 L578 68" />
+          <path d={`M340 40 L600 40`} />
+          <path d="M578 22 L600 40 L578 58" />
         </g>
         {/* out: orange arrow to the left with a turning loop */}
         <g opacity={0.25 + 0.75 * outOn} stroke={O} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" fill="none">
-          <path d={`M${w - 300} 146 L${w / 2 - 20} 146 Q${w / 2 - 70} 146 ${w / 2 - 70} 128 Q${w / 2 - 70} 112 ${w / 2 - 88} 116 Q${w / 2 - 104} 122 ${w / 2 - 94} 146 L${w / 2 - 180} 146`} />
-          <path d={`M${w / 2 - 158} 128 L${w / 2 - 180} 146 L${w / 2 - 158} 164`} />
+          <path d={`M${w - 300} 128 L${w / 2 - 20} 128 Q${w / 2 - 70} 128 ${w / 2 - 70} 110 Q${w / 2 - 70} 94 ${w / 2 - 88} 98 Q${w / 2 - 104} 104 ${w / 2 - 94} 128 L${w / 2 - 180} 128`} />
+          <path d={`M${w / 2 - 158} 110 L${w / 2 - 180} 128 L${w / 2 - 158} 146`} />
         </g>
       </svg>
-      <div style={{ position: "absolute", left: 30, top: 14, fontSize: 30, fontWeight: 900, color: INK, opacity: 0.3 + 0.7 * inOn }}>
+      {/* the nose at the far end of the tube */}
+      <Icon15 kind="nose" size={56} style={{ position: "absolute", left: w - 136, top: 56 }} />
+      <div style={{ position: "absolute", left: 30, top: 6, fontSize: 30, fontWeight: 900, color: INK, opacity: 0.3 + 0.7 * inOn }}>
         <Jp text="[入|い]れる：[吸|す]わない" kanaColor={INK} />
       </div>
-      <div style={{ position: "absolute", right: 30, top: 104, fontSize: 30, fontWeight: 900, color: od, opacity: 0.3 + 0.7 * outOn }}>
+      <div style={{ position: "absolute", left: 30, top: 92, fontSize: 30, fontWeight: 900, color: od, opacity: 0.3 + 0.7 * outOn }}>
         <Jp text="[抜|ぬ]く：[吸|す]う" kanaColor={od} />
       </div>
     </div>
@@ -157,17 +162,17 @@ const Sedot: React.FC = () => {
       <Stages on={1} />
       <Fader from={b[0]} to={b[1]} first>
         <Col top={CARDS + 20} gap={20}>
-          <Dim at={cue("Beri")} icon="consult" jp="「[吸引|きゅういん]しますね」" id="beri tahu dulu" size={48} style={{ padding: "44px 28px 46px" }} />
-          <Dim at={cue("pipi")} icon="medical" jp="[口|くち]：ほおの[内側|うちがわ]・[舌|した]の[上下|うえした]" id={"di mulut: bagian dalam pipi,\natas dan bawah lidah"} size={44} hl style={{ padding: "44px 28px 46px" }} />
-          <Dim at={cue("Jangan")} icon="alert" jp="[奥|おく]まで[入|い]れない" id={"jangan terlalu dalam,\nbeliau bisa mual"} size={46} style={{ padding: "44px 28px 46px" }} />
+          <Dim at={cue("Beri")} icon="consult" jp="「[吸引|きゅういん]しますね」" id="beri tahu dulu" size={48} style={{ padding: "30px 28px 32px" }} />
+          <Dim at={cue("pipi")} icon="mouth" jp="[口|くち]：ほおの[内側|うちがわ]・[舌|した]の[上下|うえした]" id={"di mulut: bagian dalam pipi,\natas dan bawah lidah"} size={44} hl style={{ padding: "30px 28px 32px" }} />
+          <Dim at={cue("Jangan")} icon="alert" jp="[奥|おく]まで[入|い]れない" id={"jangan terlalu dalam,\nbeliau bisa mual"} size={46} style={{ padding: "30px 28px 32px" }} />
         </Col>
       </Fader>
       <Fader from={b[1]}>
         <Tube inOn={inOn} outOn={outOn} />
-        <Col top={CARDS + 196} gap={12}>
-          <Dim at={cue("sebelum")} icon="nose" jp="[鼻|はな]：[咽頭|いんとう]の[手前|てまえ]まで" id={"masukkan tanpa menyedot,\nhanya sampai sebelum tenggorokan"} size={44} />
-          <Dim at={cue("tarik")} icon="medical" jp="[回|まわ]しながらゆっくり[引|ひ]き[抜|ぬ]いて[吸|す]う" id={"tarik pelan sambil diputar,\ndan sambil menyedot, sesingkat mungkin"} size={38} hl />
-          <Dim at={cue("darah")} icon="phone" jp="[出血|しゅっけつ]→[中止|ちゅうし]して[連絡|れんらく]" id="ada darah: hentikan, hubungi perawat" size={42} />
+        <Col top={CARDS + 165 + 14} gap={8}>
+          <Dim at={cue("sebelum")} icon="nose" jp="[鼻|はな]：[咽頭|いんとう]の[手前|てまえ]まで" id={"masukkan tanpa menyedot,\nhanya sampai sebelum tenggorokan"} size={44} style={{ padding: "16px 28px 18px" }} />
+          <Dim at={cue("tarik")} icon="medical" jp="[回|まわ]しながらゆっくり[引|ひ]き[抜|ぬ]いて[吸|す]う" id={"tarik pelan sambil diputar,\ndan sambil menyedot, sesingkat mungkin"} size={38} hl style={{ padding: "16px 28px 18px" }} />
+          <Dim at={cue("darah")} icon="phone" jp="[出血|しゅっけつ]→[中止|ちゅうし]して[連絡|れんらく]" id="ada darah: hentikan, hubungi perawat" size={42} style={{ padding: "16px 28px 18px" }} />
         </Col>
       </Fader>
       <StudyNote />
@@ -182,7 +187,7 @@ const Sesudah: React.FC = () => {
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <SubHead jp="③ [後片|あとかた]づけ" id="sesudahnya" />
       <Stages on={2} />
-      <Col top={CARDS + 10} gap={12}>
+      <Col top={CARDS - 14} gap={10}>
         <Dim at={cue("Lap")} icon="box" jp="[外側|そとがわ]をふく→[内側|うちがわ]を[水|みず]で[洗|あら]い[流|なが]す" id={"lap bagian luar selang,\nlalu bilas bagian dalam dengan air"} size={38} hl />
         <Dim at={cue("Perhatikan")} icon="eye" jp="[顔色|かおいろ]・[呼吸|こきゅう]" id="perhatikan wajah dan napas beliau" size={46} />
         <Dim at={cue("jumlah")} icon="magnifier" jp="[痰|たん]の[量|りょう]・[色|いろ]・[粘|ねば]り" id="jumlah, warna, kekentalan dahak" size={46} />

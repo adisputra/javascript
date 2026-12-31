@@ -128,7 +128,7 @@ export const SPEC96: UnitSpec = {
     rows: [
       { cue: "Terdaftar", jp: "[登録|とうろく]してから[名乗|なの]る", id: "terdaftar dulu, baru memakai namanya", size: 48 },
       { cue: "Kewajibannya", jp: "[義務|ぎむ]は5つ", id: "lima kewajiban", size: 48 },
-      { cue: "rahasia", jp: "[秘密|ひみつ]は[辞|や]めた[後|あと]も[守|まも]る", id: "rahasia dijaga, juga setelah berhenti", size: 46, lead: 20 },
+      { cue: "rahasia", jp: "[秘密|ひみつ]は[辞|や]めた[後|あと]も[守|まも]る", id: "rahasia dijaga, juga setelah berhenti", size: 46, lead: 30 },
     ],
   },
   quiz: {

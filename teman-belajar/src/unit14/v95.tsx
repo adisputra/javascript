@@ -35,7 +35,7 @@ const Syarat: React.FC = () => {
 };
 
 // ---------- scene 4: three routes on the organ image ----------
-const IMG_W = 330;
+const IMG_W = 316;
 const CROP: [number, number, number, number] = [0, 330, 960, 2620];
 const Jalur: React.FC = () => {
   const cue = useCue();
@@ -44,7 +44,7 @@ const Jalur: React.FC = () => {
   const c3 = useSpringAt(cue("Ketiga") - 4, 20);
   const k = IMG_W / CROP[2];
   const P = (x: number, y: number) => `${((x - CROP[0]) * k).toFixed(1)} ${((y - CROP[1]) * k).toFixed(1)}`;
-  const top = 372;
+  const top = 366;
   const left = 60;
   const H = CROP[3] * k;
   const route = (d: string, on: number, len: number) => (
@@ -56,16 +56,19 @@ const Jalur: React.FC = () => {
       <div style={{ position: "absolute", left, top, width: IMG_W + 40, height: H + 30, borderRadius: 32, background: CLAY_BG, boxShadow: RAISED_SM }} />
       <div style={{ position: "absolute", left: left + 20, top: top + 15 }}>
         <OrganImg name="digestive_full" width={IMG_W} crop={CROP} hl={{ stomach: Math.max(0, Math.min(c1, 1 - c3)), small: c3 }} />
-        <svg width={IMG_W} height={H} style={{ position: "absolute", left: 0, top: 0 }}>
-          {route(`M${P(110, 470)} L${P(330, 470)} Q${P(500, 470)} ${P(510, 700)} L${P(520, 1750)} Q${P(540, 1950)} ${P(740, 2020)}`, c1, 900)}
+        <svg width={IMG_W} height={H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+          {route(`M${P(115, 690)} L${P(150, 620)} L${P(380, 595)} Q${P(505, 600)} ${P(510, 760)} L${P(520, 1750)} Q${P(540, 1950)} ${P(740, 2020)}`, c1, 900)}
           {route(`M${P(950, 2060)} L${P(790, 2060)}`, c2, 120)}
-          {route(`M${P(950, 2620)} L${P(650, 2620)}`, c3, 160)}
+          {route(`M${P(950, 2800)} L${P(690, 2800)}`, c3, 160)}
+          {/* holes in the abdominal wall */}
+          <circle cx={(950 - CROP[0]) * k} cy={(2060 - CROP[1]) * k} r={7} fill={O} opacity={c2} />
+          <circle cx={(950 - CROP[0]) * k} cy={(2800 - CROP[1]) * k} r={7} fill={O} opacity={c3} />
         </svg>
       </div>
       <div style={{ position: "absolute", left: left + IMG_W + 70, top: top + 10, width: 1080 - (left + IMG_W + 70) - 120, display: "flex", flexDirection: "column", gap: 18 }}>
         <Dim at={cue("Pertama")} icon="nose" jp="[経鼻経管栄養|けいびけいかんえいよう]" id={"lewat hidung\nsampai ke lambung"} size={30} style={{ padding: "26px 18px 28px" }} />
         <Dim at={cue("Kedua")} icon="belly" jp="[胃|い]ろう" id={"lubang kecil di perut,\nlangsung ke lambung"} size={40} style={{ padding: "26px 18px 28px" }} />
-        <Dim at={cue("Ketiga")} icon="belly" jp="[腸|ちょう]ろう" id={"lubang kecil di perut,\nmenuju usus"} size={40} style={{ padding: "26px 18px 28px" }} />
+        <Dim at={cue("Ketiga")} icon="bellyLow" jp="[腸|ちょう]ろう" id={"lubang kecil di perut,\nmenuju usus"} size={40} style={{ padding: "26px 18px 28px" }} />
       </div>
       <StudyNote />
     </AbsoluteFill>
@@ -161,9 +164,9 @@ const Alir: React.FC = () => {
         <SubHead jp="[注入中|ちゅうにゅうちゅう]と[後|あと]" id="saat dan sesudah mengalirkan" />
         <Col top={420} gap={16}>
           <Dim at={cue("Alirkan")} icon="eye" jp="ゆっくり[注入|ちゅうにゅう]・[観察|かんさつ]" id="alirkan pelan, sambil diamati" size={46} />
-          <Dim at={cue("batuk")} icon="phone" jp="せき・[嘔吐|おうと]・[息苦|いきぐる]しさ→[中止|ちゅうし]" id={"batuk, muntah, atau sesak:\nhentikan, hubungi perawat"} size={42} hl />
+          <Dim at={cue("batuk")} icon="phone" jp="せき・[嘔吐|おうと]・[息苦|いきぐる]しさ→[中止|ちゅうし]・[連絡|れんらく]" id={"batuk, muntah, atau sesak:\nhentikan, hubungi perawat"} size={42} hl />
           <Dim at={cue("bilas")} icon="medical" jp="[終|お]わったら[白湯|さゆ]を[流|なが]す" id="bilas selang dengan air matang hangat" size={44} />
-          <Dim at={cue("bersandar")} icon="body" jp="しばらく[起|お]きたまま" id="beliau tetap bersandar dulu" size={46} />
+          <Dim at={cue("bersandar")} icon="recline" jp="しばらく[起|お]きたまま" id="beliau tetap bersandar dulu" size={46} />
         </Col>
         <StudyNote />
       </Fader>

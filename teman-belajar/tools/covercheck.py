@@ -10,6 +10,9 @@ Pakai:
       dari 10 px ke garis bawah kartu/ubin yang bergaris oranye.
   python3 tools/covercheck.py answer still.png [y_max]
       Frame kartu jawaban kuis (skala 1): kotak gelap alasan jawaban harus berakhir di y <= y_max (bawaan 1570).
+  python3 tools/covercheck.py note still.png [y_max]
+      Frame isi yang memakai catatan kecil di bawah (mis. 学習用 di y 1290): garis bawah kartu terbawah (juga
+      kartu redup) harus berakhir di y <= y_max (bawaan 1275) dan di atas furigana catatan.
 Keluar dengan kode 1 bila ada yang LEWAT."""
 import sys
 
@@ -112,6 +115,33 @@ def answer(path, ymax):
     return 0 if ok else 1
 
 
+def note(path, ymax):
+    a = load(path)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    # orange-ish at any opacity >= ~0.25 (dimmed card borders included); page/card cream has r-b ~ 25
+    oish = ((r - b) > 55) & ((r - g) > 25)
+    textm = text_mask(a)
+    nrows = [y for y in range(1262, 1345) if textm[y, 60:1000].sum() > 4]
+    if not nrows:
+        print("catatan bawah tidak terdeteksi (tidak ada teks di y 1262-1345): CEK MANUAL")
+        return 1
+    ntop = nrows[0]
+    low = None
+    for y in range(1000, 1345):
+        xs = np.where(oish[y, 40:1040])[0]
+        if len(xs) < 200:
+            continue
+        runs = np.split(xs, np.where(np.diff(xs) > 3)[0] + 1)
+        if max(len(rn) for rn in runs) >= 200:
+            low = y
+    if low is None:
+        print(f"catatan bawah y={ntop}: tidak ada garis kartu di y 1000-1345: OK")
+        return 0
+    ok = low <= ymax and low < ntop - 4
+    print(f"garis kartu terbawah y={low}, catatan mulai y={ntop} (batas kartu {ymax}):", "OK" if ok else "LEWAT")
+    return 0 if ok else 1
+
+
 if __name__ == "__main__":
     mode = sys.argv[1]
     if mode == "cover":
@@ -120,5 +150,7 @@ if __name__ == "__main__":
         sys.exit(cards(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 16))
     if mode == "answer":
         sys.exit(answer(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 1570))
+    if mode == "note":
+        sys.exit(note(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 1275))
     print(__doc__)
     sys.exit(2)
