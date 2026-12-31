@@ -225,7 +225,7 @@ export const SPEC94: UnitSpec = {
     rows: [
       { cue: "Masuk", jp: "[入|い]れる：[吸|す]わない", id: "masuk, tidak menyedot", size: 48 },
       { cue: "Ditarik", jp: "[引|ひ]き[抜|ぬ]く：[吸|す]う", id: "ditarik, menyedot", size: 48 },
-      { cue: "Lap", jp: "[外側|そとがわ]→[内側|うちがわ]", id: "lap bagian luar, bilas bagian dalam", size: 48 },
+      { cue: "Lap", jp: "[外側|そとがわ]→[内側|うちがわ]", id: "lap bagian luar, bilas bagian dalam", size: 48, lead: 20 },
     ],
   },
   quiz: {

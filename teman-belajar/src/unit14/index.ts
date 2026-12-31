@@ -41,6 +41,8 @@ import { Video90, calculateVideo90Metadata } from "./v90";
 import { Video91, calculateVideo91Metadata } from "./v91";
 import { Video92, calculateVideo92Metadata } from "./v92";
 import { Video93, calculateVideo93Metadata } from "./v93";
+import { Video94, calculateVideo94Metadata } from "./v94";
+import { Video95, calculateVideo95Metadata } from "./v95";
 import { Video61, calculateVideo61Metadata } from "./v61";
 
 export const UNIT14 = [
@@ -64,6 +66,8 @@ export const UNIT14 = [
   { id: "Video91-SeishinShikkan2", component: Video91, calculateMetadata: calculateVideo91Metadata },
   { id: "Video92-HattatsuShougai", component: Video92, calculateMetadata: calculateVideo92Metadata },
   { id: "Video93-IryoutekiCare", component: Video93, calculateMetadata: calculateVideo93Metadata },
+  { id: "Video94-KakutanKyuuin2", component: Video94, calculateMetadata: calculateVideo94Metadata },
+  { id: "Video95-KeikanEiyou", component: Video95, calculateMetadata: calculateVideo95Metadata },
   { id: "Video82-ShakaiHoshouZaigen", component: Video82, calculateMetadata: calculateVideo82Metadata },
   { id: "Video81-ShakaiHoshouRekishi", component: Video81, calculateMetadata: calculateVideo81Metadata },
   { id: "Video80-ShakaiHoshou", component: Video80, calculateMetadata: calculateVideo80Metadata },

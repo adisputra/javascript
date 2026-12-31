@@ -207,7 +207,7 @@ export const SPEC95: UnitSpec = {
     numbersFirst: true,
     rows: [
       { cue: "Hidung", jp: "[鼻|はな]・[胃|い]ろう・[腸|ちょう]ろう", id: "hidung, lambung, usus", size: 48 },
-      { cue: "Tubuh", jp: "[上半身|じょうはんしん]を[起|お]こす：[注入中|ちゅうにゅうちゅう]も[後|あと]も", id: "tubuh atas naik, juga sesudahnya", size: 40 },
+      { cue: "Tubuh", jp: "[上半身|じょうはんしん]を[起|お]こす：[注入中|ちゅうにゅうちゅう]も[後|あと]も", id: "tubuh atas naik, juga sesudahnya", size: 40, lead: 20 },
     ],
   },
   quiz: {
