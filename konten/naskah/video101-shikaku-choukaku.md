@@ -121,7 +121,7 @@ Ilustrasi organ: Servier Medical Art (smart.servier.com) via Wikimedia Commons, 
 
 **Perlu dicek**
 - **[PERLU CEK] 1.** Jarak di depan: sumber menulis "selangkah" dan ada juga yang menulis "setengah langkah". Narasi memakai "sedikit di depan"; mohon dicocokkan dengan buku.
-- **[PERLU CEK] 2.** Jam dilihat dari tempat duduk orangnya: sesuai gambar di sumber, tetapi kalimat tegasnya tidak ditemukan. Ini dasar jawaban kuis.
+- **[SELESAI] 2.** Jam dilihat dari tempat duduk orangnya: dipastikan QA 31 Des 2026 dari gambar MHLW hlm. 151 (https://www.mhlw.go.jp/content/12000000/001471473.pdf), sumpit di jam 6 di sisi orang yang makan.
 - **[PERLU CEK] 3.** Label ★★.
 - Sudah dijawab QA 25 Des: ketiga jenis memakai 性 (伝音性難聴, 感音性難聴, 混合性難聴); 老人性難聴 sama dengan 加齢性難聴 di video 45.
 
