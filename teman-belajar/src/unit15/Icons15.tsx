@@ -81,7 +81,20 @@ export type Icon15Kind =
   | "recline"
   | "shirt"
   | "magnet"
-  | "sit";
+  | "sit"
+  | "lightbulb"
+  | "swatch"
+  | "thermo"
+  | "drop"
+  | "clock"
+  | "window"
+  | "aircon"
+  | "slideDoor"
+  | "walker"
+  | "plate"
+  | "flag"
+  | "expert"
+  | "wind";
 
 const Person: React.FC<{ x: number; y: number; s?: number; c?: string }> = ({ x, y, s = 1, c = O }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -603,6 +616,108 @@ const shapes: Record<Icon15Kind, React.ReactNode> = {
       {/* horseshoe magnet */}
       <path d="M22 16 L22 54 Q22 86 50 86 Q78 86 78 54 L78 16" fill="none" stroke={O} strokeWidth={18} />
       <path d="M13 14 L31 14 L31 30 L13 30 Z M69 14 L87 14 L87 30 L69 30 Z" fill={G} />
+    </g>
+  ),
+  // ---- added for 104–107 ----
+  wind: (
+    <g fill="none" stroke={O} strokeLinecap="round">
+      <path d="M10 34 L62 34 Q78 34 78 22 Q78 12 68 12 Q60 12 58 20" strokeWidth={8} />
+      <path d="M10 54 L80 54 Q94 54 94 66 Q94 78 82 78 Q74 78 72 70" strokeWidth={8} />
+      <path d="M18 74 L52 74" stroke={OD} strokeWidth={7} />
+    </g>
+  ),
+  lightbulb: (
+    <g>
+      <path d="M50 8 Q76 8 78 34 Q78 48 66 58 L64 70 L36 70 L34 58 Q22 48 22 34 Q24 8 50 8 Z" fill={O} />
+      <path d="M40 30 Q42 20 52 18" stroke={W} strokeWidth={5} fill="none" strokeLinecap="round" />
+      <rect x={36} y={74} width={28} height={8} rx={3} fill={G} />
+      <rect x={39} y={84} width={22} height={8} rx={3} fill={G} />
+    </g>
+  ),
+  swatch: (
+    <g>
+      <rect x={10} y={16} width={36} height={70} rx={8} fill="#EFE4D8" stroke={G} strokeWidth={4} />
+      <rect x={52} y={16} width={38} height={70} rx={8} fill={O} />
+      <path d="M58 30 L84 30" stroke={W} strokeWidth={5} strokeLinecap="round" />
+      <path d="M44 51 L58 51" stroke={OD} strokeWidth={5} strokeLinecap="round" />
+    </g>
+  ),
+  thermo: (
+    <g>
+      <rect x={40} y={6} width={20} height={64} rx={10} fill={W} stroke={OD} strokeWidth={5} />
+      <circle cx={50} cy={78} r={15} fill={O} stroke={OD} strokeWidth={4} />
+      <rect x={46} y={30} width={8} height={44} rx={4} fill={O} />
+      <path d="M64 20 L72 20 M64 34 L72 34 M64 48 L72 48" stroke={INK} strokeWidth={4} strokeLinecap="round" />
+    </g>
+  ),
+  drop: (
+    <g>
+      <path d="M50 8 Q30 38 24 54 Q18 76 36 88 Q50 96 64 88 Q82 76 76 54 Q70 38 50 8 Z" fill="#8FB3CF" stroke="#5F87A6" strokeWidth={4} strokeLinejoin="round" />
+      <path d="M36 60 Q36 74 48 80" stroke={W} strokeWidth={6} fill="none" strokeLinecap="round" />
+    </g>
+  ),
+  clock: (
+    <g>
+      <circle cx={50} cy={52} r={40} fill={W} stroke={O} strokeWidth={8} />
+      <path d="M50 52 L50 28 M50 52 L68 62" stroke={INK} strokeWidth={7} strokeLinecap="round" />
+      <circle cx={50} cy={52} r={5} fill={OD} />
+    </g>
+  ),
+  window: (
+    <g>
+      <rect x={14} y={14} width={72} height={72} rx={6} fill="#DCE8F0" stroke={INK} strokeWidth={6} />
+      <path d="M50 14 L50 86 M14 50 L86 50" stroke={INK} strokeWidth={5} />
+      <path d="M22 30 Q34 24 44 30 M56 66 Q68 60 78 66" stroke={O} strokeWidth={5} fill="none" strokeLinecap="round" />
+    </g>
+  ),
+  aircon: (
+    <g>
+      <rect x={8} y={14} width={84} height={32} rx={10} fill={W} stroke={OD} strokeWidth={5} />
+      <path d="M18 36 L82 36" stroke={G} strokeWidth={4} strokeLinecap="round" />
+      <g stroke="#5F87A6" strokeWidth={5} strokeLinecap="round">
+        <path d="M50 56 L50 92 M35 65 L65 83 M35 83 L65 65" />
+      </g>
+    </g>
+  ),
+  slideDoor: (
+    <g>
+      <rect x={10} y={12} width={80} height={80} rx={4} fill="#EFE4D8" stroke={INK} strokeWidth={5} />
+      <rect x={18} y={18} width={40} height={68} rx={3} fill={O} />
+      <rect x={48} y={46} width={5} height={14} rx={2} fill={W} />
+      <path d="M64 52 L84 52 M76 44 L85 52 L76 60" stroke={OD} strokeWidth={5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  ),
+  walker: (
+    <g fill="none" stroke={O} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx={52} cy={16} r={11} fill={O} stroke="none" />
+      <path d="M50 32 L48 60" strokeWidth={13} />
+      <path d="M49 38 L64 52 M49 38 L36 54" strokeWidth={8} />
+      <path d="M48 60 L60 76 L62 92 M48 60 L40 78 L32 92" strokeWidth={9} />
+      <path d="M14 94 L86 94" stroke={G} strokeWidth={4} strokeDasharray="8 8" />
+    </g>
+  ),
+  plate: (
+    <g>
+      <ellipse cx={50} cy={64} rx={42} ry={22} fill={W} stroke={G} strokeWidth={4} />
+      <ellipse cx={50} cy={62} rx={28} ry={13} fill="#F3E7DA" />
+      <circle cx={40} cy={56} r={9} fill={O} />
+      <path d="M52 58 Q60 48 68 56 Q62 64 52 58 Z" fill="#8DB36B" />
+      <path d="M8 12 L8 34 M16 12 L16 34 M12 34 L12 46 M90 12 Q82 22 90 36 L90 46" stroke={INK} strokeWidth={4} strokeLinecap="round" fill="none" />
+    </g>
+  ),
+  flag: (
+    <g>
+      <Person x={36} y={62} s={1.05} />
+      <path d="M60 92 L60 14" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+      <path d="M60 14 L90 24 L60 36 Z" fill={OD} />
+      <path d="M48 52 L60 42" stroke={O} strokeWidth={7} strokeLinecap="round" />
+    </g>
+  ),
+  expert: (
+    <g>
+      <Person x={40} y={62} s={1.1} />
+      <circle cx={74} cy={30} r={18} fill={W} stroke={OD} strokeWidth={4} />
+      <path d="M74 18 L77.5 26 L86 26.5 L79.5 32 L81.5 40 L74 35.5 L66.5 40 L68.5 32 L62 26.5 L70.5 26 Z" fill={O} />
     </g>
   ),
   sit: (

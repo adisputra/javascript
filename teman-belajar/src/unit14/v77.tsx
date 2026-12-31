@@ -123,7 +123,7 @@ export const Balloon: React.FC<{ t: number; x: number; y: number; w: number; jp:
 };
 
 // ---------- cards ----------
-export const PCard: React.FC<{ t: number; icon?: Icon15Kind; jp: string; id?: string; size?: number; idSize?: number; hl?: boolean; style?: React.CSSProperties; center?: boolean }> = ({
+export const PCard: React.FC<{ t: number; icon?: Icon15Kind; jp: string; id?: string; size?: number; idSize?: number; hl?: boolean; style?: React.CSSProperties; center?: boolean; idLine?: number }> = ({
   t,
   icon,
   jp,
@@ -133,11 +133,12 @@ export const PCard: React.FC<{ t: number; icon?: Icon15Kind; jp: string; id?: st
   hl,
   style,
   center,
+  idLine,
 }) => (
   <Card accent={O} style={{ ...enter(t), display: "flex", alignItems: "center", justifyContent: center ? "center" : undefined, gap: 18, padding: "10px 24px 12px", background: hl ? CLAY_EMPH : undefined, ...style }}>
     {icon && <Icon15 kind={icon} size={80} />}
     <div style={{ flex: center ? undefined : 1, minWidth: 0 }}>
-      <TextPair jp={jp} id={id} size={size} idSize={idSize} align={center ? "center" : "left"} />
+      <TextPair jp={jp} id={id} size={size} idSize={idSize} align={center ? "center" : "left"} idLine={idLine} />
     </div>
   </Card>
 );

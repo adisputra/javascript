@@ -27,8 +27,8 @@ const Mokuteki: React.FC = () => {
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <SubHead jp="[目的|もくてき]" id="tujuannya" />
       <Col top={430} gap={30}>
-        <Dim at={cue()} icon="mouth" jp="[息|いき]をさわやかに…だけではない" id="bukan hanya supaya napas segar" size={46} style={{ padding: "70px 28px 72px" }} />
-        <Dim at={cue("mencegah")} icon="shield" jp="[誤嚥性肺炎|ごえんせいはいえん]の[予防|よぼう]" id={"mencegah radang paru karena air liur\natau makanan masuk ke saluran napas"} size={50} hl style={{ padding: "80px 28px 82px" }} />
+        <Dim at={cue()} icon="mouth" jp="[息|いき]をさわやかに…だけではない" id="bukan hanya supaya napas segar" size={46} style={{ padding: "100px 28px 102px" }} />
+        <Dim at={cue("mencegah")} icon="shield" jp="[誤嚥性肺炎|ごえんせいはいえん]の[予防|よぼう]" id={"mencegah radang paru karena air liur\natau makanan masuk ke saluran napas"} size={50} hl style={{ padding: "108px 28px 110px" }} />
       </Col>
     </AbsoluteFill>
   );
@@ -189,6 +189,7 @@ export const SPEC98: UnitSpec = {
   recap: {
     cue: "Ingat",
     numbersFirst: true,
+    textIn: "right",
     rows: [
       { cue: "Dagu", jp: "あごを[引|ひ]く", id: "dagu ditarik", size: 50 },
       { cue: ["Dagu", "Gigi"], jp: "[入|い]れ[歯|ば]は[外|はず]す", id: "gigi palsu dilepas", size: 50 },

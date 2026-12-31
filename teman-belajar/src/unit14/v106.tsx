@@ -5,6 +5,7 @@ import { FONT } from "../theme";
 import type { UnitSpec } from "../unit15/engine";
 import { makeMetadata } from "../unit15/engine";
 import { INK, O, makeUnitVideo, useCue, useTone } from "../unit15/Unit15";
+import { Icon15, type Icon15Kind } from "../unit15/Icons15";
 import { CLAY_BG, RAISED_SM } from "../components/materi/look";
 import type { ClayPersonProps } from "../components/materi/ClayPerson";
 import { Col, Dim, Fader, L, SubHead, W, op, useLit, withRtMin } from "./kit";
@@ -32,12 +33,14 @@ const STEPS: Step[] = [
 const Bubble: React.FC<{ s: Step; x: number; y: number; r: number; o: number; hl?: boolean }> = ({ s, x, y, r, o, hl }) => {
   const { od } = useTone();
   return (
-    <div style={{ position: "absolute", left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: "50%", background: hl ? "#FFF3E2" : CLAY_BG, boxShadow: RAISED_SM, outline: `4px solid ${O}`, outlineOffset: -4, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", ...op(o) }}>
-      <div style={{ fontSize: 58, fontWeight: 900, color: O, lineHeight: 1 }}>{s.k}</div>
-      <div style={{ fontSize: 38, fontWeight: 900, color: INK, lineHeight: 1.45 }}>
+    <div style={{ position: "absolute", left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: "50%", background: CLAY_BG }}>
+    <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: hl ? "#FFF3E2" : CLAY_BG, boxShadow: RAISED_SM, outline: `4px solid ${O}`, outlineOffset: -4, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", ...op(o) }}>
+      <div style={{ fontSize: 52, fontWeight: 900, color: O, lineHeight: 1 }}>{s.k}</div>
+      <div style={{ fontSize: 36, fontWeight: 900, color: INK, lineHeight: 1.45 }}>
         <Jp text={s.jp} kanaColor={INK} />
       </div>
-      <div style={{ fontSize: 22, fontWeight: 900, color: od, lineHeight: 1.1, marginBottom: 6 }}>{s.id}</div>
+      <div style={{ fontSize: 20, fontWeight: 900, color: od, lineHeight: 1.1, marginBottom: 16 }}>{s.id}</div>
+    </div>
     </div>
   );
 };
@@ -46,8 +49,8 @@ const Bubble: React.FC<{ s: Step; x: number; y: number; r: number; o: number; hl
 const PdcaRing: React.FC<{ top: number; h: number; lit: number[]; ring: number; back: number; hlC?: boolean }> = ({ top, h, lit, ring, back, hlC }) => {
   const cx = W / 2;
   const cy = h / 2;
-  const R = h / 2 - 116;
-  const r = 110;
+  const r = 104;
+  const R = h / 2 - r - 22; // circles P/C keep >=16 px from the panel edge
   const pos = (deg: number) => ({ x: cx + R * Math.sin((deg * Math.PI) / 180), y: cy - R * Math.cos((deg * Math.PI) / 180) });
   const head = (deg: number) => {
     const p = pos(deg);
@@ -56,8 +59,8 @@ const PdcaRing: React.FC<{ top: number; h: number; lit: number[]; ring: number; 
     const ty = Math.sin(a); // tangent, clockwise
     const nx = -ty;
     const ny = tx;
-    const s = 30;
-    return `M${p.x - tx * s + nx * s * 0.8} ${p.y - ty * s - ny * s * 0.8} L${p.x + tx * s * 0.6} ${p.y + ty * s * 0.6} L${p.x - tx * s - nx * s * 0.8} ${p.y - ty * s + ny * s * 0.8}`;
+    const s = 26;
+    return `M${p.x - tx * s + nx * s * 0.8} ${p.y - ty * s + ny * s * 0.8} L${p.x + tx * s * 0.6} ${p.y + ty * s * 0.6} L${p.x - tx * s - nx * s * 0.8} ${p.y - ty * s - ny * s * 0.8}`;
   };
   return (
     <Panel top={top} h={h}>
@@ -91,7 +94,11 @@ const PdcaRow: React.FC<{ top: number }> = ({ top }) => {
             </div>
             <div style={{ fontSize: 21, fontWeight: 900, color: od, lineHeight: 1.1 }}>{s.id}</div>
           </div>
-          {i < 3 && <div style={{ fontSize: 34, fontWeight: 900, color: O }}>›</div>}
+          {i < 3 && (
+            <svg width={26} height={40} viewBox="0 0 26 40" style={{ flexShrink: 0 }}>
+              <path d="M4 4 L22 20 L4 36 Z" fill={O} />
+            </svg>
+          )}
         </React.Fragment>
       ))}
     </div>
@@ -106,10 +113,10 @@ const Peran: React.FC = () => {
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <SubHead jp="① 2つの[役割|やくわり]" id="dua peran" />
       <Col top={430} gap={20}>
-        <Dim at={cue("Riidaashippu")} icon="handSign" jp="リーダーシップ" id={"menunjukkan arah,\nmenggerakkan tim"} size={50} hl style={big} />
+        <Dim at={cue("Riidaashippu")} icon="flag" jp="リーダーシップ" id={"menunjukkan arah,\nmenggerakkan tim"} size={50} hl style={big} />
         <Dim at={cue("Forowaashippu")} icon="people" jp="フォロワーシップ" id={"mendukung pemimpin dan tim,\njuga memberi pendapat"} size={50} hl style={big} />
         <Dim at={cue("bukan")} icon="thought" jp="[指示|しじ]を[待|ま]つだけではない" id="bukan hanya menunggu perintah" size={42} style={big} />
-        <Dim at={cue("Jadi")} icon="check" jp="チームには[両方|りょうほう]が[必要|ひつよう]" id="tim memerlukan keduanya" size={42} style={big} />
+        <Dim at={cue("Jadi")} icon="scale" jp="チームには[両方|りょうほう]が[必要|ひつよう]" id="tim memerlukan keduanya" size={42} style={big} />
       </Col>
     </AbsoluteFill>
   );
@@ -145,16 +152,33 @@ const Pdca: React.FC = () => {
 };
 
 // ---------- scene 5: learning at work ----------
+/** learning card: chip icon | big abbreviation + Japanese | meaning (like PT/OT/ST in 107) */
+const LearnCard: React.FC<{ at: number; icon: Icon15Kind; ab: string; jp: string; id: string; hl?: boolean }> = ({ at, icon, ab, jp, id, hl }) => {
+  const { od } = useTone();
+  const o = useLit(at);
+  return (
+    <div style={{ width: W, height: 236, borderRadius: 34, background: hl && o > 0.97 ? "#FFF3E2" : CLAY_BG, boxShadow: RAISED_SM, outline: `3px solid ${O}`, outlineOffset: -3, display: "flex", alignItems: "center", gap: 22, padding: "0 26px", boxSizing: "border-box", ...op(o) }}>
+      <Icon15 kind={icon} size={88} />
+      <div style={{ display: "flex", flexDirection: "column", paddingBottom: 6 }}>
+        <div style={{ fontSize: 56, fontWeight: 900, color: O, lineHeight: 1.05 }}>{ab}</div>
+        <div style={{ fontSize: 40, fontWeight: 900, color: INK, lineHeight: 1.5, whiteSpace: "nowrap" }}>
+          <Jp text={jp} kanaColor={INK} />
+        </div>
+        <div style={{ fontSize: 26, fontWeight: 900, color: od, lineHeight: 1.25, whiteSpace: "pre-line" }}>{id}</div>
+      </div>
+    </div>
+  );
+};
+
 const Belajar: React.FC = () => {
   const cue = useCue();
-  const big = { padding: "46px 28px 48px" };
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <SubHead jp="③ [職場|しょくば]での[学|まな]び" id="cara belajar di tempat kerja" />
-      <Col top={440} gap={26}>
-        <Dim at={cue("OJT")} icon="train" jp="[仕事|しごと]をしながら[学|まな]ぶ" id={"OJT: belajar sambil bekerja,\ndibimbing atasan atau senior"} size={44} style={big} />
-        <Dim at={cue("Off-JT")} icon="building" jp="[仕事|しごと]を[離|はな]れて[研修|けんしゅう]" id={"Off-JT: pelatihan di luar\ntugas sehari-hari"} size={44} style={big} />
-        <Dim at={cue("SDS")} icon="pen" jp="[自分|じぶん]の[学|まな]びを[職場|しょくば]が[応援|おうえん]" id={"SDS: belajar atas kemauan sendiri,\ntempat kerja mendukung"} size={42} hl style={big} />
+      <Col top={430} gap={22}>
+        <LearnCard at={cue("OJT")} icon="train" ab="OJT" jp="[仕事|しごと]をしながら[学|まな]ぶ" id={"belajar sambil bekerja,\ndibimbing atasan atau senior"} />
+        <LearnCard at={cue("Off-JT")} icon="building" ab="Off-JT" jp="[仕事|しごと]を[離|はな]れて[研修|けんしゅう]" id="pelatihan di luar tugas sehari-hari" />
+        <LearnCard at={cue("SDS")} icon="pen" ab="SDS" jp="[自分|じぶん]の[学|まな]びを[職場|しょくば]が[応援|おうえん]" id={"belajar atas kemauan sendiri,\ntempat kerja mendukung"} hl />
       </Col>
     </AbsoluteFill>
   );
@@ -164,7 +188,7 @@ const Belajar: React.FC = () => {
 const Bantuan: React.FC = () => {
   const cue = useCue();
   const b = [cue(), cue("Lalu")];
-  const big = { padding: "50px 28px 52px" };
+  const big = { padding: "92px 28px 94px" };
   const mid = { padding: "34px 28px 36px" };
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
@@ -172,7 +196,7 @@ const Bantuan: React.FC = () => {
       <Fader from={b[0]} to={b[1]} first>
         <Col top={460} gap={30}>
           <Dim at={cue("Suupaabijon")} icon="consult" jp="スーパービジョン" id="bimbingan dari atasan atau senior" size={52} hl style={big} />
-          <Dim at={cue("Konsaruteeshon")} icon="medical" jp="コンサルテーション" id="saran dari ahli bidang lain" size={52} style={big} />
+          <Dim at={cue("Konsaruteeshon")} icon="expert" jp="コンサルテーション" id="saran dari ahli bidang lain" size={52} style={big} />
         </Col>
       </Fader>
       <Fader from={b[1]}>
@@ -202,7 +226,7 @@ export const SPEC106: UnitSpec = {
   ],
   merge: [],
   keep: ["chiimu manejimento", "Maruyama-san", "Off-JT"],
-  cover: { jp: "[良|よ]いリーダーは、\n[全部|ぜんぶ][一人|ひとり]でする？", size: 70, id: "Pemimpin yang baik:\nsemuanya dikerjakan sendiri?", icons: ["question"] },
+  cover: { jp: "[良|よ]いリーダーは、\n[全部|ぜんぶ] [一人|ひとり]でする？", size: 70, id: "Pemimpin yang baik:\nsemuanya dikerjakan sendiri?", icons: ["question"] },
   hookCue: "Pemimpin",
   title: { cue: "Temanya", jp: "チームマネジメント", id: "Mengelola tim", icons: ["people"], size: 62, cardLead: 30 },
   scenes: [
@@ -214,6 +238,7 @@ export const SPEC106: UnitSpec = {
   recap: {
     cue: "Ingat",
     numbersFirst: true,
+    textIn: "right",
     rows: [
       { cue: "Periksa", jp: "[評価|ひょうか]してから[改善|かいぜん]", id: "periksa dulu, baru perbaiki", size: 58 },
       { cue: ["Periksa", "Tim"], jp: "[支|ささ]え[合|あ]うチーム", id: "tim yang saling mendukung", size: 60, lead: 20 },

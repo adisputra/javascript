@@ -105,7 +105,7 @@ const DoorTile: React.FC<{ at: number; kind: DoorKind; jp: string; id: string }>
       <div style={{ fontSize: 34, fontWeight: 900, color: INK, lineHeight: 1.45, whiteSpace: "nowrap" }}>
         <Jp text={jp} kanaColor={INK} />
       </div>
-      <div style={{ fontSize: 24, fontWeight: 900, color: od, lineHeight: 1.15 }}>{id}</div>
+      <div style={{ fontSize: 24, fontWeight: 900, color: od, lineHeight: 1.3 }}>{id}</div>
     </div>
   );
 };
@@ -140,7 +140,7 @@ const WorkTile: React.FC<{ at: number; jp: string; id: string }> = ({ at, jp, id
       <div style={{ fontSize: 46, fontWeight: 900, color: INK, lineHeight: 1.45, whiteSpace: "nowrap" }}>
         <Jp text={jp} kanaColor={INK} />
       </div>
-      <div style={{ fontSize: 24, fontWeight: 900, color: od, lineHeight: 1.1, whiteSpace: "pre-line" }}>{id}</div>
+      <div style={{ fontSize: 24, fontWeight: 900, color: od, lineHeight: 1.3, whiteSpace: "pre-line" }}>{id}</div>
     </div>
   );
 };
@@ -156,18 +156,18 @@ const Kuuki: React.FC = () => {
       <SubHead jp="① [部屋|へや]の[空気|くうき]" id="udara di dalam ruangan" />
       <Fader from={b[0]} to={b[1]} first>
         <Col top={430} gap={18}>
-          <Dim at={cue("Shitsudo")} icon="glass" jp="[湿度|しつど] 40〜60％" id="kelembapan 40–60 persen" size={52} hl style={pad} />
-          <Dim at={cue("Saat")} icon="house" jp="[冷房|れいぼう]" id="pendingin ruangan" size={50} style={pad} />
-          <Dim at={cue("beda")} icon="sun" jp="[外|そと]との[差|さ]は5[度|ど][以内|いない]" id="beda dengan luar: maksimal 5 derajat" size={44} style={pad} />
-          <Dim at={cue("Tetapi")} icon="alert" jp="[猛暑|もうしょ]は[熱中症予防|ねっちゅうしょうよぼう]を[優先|ゆうせん]" id={"sangat panas: utamakan mencegah\ngangguan akibat panas"} size={40} style={pad} />
+          <Dim idLine={1.3} at={cue("Shitsudo")} icon="drop" jp="[湿度|しつど] 40〜60％" id="kelembapan 40–60 persen" size={52} hl style={pad} />
+          <Dim idLine={1.3} at={cue("Saat")} icon="aircon" jp="[冷房|れいぼう]" id="pendingin ruangan" size={50} style={pad} />
+          <Dim idLine={1.3} at={cue("beda")} icon="sun" jp="[外|そと]との[差|さ]は5[度|ど][以内|いない]" id="beda dengan luar: maksimal 5 derajat" size={44} style={pad} />
+          <Dim idLine={1.3} at={cue("Tetapi")} icon="alert" jp="[猛暑|もうしょ]は[熱中症予防|ねっちゅうしょうよぼう]を[優先|ゆうせん]" id={"sangat panas: utamakan mencegah\ngangguan akibat panas"} size={40} style={pad} />
         </Col>
       </Fader>
       <Fader from={b[1]}>
         <RoomPlan top={420} o={useLit(cue("buka"))} />
         <Col top={810} gap={14}>
-          <Dim at={cue("kanki")} icon="house" jp="[換気|かんき]" id="pertukaran udara" size={48} hl style={sm} />
-          <Dim at={cue("buka")} icon="eye" jp="[対角|たいかく]の[窓|まど]を2つ[開|あ]ける" id="dua jendela berseberangan diagonal" size={42} style={sm} />
-          <Dim at={cue("setiap")} icon="calendar" jp="1[時間|じかん]に5〜10[分|ぷん]" id="5–10 menit tiap jam" size={44} style={sm} />
+          <Dim idLine={1.3} at={cue("kanki")} icon="wind" jp="[換気|かんき]" id="pertukaran udara" size={48} hl style={sm} />
+          <Dim idLine={1.3} at={cue("buka")} icon="window" jp="[対角|たいかく]の[窓|まど]を2つ[開|あ]ける" id="dua jendela berseberangan diagonal" size={42} style={sm} />
+          <Dim idLine={1.3} at={cue("setiap")} icon="clock" jp="1[時間|じかん]に5〜10[分|ぷん]" id="5–10 menit tiap jam" size={44} style={sm} />
         </Col>
       </Fader>
     </AbsoluteFill>
@@ -187,9 +187,9 @@ const Tobira: React.FC = () => {
         <DoorTile at={cue("rebaa")} kind="lever" jp="レバーハンドル" id="gagang tuas" />
       </div>
       <Col top={766} gap={16}>
-        <Dim at={cue("hikido")} icon="check" jp="[引|ひ]き[戸|ど]がいちばん[楽|らく]" id="pintu geser paling mudah" size={44} hl style={pad} />
-        <Dim at={cue("supaya")} icon="people" jp="[外開|そとびら]き→[助|たす]けに[入|はい]れる" id={"dibuka ke luar: kita tetap bisa\nmasuk menolong"} size={42} style={pad} />
-        <Dim at={cue("rebaa")} icon="handSign" jp="レバーハンドル" id="gagang tuas: cukup ditekan" size={44} style={pad} />
+        <Dim idLine={1.3} at={cue("hikido")} icon="slideDoor" jp="[引|ひ]き[戸|ど]がいちばん[楽|らく]" id="pintu geser paling mudah" size={44} hl style={pad} />
+        <Dim idLine={1.3} at={cue("supaya")} icon="people" jp="[外開|そとびら]き→[助|たす]けに[入|はい]れる" id={"dibuka ke luar: kita tetap bisa\nmasuk menolong"} size={42} style={pad} />
+        <Dim idLine={1.3} at={cue("rebaa")} icon="handSign" jp="レバーハンドル" id="gagang tuas: cukup ditekan" size={44} style={pad} />
       </Col>
     </AbsoluteFill>
   );
@@ -208,10 +208,10 @@ const Tesuri: React.FC = () => {
         </div>
       </Panel>
       <Col top={660} gap={12}>
-        <Dim at={cue("Tingginya")} icon="stairs" jp="[手|て]すり：75〜80センチ" id="tinggi 75–80 cm, sesuai tubuh beliau" size={42} style={sm} />
-        <Dim at={cue("kedua")} icon="stairs" jp="[階段|かいだん]は[両側|りょうがわ]" id="tangga: di kedua sisi" size={42} hl style={sm} />
-        <Dim at={cue("Bila")} icon="alert" jp="[片側|かたがわ]だけ→[降|お]りるときの[利|き]く[手|て]" id={"hanya satu: sisi tangan\nyang kuat saat turun"} size={38} style={sm} />
-        <Dim at={cue("Lorong")} icon="wheelchair" jp="[廊下|ろうか]の[幅|はば]：80センチ[以上|いじょう]" id="lorong untuk kursi roda: minimal 80 cm" size={40} style={sm} />
+        <Dim idLine={1.3} at={cue("Tingginya")} icon="stairs" jp="[手|て]すり：75〜80センチ" id="tinggi 75–80 cm, sesuai tubuh beliau" size={42} style={sm} />
+        <Dim idLine={1.3} at={cue("kedua")} icon="stairs" jp="[階段|かいだん]は[両側|りょうがわ]" id="tangga: di kedua sisi" size={42} hl style={sm} />
+        <Dim idLine={1.3} at={cue("Bila")} icon="alert" jp="[片側|かたがわ]だけ→[降|お]りるときの[利|き]くほうの[手|て]" id={"hanya satu: sisi tangan\nyang kuat saat turun"} size={35} style={sm} />
+        <Dim idLine={1.3} at={cue("Lorong")} icon="wheelchair" jp="[廊下|ろうか]の[幅|はば]：80センチ[以上|いじょう]" id="lorong untuk kursi roda: minimal 80 cm" size={40} style={sm} />
       </Col>
     </AbsoluteFill>
   );
@@ -227,7 +227,7 @@ const Kaishuu: React.FC = () => {
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <SubHead jp="④ [住宅改修|じゅうたくかいしゅう]" id="renovasi rumah" />
       <Col top={430} gap={18}>
-        <Dim at={cue()} icon="house" jp="[介護保険|かいごほけん]で[住宅改修|じゅうたくかいしゅう]" id="asuransi membantu biaya renovasi" size={44} style={pad} />
+        <Dim idLine={1.3} at={cue()} icon="house" jp="[介護保険|かいごほけん]で[住宅改修|じゅうたくかいしゅう]" id="asuransi membantu biaya renovasi" size={44} style={pad} />
       </Col>
       <Fader from={b[0]} to={b[1]} first>
         <div style={{ position: "absolute", left: L, top: 640, width: W, display: "flex", gap: 10 }}>
@@ -238,22 +238,25 @@ const Kaishuu: React.FC = () => {
           <WorkTile at={w("kloset")} jp="[便器|べんき]" id="kloset" />
         </div>
         <Col top={876} gap={18}>
-          <Dim at={cue("Batasnya")} icon="coin" jp="20[万円|まんえん]まで" id={"batas 200.000 yen,\nbukan per tahun"} size={64} hl style={{ padding: "50px 28px 52px" }} />
+          <Dim idLine={1.3} at={cue("Batasnya")} icon="coin" jp="20[万円|まんえん]まで" id={"batas 200.000 yen,\nbukan per tahun"} size={64} hl style={{ padding: "50px 28px 52px" }} />
         </Col>
       </Fader>
       <Fader from={b[1]}>
         <Col top={640} gap={26}>
-          <Dim at={b[1]} icon="cityHall" jp="[工事|こうじ]の[前|まえ]に[申請|しんせい]" id={"ajukan ke kantor kota\nsebelum pekerjaan dimulai"} size={48} hl style={{ padding: "56px 28px 58px" }} />
-          <Dim at={cue("bicarakan")} icon="consult" jp="ケアマネジャーに[相談|そうだん]" id="bicarakan dulu dengan care manager" size={46} style={{ padding: "56px 28px 58px" }} />
+          <Dim idLine={1.3} at={b[1]} icon="cityHall" jp="[工事|こうじ]の[前|まえ]に[申請|しんせい]" id={"ajukan ke kantor kota\nsebelum pekerjaan dimulai"} size={48} hl style={{ padding: "56px 28px 58px" }} />
+          <Dim idLine={1.3} at={cue("bicarakan")} icon="consult" jp="ケアマネジャーに[相談|そうだん]" id="bicarakan dulu dengan care manager" size={46} style={{ padding: "56px 28px 58px" }} />
         </Col>
       </Fader>
     </AbsoluteFill>
   );
 };
 
+/** quiz art: stairs seen from the side, bigger, WITHOUT handrail (that is the question) */
 const QuizStairs: React.FC = () => (
-  <div style={{ width: 128, height: 128, borderRadius: 26, background: "#FFFDFB", boxShadow: RAISED_SM, display: "flex", alignItems: "center", justifyContent: "center" }}>
-    <StairsPic w={110} h={100} rails={false} />
+  <div style={{ width: 150, height: 150, borderRadius: 30, background: "#FFFDFB", boxShadow: RAISED_SM, display: "flex", alignItems: "center", justifyContent: "center" }}>
+    <svg width={124} height={124} viewBox="0 0 124 124">
+      <path d="M8 112 L8 92 L32 92 L32 72 L56 72 L56 52 L80 52 L80 32 L104 32 L104 12 L116 12 L116 112 Z" fill="#E3D3C1" stroke={LINE} strokeWidth={5} strokeLinejoin="round" />
+    </svg>
   </div>
 );
 
@@ -289,6 +292,7 @@ export const SPEC105: UnitSpec = {
   recap: {
     cue: "Ingat",
     numbersFirst: true,
+    textIn: "right",
     rows: [
       { cue: "Udara", jp: "[風|かぜ]が[通|とお]る", id: "udara mengalir", size: 60 },
       { cue: ["Udara", "pintu"], jp: "[開|あ]けやすいドア", id: "pintu mudah dibuka", size: 60, lead: 15 },

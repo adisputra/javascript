@@ -5,6 +5,7 @@ import { FONT } from "../theme";
 import type { UnitSpec } from "../unit15/engine";
 import { makeMetadata } from "../unit15/engine";
 import { INK, O, makeUnitVideo, useCue, useTone } from "../unit15/Unit15";
+import { Icon15 } from "../unit15/Icons15";
 import { CLAY_BG, CLAY_MUTED, RAISED_SM } from "../components/materi/look";
 import type { ClayPersonProps } from "../components/materi/ClayPerson";
 import { Col, Dim, Fader, L, SubHead, W, op, useLit, withRtMin } from "./kit";
@@ -50,7 +51,7 @@ const RailPanel: React.FC<{ top: number }> = ({ top }) => (
       <path d={`M60 230 L60 200 L200 200 L200 170 L340 170 L340 140 L480 140 L480 110 L620 110 L620 80 L${W - 60} 80 L${W - 60} 230 Z`} fill="#E3D3C1" />
       <path d={`M60 128 L620 26`} stroke={OD} strokeWidth={16} strokeLinecap="round" />
       <path d={`M620 26 L${W - 70} 26`} stroke={OD} strokeWidth={16} strokeLinecap="round" />
-      {[120, 300, 480, 660, 820].map((x) => (
+      {[120, 300, 480, 640, 750].map((x) => (
         <line key={x} x1={x} y1={x < 620 ? 128 - ((x - 60) * 102) / 560 + 4 : 30} x2={x} y2={x < 620 ? 128 - ((x - 60) * 102) / 560 + 26 : 52} stroke="#8C7B70" strokeWidth={8} strokeLinecap="round" />
       ))}
     </svg>
@@ -91,6 +92,19 @@ const TempPanel: React.FC<{ top: number; o: number }> = ({ top, o }) => (
   </Panel>
 );
 
+/** summer: sun + high thermometer (replaces the warm/cold panel at 熱中症) */
+const SummerPanel: React.FC<{ top: number }> = ({ top }) => (
+  <Panel top={top} h={260}>
+    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#FFE3C8,#FFD0A6)", display: "flex", alignItems: "center", justifyContent: "center", gap: 60 }}>
+      <Icon15 kind="sun" size={150} bare />
+      <div style={{ fontSize: 54, fontWeight: 900, color: INK, lineHeight: 1.5 }}>
+        <Jp text="[夏|なつ]" kanaColor={INK} />
+      </div>
+      <Icon15 kind="thermo" size={150} bare />
+    </div>
+  </Panel>
+);
+
 // ---------- scenes 3a–3b ----------
 const Dansa: React.FC = () => {
   const cue = useCue();
@@ -103,7 +117,7 @@ const Dansa: React.FC = () => {
         <Col top={716} gap={18}>
           <Dim at={cue("Saat")} icon="stairs" jp="[足|あし]が[上|あ]がりにくい" id={"kaki lansia kurang terangkat:\nyang rendah pun bisa membuat tersandung"} size={44} hl />
           <Dim at={cue("Ratakan")} icon="barrier" jp="なくす" id="ratakan" size={46} />
-          <Dim at={cue(["Ratakan", "warna"])} icon="bulb" jp="[色|いろ]で[目立|めだ]たせる" id="beri tanda warna yang jelas" size={46} />
+          <Dim at={cue(["Ratakan", "warna"])} icon="swatch" jp="[色|いろ]で[目立|めだ]たせる" id="beri tanda warna yang jelas" size={46} />
         </Col>
       </Fader>
       <Fader from={b[1]}>
@@ -129,7 +143,7 @@ const Tesuri: React.FC = () => {
       <Fader from={b[0]} to={b[1]} first>
         <Col top={700} gap={12}>
           <Dim at={cue("Tempatnya")} icon="house" jp="[階段|かいだん]・[廊下|ろうか]・トイレ・[浴室|よくしつ]" id="tangga, lorong, toilet, kamar mandi" size={40} style={sm} />
-          <Dim at={cue("Warnanya")} icon="bulb" jp="[壁|かべ]と[違|ちが]う[色|いろ]" id="warna berbeda dari dinding" size={42} hl style={sm} />
+          <Dim at={cue("Warnanya")} icon="swatch" jp="[壁|かべ]と[違|ちが]う[色|いろ]" id="warna berbeda dari dinding" size={42} hl style={sm} />
           <Dim at={cue("hangat")} icon="sun" jp="[暖色|だんしょく]は[見|み]やすい" id="warna hangat lebih mudah dilihat" size={42} style={sm} />
           <Dim at={cue("Pilih")} icon="barrier" jp="[滑|すべ]りにくい[床|ゆか]" id="lantai yang tidak licin" size={42} style={sm} />
         </Col>
@@ -152,7 +166,7 @@ const Shoumei: React.FC = () => {
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <SubHead jp="③ [照明|しょうめい]" id="cahaya" />
       <Col top={430} gap={22}>
-        <Dim at={cue()} icon="bulb" jp="[明|あか]るく、まぶしくなく" id={"cukup terang, tetapi tidak silau:\nlampu jangan langsung kena mata"} size={46} hl style={pad} />
+        <Dim at={cue()} icon="lightbulb" jp="[明|あか]るく、まぶしくなく" id={"cukup terang, tetapi tidak silau:\nlampu jangan langsung kena mata"} size={46} hl style={pad} />
         <Dim at={cue("ashimoto")} icon="moon" jp="[足元照明|あしもとしょうめい]" id="malam hari: lampu kecil dekat lantai" size={50} style={pad} />
         <Dim at={cue("kamar")} icon="house" jp="[寝室|しんしつ]からトイレまで" id="dari kamar tidur sampai toilet" size={46} style={pad} />
       </Col>
@@ -168,17 +182,18 @@ const Shitsuon: React.FC = () => {
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <SubHead jp="④ [室温|しつおん]" id="suhu ruangan" />
-      <TempPanel top={420} o={useLit(cue("Beda"))} />
       <Fader from={b[0]} to={b[1]} first>
+        <TempPanel top={420} o={useLit(cue("Beda"))} />
         <Col top={716} gap={22}>
           <Dim at={cue("Beda")} icon="heart" jp="[急|きゅう]な[温度差|おんどさ]→ヒートショック" id={"beda suhu mendadak:\ntekanan darah naik turun"} size={42} hl style={pad} />
           <Dim at={cue("dingin")} icon="house" jp="[冬|ふゆ]は20〜24[度|ど]ぐらい" id="musim dingin: sekitar 20–24 derajat" size={44} style={pad} />
         </Col>
       </Fader>
       <Fader from={b[1]}>
+        <SummerPanel top={420} />
         <Col top={716} gap={22}>
           <Dim at={cue("necchuushou")} icon="sun" jp="[熱中症|ねっちゅうしょう]" id={"musim panas: gangguan akibat panas,\nlansia kadang tidak merasa kepanasan"} size={48} hl style={pad} />
-          <Dim at={cue("termometer")} icon="eye" jp="[温度計|おんどけい]で[確認|かくにん]" id="lihat termometer" size={46} style={pad} />
+          <Dim at={cue("termometer")} icon="thermo" jp="[温度計|おんどけい]で[確認|かくにん]" id="lihat termometer" size={46} style={pad} />
         </Col>
       </Fader>
     </AbsoluteFill>
@@ -210,6 +225,7 @@ export const SPEC104: UnitSpec = {
   recap: {
     cue: "Ingat",
     numbersFirst: true,
+    textIn: "right",
     rows: [
       { cue: "Dansa", jp: "[段差|だんさ]・[手|て]すり・[照明|しょうめい]・[室温|しつおん]", id: "beda tinggi, pegangan,\ncahaya, suhu", size: 52 },
       { cue: "Periksa", jp: "4つをチェック", id: "periksa keempatnya", size: 58, lead: 20 },

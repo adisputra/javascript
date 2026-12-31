@@ -12,7 +12,7 @@ import { Col, Dim, Fader, SubHead, W, op, useLit, withRtMin } from "./kit";
 
 // Video 107 · 専門職の役割 (★★, kuis B, jawaban di layar). DRAFT: cues from the script, timings from fakevo
 // (check every cue against the real vo.json). Cards dimmed from the scene start, lit when named.
-// OT picture: spoon + shirt only (no kitchen/pan/knife: quiz material). ST: speech balloon. PT: icon walkPair.
+// OT picture: spoon + shirt only (no kitchen/pan/knife: quiz material). ST: speech balloon. PT: icon walker (one person walking).
 // PT, OT, ST are used like this in Japan too (not romaji). No uniforms, no doctor's coat.
 
 const YOKOYAMA: ClayPersonProps = { role: "elder", sex: "f", hair: "bun", hairColor: "#D8D3CC", shirt: "#B9C3AE", smile: 0.3 };
@@ -72,7 +72,7 @@ const Dokusen: React.FC = () => {
         <Dim at={cue("Gyoumu")} icon="shield" jp="[業務独占|ぎょうむどくせん]" id={"pekerjaannya hanya untuk\npemegang lisensi"} size={52} hl style={big} />
         <Dim at={cue(["Gyoumu", "Contohnya"])} icon="medical" jp="[医師|いし]・[看護師|かんごし]・[薬剤師|やくざいし]" id="dokter, perawat, apoteker" size={42} style={big} />
         <Dim at={cue("Meishou")} icon="card" jp="[名称独占|めいしょうどくせん]" id={"namanya hanya untuk\npemegang lisensi"} size={52} hl style={big} />
-        <Dim at={cue(["Meishou", "Contohnya"])} icon="people" jp="[社会福祉士|しゃかいふくしし]・[介護福祉士|かいごふくしし]" id={"pekerja sosial,\npekerja perawatan lansia berlisensi"} size={38} style={big} />
+        <Dim at={cue(["Meishou", "Contohnya"])} icon="people" jp="[社会福祉士|しゃかいふくしし]・[介護福祉士|かいごふくしし]" id={"pekerja sosial,\ncaregiver berlisensi"} size={38} style={big} />
       </Col>
     </AbsoluteFill>
   );
@@ -102,7 +102,7 @@ const Rehab: React.FC = () => {
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <SubHead jp="③ リハビリの[専門職|せんもんしょく]" id="ahli rehabilitasi" />
       <Col top={430} gap={22}>
-        <RehabCard at={cue("Rigaku")} pic={<Icon15 kind="walkPair" size={124} bare />} ab="PT" name="[理学療法士|りがくりょうほうし]" act="[起|お]きる・[立|た]つ・[歩|ある]く" id="bangun, berdiri, berjalan" />
+        <RehabCard at={cue("Rigaku")} pic={<Icon15 kind="walker" size={124} bare />} ab="PT" name="[理学療法士|りがくりょうほうし]" act="[起|お]きる・[立|た]つ・[歩|ある]く" id="bangun, berdiri, berjalan" />
         <RehabCard at={cue("Sagyou")} pic={<OtPic s={124} />} ab="OT" name="[作業療法士|さぎょうりょうほうし]" act="[食事|しょくじ]・[着替|きが]え" id={"kegiatan sehari-hari:\nmakan, ganti baju"} />
         <RehabCard at={cue("Gengo")} pic={<StPic s={124} />} ab="ST" name="[言語聴覚士|げんごちょうかくし]" act="[話|はな]す・[聞|き]く・[飲|の]み[込|こ]む" id="bicara, mendengar, menelan" />
       </Col>
@@ -120,14 +120,14 @@ const Lain: React.FC = () => {
       <SubHead jp="④ ほかの[専門職|せんもんしょく]" id="profesi lain" />
       <Fader from={b[0]} to={b[1]} first>
         <Col top={430} gap={22}>
-          <Dim at={cue("Kanri")} icon="glass" jp="[管理栄養士|かんりえいようし]" id="ahli gizi" size={50} style={big} />
+          <Dim at={cue("Kanri")} icon="plate" jp="[管理栄養士|かんりえいようし]" id="ahli gizi" size={50} style={big} />
           <Dim at={cue(["Kanri", "Shakai"])} icon="consult" jp="[社会福祉士|しゃかいふくしし]" id={"konsultasi soal hidup\ndan bantuan sosial"} size={50} style={big} />
           <Dim at={cue("Kea")} icon="clipboard" jp="ケアマネジャー" id={"membuat rencana perawatan,\nmenghubungkan semua pihak"} size={50} style={big} />
         </Col>
       </Fader>
       <Fader from={b[1]}>
         <Col top={470} gap={30}>
-          <Dim at={b[1]} icon="people" jp="[介護職|かいごしょく]" id="petugas perawatan: paling dekat dengan beliau" size={54} style={{ padding: "48px 28px 50px" }} />
+          <Dim at={b[1]} icon="people" jp="[介護職|かいごしょく]" id={"caregiver:\npaling dekat dengan beliau"} size={54} style={{ padding: "48px 28px 50px" }} />
           <Dim at={cue(["Petugas", "sampaikan"])} icon="meeting" jp="[小|ちい]さな[変化|へんか]をチームに[伝|つた]える" id="sampaikan perubahan kecil kepada tim" size={42} hl style={{ padding: "48px 28px 50px" }} />
         </Col>
       </Fader>
@@ -163,6 +163,7 @@ export const SPEC107: UnitSpec = {
   recap: {
     cue: "Ingat",
     numbersFirst: true,
+    textIn: "right",
     rows: [
       { cue: "Kenali", jp: "[役割|やくわり]を[知|し]る", id: "kenali perannya", size: 60 },
       { cue: ["Kenali", "hubungkan"], jp: "[合|あ]う[専門職|せんもんしょく]につなぐ", id: "hubungkan ke ahli yang tepat", size: 58, lead: 20 },

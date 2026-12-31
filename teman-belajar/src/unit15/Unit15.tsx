@@ -144,13 +144,14 @@ export const JpU: React.FC<{ text: string; kanaColor?: string }> = ({ text, kana
 };
 
 /** JP line + Indonesian line (used in cards). */
-export const TextPair: React.FC<{ jp?: string; id?: string; size?: number; idSize?: number; color?: string; align?: "left" | "center" }> = ({
+export const TextPair: React.FC<{ jp?: string; id?: string; size?: number; idSize?: number; color?: string; align?: "left" | "center"; idLine?: number }> = ({
   jp,
   id,
   size = 54,
   idSize = 34,
   color = INK,
   align = "left",
+  idLine,
 }) => {
   const tone = useTone();
   return (
@@ -161,7 +162,7 @@ export const TextPair: React.FC<{ jp?: string; id?: string; size?: number; idSiz
       </div>
     )}
     {id && (
-      <div style={{ fontSize: idSize, fontWeight: 900, color: tone.od, lineHeight: id.includes("[") ? 1.5 : 1.22 }}>
+      <div style={{ fontSize: idSize, fontWeight: 900, color: tone.od, lineHeight: idLine ?? (id.includes("[") ? 1.5 : 1.22) }}>
         <Jp text={id} kanaColor={INK} />
       </div>
     )}
@@ -679,7 +680,7 @@ const Recap: React.FC = () => {
           {s.recap.rows.map((r, i) => (
             <React.Fragment key={i}>
               {i > 0 && !clay && <div style={{ borderTop: "5px dashed #F3DFD0" }} />}
-              <RecapRow n={i + 1} at={cue(r.cue) - (r.lead ?? 0)} jp={r.jp} id={r.id} size={r.size} numbersFirst={s.recap.numbersFirst} />
+              <RecapRow n={i + 1} at={cue(r.cue) - (r.lead ?? 0)} jp={r.jp} id={r.id} size={r.size} numbersFirst={s.recap.numbersFirst} textIn={s.recap.textIn} />
             </React.Fragment>
           ))}
         </Card>
@@ -687,13 +688,13 @@ const Recap: React.FC = () => {
     </AbsoluteFill>
   );
 };
-const RecapRow: React.FC<{ n: number; at: number; jp: string; id: string; size?: number; numbersFirst?: boolean }> = ({ n, at, jp, id, size = 46, numbersFirst }) => {
+const RecapRow: React.FC<{ n: number; at: number; jp: string; id: string; size?: number; numbersFirst?: boolean; textIn?: "fade" | "right" }> = ({ n, at, jp, id, size = 46, numbersFirst, textIn }) => {
   const t = useSpringAt(at - 3);
   const clay = useLook() === "clay";
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 22, ...(numbersFirst ? {} : rise(t, 0, -70)), ...(clay ? { background: CLAY_BG, boxShadow: SUNKEN, borderRadius: 30, padding: "8px 16px 10px" } : {}) }}>
       <NumBadge n={n} size={68} bg={n % 2 === 0 ? OD : O} />
-      <div style={{ textAlign: "left", ...(numbersFirst ? rise(t, 0, -70) : {}) }}>
+      <div style={{ textAlign: "left", ...(numbersFirst ? rise(t, 0, textIn === "fade" ? 0 : textIn === "right" ? 40 : -70) : {}) }}>
         <div style={{ fontSize: size, fontWeight: 900, color: INK, lineHeight: 1.55, whiteSpace: "nowrap" }}>
           <Jp text={jp} kanaColor={INK} />
         </div>

@@ -88,7 +88,7 @@ export type UnitSpec = {
   hookCue: Cue;
   title: { cue: Cue; jp: string; id: string; icons: Icon15Kind[]; size?: number; beats?: Cue[]; /** frames earlier for the title card (full when the scene enters) */ cardLead?: number };
   scenes: Scene[];
-  recap: { cue: Cue; /** number badges visible from the start, text follows its cue */ numbersFirst?: boolean; rows: { cue: Cue; jp: string; id: string; size?: number; /** frames earlier than the cue */ lead?: number }[] };
+  recap: { cue: Cue; /** number badges visible from the start, text follows its cue */ numbersFirst?: boolean; /** how the row text enters with numbersFirst: default slides in from the left (over the badge, old videos); "fade" = fade only; "right" = fade + from +40 px */ textIn?: "fade" | "right"; rows: { cue: Cue; jp: string; id: string; size?: number; /** frames earlier than the cue */ lead?: number }[] };
   quiz: {
     cue: Cue;
     who: string;
