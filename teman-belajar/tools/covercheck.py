@@ -9,7 +9,11 @@ Pakai:
       jarak_min px (bawaan 16) ke garis tepi kanan kartu, dan teks (gelap / oranye tua) tidak boleh lebih dekat
       dari 10 px ke garis bawah kartu/ubin yang bergaris oranye.
   python3 tools/covercheck.py answer still.png [y_max]
-      Frame kartu jawaban kuis (skala 1): kotak gelap alasan jawaban harus berakhir di y <= y_max (bawaan 1570).
+      Frame kartu jawaban kuis (skala 1): kotak gelap alasan jawaban harus berakhir di y <= y_max (bawaan 1570),
+      dan teks pilihan tidak boleh masuk area centang hijau (teks < 14 px di kiri lingkaran centang = tertutup).
+  python3 tools/covercheck.py romaji src/unitNN/vNN.tsx
+      Teks layar di berkas video (string & teks JSX, di luar terms/spelling/merge/keep/cue) tidak boleh memuat
+      romaji Jepang: kata dari `terms` (kecuali singkatan huruf besar seperti ICF), nama "-san", kaigo, dll.
   python3 tools/covercheck.py note still.png [y_max]
       Frame isi yang memakai catatan kecil di bawah (mis. 学習用 di y 1290): garis bawah kartu terbawah (juga
       kartu redup) harus berakhir di y <= y_max (bawaan 1275) dan di atas furigana catatan.
@@ -112,7 +116,59 @@ def answer(path, ymax):
     y = int(rows.max()) + 1100
     ok = y <= ymax
     print(f"kotak jawaban berakhir di y={y} (batas {ymax}):", "OK" if ok else "LEWAT")
-    return 0 if ok else 1
+    # green check circle at the top right of the correct option: rows with a short green run (borders are long)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    green = (g > r + 40) & (g > b + 15) & (g > 90)
+    X0, X1 = 740, 1000
+    cy, cx = [], []
+    for yy in range(500, 1500):
+        xs = np.where(green[yy, X0:X1])[0]
+        if not len(xs):
+            continue
+        for rn in np.split(xs, np.where(np.diff(xs) > 2)[0] + 1):
+            if 30 <= len(rn) <= 100:
+                cy.append(yy)
+                cx.append(int(rn[0]) + X0)
+    if len(cy) < 25:
+        print("centang hijau tidak terdeteksi: CEK MANUAL")
+        return 1
+    y0, y1, xmin = min(cy), max(cy), min(cx)
+    tm = text_mask(a)
+    hit = tm[y0 : y1 + 1, xmin - 14 : xmin].sum()
+    ok2 = hit <= 3
+    print(f"centang hijau x>={xmin} y={y0}-{y1}: teks pilihan di dekat/terselip di bawah centang ({hit} px):", "OK" if ok2 else "LEWAT")
+    return 0 if ok and ok2 else 1
+
+
+def romaji(path):
+    import re
+
+    src = open(path, encoding="utf-8").read()
+    m = re.search(r"terms:\s*\[([^\]]*)\]", src)
+    terms = re.findall(r'"([^"]+)"', m.group(1)) if m else []
+    words = {t.lower() for t in terms if not t.isupper()}
+    words |= {"kaigo", "fukushi", "fukushishi"}
+    words = {w for w in words if not w.endswith("-san")}
+    skip = ("terms:", "spelling:", "merge:", "keep:", "cue:", "hookCue:", "askCue:", "bEnd:", "ctaCue:", "closing:", "dir:", "import ", "spec: {")
+    bad = []
+    for n, line in enumerate(src.split("\n"), 1):
+        t = line.strip()
+        if t.startswith(("//", "{/*", "[/", '["')) or any(k in line for k in skip):
+            continue
+        t = re.sub(r"cue\([^)]*\)", "", line)
+        t = re.sub(r'(?:[!=]==?|\?)\s*"[^"]*"', "", t)  # code comparisons / ternary values, not screen text
+        t = re.sub(r"\[[^|\]]+\|[^\]]+\]", "", t)  # furigana markup
+        chunks = re.findall(r'"([^"]*)"', t) + re.findall(r"`([^`]*)`", t) + re.findall(r">([^<>{}]+)<", t)
+        for c in chunks:
+            for w in re.findall(r"[A-Za-z][A-Za-z-]*", c):
+                lw = w.lower()
+                if lw in words or re.fullmatch(r"[A-Z][a-z]+-san", w):
+                    bad.append((n, w, c.strip()[:60]))
+    for n, w, c in bad:
+        print(f"baris {n}: romaji '{w}' di teks layar: \"{c}\": LEWAT")
+    if not bad:
+        print(f"romaji di teks layar ({len(words)} istilah dicek): OK")
+    return 1 if bad else 0
 
 
 def note(path, ymax):
@@ -150,6 +206,8 @@ if __name__ == "__main__":
         sys.exit(cards(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 16))
     if mode == "answer":
         sys.exit(answer(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 1570))
+    if mode == "romaji":
+        sys.exit(romaji(sys.argv[2]))
     if mode == "note":
         sys.exit(note(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 1275))
     print(__doc__)

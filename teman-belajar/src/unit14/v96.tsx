@@ -5,7 +5,9 @@ import type { UnitSpec } from "../unit15/engine";
 import { makeMetadata } from "../unit15/engine";
 import { makeUnitVideo, useCue } from "../unit15/Unit15";
 import type { ClayPersonProps } from "../components/materi/ClayPerson";
-import { Col, Dim, Fader, SubHead, TileRow, withRtMin } from "./kit";
+import { Col, Dim, Fader, SubHead, TileRow, op, useLit, withRtMin } from "./kit";
+import { Jp } from "../components/Furigana";
+import { CLAY_MUTED } from "../components/materi/look";
 
 // Video 96 · 社会福祉士及び介護福祉士法 · 介護福祉士の定義と義務 (★★, kuis A, jawaban di layar). DRAFT (cues from the
 // script; check against vo.json). Cards are dimmed from the start of a scene and light up when named
@@ -86,15 +88,25 @@ const Gimu: React.FC = () => {
   );
 };
 
-// ---------- scene 6: different sanctions ----------
+// ---------- scene 6: what happens after a violation ----------
+const SmallNote: React.FC<{ at: number; jp: string }> = ({ at, jp }) => {
+  const o = useLit(at);
+  return (
+    <div style={{ fontSize: 30, fontWeight: 900, color: CLAY_MUTED, lineHeight: 1.6, paddingLeft: 24, marginTop: -6, ...op(o) }}>
+      <Jp text={jp} kanaColor={CLAY_MUTED} />
+    </div>
+  );
+};
 const Sanksi: React.FC = () => {
   const cue = useCue();
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
-      <SubHead jp="[罰則|ばっそく]のちがい" id="sanksinya berbeda" />
-      <Col top={420} gap={30}>
-        <Dim at={cue("Membocorkan")} icon="gavel" jp="③ [秘密|ひみつ]を[漏|も]らす：[拘禁刑|こうきんけい]または[罰金|ばっきん]" id={"membocorkan rahasia:\npenjara maksimal 1 tahun,\natau denda maksimal 300 ribu yen"} size={40} hl style={{ padding: "90px 28px 92px" }} />
-        <Dim at={cue("Merusak")} icon="card" jp="② [信用失墜行為|しんようしっついこうい]：[登録|とうろく]の[取消|とりけ]しなど" id={"merusak nama baik:\ntanpa penjara di undang-undang ini,\ntetapi pendaftaran bisa dicabut"} size={40} style={{ padding: "90px 28px 92px" }} />
+      <SubHead jp="[違反|いはん]したときのちがい" id="akibatnya berbeda" />
+      <Col top={420} gap={22}>
+        <Dim at={cue("Membocorkan")} icon="gavel" jp={"③ [秘密|ひみつ]を[漏|も]らす：\n1[年|ねん][以下|いか]の[拘禁刑|こうきんけい]／30[万円|まんえん][以下|いか]の[罰金|ばっきん]"} id={"membocorkan rahasia:\npenjara maksimal 1 tahun,\natau denda maksimal 300 ribu yen"} size={38} hl style={{ padding: "30px 26px 32px" }} />
+        <SmallNote at={cue("Membocorkan")} jp="[旧|きゅう]：[懲役|ちょうえき]（dulu disebut begitu）" />
+        <Dim at={cue("Merusak")} icon="alert" jp="② [信用失墜行為|しんようしっついこうい]" id={"merusak nama baik:\ntanpa hukuman penjara di undang-undang ini"} size={42} style={{ padding: "30px 26px 32px" }} />
+        <Dim at={cue("pendaftarannya")} icon="card" jp="②・③：[登録|とうろく]の[取消|とりけ]しなど" id={"keduanya: pendaftaran bisa dicabut"} size={42} style={{ padding: "30px 26px 32px" }} />
       </Col>
     </AbsoluteFill>
   );
@@ -104,7 +116,7 @@ export const SPEC96: UnitSpec = {
   num: 96,
   part: 1,
   series: "[介護福祉士法|かいごふくししほう]",
-  seriesId: "Undang-Undang Kaigo Fukushishi",
+  seriesId: "Undang-Undang Profesi Perawat Lansia",
   stars: 2,
   dir: "v96",
   musicSec: 200,
@@ -139,7 +151,7 @@ export const SPEC96: UnitSpec = {
     ask: "この[法律|ほうりつ]に[違反|いはん]しますか。",
     idLines: ["[河野|こうの]さん tidak punya lisensi,", "tetapi sudah lama bekerja merawat lansia.", "Di kartu namanya tertulis 「[介護|かいご]スタッフ」.", "Apakah melanggar undang-undang ini?"],
     askCue: "Apakah",
-    A: { jp: "[違反|いはん]しない。「[介護福祉士|かいごふくしし]」と[名乗|なの]っていない", id: "tidak,\nkarena tidak memakai nama itu", size: 34 },
+    A: { jp: "[違反|いはん]しない。その[名前|なまえ]を[使|つか]っていない", id: "tidak,\nkarena tidak memakai nama itu", size: 34 },
     B: { jp: "[違反|いはん]する。[介護|かいご]の[仕事|しごと]は[資格|しかく]がある[人|ひと]だけ", id: "ya, karena pekerjaan perawatan\nhanya untuk pemegang lisensi", size: 34 },
     bEnd: ["B", "lisensi"],
     size: 34,

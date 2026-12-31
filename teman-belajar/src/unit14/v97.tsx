@@ -5,7 +5,7 @@ import { FONT } from "../theme";
 import type { UnitSpec } from "../unit15/engine";
 import { makeMetadata } from "../unit15/engine";
 import { INK, O, makeUnitVideo, useCue, useTone } from "../unit15/Unit15";
-import type { Icon15Kind } from "../unit15/Icons15";
+import { Icon15, type Icon15Kind } from "../unit15/Icons15";
 import { CLAY_BG, CLAY_EMPH, CLAY_MUTED, RAISED_SM } from "../components/materi/look";
 import { ClayAvatar, type ClayPersonProps } from "../components/materi/ClayPerson";
 import { Col, Dim, L, SubHead, W, op, useLit, withRtMin } from "./kit";
@@ -39,7 +39,7 @@ const Rekishi: React.FC = () => {
         <div style={{ textAlign: "center", fontSize: 44, fontWeight: 900, color: od, lineHeight: 1.6, ...op(tag) }}>
           <Jp text="2001[年|ねん]・WHO" kanaColor={od} />
         </div>
-        <Dim at={cue("Kita")} icon="people" jp="[例|れい]：[藤原|ふじわら]さん" id="satu contoh untuk seluruh video" size={50} style={{ padding: "54px 28px 56px" }} />
+        <Dim at={cue("Kita")} icon="adult" jp="[例|れい]：[藤原|ふじわら]さん" id="satu contoh untuk seluruh video" size={50} style={{ padding: "54px 28px 56px" }} />
       </Col>
     </AbsoluteFill>
   );
@@ -79,13 +79,15 @@ const Box: React.FC<{ at: number; on: boolean; icon: Icon15Kind; jp: string; id:
   );
 };
 
-const ROW1 = 380;
-const ROW2 = 520;
+const ROW1 = 412;
+const ROW2 = 592;
 const ROW2_H = 240;
-const ROW3 = 800;
+const BUS = ROW2 + ROW2_H + 40;
+const ROW3 = BUS + 40;
 const ROW3_H = 150;
-const PANEL = 990;
-const CW = 268;
+const PANEL = ROW3 + ROW3_H + 30;
+const PANEL_H = 236;
+const CW = 236;
 const GAP = (W - CW * 3) / 2;
 
 type Ex = { icon: Icon15Kind; jp: string; id: string };
@@ -125,23 +127,31 @@ const Bagan: React.FC = () => {
   const mid = ROW2 + ROW2_H / 2;
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
-      <SubHead jp="[藤原|ふじわら]さんで[見|み]る" id="melihat kehidupan Fujiwara-san" />
+      <SubHead jp="[藤原|ふじわら]さんで[見|み]る" id="melihat kehidupan [藤原|ふじわら]さん" />
       {/* connectors */}
-      <svg width={1080} height={1000} style={{ position: "absolute", left: 0, top: 0 }}>
-        <line x1={540} y1={ROW1 + 112} x2={540} y2={ROW2} stroke={CLAY_MUTED} strokeWidth={6} strokeLinecap="round" opacity={0.5} />
+      <svg width={1080} height={1100} style={{ position: "absolute", left: 0, top: 0 }}>
+        {/* health condition <-> functions, functions <-> factors: two-way arrows */}
+        <g stroke={CLAY_MUTED} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={0.6}>
+          <path d={`M540 ${ROW1 + 112 + 10} L540 ${ROW2 - 10}`} />
+          <path d={`M528 ${ROW1 + 112 + 22} L540 ${ROW1 + 112 + 10} L552 ${ROW1 + 112 + 22} M528 ${ROW2 - 22} L540 ${ROW2 - 10} L552 ${ROW2 - 22}`} />
+          <path d={`M540 ${ROW2 + ROW2_H + 10} L540 ${BUS}`} />
+          <path d={`M528 ${ROW2 + ROW2_H + 22} L540 ${ROW2 + ROW2_H + 10} L552 ${ROW2 + ROW2_H + 22}`} />
+          <path d={`M${L + 140} ${BUS} L${L + W - 140} ${BUS}`} />
+          {[L + 140, L + W - 140].map((x) => (
+            <path key={x} d={`M${x} ${BUS} L${x} ${ROW3 - 10} M${x - 12} ${ROW3 - 22} L${x} ${ROW3 - 10} L${x + 12} ${ROW3 - 22}`} />
+          ))}
+        </g>
         {[0, 1].map((i) => {
-          const x1 = L + CW * (i + 1) + GAP * i + 8;
-          const x2 = x1 + GAP - 16;
+          const x1 = L + CW * (i + 1) + GAP * i + 10;
+          const x2 = x1 + GAP - 20;
           return (
             <g key={i} stroke={linkOn ? O : CLAY_MUTED} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={linkOn ? 1 : 0.5}>
               <path d={`M${x1} ${mid} L${x2} ${mid}`} />
-              <path d={`M${x1 + 12} ${mid - 12} L${x1} ${mid} L${x1 + 12} ${mid + 12}`} />
-              <path d={`M${x2 - 12} ${mid - 12} L${x2} ${mid} L${x2 - 12} ${mid + 12}`} />
+              <path d={`M${x1 + 16} ${mid - 16} L${x1} ${mid} L${x1 + 16} ${mid + 16}`} />
+              <path d={`M${x2 - 16} ${mid - 16} L${x2} ${mid} L${x2 - 16} ${mid + 16}`} />
             </g>
           );
         })}
-        <line x1={540} y1={ROW2 + ROW2_H} x2={540} y2={ROW3 - 14} stroke={CLAY_MUTED} strokeWidth={6} strokeLinecap="round" opacity={0.5} />
-        <line x1={L + 140} y1={ROW3 - 14} x2={L + W - 140} y2={ROW3 - 14} stroke={CLAY_MUTED} strokeWidth={6} strokeLinecap="round" opacity={0.5} />
       </svg>
       {/* row 1: health condition */}
       <div style={{ position: "absolute", left: L + 168, top: ROW1, width: W - 336, height: 112, borderRadius: 54, background: focus === "health" ? CLAY_EMPH : CLAY_BG, boxShadow: RAISED_SM, outline: focus === "health" ? `6px solid ${O}` : "none", outlineOffset: -6, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
@@ -158,13 +168,26 @@ const Bagan: React.FC = () => {
       <Box at={c.env} on={focus === "env"} icon="house" jp="[環境因子|かんきょういんし]" id="faktor lingkungan" left={L} top={ROW3} width={(W - 40) / 2} height={ROW3_H} size={38} />
       <Box at={c.pers} on={focus === "pers"} icon="adult" jp="[個人因子|こじんいんし]" id="faktor pribadi" left={L + (W + 40) / 2} top={ROW3} width={(W - 40) / 2} height={ROW3_H} size={38} />
       {/* example panel */}
-      <div style={{ position: "absolute", left: L, top: PANEL, width: W, height: 250, borderRadius: 40, background: CLAY_EMPH, boxShadow: RAISED_SM, display: "flex", alignItems: "center", gap: 22, padding: "0 28px", boxSizing: "border-box" }}>
-        <ClayAvatar person={FUJIWARA} size={136} />
+      <div style={{ position: "absolute", left: L, top: PANEL, width: W, height: PANEL_H, borderRadius: 40, background: CLAY_EMPH, boxShadow: RAISED_SM, outline: k === 8 ? `6px solid ${O}` : "none", outlineOffset: -6, display: "flex", alignItems: "center", gap: 22, padding: "0 28px", boxSizing: "border-box" }}>
+        {k === 8 ? (
+          <div style={{ width: 136, height: 136, borderRadius: 68, background: CLAY_BG, boxShadow: RAISED_SM, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+            <Icon15 kind="family" size={96} bare />
+          </div>
+        ) : (
+          <ClayAvatar person={FUJIWARA} size={136} />
+        )}
         <div style={{ display: "flex", flexDirection: "column", gap: 4, opacity: 0.35 + 0.65 * ((exIn - 0.32) / 0.68) }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <div style={{ fontSize: 28, fontWeight: 900, color: od, lineHeight: 1.6 }}>
-              <Jp text={k <= 0 ? "[藤原|ふじわら]さん" : k === 4 || k === 9 ? "ポイント" : k === 8 ? "[注意|ちゅうい]" : "[例|れい]"} kanaColor={od} />
-            </div>
+            {k === 8 ? (
+              <div style={{ fontSize: 30, fontWeight: 900, color: "#FFFFFF", background: O, borderRadius: 22, padding: "0 18px 4px", lineHeight: 1.6 }}>
+                <Jp text="[注意|ちゅうい]" kanaColor="#FFFFFF" />
+              </div>
+            ) : (
+              <div style={{ fontSize: 28, fontWeight: 900, color: od, lineHeight: 1.6 }}>
+                <Jp text={k <= 0 ? "[藤原|ふじわら]さん" : k === 4 || k === 9 ? "ポイント" : k === 5 ? "[種類|しゅるい]" : "[例|れい]"} kanaColor={od} />
+              </div>
+            )}
+            {k === 5 && <div style={{ fontSize: 26, fontWeight: 900, color: od }}>jenisnya</div>}
           </div>
           <div style={{ fontSize: 38, fontWeight: 900, color: INK, lineHeight: 1.5 }}>
             <Jp text={ex.jp} kanaColor={INK} />

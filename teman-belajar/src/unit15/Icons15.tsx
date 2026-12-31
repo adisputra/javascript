@@ -78,7 +78,9 @@ export type Icon15Kind =
   | "neck"
   | "belly"
   | "bellyLow"
-  | "recline";
+  | "recline"
+  | "shirt"
+  | "magnet";
 
 const Person: React.FC<{ x: number; y: number; s?: number; c?: string }> = ({ x, y, s = 1, c = O }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -583,6 +585,23 @@ const shapes: Record<Icon15Kind, React.ReactNode> = {
       <circle cx={50} cy={46} r={4} fill={OD} />
       <circle cx={60} cy={70} r={7} fill={O} />
       <path d="M60 70 L94 58" stroke={O} strokeWidth={5} strokeLinecap="round" />
+    </g>
+  ),
+  shirt: (
+    <g>
+      {/* front-opening shirt with buttons */}
+      <path d="M36 12 L18 20 L6 44 L20 52 L26 42 L26 90 L74 90 L74 42 L80 52 L94 44 L82 20 L64 12 Q50 22 36 12 Z" fill={O} stroke={OD} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M50 20 L50 90" stroke={W} strokeWidth={5} />
+      <circle cx={57} cy={36} r={4} fill={W} />
+      <circle cx={57} cy={54} r={4} fill={W} />
+      <circle cx={57} cy={72} r={4} fill={W} />
+    </g>
+  ),
+  magnet: (
+    <g>
+      {/* horseshoe magnet */}
+      <path d="M22 16 L22 54 Q22 86 50 86 Q78 86 78 54 L78 16" fill="none" stroke={O} strokeWidth={18} />
+      <path d="M13 14 L31 14 L31 30 L13 30 Z M69 14 L87 14 L87 30 L69 30 Z" fill={G} />
     </g>
   ),
   recline: (

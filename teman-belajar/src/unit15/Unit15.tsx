@@ -801,7 +801,7 @@ const Quiz: React.FC = () => {
             <div>
               {q.lines.map((l, i) => (
                 <div key={i} style={jpLine}>
-                  <Jp text={l} kanaColor={tone.od} />
+                  <JpU text={l} kanaColor={tone.od} />
                 </div>
               ))}
             </div>
