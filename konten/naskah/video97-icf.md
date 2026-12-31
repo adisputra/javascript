@@ -106,6 +106,7 @@ Catatan TTS: cek dengar tiap istilah **sebelum** mengerjakan layar. Ejaan cadang
 ### Catatan & sumber
 **Didukung sumber yang dibuka (dibaca langsung)**
 - MHLW, terjemahan panduan ICF (WHO), https://www.mhlw.go.jp/shingi/2008/12/dl/s1210-6a_0006.pdf (hlm. 9–15 dokumen): definisi 心身機能, 身体構造, 活動, 参加, 環境因子; contoh 個人因子 (jenis kelamin, usia, latar belakang, pekerjaan, sifat); bab 環境因子 mencakup alat, dukungan dan hubungan, sikap, layanan, aturan, dan kebijakan.
+- MHLW, bahan ICF, https://www.mhlw.go.jp/stf/shingi/2r9852000002ksqi-att/2r9852000002kswh.pdf: model dan panah dua arah, keluarga sebagai 環境因子, perbandingan dengan ICIDH. Ditambahkan dari QA 31 Des 2026.
 - MHLW, buku teks bahasa Jepang untuk pekerja kaigo, 001471473 (hlm. 80–81): ICF tidak memandang disabilitas hanya dari sisi kekurangan; dipakai untuk memahami gambaran utuh seseorang.
 - 社会福祉振興・試験センター, soal resmi ujian ke-38 (pagi, soal 41): topik 心身機能・身体構造 di ICF. Tidak disalin.
 

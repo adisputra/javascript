@@ -90,6 +90,7 @@ Selang masuk ke hidung: sambil menyedot, atau tidak? Video ini membahas urutan �
 ### Catatan & sumber
 **Didukung sumber yang dibuka (dibaca langsung)**
 - MHLW, teks pelatihan 喀痰吸引等に関する演習 (pelatihan jenis ketiga), https://www.mhlw.go.jp/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/kaigosyokuin/dl/text_08.pdf (hlm. 2–11):
+- MHLW, teks latihan 喀痰吸引等 (2019, pelatihan jenis ketiga), https://www.mhlw.go.jp/content/12200000/000521905.pdf: langkah menyedot, posisi, tanda selang. Ditambahkan dari QA 31 Des 2026.
   - Persiapan: cuci tangan, cek instruksi dokter dan perawat, tanyakan kondisi, kehendak pengguna, posisi, amati mulut atau hidung (darah, bengkak); hanya bila perlu; alat bersih; tekanan sesuai yang ditetapkan.
   - Mulut: dalam pipi, atas dan bawah lidah, tidak terlalu dalam. Hidung: masuk tanpa tekanan negatif, lalu ditarik pelan sambil diputar.
   - Sesudahnya: bagian luar dilap, bagian dalam dibilas air; amati wajah, napas, jumlah dan sifat dahak; laporkan bila ada kelainan; catat.

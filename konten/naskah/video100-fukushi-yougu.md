@@ -94,12 +94,13 @@ Sewa atau beli? Video ini membahas 福祉用具（ふくしようぐ）: beda �
 - MHLW, 福祉用具・住宅改修, https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000212398.html (dibaca lewat ringkasan alat): daftar alat 貸与, 販売, dan 選択制; 車いす hanya di daftar 貸与.
 - MHLW, 介護保険における福祉用具, https://www.mhlw.go.jp/file/06-Seisakujouhou-12300000-Roukenkyoku/07.pdf (hlm. 1–2): 貸与 adalah dasar, 販売 pengecualian untuk alat mandi dan toilet yang sungkan dipakai ulang. Dokumen ini dibuat sebelum 2024, dipakai untuk prinsipnya saja.
 - MHLW, 選定の判断基準 改訂案 (2024), https://www.mhlw.go.jp/content/12300000/001223176.pdf (hlm. 35, 38, 40): 手すり tanpa pekerjaan bangunan; 歩行器 berkaki empat berbeda dari 歩行車 beroda; プラットフォーム・クラッチ untuk 手関節・手指の変形 dan ditopang lengan bawah; 多点杖 untuk jalan yang tidak stabil. Berkas ini masih berupa rancangan (案).
+- MHLW, penjelasan 選択制, https://www.mhlw.go.jp/content/12300000/001434739.pdf: definisi 歩行器 (tanpa roda) dan 単点杖. Ditambahkan dari QA 31 Des 2026.
 
 **Perlu dicek**
 - **[PERLU CEK] 1.** Aturan 選択制 dan batas 10万円 bisa berubah pada revisi berikutnya. Periksa ulang sebelum tayang.
 - **[PERLU CEK] 2.** プラットホームクラッチ untuk 関節リウマチ berasal dari arahan koordinator (buku); sumber MHLW menyebut perubahan bentuk sendi, bukan nama penyakitnya.
 - **[PERLU CEK] 3.** Bacaan 単点杖（たんてんつえ） belum ada sumbernya. Bacaan 多点杖（たてんつえ） sudah dipastikan QA dari furigana resmi MHLW.
-- **[PERLU CEK] 4.** "Beliau tetap membayar sebagian" (自己負担 1–3割) tidak dibuka ulang sumbernya di sesi ini.
+- **[SELESAI] 4.** "Beliau tetap membayar sebagian" (自己負担 1–3割): dipastikan QA 31 Des 2026 di MHLW 001771358.pdf hlm. 42.
 - Label ★★ Unit 51 sudah sesuai buku (koordinator, 25 Des).
 
 **Keputusan isi**
