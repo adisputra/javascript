@@ -38,3 +38,4 @@ Di layar, kredit kecil juga dicantumkan pada kartu penutup.
 | 88 | Permukaan otak (くも膜下出血); otak kiri (失語症, gambar dibalik horizontal) | Nervous system - Brain 2 |
 | 93 | Batas penyedotan (kepala–faring, sorotan 咽頭) | Digestive system - Mouth |
 | 95 | Jalur nutrisi (lambung dan usus halus disorot) | Digestive system - Complete digestive apparatus 4 |
+| 101 | Telinga (外耳・中耳, 内耳・神経 disorot) | Auditory system - Ear 2 |
