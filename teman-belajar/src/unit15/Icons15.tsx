@@ -80,7 +80,8 @@ export type Icon15Kind =
   | "bellyLow"
   | "recline"
   | "shirt"
-  | "magnet";
+  | "magnet"
+  | "sit";
 
 const Person: React.FC<{ x: number; y: number; s?: number; c?: string }> = ({ x, y, s = 1, c = O }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -602,6 +603,15 @@ const shapes: Record<Icon15Kind, React.ReactNode> = {
       {/* horseshoe magnet */}
       <path d="M22 16 L22 54 Q22 86 50 86 Q78 86 78 54 L78 16" fill="none" stroke={O} strokeWidth={18} />
       <path d="M13 14 L31 14 L31 30 L13 30 Z M69 14 L87 14 L87 30 L69 30 Z" fill={G} />
+    </g>
+  ),
+  sit: (
+    <g strokeLinecap="round" strokeLinejoin="round" fill="none">
+      {/* person sitting upright on a chair (side view) */}
+      <path d="M26 24 L26 88 M26 60 L70 60 L70 88" stroke={OD} strokeWidth={6} />
+      <circle cx={46} cy={16} r={10} fill={O} stroke="none" />
+      <path d="M44 30 L44 56 L70 56 L72 86" stroke={O} strokeWidth={12} />
+      <path d="M44 36 L60 46" stroke={O} strokeWidth={8} />
     </g>
   ),
   recline: (

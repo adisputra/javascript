@@ -164,6 +164,8 @@ if want("ear"):
         "canals": ellipse(size, 905, 385, 70, 70),
         "cochlea": ellipse(size, 1050, 530, 62, 62),
     }
+    regions["outermid"] = morph(regions["outer"] | regions["middle"], close=9)  # 伝音性: outer + middle ear
+    regions["all"] = morph(regions["outer"] | regions["middle"] | regions["inner"], close=9)  # 混合性
     for k, m in regions.items():
         save("ear", k, a, m & A, line=7)
 

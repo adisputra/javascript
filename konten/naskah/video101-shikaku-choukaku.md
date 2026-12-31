@@ -103,7 +103,7 @@ Catatan TTS: cek dengar tiap istilah **sebelum** mengerjakan layar. Ejaan cadang
 
 ### Caption (draf)
 Menuntun bukan berarti menarik. Video ini membahas 視覚障害（しかくしょうがい） dan 聴覚障害（ちょうかくしょうがい）: cara menuntun, クロックポジション, beda 伝音性難聴（でんおんせいなんちょう） dan 感音性難聴（かんおんせいなんちょう）, serta cara berbicara yang mudah dipahami.
-Gambar organ: Servier Medical Art, CC BY-SA 3.0 (samakan dengan `kredit-gambar-organ.md`)
+Ilustrasi organ: Servier Medical Art (smart.servier.com) via Wikimedia Commons, CC BY-SA 3.0 (creativecommons.org/licenses/by-sa/3.0), dimodifikasi.
 
 #介護福祉士 #kaigo #kaigofukushishi #belajarbahasajepang #kerjadijepang #tokuteiginou #視覚障害 #聴覚障害 #TemanBelajar
 

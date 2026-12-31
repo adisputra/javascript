@@ -61,21 +61,25 @@ const GEAR: Record<GearKind, React.ReactNode> = {
     </g>
   ),
   walker: (
-    <g fill="none" stroke={O} strokeLinecap="round" strokeLinejoin="round">
-      {/* four legs, no wheels */}
-      <path d="M20 90 L28 22 L72 22 L80 90" strokeWidth={8} />
-      <path d="M36 90 L40 30 M64 90 L60 30" stroke={OD} strokeWidth={6} />
-      <path d="M26 46 L74 46" strokeWidth={6} />
-      <path d="M14 90 L26 90 M74 90 L86 90 M31 90 L41 90 M59 90 L69 90" stroke={INK} strokeWidth={6} />
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      {/* seen at an angle: two side frames (each with a handgrip on top), four legs, no wheels */}
+      <path d="M40 82 L44 22 L80 22 L84 82" stroke={OD} strokeWidth={6} opacity={0.75} />
+      <path d="M10 94 L16 32 L56 32 L62 94" stroke={O} strokeWidth={8} />
+      <path d="M16 32 L44 22 M15 56 L42 48 M56 32 L80 22 M59 56 L82 48" stroke={OD} strokeWidth={5} opacity={0.75} />
+      <path d="M22 32 L50 32" stroke={INK} strokeWidth={10} />
+      <path d="M50 22 L74 22" stroke={INK} strokeWidth={8} opacity={0.75} />
+      <path d="M4 95 L16 95 M56 95 L68 95 M36 83 L46 83 M78 83 L90 83" stroke={INK} strokeWidth={6} />
     </g>
   ),
   crutch: (
     <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-      {/* one tip, forearm cuff (not a T cane, not an underarm crutch) */}
-      <path d="M50 12 L50 90" stroke={O} strokeWidth={9} />
-      <path d="M36 14 Q36 28 50 28 Q64 28 64 14" stroke={OD} strokeWidth={8} />
-      <path d="M50 44 L70 44" stroke={OD} strokeWidth={9} />
-      <path d="M44 92 L56 92" stroke={INK} strokeWidth={7} />
+      {/* side view: shaft, handgrip pointing forward, upper bar leaning back to an open forearm cuff; one tip */}
+      <path d="M50 95 L50 54" stroke={O} strokeWidth={9} />
+      <path d="M50 54 L38 20" stroke={O} strokeWidth={8} />
+      <path d="M50 54 L76 54" stroke={INK} strokeWidth={11} />
+      <path d="M23 8 A14 14 0 0 0 51 8" stroke={OD} strokeWidth={9} />
+      <path d="M38 20 L37 22" stroke={OD} strokeWidth={9} />
+      <path d="M42 96 L58 96" stroke={INK} strokeWidth={7} />
     </g>
   ),
   quad: (
@@ -164,8 +168,8 @@ const Hanbai: React.FC = () => {
           <GearTile kind="pToilet" jp="ポータブルトイレ" id="toilet portabel" at={cue(["Contohnya", "toilet"])} w="50%" h={180} jpSize={36} gear={78} />
         </Row>
         <Dim at={cue("Batasnya")} icon="calendar" jp="[年間|ねんかん]10[万円|まんえん]まで" id="batas 100.000 yen per tahun" size={46} />
-        <Dim at={cue("Dari")} icon="wallet" jp="[一部|いちぶ]は[自己負担|じこふたん]" id="beliau tetap membayar sebagian" size={44} />
         <Note at={cue("Batasnya")} jp="[年度|ねんど]＝4[月|がつ]〜3[月|がつ]" id="per tahun anggaran (April–Maret)" />
+        <Dim at={cue("Dari")} icon="wallet" jp="[一部|いちぶ]は[自己負担|じこふたん]" id="beliau tetap membayar sebagian" size={44} />
       </Col>
     </AbsoluteFill>
   );
@@ -182,8 +186,8 @@ const Sentaku: React.FC = () => {
         <Dim at={cue("sejak")} icon="calendar" jp="2024[年|ねん]4[月|がつ]から" id="sejak April 2024: empat alat" size={50} hl style={{ padding: "16px 28px 18px" }} />
         <Row gap={16} wrap>
           <GearTile kind="slope" jp="[固定用|こていよう]スロープ" id="landaian tetap" at={cue("Landaian")} w={half} h={240} jpSize={36} gear={96} />
-          <GearTile kind="walker" jp="[歩行器|ほこうき]" id={"alat jalan berkaki empat,\ntanpa roda"} at={cue(["Landaian", "alat"])} w={half} h={240} jpSize={36} gear={96} />
-          <GearTile kind="crutch" jp="[単点杖|たんてんつえ]（クラッチ）" id="tongkat satu kaki" at={cue(["Landaian", "tongkat"])} w={half} h={240} jpSize={34} gear={96} />
+          <GearTile kind="walker" jp="[歩行器|ほこうき]" id={"alat jalan berkaki empat,\ntanpa roda"} at={cue(["Landaian", "alat"])} w={half} h={240} jpSize={36} gear={108} />
+          <GearTile kind="crutch" jp="[単点杖|たんてんつえ]（クラッチ）" id="tongkat satu kaki" at={cue(["Landaian", "tongkat"])} w={half} h={240} jpSize={34} gear={136} />
           <GearTile kind="quad" jp="[多点杖|たてんつえ]" id="tongkat berkaki banyak" at={cue("berkaki")} w={half} h={240} jpSize={36} gear={96} />
         </Row>
         <Note at={cue("Tongkat")} jp="✕ T[字杖|じつえ]は[対象外|たいしょうがい]" id="tongkat biasa berbentuk T tidak termasuk" />
@@ -252,7 +256,7 @@ export const SPEC100: UnitSpec = {
     ["dua ribu dua puluh empat", "2024"],
   ],
   keep: ["fukushi yougu", "purattohoomu kuracchi", "100.000 yen", "April 2024", "Arai-san"],
-  cover: { jp: "[借|か]りる？ [買|か]う？", size: 90, id: "Tempat tidur khusus, kursi mandi, tongkat:\nsewa atau beli?", icons: ["question"] },
+  cover: { jp: "[借|か]りる？ [買|か]う？", size: 90, id: "Tempat tidur, kursi mandi, tongkat:\nsewa atau beli?", icons: ["question"] },
   hookCue: "Tempat",
   title: { cue: "Temanya", jp: "[福祉用具|ふくしようぐ]", id: "Alat bantu", icons: ["house"], size: 80, cardLead: 30 },
   scenes: [
@@ -277,7 +281,7 @@ export const SPEC100: UnitSpec = {
     who: "[新井|あらい]さん",
     lines: ["[新井|あらい]さんは[歩|ある]くことができず、", "[車|くるま]いすを[何年|なんねん]も[使|つか]う[予定|よてい]です。", "[家族|かぞく]は{[介護保険|かいごほけん]で}[買|か]いたいと[言|い]っています。"],
     ask: "[正|ただ]しいのはどちらですか。",
-    idLines: ["[新井|あらい]さん tidak bisa berjalan.", "Kursi rodanya akan dipakai bertahun-tahun,", "dan keluarganya ingin membelinya", "dengan [介護保険|かいごほけん]. Mana yang benar?"],
+    idLines: ["[新井|あらい]さん tidak bisa berjalan.", "Kursi rodanya akan dipakai bertahun-tahun,", "keluarganya ingin membeli dengan [介護保険|かいごほけん].", "Mana yang benar?"],
     askCue: "Mana",
     A: { jp: "[車|くるま]いすは[貸与|たいよ]", id: "kursi roda tetap disewa", size: 34 },
     B: { jp: "[制度|せいど]が[変|か]わったので、[購入|こうにゅう]も[選|えら]べる", id: "boleh memilih beli,\nkarena aturannya sudah berubah", size: 34 },

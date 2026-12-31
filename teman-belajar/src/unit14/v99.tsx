@@ -72,8 +72,12 @@ const BodyPanel: React.FC<{ top: number; h?: number; kan: number; ken: number; o
         </div>
         <div style={{ fontSize: 28, fontWeight: 900, color: od, lineHeight: 1.15 }}>sisi yang sehat</div>
       </div>
+      <div style={{ position: "absolute", right: 22, bottom: 12, textAlign: "right", fontSize: 22, fontWeight: 900, color: CLAY_MUTED, lineHeight: 1.4 }}>
+        <Jp text="[前|まえ]から[見|み]た[図|ず]" kanaColor={CLAY_MUTED} />
+        <div style={{ fontSize: 20, lineHeight: 1.0 }}>dilihat dari depan</div>
+      </div>
       {staff !== undefined && (
-        <div style={{ position: "absolute", left: cx - 110 * sc - 140, top: h - 160, display: "flex", flexDirection: "column", alignItems: "center", ...op(staff) }}>
+        <div style={{ position: "absolute", left: cx - 110 * sc - 140, top: h - 182, display: "flex", flexDirection: "column", alignItems: "center", ...op(staff) }}>
           <ClayAvatar size={110} person={STAFF} />
           <div style={{ fontSize: 24, fontWeight: 900, color: INK, lineHeight: 1.5, marginTop: -4 }}>
             <Jp text="[介護職|かいごしょく]" kanaColor={INK} />
@@ -234,11 +238,11 @@ const Suwaru: React.FC = () => {
       <Fader from={b[0]} to={b[1]} first>
         <SubHead jp="[介護職|かいごしょく]の[位置|いち]" id="posisi petugas" />
         <Col top={430}>
-          <Dim at={cue("Beliau")} icon="body" jp="[座|すわ]った[姿勢|しせい]が[安定|あんてい]" id="beliau duduk dengan stabil" size={48} style={{ padding: "26px 28px 28px" }} />
+          <Dim at={cue("Beliau")} icon="sit" jp="[座|すわ]った[姿勢|しせい]が[安定|あんてい]" id="beliau duduk dengan stabil" size={48} style={{ padding: "26px 28px 28px" }} />
         </Col>
         <BodyPanel top={624} h={350} kan={1} ken={1} staff={staff} />
         <Col top={1004}>
-          <Dim at={cue("petugas")} icon="consult" jp="[介護職|かいごしょく]は[患側|かんそく]に[立|た]つ" id={"petugas di sisi yang lumpuh:\ntubuh mudah miring ke sana"} size={46} hl style={{ padding: "30px 28px 32px" }} />
+          <Dim at={cue("petugas")} icon="people" jp="[介護職|かいごしょく]は[患側|かんそく]に[位置|いち]する" id={"petugas di sisi yang lumpuh:\ntubuh mudah miring ke sana"} size={46} hl style={{ padding: "30px 28px 32px" }} />
         </Col>
       </Fader>
       <Fader from={b[1]}>
