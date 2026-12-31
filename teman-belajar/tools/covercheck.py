@@ -17,6 +17,9 @@ Pakai:
   python3 tools/covercheck.py note still.png [y_max]
       Frame isi yang memakai catatan kecil di bawah (mis. 学習用 di y 1290): garis bawah kartu terbawah (juga
       kartu redup) harus berakhir di y <= y_max (bawaan 1275) dan di atas furigana catatan.
+  python3 tools/covercheck.py subgap still.png [jarak_min]
+      Frame isi dengan subtitle (skala 1): garis bawah kartu terbawah (oranye/merah, juga kartu redup) harus
+      berjarak >= jarak_min px (bawaan 16) dari tepi atas kotak subtitle gelap.
 Keluar dengan kode 1 bila ada yang LEWAT."""
 import sys
 
@@ -198,6 +201,41 @@ def note(path, ymax):
     return 0 if ok else 1
 
 
+
+def longest_run(row):
+    best = cur = 0
+    for v in row:
+        cur = cur + 1 if v else 0
+        best = max(best, cur)
+    return best
+
+
+def subgap(path, gap):
+    a = load(path)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    sub = (abs(r - 68) < 14) & (abs(g - 56) < 14) & (abs(b - 48) < 14)
+    top = None
+    for y in range(1250, 1750):
+        if sub[y, 60:1020].sum() > 250:
+            top = y
+            break
+    if top is None:
+        print("kotak subtitle tidak terdeteksi: CEK MANUAL")
+        return 1
+    line = (((r - b) > 55) & ((r - g) > 25)) | ((r > 150) & (g < 110) & (b < 110))
+    low = None
+    for y in range(top - 1, 300, -1):
+        if longest_run(line[y, 60:1020]) >= 120:
+            low = y
+            break
+    if low is None:
+        print(f"kotak subtitle y={top}, tidak ada kartu di atasnya: OK")
+        return 0
+    d = top - low - 1
+    ok = d >= gap
+    print(f"kartu terbawah y={low}, subtitle y={top}: jarak {d} px (min {gap}): {'OK' if ok else 'LEWAT'}")
+    return 0 if ok else 1
+
 if __name__ == "__main__":
     mode = sys.argv[1]
     if mode == "cover":
@@ -208,6 +246,8 @@ if __name__ == "__main__":
         sys.exit(answer(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 1570))
     if mode == "romaji":
         sys.exit(romaji(sys.argv[2]))
+    if mode == "subgap":
+        sys.exit(subgap(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 16))
     if mode == "note":
         sys.exit(note(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 1275))
     print(__doc__)

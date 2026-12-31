@@ -586,9 +586,7 @@ const Cover: React.FC = () => {
         <Jp text={s.cover.jp} kanaColor={O} />
         {s.cover.note && <CoverNote text={s.cover.note} />}
       </Box>
-      <Box top={860}>
-        <IconStrip icons={s.cover.icons} size={190} />
-      </Box>
+      <Box top={860}>{s.cover.art ? <s.cover.art size={190} t={1} /> : <IconStrip icons={s.cover.icons} size={190} />}</Box>
       <Box top={1140} style={{ fontSize: 46, fontWeight: 900, color: O, lineHeight: 1.45 }}>
         <Jp text={s.cover.id} kanaColor={INK} />
       </Box>
@@ -614,7 +612,7 @@ const Hook: React.FC = () => {
         {s.cover.note && <CoverNote text={s.cover.note} />}
       </Box>
       <Box top={640}>
-        <IconStrip icons={s.cover.icons} size={210} t={q} />
+        {s.cover.art ? <s.cover.art size={210} t={q} /> : <IconStrip icons={s.cover.icons} size={210} t={q} />}
       </Box>
       <Box top={970} style={{ ...rise(q, 20), fontSize: 46, fontWeight: 900, color: O, lineHeight: 1.45 }}>
         <Jp text={s.cover.id} kanaColor={INK} />
@@ -805,6 +803,11 @@ const Quiz: React.FC = () => {
                 </div>
               ))}
             </div>
+            {q.art && (
+              <div style={{ marginLeft: "auto", flexShrink: 0, ...popIn(scene, 0.6) }}>
+                <q.art />
+              </div>
+            )}
           </div>
           <div style={{ ...jpLine, ...rise(ask, 12), textAlign: "center", marginTop: 4, color: tone.o(q.size ?? 40) }}>
             <Jp text={q.ask} kanaColor={INK} />

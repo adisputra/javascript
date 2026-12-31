@@ -33,14 +33,27 @@ const Sym: React.FC<{ kind: SymKind; size?: number; num?: string; lines?: number
   if (kind === "tub" || kind === "hand") {
     body = (
       <>
-        {tub}
+        {kind === "hand" ? (
+          <>
+            {/* wavy water line broken where the hand goes in */}
+            <path d="M8 30 L22 80 L78 80 L92 30" {...st} />
+            <path d="M8 30 Q15.5 22 23 30 Q29 36 33 31" {...st} />
+            <path d="M67 31 Q71 36 77 30 Q84.5 22 92 30" {...st} />
+          </>
+        ) : (
+          tub
+        )}
         {kind === "tub" && num && (
           <text x={50} y={60} textAnchor="middle" dominantBaseline="central" fontSize={28} fontWeight={900} fontFamily={FONT} fill={SB}>
             {num}
           </text>
         )}
         {kind === "hand" && (
-          <path d="M40 66 L40 40 Q40 34 45 34 Q50 34 50 40 L50 30 Q50 24 55 24 Q60 24 60 30 L60 44 Q64 40 68 43 Q71 46 68 51 L58 66" {...st} strokeWidth={5} />
+          <>
+            {/* wrist above the rim, palm and fingers pointing down into the water */}
+            <path d="M43 2 L43 28 Q38 32 38 40 L38 62 Q38 67 41.5 67 Q45 67 45 62 L45 58 L45 66 Q45 71 48.5 71 Q52 71 52 66 L52 58 L52 67 Q52 72 55.5 72 Q59 72 59 67 L59 58 L59 63 Q59 68 62 68 Q65 68 65 63 L65 38 Q65 32 58 28 L58 2" {...st} strokeWidth={5} />
+            <path d="M38 42 Q30 46 30 54 Q31 58 36 56 L38 52" {...st} strokeWidth={5} />
+          </>
         )}
         {Array.from({ length: lines }).map((_, i) => (
           <line key={i} x1={20} y1={89 + i * 8} x2={80} y2={89 + i * 8} {...st} strokeWidth={5} />
@@ -258,7 +271,7 @@ const Kagaku: React.FC = () => {
       <SubHead jp="[化学繊維|かがくせんい]" id="serat kimia: contohnya" />
       <Col top={440} gap={30}>
         <FibCard at={cue("Poriesuteru")} kind="spool" jp="ポリエステル" id="kuat, tidak mudah kusut" />
-        <FibCard at={cue("Nairon")} kind="spool" jp="ナイロン" id={"kuat,\ntetapi tidak tahan panas"} />
+        <FibCard at={cue("Nairon")} kind="spool" jp="ナイロン" id="kuat, tetapi tidak tahan panas" />
         <FibCard at={cue("Reeyon")} kind="spool" jp="レーヨン" id={"menyerap air, tetapi lemah\nsaat basah, mudah kusut"} />
       </Col>
     </AbsoluteFill>
@@ -271,7 +284,7 @@ const NAV: { sym: React.ReactNode; jp: string }[] = [
   { sym: <Sym kind="tri" size={92} />, jp: "[漂白|ひょうはく]" },
   { sym: <Sym kind="sq" size={92} />, jp: "[乾燥|かんそう]" },
   { sym: <Sym kind="iron" size={92} />, jp: "アイロン" },
-  { sym: <Sym kind="circle" size={92} />, jp: "クリーニング" },
+  { sym: <Sym kind="circle" size={84} />, jp: "クリー\nニング" },
 ];
 
 const IronRow: React.FC<{ at: number }> = ({ at }) => {
@@ -333,7 +346,7 @@ const Hyouji: React.FC = () => {
             }}
           >
             {n.sym}
-            <div style={{ fontSize: n.jp.length > 8 ? 22 : 30, fontWeight: 900, color: INK, lineHeight: 1.5, whiteSpace: "nowrap", letterSpacing: n.jp.length > 8 ? -2 : 0 }}>
+            <div style={{ fontSize: n.jp.includes("\n") ? 26 : 30, fontWeight: 900, color: INK, lineHeight: n.jp.includes("\n") ? 1.12 : 1.5, whiteSpace: "pre", textAlign: "center" }}>
               <Jp text={n.jp} kanaColor={INK} />
             </div>
           </div>
@@ -430,6 +443,11 @@ export const SPEC102: UnitSpec = {
     askCue: "Bagaimana",
     A: { jp: "このまま[洗|あら]う", id: "langsung dicuci", size: 34 },
     B: { jp: "40[度|ど]に[温|あたた]めてから[洗|あら]う", id: "airnya dipanaskan dulu\nsampai 40 derajat", size: 34 },
+    art: () => (
+      <div style={{ width: 128, height: 128, borderRadius: 26, background: "#FFFDFB", boxShadow: RAISED_SM, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <Sym kind="tub" num="40" size={100} />
+      </div>
+    ),
     bEnd: ["B", "derajat"],
     size: 34,
     answer: { letter: "A", why: "40＝[上限|じょうげん]。30[度|ど]でOK", whyId: "Angka itu batas atas,\nbukan keharusan" },

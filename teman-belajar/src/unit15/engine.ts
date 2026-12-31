@@ -84,7 +84,7 @@ export type UnitSpec = {
   keep: string[];
   /** spoken numbers → digits in the subtitle, e.g. ["dua ribu sebelas", "2011"] (words merged into one). */
   merge?: [string, string][];
-  cover: { jp: string; id: string; icons: Icon15Kind[]; size?: number; /** small grey line under the JP text (e.g. data year), optional */ note?: string };
+  cover: { jp: string; id: string; icons: Icon15Kind[]; size?: number; /** small grey line under the JP text (e.g. data year), optional */ note?: string; /** optional picture that replaces the icon strip on cover and hook (from video 103) */ art?: React.FC<{ size: number; t: number }> };
   hookCue: Cue;
   title: { cue: Cue; jp: string; id: string; icons: Icon15Kind[]; size?: number; beats?: Cue[]; /** frames earlier for the title card (full when the scene enters) */ cardLead?: number };
   scenes: Scene[];
@@ -108,6 +108,8 @@ export type UnitSpec = {
     person?: ClayPersonProps;
     /** small icon badge on the quiz avatar (e.g. "phone"); optional, nothing changes without it. */
     avatarBadge?: Icon15Kind;
+    /** optional small picture at the right of the JP lines on the question card (from video 102), no highlight */
+    art?: React.FC;
     /** extra frames before the "Jawab di komentar!" pill (default 0). */
     pillDelay?: number;
     /** Answer card (videos from 77; only with closing "site"): after the 2.5 s thinking pause the right option gets a

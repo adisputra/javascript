@@ -6,7 +6,7 @@ import type { UnitSpec } from "../unit15/engine";
 import { makeMetadata } from "../unit15/engine";
 import { INK, O, makeUnitVideo, useCue, useTone } from "../unit15/Unit15";
 import { CLAY_BG, CLAY_MUTED, RAISED_SM } from "../components/materi/look";
-import { ClayAvatar, type ClayPersonProps } from "../components/materi/ClayPerson";
+import type { ClayPersonProps } from "../components/materi/ClayPerson";
 import { OrganImg, OrganLabel } from "../components/materi/OrganImg";
 import { Col, Dim, Fader, L, SubHead, TileRow, W, op, useLit, withRtMin } from "./kit";
 
@@ -16,7 +16,6 @@ import { Col, Dim, Fader, L, SubHead, TileRow, W, op, useLit, withRtMin } from "
 // the quiz). Ear (6a–6c): Servier Medical Art, natural colours, overlays from public/organ/hl.
 
 const SUGIYAMA: ClayPersonProps = { role: "elder", sex: "m", hair: "short", hairColor: "#D9D5D0", glasses: true, shirt: "#B7C2A8", smile: 0.3 };
-const ELDER: ClayPersonProps = { role: "elder", sex: "f", hair: "bob", hairColor: "#D8D3CC", shirt: "#C9B8A6", smile: 0.4 };
 const SKIN = "#F1D3BC";
 const GREY = "#BFB5AC";
 
@@ -47,12 +46,12 @@ const WalkPanel: React.FC<{ top: number; hold: number; front: number; cane: numb
         {/* direction */}
         <path d={`M${W - 190} 44 L${W - 70} 44 M${W - 92} 28 L${W - 70} 44 L${W - 92} 60`} stroke={CLAY_MUTED} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
         {/* staff (a little in front, facing right): arm bent, elbow out behind */}
-        <g style={op(front)}>
+        <g style={op(front)} transform="translate(-74 0)">
           <path d="M520 196 L496 292 M540 196 L566 292" stroke={O} strokeWidth={22} strokeLinecap="round" />
           <rect x={498} y={92} width={64} height={116} rx={30} fill={O} />
           <circle cx={530} cy={62} r={30} fill={SKIN} />
           <path d="M500 58 Q502 28 530 30 Q560 30 560 56 Q546 44 530 46 Q514 44 500 58 Z" fill="#4A3A30" />
-          <path d="M512 112 L486 162 L520 186" stroke="#C2410C" strokeWidth={16} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M512 112 L492 160 L522 184" stroke="#C2410C" strokeWidth={16} fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </g>
         {/* beliau (behind): near hand on the staff's elbow, white cane in the other hand */}
         <g>
@@ -60,16 +59,18 @@ const WalkPanel: React.FC<{ top: number; hold: number; front: number; cane: numb
           <rect x={278} y={102} width={64} height={116} rx={30} fill={GREY} />
           <circle cx={310} cy={72} r={30} fill={SKIN} />
           <path d="M280 68 Q282 38 310 40 Q340 40 340 66 Q326 54 310 56 Q294 54 280 68 Z" fill="#D9D5D0" />
-          <path d="M330 124 L402 146 L478 160" stroke="#A89E95" strokeWidth={16} fill="none" strokeLinecap="round" strokeLinejoin="round" style={op(hold)} />
-          <circle cx={480} cy={160} r={11} fill={SKIN} style={op(hold)} />
+          {/* near arm bent at the elbow: upper arm down, forearm forward to the staff's elbow */}
+          <path d="M332 124 L352 178 L410 162" stroke="#A89E95" strokeWidth={16} fill="none" strokeLinecap="round" strokeLinejoin="round" style={op(hold)} />
+          <circle cx={414} cy={161} r={11} fill={SKIN} style={op(hold)} />
+          {/* white cane in the other hand, tip ahead of beliau (forward-down, direction of the arrow), clear of the staff's legs */}
           <g style={op(cane)}>
-            <path d="M300 134 L318 196" stroke="#A89E95" strokeWidth={14} strokeLinecap="round" />
-            <line x1={318} y1={196} x2={228} y2={298} stroke="#FFFFFF" strokeWidth={9} strokeLinecap="round" />
-            <line x1={318} y1={196} x2={228} y2={298} stroke="#8F857D" strokeWidth={2} strokeLinecap="round" />
+            <path d="M298 134 L312 192" stroke="#A89E95" strokeWidth={14} strokeLinecap="round" />
+            <line x1={312} y1={194} x2={384} y2={298} stroke="#FFFFFF" strokeWidth={9} strokeLinecap="round" />
+            <line x1={312} y1={194} x2={384} y2={298} stroke="#8F857D" strokeWidth={2} strokeLinecap="round" />
           </g>
         </g>
       </svg>
-      <div style={{ position: "absolute", left: 600, top: 150, fontSize: 32, fontWeight: 900, color: O, lineHeight: 1.5, ...op(front) }}>
+      <div style={{ position: "absolute", left: 530, top: 150, fontSize: 32, fontWeight: 900, color: O, lineHeight: 1.5, ...op(front) }}>
         <Jp text="[介護職|かいごしょく]" kanaColor={od} />
         <div style={{ fontSize: 24, color: od, lineHeight: 1.1 }}>sedikit di depan</div>
       </div>
@@ -95,7 +96,7 @@ const Aruku: React.FC = () => {
       <Fader from={b[0]} to={b[1]} first>
         <SubHead jp="[歩|ある]くとき" id="saat berjalan" />
         <WalkPanel top={430} hold={hold} front={front} cane={cane} />
-        <Col top={800} gap={18}>
+        <Col top={786} gap={10}>
           <Dim at={cue("beliau")} icon="eyeWalk" jp="ひじか[肩|かた]を[持|も]ってもらう" id="beliau memegang siku atau bahu kita" size={44} hl />
           <Dim at={cue("sedikit")} icon="eyeWalk" jp="[少|すこ]し[前|まえ]を[歩|ある]く" id="kita berjalan sedikit di depan" size={44} />
           <Dim at={cue("Jangan")} icon="alert" jp="[手|て]も[白杖|はくじょう]も[引|ひ]っぱらない" id={"jangan menarik tangan\natau tongkat putihnya"} size={42} />
@@ -139,9 +140,15 @@ const ClockTable: React.FC<{ top: number; twelve: number }> = ({ top, twelve }) 
           <ellipse cx={cx} cy={cy - 48} rx={42} ry={16} fill="#FFE6D3" />
         </g>
       </svg>
-      <div style={{ position: "absolute", left: cx - 45, top: h - 108 }}>
-        <ClayAvatar person={ELDER} size={90} />
-      </div>
+      {/* beliau seen from behind, facing the table (so her left/right match the clock) */}
+      <svg width={140} height={110} style={{ position: "absolute", left: cx - 70, top: h - 122 }}>
+        <ellipse cx={70} cy={88} rx={60} ry={20} fill="#C9B8A6" />
+        <ellipse cx={70} cy={82} rx={46} ry={12} fill="#D6C8B8" />
+        <circle cx={34} cy={48} r={8} fill={SKIN} />
+        <circle cx={106} cy={48} r={8} fill={SKIN} />
+        <circle cx={70} cy={44} r={36} fill="#D8D3CC" />
+        <path d="M44 30 Q70 14 96 30" stroke="#C4BEB6" strokeWidth={4} fill="none" strokeLinecap="round" />
+      </svg>
       <div style={{ position: "absolute", left: cx + 60, top: h - 96, fontSize: 30, fontWeight: 900, color: INK, lineHeight: 1.5 }}>
         <Jp text="[本人|ほんにん]" kanaColor={INK} />
       </div>
@@ -189,7 +196,7 @@ const Kikoeru: React.FC = () => {
             <>
               <OrganLabel jp="[外耳|がいじ]" at={p(150, 728)} to={p(200, 620)} on={on(den, kan) || frame >= both - 6} />
               <OrganLabel jp="[中耳|ちゅうじ]" at={p(700, 728)} to={p(830, 600)} on={on(den, kan) || frame >= both - 6} />
-              <OrganLabel jp="[内耳|ないじ]・[神経|しんけい]" at={p(990, 150)} to={p(1020, 400)} on={frame >= kan - 6} />
+              <OrganLabel jp="[内耳|ないじ]・[神経|しんけい]" at={p(990, 150)} to={p(1000, 520)} on={frame >= kan - 6} />
             </>
           )}
         </OrganImg>
