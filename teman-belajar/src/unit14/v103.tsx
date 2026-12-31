@@ -3,7 +3,7 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { Jp } from "../components/Furigana";
 import { FONT } from "../theme";
 import type { UnitSpec } from "../unit15/engine";
-import { makeMetadata } from "../unit15/engine";
+import { T_FRAMES, makeMetadata } from "../unit15/engine";
 import { INK, O, makeUnitVideo, useCue, useTone } from "../unit15/Unit15";
 import { CLAY_BG, CLAY_EMPH, CLAY_MUTED, RAISED_SM } from "../components/materi/look";
 import type { ClayPersonProps } from "../components/materi/ClayPerson";
@@ -19,6 +19,10 @@ import { Col, Dim, Fader, L, SubHead, W, op, useLit, withRtMin } from "./kit";
 const ANDOU: ClayPersonProps = { role: "staff", sex: "f", hair: "bun", hairColor: "#4A3A30", shirt: "#A9C2B0", smile: 0.4 };
 const RED = "#C62828";
 const RED_BG = "#FFF6EE"; // warm cream (a pale red fill reads pink under the clay shadow)
+// Dimmed red reads pink: red elements are grey-cream while dimmed and switch to full red only when lit (no transparent red).
+const OFF = "#BDB0A5";
+const LIT = 0.985;
+const FADE = 22; // frames before a page/scene end where red turns grey (fade-out starts ±14–20 frames early)
 const OD = "#C2410C";
 
 // ---------- own pictures ----------
@@ -33,37 +37,47 @@ const Bottle: React.FC<{ c: string; size?: number; cap?: string }> = ({ c, size 
 );
 
 /** red ban sign (circle with slash) */
-const Ban: React.FC<{ size?: number }> = ({ size = 90 }) => (
+const Ban: React.FC<{ size?: number; c?: string }> = ({ size = 90, c = RED }) => (
   <svg width={size} height={size} viewBox="0 0 100 100">
-    <circle cx={50} cy={50} r={40} fill="#FFFFFF" stroke={RED} strokeWidth={12} />
-    <line x1={22} y1={22} x2={78} y2={78} stroke={RED} strokeWidth={12} strokeLinecap="round" />
+    <circle cx={50} cy={50} r={40} fill="#FFFFFF" stroke={c} strokeWidth={12} />
+    <line x1={22} y1={22} x2={78} y2={78} stroke={c} strokeWidth={12} strokeLinecap="round" />
   </svg>
 );
 
 /** two separate bottles with a ban sign between them (no mixing pose) */
-const NoMix: React.FC<{ size: number; t?: number }> = ({ size, t = 1 }) => (
-  <div style={{ display: "flex", alignItems: "center", gap: size * 0.18 }}>
+const NoMix: React.FC<{ size: number; t?: number; ban?: string }> = ({ size, t = 1, ban = RED }) => (
+  <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: size * 0.18, width: "100%" }}>
     <div style={popIn(Math.min(1, t * 1.4), 0.5)}>
       <Bottle c="#B9ADA5" size={size * 0.8} />
     </div>
-    <div style={popIn(Math.min(1, Math.max(0, t * 1.4 - 0.3)), 0.4)}>
-      <Ban size={size * 0.7} />
+    {/* scale only, no fade: a half-transparent red reads pink */}
+    <div style={{ scale: String(Math.min(1, Math.max(0, t * 1.4 - 0.3))) }}>
+      <Ban size={size * 0.7} c={ban} />
     </div>
     <div style={popIn(Math.min(1, Math.max(0, t * 1.4 - 0.15)), 0.5)}>
       <Bottle c="#7FA7C9" size={size * 0.8} />
     </div>
   </div>
 );
-const CoverArt: React.FC<{ size: number; t: number }> = ({ size, t }) => <NoMix size={size * 1.15} t={t} />;
+// Cover (size 190) and hook (size 210) fade in/out with the scene transition: the ban sign is grey-cream while its
+// scene is fading (no half-transparent red) and red only while the scene is fully visible. Frame 0 (sampul) is red.
+const CoverArt: React.FC<{ size: number; t: number }> = ({ size, t }) => {
+  const cue = useCue();
+  const frame = useCurrentFrame();
+  const cover = size < 200;
+  // the next scene starts ±0.5 s before its cue word, so the fade begins earlier than the cue: 24-frame margin
+  const red = cover ? frame < cue("Pemutih") - 24 : frame > T_FRAMES + 2 && frame < cue("Temanya") - 24;
+  return <NoMix size={size * 1.15} t={t} ban={red ? RED : OFF} />;
+};
 
-type Pic = "cup" | "lipstick" | "butter" | "drop" | "window" | "glove" | "measure" | "drinkBan" | "baskets";
-const PicSvg: React.FC<{ kind: Pic; size?: number }> = ({ kind, size = 100 }) => {
+type Pic = "cup" | "lipstick" | "butter" | "drop" | "water" | "window" | "glove" | "measure" | "drinkBan" | "baskets";
+const PicSvg: React.FC<{ kind: Pic; size?: number; on?: boolean }> = ({ kind, size = 100, on = true }) => {
+  const red = on ? RED : OFF;
   const g: Record<Pic, React.ReactNode> = {
     cup: (
       <g>
         <path d="M18 34 L74 34 L68 84 Q66 90 60 90 L32 90 Q26 90 24 84 Z" fill={O} />
         <path d="M74 44 Q90 44 88 58 Q86 70 70 70" stroke={OD} strokeWidth={7} fill="none" />
-        <path d="M36 12 Q30 20 36 26 M52 10 Q46 18 52 24" stroke={CLAY_MUTED} strokeWidth={5} strokeLinecap="round" fill="none" />
       </g>
     ),
     lipstick: (
@@ -82,8 +96,17 @@ const PicSvg: React.FC<{ kind: Pic; size?: number }> = ({ kind, size = 100 }) =>
     ),
     drop: (
       <g>
-        <path d="M50 12 Q74 46 74 62 Q74 86 50 86 Q26 86 26 62 Q26 46 50 12 Z" fill="#9E2A2B" />
+        <path d="M50 12 Q74 46 74 62 Q74 86 50 86 Q26 86 26 62 Q26 46 50 12 Z" fill={on ? "#9E2A2B" : OFF} />
         <path d="M40 58 Q40 70 48 74" stroke="#FFFFFF" strokeWidth={5} strokeLinecap="round" fill="none" opacity={0.6} />
+      </g>
+    ),
+    water: (
+      <g>
+        {/* water drop over a folded cloth */}
+        <path d="M50 8 Q68 34 68 46 Q68 64 50 64 Q32 64 32 46 Q32 34 50 8 Z" fill="#8FB3CF" />
+        <path d="M42 44 Q42 54 49 57" stroke="#FFFFFF" strokeWidth={4} strokeLinecap="round" fill="none" opacity={0.7} />
+        <path d="M14 74 L86 74 L80 92 L20 92 Z" fill={O} />
+        <path d="M22 82 L78 82" stroke="#FFFFFF" strokeWidth={3} opacity={0.6} />
       </g>
     ),
     window: (
@@ -109,8 +132,8 @@ const PicSvg: React.FC<{ kind: Pic; size?: number }> = ({ kind, size = 100 }) =>
     drinkBan: (
       <g>
         <path d="M40 14 L60 14 L60 24 Q70 30 70 42 L70 86 Q70 92 64 92 L36 92 Q30 92 30 86 L30 42 Q30 30 40 24 Z" fill="#CFE3EE" stroke="#7FA7C9" strokeWidth={4} />
-        <circle cx={50} cy={54} r={40} fill="none" stroke={RED} strokeWidth={9} />
-        <line x1={22} y1={26} x2={78} y2={82} stroke={RED} strokeWidth={9} strokeLinecap="round" />
+        <circle cx={50} cy={54} r={40} fill="none" stroke={red} strokeWidth={9} />
+        <line x1={22} y1={26} x2={78} y2={82} stroke={red} strokeWidth={9} strokeLinecap="round" />
       </g>
     ),
     baskets: (
@@ -130,7 +153,7 @@ const PicSvg: React.FC<{ kind: Pic; size?: number }> = ({ kind, size = 100 }) =>
 };
 
 /** card with an own picture (instead of an Icon15), dimmed until its cue */
-const PicCard: React.FC<{ at: number; pic: React.ReactNode; jp: string; id: string; size?: number; hl?: boolean; danger?: boolean; pad?: string; box?: number }> = ({
+const PicCard: React.FC<{ at: number; pic: React.ReactNode | ((lit: boolean) => React.ReactNode); jp: string; id: string; size?: number; hl?: boolean; danger?: boolean; pad?: string; box?: number; off?: number }> = ({
   at,
   pic,
   jp,
@@ -140,11 +163,15 @@ const PicCard: React.FC<{ at: number; pic: React.ReactNode; jp: string; id: stri
   danger,
   pad = "18px 24px 20px",
   box = 110,
+  off = 1e9,
 }) => {
   const { od } = useTone();
   const o = useLit(at);
   // red only once lit: a dimmed red turns pale = pink
-  danger = danger && o > 0.95;
+  const frame = useCurrentFrame();
+  // grey again before its page/scene fades out (no half-transparent red)
+  const lit = o > LIT && frame < off - FADE;
+  danger = danger && lit;
   return (
     <div
       style={{
@@ -157,10 +184,10 @@ const PicCard: React.FC<{ at: number; pic: React.ReactNode; jp: string; id: stri
         boxShadow: RAISED_SM,
         outline: `${danger ? 5 : 3}px solid ${danger ? RED : O}`,
         outlineOffset: danger ? -5 : -3,
-        ...op(o),
+        ...op(danger ? 1 : o),
       }}
     >
-      <div style={{ width: box, height: box, flexShrink: 0, borderRadius: 26, background: "#FFFDFB", boxShadow: RAISED_SM, display: "flex", alignItems: "center", justifyContent: "center" }}>{pic}</div>
+      <div style={{ width: box, height: box, flexShrink: 0, borderRadius: 26, background: "#FFFDFB", boxShadow: RAISED_SM, display: "flex", alignItems: "center", justifyContent: "center" }}>{typeof pic === "function" ? pic(lit) : pic}</div>
       <div style={{ minWidth: 0 }}>
         <div style={{ fontSize: size, fontWeight: 900, color: INK, lineHeight: 1.5, whiteSpace: "nowrap" }}>
           <Jp text={jp} kanaColor={INK} />
@@ -217,7 +244,7 @@ const Hyou: React.FC = () => {
   const cue = useCue();
   const g = [cue("Ensokei"), cue("Sansokei"), cue("Kangenkei")];
   const k = useStage(g);
-  const top = 760;
+  const top = 745;
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <SubHead jp="[漂白剤|ひょうはくざい]は3[種類|しゅるい]" id="pemutih: tiga jenis" />
@@ -261,6 +288,9 @@ const Kiken: React.FC = () => {
   const frame = useCurrentFrame();
   const at = cue("Ensokei");
   const o = useLit(at);
+  const end = cue("Saat");
+  const lit = o > LIT && frame < end - FADE;
+  const rc = lit ? RED : OFF;
   const pulse = frame >= at ? 1 + 0.015 * Math.sin(((frame - at) / 30) * Math.PI * 2) : 1;
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
@@ -275,14 +305,14 @@ const Kiken: React.FC = () => {
           borderRadius: 36,
           background: RED_BG,
           boxShadow: RAISED_SM,
-          outline: `8px solid ${RED}`,
+          outline: `8px solid ${rc}`,
           outlineOffset: -8,
           padding: "26px 24px 32px",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           transform: `scale(${pulse})`,
-          ...op(o),
+          ...op(lit ? 1 : o),
         }}
       >
         <div style={{ display: "flex", alignItems: "flex-end", gap: 30 }}>
@@ -293,7 +323,7 @@ const Kiken: React.FC = () => {
             </div>
           </div>
           <div style={{ paddingBottom: 90 }}>
-            <Ban size={130} />
+            <Ban size={130} c={rc} />
           </div>
           <div style={{ textAlign: "center" }}>
             <Bottle c="#7FA7C9" size={140} />
@@ -302,13 +332,13 @@ const Kiken: React.FC = () => {
             </div>
           </div>
         </div>
-        <div style={{ fontSize: 58, fontWeight: 900, color: RED, lineHeight: 1.5, marginTop: 8, whiteSpace: "nowrap" }}>
-          <Jp text="[塩素系|えんそけい]＋[酸性|さんせい]→[有毒|ゆうどく]ガス" kanaColor={RED} />
+        <div style={{ fontSize: 58, fontWeight: 900, color: rc, lineHeight: 1.5, marginTop: 8, whiteSpace: "nowrap" }}>
+          <Jp text="[塩素系|えんそけい]＋[酸性|さんせい]→[有毒|ゆうどく]ガス" kanaColor={rc} />
         </div>
         <div style={{ fontSize: 36, fontWeight: 900, color: INK, lineHeight: 1.25, textAlign: "center" }}>klorin + asam: gas beracun</div>
       </div>
-      <Col top={1040} gap={18}>
-        <PicCard at={cue("Jangan")} pic={<Ban size={86} />} jp="ほかの[漂白剤|ひょうはくざい]とも[混|ま]ぜない" id="jangan dicampur pemutih jenis lain" size={40} danger />
+      <Col top={1022} gap={14}>
+        <PicCard at={cue("Jangan")} off={end} pic={(on) => <Ban size={86} c={on ? RED : OFF} />} jp="ほかの[漂白剤|ひょうはくざい]とも[混|ま]ぜない" id="jangan dicampur pemutih jenis lain" size={40} danger />
         <Dim at={cue("Di")} icon="alert" jp="[容器|ようき]に「まぜるな[危険|きけん]」" id="tulisan di botol: bahaya bila dicampur" size={42} />
       </Col>
     </AbsoluteFill>
@@ -316,9 +346,11 @@ const Kiken: React.FC = () => {
 };
 
 // ---------- scenes 4b–4c: safe use, accident ----------
-const SafeTile: React.FC<{ at: number; pic: Pic; jp: string; id: string; danger?: boolean }> = ({ at, pic, jp, id, danger }) => {
+const SafeTile: React.FC<{ at: number; pic: Pic; jp: string; id: string; danger?: boolean; off?: number }> = ({ at, pic, jp, id, danger, off = 1e9 }) => {
   const { od } = useTone();
   const o = useLit(at);
+  const frame = useCurrentFrame();
+  const lit = o > LIT && frame < off - FADE;
   return (
     <div
       style={{
@@ -339,11 +371,11 @@ const SafeTile: React.FC<{ at: number; pic: Pic; jp: string; id: string; danger?
         ...op(o),
       }}
     >
-      <PicSvg kind={pic} size={86} />
+      <PicSvg kind={pic} size={86} on={lit} />
       <div style={{ fontSize: jp.length > 16 ? 30 : 40, fontWeight: 900, color: INK, lineHeight: 1.45, whiteSpace: "nowrap" }}>
         <Jp text={jp} kanaColor={INK} />
       </div>
-      <div style={{ fontSize: 26, fontWeight: 900, color: danger ? RED : od, lineHeight: 1.18, whiteSpace: "pre-line" }}>{id}</div>
+      <div style={{ fontSize: 26, fontWeight: 900, color: danger ? (lit ? RED : OFF) : od, lineHeight: 1.18, whiteSpace: "pre-line" }}>{id}</div>
     </div>
   );
 };
@@ -357,7 +389,7 @@ const Anzen: React.FC = () => {
         <SafeTile at={cue("buka")} pic="window" jp="[換気|かんき]" id="buka jendela" />
         <SafeTile at={cue("pakai")} pic="glove" jp="[手袋|てぶくろ]" id="sarung tangan" />
         <SafeTile at={cue("ikuti")} pic="measure" jp="[量|りょう]を[守|まも]る" id="ikuti takaran" />
-        <SafeTile at={cue("Jangan")} pic="drinkBan" jp="[飲|の]み[物|もの]の[容器|ようき]に[移|うつ]さない" id={"jangan dipindah\nke botol minuman"} danger />
+        <SafeTile at={cue("Jangan")} pic="drinkBan" jp="[飲|の]み[物|もの]の[容器|ようき]に[移|うつ]さない" id={"jangan dipindah\nke botol minuman"} danger off={cue(["lapor", "Sekarang"])} />
       </div>
       <Col top={924} gap={18}>
         <Dim at={cue("segera")} icon="phone" jp="すぐ[離|はな]れる→[報告|ほうこく]" id={"bila tercampur: segera menjauh,\nlalu lapor"} size={46} hl />
@@ -384,6 +416,8 @@ const Shimi: React.FC = () => {
   const cue = useCue();
   const g = [cue("Suiyousei"), cue("Yusei"), cue("Darah")];
   const k = useStage(g);
+  const end = cue("Pakaian");
+  const frame = useCurrentFrame();
   const top = 598;
   const sm = "12px 24px 18px";
   return (
@@ -394,15 +428,15 @@ const Shimi: React.FC = () => {
         h={176}
         k={k}
         items={[
-          { pic: <PicSvg kind="cup" size={100} />, jp: "[水溶性|すいようせい]" },
-          { pic: <PicSvg kind="lipstick" size={100} />, jp: "[油性|ゆせい]" },
-          { pic: <PicSvg kind="drop" size={100} />, jp: "[血液|けつえき]" },
+          { pic: <PicSvg kind="cup" size={84} />, jp: "[水溶性|すいようせい]" },
+          { pic: <PicSvg kind="lipstick" size={84} />, jp: "[油性|ゆせい]" },
+          { pic: <PicSvg kind="drop" size={84} on={k === 2 && frame < end - FADE} />, jp: "[血液|けつえき]" },
         ]}
       />
       <Fader from={0} to={g[1]} first>
         <Col top={top} gap={18}>
           <GroupHead jp="[水溶性|すいようせい]" id="larut di air: kecap, kopi" />
-          <PicCard at={cue("Beri")} pic={<PicSvg kind="cup" size={90} />} jp="[水|みず]でたたく" id={"beri air, alasi kain,\nlalu tepuk-tepuk"} size={48} pad="34px 24px 36px" />
+          <PicCard at={cue("Beri")} pic={<PicSvg kind="water" size={90} />} jp="[水|みず]でたたく" id={"beri air, alasi kain,\nlalu tepuk-tepuk"} size={48} pad="34px 24px 36px" />
           <Dim at={cue(["Suiyousei", "Jangan"])} icon="alert" jp="こすらない" id="jangan digosok: noda melebar" size={48} style={{ padding: "34px 28px 36px" }} />
         </Col>
       </Fader>
@@ -411,10 +445,12 @@ const Shimi: React.FC = () => {
           <GroupHead jp="[油性|ゆせい]" id="noda berminyak" />
           <PicCard at={cue("lipstik")} pic={<PicSvg kind="lipstick" size={72} />} jp="[口紅|くちべに]・チョコ→ベンジン" id="lipstik, cokelat: cairan pelarut" size={40} pad={sm} box={86} />
           <PicCard at={cue("Jauhkan")} pic={<PicSvg kind="window" size={72} />} jp="[火気厳禁|かきげんきん]・[換気|かんき]" id="jauh dari api, buka jendela" size={40} pad={sm} box={86} />
-          <PicCard at={cue(["Yusei", "Jangan"])} pic={<Ban size={64} />} jp="[乾燥機|かんそうき]に[入|い]れない" id="jangan masuk mesin pengering" size={40} danger pad="12px 24px 22px" box={86} />
+          <PicCard at={cue(["Yusei", "Jangan"])} off={g[2]} pic={(on) => <Ban size={64} c={on ? RED : OFF} />} jp="[乾燥機|かんそうき]に[入|い]れない" id="jangan masuk mesin pengering" size={40} danger pad="12px 24px 22px" box={86} />
           <PicCard at={cue("Mentega")} pic={<PicSvg kind="butter" size={72} />} jp="バター→[洗剤|せんざい]でたたく" id="mentega: deterjen, tepuk-tepuk" size={40} pad={sm} box={86} />
           <div style={{ display: "flex", alignItems: "baseline", justifyContent: "flex-end", gap: 12, fontSize: 26, fontWeight: 900, color: "#6B5E57", lineHeight: 1.5, paddingRight: 8 }}>
-            <Jp text="[目立|めだ]たない[所|ところ]で[試|ため]す" kanaColor="#6B5E57" />
+            <span>
+              <Jp text="[目立|めだ]たない[所|ところ]で[試|ため]す" kanaColor="#6B5E57" />
+            </span>
             <span style={{ fontSize: 23 }}>coba dulu di bagian yang tidak terlihat</span>
           </div>
         </Col>
@@ -422,7 +458,7 @@ const Shimi: React.FC = () => {
       <Fader from={g[2]}>
         <Col top={top} gap={22}>
           <GroupHead jp="[血液|けつえき]" id="darah" />
-          <PicCard at={cue(["Darah", "dingin"])} pic={<PicSvg kind="drop" size={80} />} jp="[水|みず]かぬるま[湯|ゆ]" id="air dingin atau suam-suam kuku" size={50} hl pad="40px 24px 42px" />
+          <PicCard at={cue(["Darah", "dingin"])} off={end} pic={(on) => <PicSvg kind="drop" size={80} on={on} />} jp="[水|みず]かぬるま[湯|ゆ]" id="air dingin atau suam-suam kuku" size={50} hl pad="40px 24px 42px" />
           <Dim at={cue(["Darah", "Jangan"])} icon="alert" jp="[熱|あつ]いお[湯|ゆ]だと[固|かた]まる" id={"air panas membuatnya\nmenggumpal"} size={48} style={{ padding: "40px 28px 42px" }} />
         </Col>
       </Fader>
@@ -466,7 +502,7 @@ export const SPEC103: UnitSpec = {
   keep: ["hyouhakuzai to shiminuki", "mazeruna kiken", "Andou-san", "suam-suam kuku"],
   cover: { jp: "まぜるな[危険|きけん]", size: 96, id: "Pemutih klorin + pembersih asam:\ngas beracun!", icons: ["alert"], art: CoverArt },
   hookCue: "Pemutih",
-  title: { cue: "Temanya", jp: "[漂白剤|ひょうはくざい]としみ[抜|ぬ]き", id: "Pemutih & cara menghilangkan noda", icons: ["question"], size: 62, cardLead: 30 },
+  title: { cue: "Temanya", jp: "[漂白剤|ひょうはくざい]としみ[抜|ぬ]き", id: "Pemutih &\ncara menghilangkan noda", icons: ["question"], size: 62, cardLead: 30 },
   scenes: [
     { id: "hyou", cue: ["Temanya", "Pemutih"], spec: { kind: "custom", C: Hyou }, enter: "slide" },
     { id: "kiken", cue: "Sekarang", spec: { kind: "custom", C: Kiken }, enter: "slide" },
