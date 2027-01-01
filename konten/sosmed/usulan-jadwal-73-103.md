@@ -76,7 +76,7 @@ Alasan:
 - Ramadan diperkirakan jatuh sekitar Februari sampai awal Maret 2027 (tanggal resmi perlu dicek). Jam unggah ditinjau lagi, seperti catatan di Jadwal A.
 
 ## Syarat sebelum mulai
-1. Keempat berkas caption disetujui Kang Adis (sudah diperiksa `pemeriksa-konten` 1 Jan 2027). Video pertama 4 Jan, jadi yang paling mendesak 76, 77, 73, 78.
+1. Caption disetujui Kang Adis: 73–79 sudah (1 Jan 2027); 80–97 dan 99–103 belum. Video pertama 4 Jan, jadi yang paling mendesak 76, 77, 73, 78.
 2. Bila persetujuan terlambat, geser seluruh slot kedua dengan urutan yang sama; hari Rabu bisa dipakai untuk mengejar.
 3. Setelah dua minggu slot kedua berjalan (sekitar 18 Jan), bandingkan angka jam 12.30 dan 20.30. Bila tayangan video utama turun, kembali ke satu video sehari.
 

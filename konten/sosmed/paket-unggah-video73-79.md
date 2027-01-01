@@ -1,6 +1,6 @@
 # Paket unggah · Video 73–79 · 在宅医療・加齢・介護過程・記録
 
-Unit 41, 22, 61, 63 · Video sudah disetujui Kang Adis (73–74: 24 Des 2026, 75–79: 1 Jan 2027). Teks **DRAF**: diperiksa `pemeriksa-konten` 1 Jan 2027 dan sudah diperbaiki, belum disetujui Kang Adis, belum diposting.
+Unit 41, 22, 61, 63 · Video sudah disetujui Kang Adis (73–74: 24 Des 2026, 75–79: 1 Jan 2027). Caption diperiksa `pemeriksa-konten` dan **disetujui Kang Adis 1 Jan 2027**; belum diposting. Tanggal dan jam masih usulan.
 Hashtag sudah ada di caption dan deskripsi (TikTok 5). Komentar pin sama untuk TikTok dan YouTube.
 **Video 74 dan 75 memakai gambar organ: baris kredit wajib, jangan dihapus.** Video lain tanpa kredit.
 **Video 73, 74, 75: unggah berkas berakhiran `_logo`** (penutup logo). Versi tanpa `_logo` adalah versi lama.
