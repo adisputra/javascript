@@ -1,13 +1,13 @@
 # Paket unggah · Video 73–79 · 在宅医療・加齢・介護過程・記録
 
-Unit 41, 22, 61, 63 · Video sudah disetujui Kang Adis (73–74: 24 Des 2026, 75–79: 1 Jan 2027). Caption diperiksa `pemeriksa-konten` dan **disetujui Kang Adis 1 Jan 2027**; belum diposting. Tanggal dan jam masih usulan.
+Unit 41, 22, 61, 63 · Video sudah disetujui Kang Adis (73–74: 24 Des 2026, 75–79: 1 Jan 2027). Caption diperiksa `pemeriksa-konten` dan **disetujui Kang Adis 1 Jan 2027**; belum diposting. Tanggal dan jam disetujui (versi ringan, 1 Jan 2027).
 Hashtag sudah ada di caption dan deskripsi (TikTok 5). Komentar pin sama untuk TikTok dan YouTube.
 **Video 74 dan 75 memakai gambar organ: baris kredit wajib, jangan dihapus.** Video lain tanpa kredit.
 **Video 73, 74, 75: unggah berkas berakhiran `_logo`** (penutup logo). Versi tanpa `_logo` adalah versi lama.
 
 Caption memakai "materi belajar kaigo", bukan "materi ujian ★★★", karena kaitan labelnya dengan ujian belum diverifikasi. Jawaban kuis tidak tampil di video 73–76, tetapi tampil di video 77–79, jadi kalimat ajakannya berbeda.
 
-| Video | Durasi | Tanggal (USULAN, lihat `usulan-jadwal-73-103.md`) |
+| Video | Durasi | Tanggal (lihat `usulan-jadwal-73-103.md`) |
 |---|---|---|
 | 73 | 148 dtk | Kam 7 Jan 2027 |
 | 74 | 153 dtk | Sel 12 Jan 2027 |
@@ -17,7 +17,7 @@ Caption memakai "materi belajar kaigo", bukan "materi ujian ★★★", karena k
 | 78 | 174 dtk | Jum 8 Jan 2027 |
 | 79 | 150 dtk | Sen 11 Jan 2027 |
 
-Jam (usulan uji coba slot kedua): TikTok 12.30 JST (10.30 WIB), YouTube Shorts 13.00 JST (11.00 WIB).
+Jam (uji coba slot kedua): TikTok 12.30 JST (10.30 WIB), YouTube Shorts 13.00 JST (11.00 WIB).
 
 ---
 

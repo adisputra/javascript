@@ -1,6 +1,6 @@
 # Usulan jadwal tambahan · Video 73–97 dan 99–103
 
-Status: **USULAN**, dibuat 1 Jan 2027, belum disetujui Kang Adis. Tidak ada yang dijadwalkan di layanan mana pun. `jadwal-A-sebelum-ujian.md` tetap berlaku dan tidak diubah.
+Status: **Kang Adis memilih versi ringan (A) pada 1 Jan 2027.** Video 73–79 memakai slot kedua 4–14 Jan; 23 video lain tayang sesudah ujian (urutan Maret–April masih usulan). Kang Adis yang mengunggah; tidak ada yang dijadwalkan di layanan mana pun. `jadwal-A-sebelum-ujian.md` tetap berlaku.
 
 ## Dasar
 - Ujian: Minggu 31 Jan 2027.
@@ -8,7 +8,7 @@ Status: **USULAN**, dibuat 1 Jan 2027, belum disetujui Kang Adis. Tidak ada yang
 - `status-tayang.md` terakhir diperbarui **22 Des 2026**, sebelum Jadwal A dimulai. Menurut Jadwal A, video 55–62 mestinya sudah tayang 24–31 Des dan 63 hari ini, tetapi belum ada catatan yang memastikannya. Bila ada yang terlewat, Jadwal A didahulukan dan slot kedua dipakai untuk mengejar.
 - Belum ada data analytics tentang jam atau jumlah unggahan terbaik. Jam slot kedua di bawah adalah uji coba, bukan hasil analisis.
 
-## Sebelum ujian: 16 video di slot kedua
+## Sebelum ujian: 7 video di slot kedua
 Jam uji coba: TikTok 12.30 JST (10.30 WIB), YouTube Shorts 13.00 JST (11.00 WIB). Hari Senin, Selasa, Kamis, Jumat; Rabu dan akhir pekan kosong untuk mengejar yang terlewat.
 
 | Tanggal | Slot kedua | Topik | Label | Jadwal A hari itu |
@@ -20,35 +20,14 @@ Jam uji coba: TikTok 12.30 JST (10.30 WIB), YouTube Shorts 13.00 JST (11.00 WIB)
 | Sen 11 Jan | 79 | 記録② 報連相・個人情報 | ★★★ | 19 |
 | Sel 12 Jan | 74 | 加齢① 感覚・運動 | ★★★ | 20 |
 | Kam 14 Jan | 75 | 加齢② 内臓・免疫 | ★★★ | 22 |
-| Jum 15 Jan | 97 | ICF | ★★ | 23 |
-| Sen 18 Jan | 96 | 介護福祉士の定義と義務 | ★★ | 39 |
-| Sel 19 Jan | 99 | 着脱の介護 | ★★ | 40 |
-| Kam 21 Jan | 93 | 医療的ケアの基本 | ★★ | 42 |
-| Jum 22 Jan | 94 | 喀痰吸引の手順 | ★★ | 43 |
-| Sen 25 Jan | 88 | 脳血管疾患 | ★★ | 29 |
-| Sel 26 Jan | 101 | 視覚・聴覚障害 | ★★ | 46 |
-| Kam 28 Jan | 95 | 経管栄養 | ★★ | 52 |
-| Jum 29 Jan | 83 | 老人福祉法・高齢者虐待防止法 | ★★ | 53 |
 
 Sabtu 30 Jan dan hari ujian: tidak ada tambahan.
 
 ### Alasan urutan
 - **Tujuh video ★★★ (73–79) didahulukan**, semuanya selesai 14 Jan sehingga masih ada dua minggu untuk diulang.
 - 73 adalah bagian 4 dari 緊急時, jadi ditaruh tepat setelah 70–72 (4–6 Jan).
-- 93 dan 94 menyusul 41 (呼吸器, 20 Jan); 95 menyusul 42 (消化, 21 Jan); 88 menyusul 44 (脳, 23 Jan); 101 menyusul 45 (感覚器, 24 Jan). Penonton sudah punya dasar organnya.
-- 83 satu hari dengan 53, supaya undang-undang pencegahan kekerasan untuk lansia dan untuk orang dengan disabilitas bisa dibandingkan.
 
-### Alasan memilih sembilan ★★ ini
-Ini pertimbangan saya, **bukan data frekuensi soal**; labelnya dari koordinator dan belum diverifikasi ke sumber ujian.
-- 97 dan 96: konsep dan aturan dasar profesi, dipakai untuk memahami topik lain.
-- 93, 94, 95: satu rangkaian 医療的ケア yang belum ada di Jadwal A.
-- 88, 101, 99: penyakit, disabilitas, dan bantuan harian yang langsung terpakai di tempat kerja.
-- 83: melengkapi 29 dan 53.
-
-### Versi ringan
-Bila dua unggahan sehari terlalu berat, tayangkan **tujuh ★★★ saja** (4–14 Jan), lalu pindahkan sembilan ★★ ke Maret. Bila hanya perlu dikurangi sedikit, yang dilepas lebih dulu: 101, 83, 95.
-
-## Sesudah ujian: 14 video di jam utama
+## Sesudah ujian: 23 video di jam utama (usulan)
 Mulai setelah video terakhir Jadwal A (69, Sel 2 Mar). Senin–Jumat, TikTok 20.30 JST, YouTube Shorts 21.00 JST. Sabtu tetap untuk HARI.
 
 | Tanggal | Video | Topik |
@@ -67,20 +46,27 @@ Mulai setelah video terakhir Jadwal A (69, Sel 2 Mar). Senin–Jumat, TikTok 20.
 | Kam 18 Mar | 90 | 精神疾患① 統合失調症 |
 | Jum 19 Mar | 91 | 精神疾患② うつ病など |
 | Sen 22 Mar | 92 | 発達障害 |
+| Sel 23 Mar | 97 | ICF |
+| Rab 24 Mar | 96 | 介護福祉士の定義と義務 |
+| Kam 25 Mar | 99 | 着脱の介護 |
+| Jum 26 Mar | 93 | 医療的ケアの基本 |
+| Sen 29 Mar | 94 | 喀痰吸引の手順 |
+| Sel 30 Mar | 95 | 経管栄養 |
+| Rab 31 Mar | 88 | 脳血管疾患 |
+| Kam 1 Apr | 101 | 視覚・聴覚障害 |
+| Jum 2 Apr | 83 | 老人福祉法・高齢者虐待防止法 |
 
 Alasan:
 - 89, 100, 102, 103 dulu karena langsung terpakai di tempat kerja, jadi tetap menarik bagi penonton yang tidak sedang mengejar ujian.
 - Seri 80–82, 84–85, dan 90–91 ditayangkan berurutan. Terlalu panjang untuk disisipkan di minggu terakhir sebelum ujian.
 - **82 sebaiknya tayang sebelum April 2027**, karena angkanya memakai anggaran tahun 2026 (sampai Maret 2027).
-- 98 belum selesai; masuk setelah 22 Mar bila sudah disetujui.
+- 98 belum selesai; masuk setelah 2 Apr bila sudah disetujui.
 - Ramadan diperkirakan jatuh sekitar Februari sampai awal Maret 2027 (tanggal resmi perlu dicek). Jam unggah ditinjau lagi, seperti catatan di Jadwal A.
 
 ## Syarat sebelum mulai
-1. Caption disetujui Kang Adis: 73–79 sudah (1 Jan 2027); 80–97 dan 99–103 belum. Video pertama 4 Jan, jadi yang paling mendesak 76, 77, 73, 78.
+1. Caption disetujui Kang Adis: 73–79 sudah (1 Jan 2027); 80–97 dan 99–103 belum. Semua caption Januari sudah siap.
 2. Bila persetujuan terlambat, geser seluruh slot kedua dengan urutan yang sama; hari Rabu bisa dipakai untuk mengejar.
 3. Setelah dua minggu slot kedua berjalan (sekitar 18 Jan), bandingkan angka jam 12.30 dan 20.30. Bila tayangan video utama turun, kembali ke satu video sehari.
 
 ## Perlu diputuskan Kang Adis
-1. Dua video sehari (16 video), versi ringan (tujuh ★★★), atau tidak ada tambahan sebelum ujian?
-2. Apakah jam 12.30 JST tidak bentrok dengan unggahan Bedah Soal/Tryout dan jadwal kerja?
-3. Video 55–63: mana yang sudah tayang, supaya `status-tayang.md` bisa diperbarui?
+1. Video 55–63: mana yang sudah tayang, supaya `status-tayang.md` bisa diperbarui?

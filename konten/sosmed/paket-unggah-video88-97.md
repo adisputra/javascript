@@ -9,18 +9,18 @@ Caption memakai "materi belajar kaigo", bukan "materi ujian ★★", karena kait
 
 | Video | Durasi | Tanggal (USULAN, lihat `usulan-jadwal-73-103.md`) |
 |---|---|---|
-| 88 | 152 dtk | Sen 25 Jan 2027 (slot kedua) |
+| 88 | 152 dtk | Rab 31 Mar 2027 |
 | 89 | 159 dtk | Rab 3 Mar 2027 |
 | 90 | 156 dtk | Kam 18 Mar 2027 |
 | 91 | 154 dtk | Jum 19 Mar 2027 |
 | 92 | 147 dtk | Sen 22 Mar 2027 |
-| 93 | 138 dtk | Kam 21 Jan 2027 (slot kedua) |
-| 94 | 142 dtk | Jum 22 Jan 2027 (slot kedua) |
-| 95 | 136 dtk | Kam 28 Jan 2027 (slot kedua) |
-| 96 | 140 dtk | Sen 18 Jan 2027 (slot kedua) |
-| 97 | 155 dtk | Jum 15 Jan 2027 (slot kedua) |
+| 93 | 138 dtk | Jum 26 Mar 2027 |
+| 94 | 142 dtk | Sen 29 Mar 2027 |
+| 95 | 136 dtk | Sel 30 Mar 2027 |
+| 96 | 140 dtk | Rab 24 Mar 2027 |
+| 97 | 155 dtk | Sel 23 Mar 2027 |
 
-Jam: Maret memakai jam utama, TikTok 20.30 JST (18.30 WIB) dan YouTube Shorts 21.00 JST (19.00 WIB). Slot kedua Januari: TikTok 12.30 JST (10.30 WIB), YouTube Shorts 13.00 JST (11.00 WIB).
+Jam: Maret memakai jam utama, TikTok 20.30 JST (18.30 WIB) dan YouTube Shorts 21.00 JST (19.00 WIB).
 
 ---
 
