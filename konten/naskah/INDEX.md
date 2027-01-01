@@ -98,8 +98,11 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 105 | 住生活（じゅうせいかつ） | 室内環境・住宅改修 (Unit 58) | ★★ (label dari koordinator) | ±160 dtk | B 右側 (小野さん, 左片麻痺, 階段を降りるときの手すり; lawan A: 左側) | — (status: naskah lolos QA 25 Des, menunggu suara; gaya clay + kartu JAWABAN, `video105-shitsunai-kaishuu.md`) |
 | 106 | チームマネジメント | リーダーシップ・PDCA・OJT/Off-JT/SDS (Unit 60) | ★★ (label dari koordinator) | ±160 dtk | A SDS (丸山さん, 自分で見つけた夜の講座; lawan B: Off-JT) | — (status: naskah lolos QA 25 Des, menunggu suara; gaya clay + kartu JAWABAN, `video106-team-management.md`) |
 | 107 | チームアプローチと専門職（せんもんしょく） | 専門職の役割 (Unit 62) | ★★ (label dari koordinator) | ±160 dtk | B 作業療法士 (横山さん, また料理をしたい; lawan A: 理学療法士) | — (status: naskah lolos QA 25 Des, menunggu suara; gaya clay + kartu JAWABAN, `video107-senmonshoku.md`) |
+| 108 | 医療保険 | 医療保険の種類 (S01, Unit 7) | ★ | ±155 dtk | A 共済組合 (谷口さん, 市役所の正職員; lawan B: 国民健康保険) | — (status: naskah lolos QA 1 Jan 2027, menunggu suara; gaya clay + kartu JAWABAN, `video108-iryou-hoken.md`) |
+| 109 | 医療保険 | 後期高齢者医療・高額療養費 (S02, Unit 7) | ★ | ±155 dtk | B 分けて計算 (村田さん, rawat inap melewati akhir bulan; lawan A: digabung) | — (status: naskah lolos QA 1 Jan 2027, menunggu suara; gaya clay + kartu JAWABAN, `video109-kouki-kourei-kougaku.md`) **Cek ulang porsi 30% usia 75+ sebelum tayang** |
+| 110 | 年金保険 | 年金保険 (S03, Unit 8) | ★ | ±155 dtk | A 第1号 (上野さん, suami hanya ikut 国民年金; lawan B: 第3号) | — (status: naskah lolos QA 1 Jan 2027, menunggu suara; gaya clay + kartu JAWABAN, `video110-nenkin-hoken.md`) |
 
-Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B 39A 40B 41A 42B 43A 44B 45A 46B 47A 48B 49A 50B 51A 52B 53A 54B 55A 56B 57A 58B 59A 60B 61A 62B 63A 64B 65A 66B 67A 68B 69A 70B 71A 72B 73A 74B 75A 76B 77A 78B 79A 80B 81A 82B 83A 84B 85A 86B 87A 88A 89B 90A 91B 92A 93B 94A 95B 96A 97B 98A 99B 100A 101B 102A 103B 104A 105B 106A 107B → **video 108 jawabannya A** bila pola selang-seling dipertahankan.
+Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B 39A 40B 41A 42B 43A 44B 45A 46B 47A 48B 49A 50B 51A 52B 53A 54B 55A 56B 57A 58B 59A 60B 61A 62B 63A 64B 65A 66B 67A 68B 69A 70B 71A 72B 73A 74B 75A 76B 77A 78B 79A 80B 81A 82B 83A 84B 85A 86B 87A 88A 89B 90A 91B 92A 93B 94A 95B 96A 97B 98A 99B 100A 101B 102A 103B 104A 105B 106A 107B 108A 109B 110A → **video 111 jawabannya B** bila pola selang-seling dipertahankan.
 
 Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★★★: 5–13 soal tiap ujian.
 
