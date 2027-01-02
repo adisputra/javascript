@@ -103,7 +103,7 @@ Naskah lengkap video 08–31 disimpan sebagai Google Docs di folder Drive "Naska
 | 110 | 年金保険 | 年金保険 (S03, Unit 8) | ★ | ±155 dtk | A 第1号 (上野さん, suami hanya ikut 国民年金; lawan B: 第3号) | — (status: video selesai 2:17, lolos QA setelah revisi, dikirim 2 Jan 2027, menunggu persetujuan Kang Adis; gaya clay + kartu JAWABAN, `video110-nenkin-hoken.md`) |
 | 111 | 労働関連（ろうどうかんれん） | 労働関連の法律 (S04, Unit 9) | ★ | ±155 dtk | B 45分 (松尾さん, 7 jam kerja, kontrak 30 menit; lawan A: 30分 karena sudah tanda tangan) | — (status: naskah lolos QA 2 Jan 2027, menunggu suara; gaya clay + kartu JAWABAN, `video111-roudou-houritsu.md`) |
 
-Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B 39A 40B 41A 42B 43A 44B 45A 46B 47A 48B 49A 50B 51A 52B 53A 54B 55A 56B 57A 58B 59A 60B 61A 62B 63A 64B 65A 66B 67A 68B 69A 70B 71A 72B 73A 74B 75A 76B 77A 78B 79A 80B 81A 82B 83A 84B 85A 86B 87A 88A 89B 90A 91B 92A 93B 94A 95B 96A 97B 98A 99B 100A 101B 102A 103B 104A 105B 106A 107B 108A 109B 110A → **video 111 jawabannya B** bila pola selang-seling dipertahankan.
+Urutan jawaban kuis: 15B 16B 17A 18B 19A 20B 21A 22B 23A 24B 25A 26B 27A 28B 29A 30B 31A 32B 33A 34B 35A 36B 37A 38B 39A 40B 41A 42B 43A 44B 45A 46B 47A 48B 49A 50B 51A 52B 53A 54B 55A 56B 57A 58B 59A 60B 61A 62B 63A 64B 65A 66B 67A 68B 69A 70B 71A 72B 73A 74B 75A 76B 77A 78B 79A 80B 81A 82B 83A 84B 85A 86B 87A 88A 89B 90A 91B 92A 93B 94A 95B 96A 97B 98A 99B 100A 101B 102A 103B 104A 105B 106A 107B 108A 109B 110A 111B → **video 112 jawabannya A** bila pola selang-seling dipertahankan.
 
 Unit 43 介護の基本的視点（かいごのきほんてきしてん） ★★★: 5–13 soal tiap ujian.
 
