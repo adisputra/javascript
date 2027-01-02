@@ -4,7 +4,7 @@
 **Jawaban kuis:** B (110 = A, pola selang-seling)
 **Panjang suara:** Bagian 1 = 827, Bagian 2 = 947 karakter termasuk spasi dan baris baru (batas ≤ 950)
 **Perkiraan durasi:** ±145–165 dtk termasuk kartu jawaban dan penutup
-**Status:** naskah lolos QA 2 Jan 2027 setelah revisi, menunggu suara
+**Status:** naskah lolos QA 2 Jan 2027 setelah revisi, video selesai 2 Jan 2027, menunggu persetujuan Kang Adis
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★ di intro card, exam pill, label atas; label seri 労働（ろうどう）の法律（ほうりつ）; jeda berpikir 2,5 dtk setelah pilihan B, lalu kartu JAWABAN ±3 dtk tanpa suara, lalu penutup logo TB + temanbelajarjp.com. Tanpa kalimat ajakan. Frame pertama = teks adegan 1 (sampul). Gaya clay (`look: "clay"`: neumorphism + claymorphism), oranye (#E8590C / #C2410C) atau abu-abu; tanpa gambar organ, tanpa foto, tanpa seragam, tanpa pink. Arti kartu dipecah di tanda " / "; jangan sampai satu kata berdiri di barisnya sendiri._
