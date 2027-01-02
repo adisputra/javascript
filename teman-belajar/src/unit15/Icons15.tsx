@@ -94,7 +94,11 @@ export type Icon15Kind =
   | "plate"
   | "flag"
   | "expert"
-  | "wind";
+  | "wind"
+  | "toothbrush"
+  | "denture"
+  | "spongeDrop"
+  | "pair";
 
 const Person: React.FC<{ x: number; y: number; s?: number; c?: string }> = ({ x, y, s = 1, c = O }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -624,6 +628,39 @@ const shapes: Record<Icon15Kind, React.ReactNode> = {
       <path d="M10 34 L62 34 Q78 34 78 22 Q78 12 68 12 Q60 12 58 20" strokeWidth={8} />
       <path d="M10 54 L80 54 Q94 54 94 66 Q94 78 82 78 Q74 78 72 70" strokeWidth={8} />
       <path d="M18 74 L52 74" stroke={OD} strokeWidth={7} />
+    </g>
+  ),
+  toothbrush: (
+    <g>
+      <path d="M16 88 L60 44" stroke={O} strokeWidth={13} strokeLinecap="round" />
+      <g transform="rotate(-45 72 34)">
+        <rect x={56} y={28} width={34} height={16} rx={6} fill={W} stroke={OD} strokeWidth={5} />
+        <path d="M61 26 L61 14 M69 26 L69 14 M77 26 L77 14 M85 26 L85 14" stroke={OD} strokeWidth={5} strokeLinecap="round" />
+      </g>
+    </g>
+  ),
+  denture: (
+    <g>
+      <path d="M12 40 Q12 22 50 22 Q88 22 88 40 L88 52 Q88 60 80 60 L20 60 Q12 60 12 52 Z" fill={W} stroke={OD} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M31 24 L31 58 M50 22 L50 58 M69 24 L69 58" stroke={O} strokeWidth={5} />
+      <path d="M12 70 L88 70" stroke={G} strokeWidth={5} strokeLinecap="round" />
+    </g>
+  ),
+  spongeDrop: (
+    <g>
+      <rect x={44} y={40} width={8} height={54} rx={4} fill={OD} />
+      <rect x={26} y={10} width={44} height={38} rx={14} fill={O} />
+      <circle cx={38} cy={24} r={3.5} fill={W} />
+      <circle cx={54} cy={30} r={3.5} fill={W} />
+      <path d="M80 50 Q86 60 86 64 Q86 70 80 70 Q74 70 74 64 Q74 60 80 50 Z" fill={W} stroke={OD} strokeWidth={4} />
+      <path d="M18 60 Q23 68 23 71 Q23 76 18 76 Q13 76 13 71 Q13 68 18 60 Z" fill={W} stroke={OD} strokeWidth={4} />
+    </g>
+  ),
+  pair: (
+    <g>
+      <Person x={32} y={66} s={1.05} c={OD} />
+      <Person x={68} y={66} s={1.05} />
+      <path d="M8 92 L92 92" stroke={G} strokeWidth={5} strokeLinecap="round" />
     </g>
   ),
   lightbulb: (

@@ -143,7 +143,7 @@ const Pdca: React.FC = () => {
         <PdcaRow top={430} />
         <Col top={660} gap={20}>
           <Dim at={b[1]} icon="glass" jp="[水分|すいぶん]を[増|ふ]やす[新|あたら]しい[方法|ほうほう]" id="cara baru supaya beliau lebih banyak minum" size={40} style={pad} />
-          <Dim at={cue("Setelah")} icon="calendar" jp="1[週間後|しゅうかんご]、[記録|きろく]を[確認|かくにん]" id="setelah satu minggu, catatan diperiksa dulu" size={40} hl style={pad} />
+          <Dim at={cue(["Contohnya", "Setelah"])} icon="calendar" jp="1[週間後|しゅうかんご]、[記録|きろく]を[確認|かくにん]" id="setelah satu minggu, catatan diperiksa dulu" size={40} hl style={pad} />
           <Dim at={cue("Jebakannya")} icon="alert" jp="ワナ：[確認|かくにん]せずに[変|か]える" id={"jebakan: langsung mengganti cara\ntanpa memeriksa hasil"} size={40} style={pad} />
         </Col>
       </Fader>

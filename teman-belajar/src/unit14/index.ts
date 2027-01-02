@@ -45,11 +45,16 @@ import { Video94, calculateVideo94Metadata } from "./v94";
 import { Video95, calculateVideo95Metadata } from "./v95";
 import { Video96, calculateVideo96Metadata } from "./v96";
 import { Video97, calculateVideo97Metadata } from "./v97";
+import { Video98, calculateVideo98Metadata } from "./v98";
 import { Video99, calculateVideo99Metadata } from "./v99";
 import { Video100, calculateVideo100Metadata } from "./v100";
 import { Video101, calculateVideo101Metadata } from "./v101";
 import { Video102, calculateVideo102Metadata } from "./v102";
 import { Video103, calculateVideo103Metadata } from "./v103";
+import { Video104, calculateVideo104Metadata } from "./v104";
+import { Video105, calculateVideo105Metadata } from "./v105";
+import { Video106, calculateVideo106Metadata } from "./v106";
+import { Video107, calculateVideo107Metadata } from "./v107";
 import { Video61, calculateVideo61Metadata } from "./v61";
 
 export const UNIT14 = [
@@ -77,11 +82,16 @@ export const UNIT14 = [
   { id: "Video95-KeikanEiyou", component: Video95, calculateMetadata: calculateVideo95Metadata },
   { id: "Video96-KaigoFukushishiHou", component: Video96, calculateMetadata: calculateVideo96Metadata },
   { id: "Video97-ICF", component: Video97, calculateMetadata: calculateVideo97Metadata },
+  { id: "Video98-KoukuuCare", component: Video98, calculateMetadata: calculateVideo98Metadata },
   { id: "Video99-Chakudatsu", component: Video99, calculateMetadata: calculateVideo99Metadata },
   { id: "Video100-FukushiYougu", component: Video100, calculateMetadata: calculateVideo100Metadata },
   { id: "Video101-ShikakuChoukaku", component: Video101, calculateMetadata: calculateVideo101Metadata },
   { id: "Video102-SenISentaku", component: Video102, calculateMetadata: calculateVideo102Metadata },
   { id: "Video103-HyouhakuShiminuki", component: Video103, calculateMetadata: calculateVideo103Metadata },
+  { id: "Video104-KoureishaJuukankyou", component: Video104, calculateMetadata: calculateVideo104Metadata },
+  { id: "Video105-ShitsunaiKankyou", component: Video105, calculateMetadata: calculateVideo105Metadata },
+  { id: "Video106-TeamManagement", component: Video106, calculateMetadata: calculateVideo106Metadata },
+  { id: "Video107-SenmonshokuYakuwari", component: Video107, calculateMetadata: calculateVideo107Metadata },
   { id: "Video82-ShakaiHoshouZaigen", component: Video82, calculateMetadata: calculateVideo82Metadata },
   { id: "Video81-ShakaiHoshouRekishi", component: Video81, calculateMetadata: calculateVideo81Metadata },
   { id: "Video80-ShakaiHoshou", component: Video80, calculateMetadata: calculateVideo80Metadata },
