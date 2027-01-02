@@ -4,7 +4,7 @@
 **Jawaban kuis:** A (109 = B, pola selang-seling)
 **Panjang suara:** Bagian 1 = 850–950, Bagian 2 = 800–849 karakter termasuk spasi dan baris baru (diukur dengan pencarian pola; batas ≤ 950)
 **Perkiraan durasi:** ±145–165 dtk termasuk kartu jawaban dan penutup
-**Status:** naskah lolos QA 1 Jan 2027 setelah revisi, menunggu suara
+**Status:** naskah lolos QA 1 Jan 2027 setelah revisi, video selesai 2 Jan 2027, menunggu persetujuan Kang Adis
 
 ### Teks layar (kanji + furigana + Indonesia, tanpa romaji)
 _Catatan editor: ★ di intro card, exam pill, label atas; label seri 年金保険（ねんきんほけん）; jeda berpikir 2,5 dtk setelah pilihan B, lalu kartu JAWABAN ±3 dtk tanpa suara, lalu penutup logo TB + temanbelajarjp.com. Tanpa kalimat ajakan. Frame pertama = teks adegan 1 (sampul). Gaya clay (`look: "clay"`: neumorphism + claymorphism), oranye (#E8590C / #C2410C) atau abu-abu; tanpa gambar organ, tanpa foto, tanpa seragam, tanpa pink. Arti kartu dipecah di tanda " / "; jangan sampai satu kata berdiri di barisnya sendiri._
@@ -19,7 +19,7 @@ _Ikon `Icon15Kind` (ada di `teman-belajar/src/unit15/Icons15.tsx`): `question`, 
 | 2 (judul) | "Temanya" | 年金保険（ねんきんほけん） asuransi pensiun + ★ + exam pill | `calendar` |
 | 3a | "Lantai satu" | 1階（かい）：国民年金（こくみんねんきん） usia 20–59 yang tinggal di Jepang, / pada dasarnya semua ikut | rumah tiga lantai (lihat catatan) |
 | 3b | "Lantai dua" | 2階（かい）：厚生年金（こうせいねんきん） pegawai perusahaan, / pegawai negeri | rumah tiga lantai (lihat catatan) |
-| 3c | "Lantai tiga" | 3階（かい）：企業年金（きぎょうねんきん）など pensiun tambahan, / misalnya dari perusahaan | rumah tiga lantai (lihat catatan) |
+| 3c | "Lantai tiga" | 3階（がい）：企業年金（きぎょうねんきん）など pensiun tambahan, / misalnya dari perusahaan | rumah tiga lantai (lihat catatan) |
 | 4a | "Dai ichigou" | 第（だい）1号（ごう） pemilik usaha, mahasiswa, / dan lainnya ／ 自分（じぶん）で払（はら）う iurannya dibayar sendiri | `coin` |
 | 4b | "Dai nigou" | 第（だい）2号（ごう） peserta 厚生年金（こうせいねんきん） ／ 職場（しょくば）と半分（はんぶん）ずつ iurannya dibagi dua / dengan tempat kerja | `briefcase` |
 | 4c | "Dai sanggou" | 第（だい）3号（ごう） suami atau istri yang ditanggung / peserta golongan 2 ／ 自分（じぶん）では払（はら）わない tidak membayar iuran sendiri | `family` |

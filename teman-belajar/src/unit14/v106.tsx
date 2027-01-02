@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { Jp } from "../components/Furigana";
 import { FONT } from "../theme";
 import type { UnitSpec } from "../unit15/engine";
@@ -65,11 +65,18 @@ const PdcaRing: React.FC<{ top: number; h: number; lit: number[]; ring: number; 
   return (
     <Panel top={top} h={h}>
       <svg width={W} height={h} style={{ position: "absolute", left: 0, top: 0 }}>
-        <circle cx={cx} cy={cy} r={R} stroke={O} strokeWidth={10} fill="none" opacity={ring} />
-        {[45, 135, 225].map((d) => (
-          <path key={d} d={head(d)} stroke={O} fill={O} strokeWidth={8} strokeLinejoin="round" opacity={ring} />
-        ))}
-        <path d={head(315)} stroke={OD} fill={OD} strokeWidth={8} strokeLinejoin="round" opacity={back} />
+        {/* ring as four quarter arcs: P→D, D→C, C→A light with the ring; A→P (line + head) lights at "kembali" */}
+        {[0, 90, 180, 270].map((d) => {
+          const a = pos(d);
+          const b = pos(d + 90);
+          const o = d === 270 ? back : ring;
+          return (
+            <g key={d} opacity={o}>
+              <path d={`M${a.x} ${a.y} A${R} ${R} 0 0 1 ${b.x} ${b.y}`} stroke={O} strokeWidth={10} fill="none" />
+              <path d={head(d + 45)} stroke={O} fill={O} strokeWidth={8} strokeLinejoin="round" />
+            </g>
+          );
+        })}
       </svg>
       <div style={{ position: "absolute", left: cx - 120, top: cy - 34, width: 240, textAlign: "center", fontSize: 52, fontWeight: 900, color: OD, lineHeight: 1.3, ...op(ring) }}>PDCA</div>
       {STEPS.map((s, i) => {
@@ -80,14 +87,14 @@ const PdcaRing: React.FC<{ top: number; h: number; lit: number[]; ring: number; 
   );
 };
 
-/** compact PDCA row (example page): P → D → C → A ↺, C highlighted */
-const PdcaRow: React.FC<{ top: number }> = ({ top }) => {
+/** compact PDCA row (example page): P → D → C → A; D highlighted during the example, C from "Setelah satu minggu" */
+const PdcaRow: React.FC<{ top: number; active: number }> = ({ top, active }) => {
   const { od } = useTone();
   return (
     <div style={{ position: "absolute", left: L, top, width: W, display: "flex", alignItems: "center", gap: 6 }}>
       {STEPS.map((s, i) => (
         <React.Fragment key={s.k}>
-          <div style={{ flex: 1, height: 190, borderRadius: 30, background: i === 2 ? "#FFF3E2" : CLAY_BG, boxShadow: RAISED_SM, outline: `${i === 2 ? 5 : 3}px solid ${O}`, outlineOffset: i === 2 ? -5 : -3, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", paddingBottom: 8, boxSizing: "border-box", ...op(i === 2 ? 1 : 0.6) }}>
+          <div style={{ flex: 1, height: 190, borderRadius: 30, background: i === active ? "#FFF3E2" : CLAY_BG, boxShadow: RAISED_SM, outline: `${i === active ? 5 : 3}px solid ${O}`, outlineOffset: i === active ? -5 : -3, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", paddingBottom: 8, boxSizing: "border-box", ...op(i === active ? 1 : 0.6) }}>
             <div style={{ fontSize: 50, fontWeight: 900, color: O, lineHeight: 1 }}>{s.k}</div>
             <div style={{ fontSize: 36, fontWeight: 900, color: INK, lineHeight: 1.45 }}>
               <Jp text={s.jp} kanaColor={INK} />
@@ -130,6 +137,7 @@ const Pdca: React.FC = () => {
   const ring = useLit(cue("putaran"));
   const back = useLit(cue(["Action", "kembali"]));
   const pad = { padding: "36px 28px 38px" };
+  const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <SubHead jp="② PDCAサイクル" id="putaran untuk memperbaiki pekerjaan" />
@@ -140,7 +148,7 @@ const Pdca: React.FC = () => {
         </Col>
       </Fader>
       <Fader from={b[1]}>
-        <PdcaRow top={430} />
+        <PdcaRow top={430} active={frame >= cue(["Contohnya", "Setelah"]) - 4 ? 2 : 1} />
         <Col top={660} gap={20}>
           <Dim at={b[1]} icon="glass" jp="[水分|すいぶん]を[増|ふ]やす[新|あたら]しい[方法|ほうほう]" id="cara baru supaya beliau lebih banyak minum" size={40} style={pad} />
           <Dim at={cue(["Contohnya", "Setelah"])} icon="calendar" jp="1[週間後|しゅうかんご]、[記録|きろく]を[確認|かくにん]" id="setelah satu minggu, catatan diperiksa dulu" size={40} hl style={pad} />
@@ -225,7 +233,7 @@ export const SPEC106: UnitSpec = {
     [/^Konsaruteeshong/, "Konsaruteeshon"],
   ],
   merge: [],
-  keep: ["chiimu manejimento", "Maruyama-san", "Off-JT"],
+  keep: ["chiimu manejimento", "Maruyama-san", "Off-JT", "menemukan sendiri"],
   cover: { jp: "[良|よ]いリーダーは、\n[全部|ぜんぶ] [一人|ひとり]でする？", size: 70, id: "Pemimpin yang baik:\nsemuanya dikerjakan sendiri?", icons: ["question"] },
   hookCue: "Pemimpin",
   title: { cue: "Temanya", jp: "チームマネジメント", id: "Mengelola tim", icons: ["people"], size: 62, cardLead: 30 },

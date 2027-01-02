@@ -97,7 +97,7 @@ const Dana: React.FC = () => {
 // ---------- scene 5: paid at the counter ----------
 const Madoguchi: React.FC = () => {
   const cue = useCue();
-  const big = { padding: "70px 28px 72px" };
+  const big = { padding: "104px 28px 106px" };
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <SubHead jp="[窓口負担|まどぐちふたん]" id="bayar di loket (usia 75 ke atas)" />
@@ -147,7 +147,7 @@ const Kougaku: React.FC = () => {
   const cue = useCue();
   const b = [cue(), cue("Dengan")];
   const sm = { padding: "20px 28px 22px" };
-  const big = { padding: "70px 28px 72px" };
+  const big = { padding: "104px 28px 106px" };
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <SubHead jp="② [高額療養費|こうがくりょうようひ]" id="batas biaya berobat, untuk semua umur" />

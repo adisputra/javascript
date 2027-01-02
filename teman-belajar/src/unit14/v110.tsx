@@ -28,7 +28,7 @@ const House: React.FC<{ top: number; lit: number[] }> = ({ top, lit }) => {
   const floors = [
     { w: W - 80, jp: "1[階|かい]：[国民年金|こくみんねんきん]", c: O, txt: "#FFFFFF" },
     { w: W - 260, jp: "2[階|かい]：[厚生年金|こうせいねんきん]", c: OD, txt: "#FFFFFF" },
-    { w: W - 400, jp: "3[階|かい]：[企業年金|きぎょうねんきん]など", c: "#E9E1D8", txt: CLAY_MUTED },
+    { w: W - 400, jp: "3[階|がい]：[企業年金|きぎょうねんきん]など", c: "#E9E1D8", txt: CLAY_MUTED },
   ];
   return (
     <div style={{ position: "absolute", left: L, top, width: W, height: h, borderRadius: 36, background: CLAY_BG, boxShadow: RAISED_SM }}>
@@ -75,7 +75,7 @@ const Rumah: React.FC = () => {
   const sm = { padding: "18px 28px 20px" };
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
-      <SubHead jp="[年金|ねんきん]は3[階建|かいだ]て" id="seperti rumah tiga lantai" />
+      <SubHead jp="[年金|ねんきん]は3[階建|がいだ]て" id="seperti rumah tiga lantai" />
       <House top={420} lit={lit} />
       <Col top={820} gap={12}>
         <Dim at={cue("kokumin")} icon="house" jp="[国民年金|こくみんねんきん]" id={"usia 20–59 yang tinggal di Jepang,\npada dasarnya semua ikut"} size={40} style={sm} idLine={1.3} idSize={26} />
@@ -211,7 +211,7 @@ const Manfaat: React.FC = () => {
 // ---------- scene 6: exemption ----------
 const Menjo: React.FC = () => {
   const cue = useCue();
-  const big = { padding: "74px 28px 76px" };
+  const big = { padding: "112px 28px 114px" };
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <SubHead jp="[保険料|ほけんりょう]が[払|はら]えないとき" id="bila iuran terasa berat" />

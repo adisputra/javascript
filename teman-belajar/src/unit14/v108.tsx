@@ -140,7 +140,7 @@ const Kouki: React.FC = () => {
         </div>
       </Panel>
       <Col top={890} gap={0}>
-        <Dim at={cue("usia")} icon="adult" jp="75[歳以上|さいいじょう]" id="usia 75 tahun ke atas" size={56} hl style={{ padding: "60px 28px 62px" }} idLine={1.3} />
+        <Dim at={cue("usia")} icon="adult" jp="75[歳以上|さいいじょう]" id="usia 75 tahun ke atas" size={60} hl style={{ padding: "96px 28px 98px" }} idLine={1.3} />
       </Col>
     </AbsoluteFill>
   );
